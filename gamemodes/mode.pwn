@@ -8435,6 +8435,19 @@ public OnPlayerDeath(playerid, killerid, reason)
 public OnPlayerTakeDamage(playerid, issuerid, Float:amount, weaponid, bodypart)
 {
     new fmt_text[700];
+    
+    
+    if(pInfo[playerid][OnFamily] && pInfo[playerid][pFamilyId] > 0)
+    {
+        for(new war = 0; war < 5; war++)
+        {
+            if(IsFamilyWar[war][pInfo[playerid][pFamilyId]] &&
+               IsPlayerInArea(playerid, fwarzone_info[war][0], fwarzone_info[war][1], fwarzone_info[war][2], fwarzone_info[war][3]))
+            {
+                return 1;
+            }
+        }
+    }
 
     format(fmt_text, sizeof fmt_text, "{8A2BE2}[ANTI-DM]: Игрок %s[%d] атакует игрока %s[%d] без причины.", GetPlayerNameEx(issuerid), issuerid, GetPlayerNameEx(playerid), playerid);
     SendMessageToAdmins(fmt_text, 0x009900FF);
