@@ -39766,26 +39766,9 @@ public: UpdateFactoryDesk(deskid)
 	UpdateDynamic3DTextLabelText(factory_desk[deskid][FD_LABEl], 0xFFFFFFEE, fmt_str);
 }
 
-/*public: T_RemovePlayerAttachedObject(playerid, slot)
-{
-	if(IsPlayerAttachedObjectSlotUsed(playerid, slot))
-	{
-		RemovePlayerAttachedObject(playerid, slot);
-	}
-}*/
-
 #if defined RAND_WEATHER
 public: SetRandomWeather()
 {
-	/*new fmt_str[64];
-	new rand = random(sizeof g_weather);
-
-	SendClientMessageToAll(0x3399FFFF, "[Прогноз погоды]");
-
-	format(fmt_str, sizeof fmt_str, "В области ожидается %s {99CC00}(+%d °С)", g_weather[rand][W_NAME], g_weather[rand][W_DEGREES]);
-	SendClientMessageToAll(0xFFFFFFFF, fmt_str);
-
-	SetWeather(g_weather[rand][W_ID]);*/
 	SetWeather(1);
 	return true;
 }
@@ -40104,16 +40087,6 @@ stock GetCoordVehicle(vehicleid, type, &Float:x, &Float:y, &Float:z, &Float:angl
 
 stock GetVehicleTurnSignalPos(vehicleid, type, &Float:x, &Float:y)
 {
-	/*
-
-		Типы:
-		1 - левый передний
-		2 - левый задний
-		3 - правый передний
-		4 - правый задний
-
-	*/
-
 	new Float: size_x,
 		Float: size_y,
 		Float: size_z;
@@ -40391,13 +40364,6 @@ stock SetPlayerFactoryDeskUse(playerid, deskid, bool: status)
 					TogglePlayerFactoryCP(playerid, true);
 					SetPlayerData(playerid, P_FACTORY_USE_DESK, -1);
 
-					/*
-					if(IsValidDynamicObject(factory_object[playerid]))
-					{
-						DestroyDynamicObject(factory_object[playerid]);
-						factory_object[playerid] = -1;
-					}
-					*/
 					factory_desk[deskid][FD_USED] = false;
 				}
 			}
@@ -40498,11 +40464,6 @@ stock FactoryPlayerDrop(playerid, bool: reject = true)
 stock ShowPlayerClothingShopPanel(playerid)
 {
 	new businessid = GetPlayerInBiz(playerid);
-	
-/*	if(businessid == -1)
-	{*/
-	    //new fmt_str[50];
-	    //new price = g_business_clothing_skins[GetPlayerSex(playerid)][select_skin][1];
 	    
 	if(GetPlayerTeamEx(playerid) <= 0)
 	{
@@ -40578,16 +40539,6 @@ stock ExitPlayerClothingShopPanel(playerid)
 	}
 }
 
-/*stock ShowPlayerSelectPanelPrice(playerid, price = 0)
-{
-	new fmt_str[50];
-	
-	PlayerTextDrawShow(playerid, shop_clothes_PTD[playerid][1]);
-	
-    format(fmt_str, sizeof fmt_str, "%dP", price);
-	PlayerTextDrawSetString(playerid, shop_clothes_PTD[playerid][1], fmt_str);
-}*/
-
 public: BuySkinPTDUpdate(playerid)
 {
     new select_skin = GetPlayerSelectSkin(playerid);
@@ -40626,43 +40577,6 @@ stock SetPlayerSelectClothingSkin(playerid, index = 0)
 
 	SetPlayerSelectSkin(playerid, index, g_business_clothing_skins[sex][index][0]);
 }
-
-/*stock CreateTeleportObjects(playerid)
-{
-	for(new idx; idx < 2; idx ++)
-	{
-		if(g_teleport_object[playerid][idx] == -1)
-		{
-			g_teleport_object[playerid][idx] = CreatePlayerObject(playerid, 3034, 0.0, 0.0, -2000.0, 0.0, 0.0, 0.0);
-		}
-	}
-}
-
-stock DestroyTeleportObjects(playerid)
-{
-	for(new idx; idx < 2; idx ++)
-	{
-		if(g_teleport_object[playerid][idx] != -1)
-		{
-			DestroyPlayerObject(playerid, g_teleport_object[playerid][idx]);
-			g_teleport_object[playerid][idx] = -1;
-		}
-	}
-}
-
-stock PlayerTeleportInit(playerid, Float: x, Float: y, Float: z, Float: angle)
-{
-	new Float: dist = -0.862;
-	angle += 90.0; //прибавление угла; можно и отнимать
-
-	for(new idx = 2; idx --; )
-	{
-		SetPlayerObjectPos(playerid, g_teleport_object[playerid][idx], x + dist * -floatsin(angle, degrees), y + dist * floatcos(angle, degrees), z - 1.02);
-		SetPlayerObjectRot(playerid, g_teleport_object[playerid][idx], 90.0, 90.0, angle - 90.0);
-
-		dist = floatabs(dist);
-	}
-}*/
 
 stock GetOwnableCarBySqlID(sql_id, buffer[] = {0, 0, 0})
 {
@@ -41023,18 +40937,6 @@ else
 if(GetPVarInt(playerid, "vpadike")>=0)
 {
 						new posInt = GetPVarInt(playerid, "vpadike");
-/*				
-	SetPlayerPosEx
-						(
-							playerid,
-							GetHouseData(houseid, H_EXIT_POS_X),
-							GetHouseData(houseid, H_EXIT_POS_Y),
-							GetHouseData(houseid, H_EXIT_POS_Z),
-							GetHouseData(houseid, H_EXIT_ANGLE),
-							1,
-							pos
-						);
-						*/
 						SetPlayerPosEx(playerid, GetHouseData(houseid, H_EXIT_POS_X), GetHouseData(houseid, H_EXIT_POS_Y), GetHouseData(houseid, H_EXIT_POS_Z), GetHouseData(houseid, H_EXIT_ANGLE), 1, posInt);
 				//		DeletePVar(playerid, "vpadike");
 					}
@@ -41158,24 +41060,6 @@ stock BuyOwnableCarFamily(playerid, marketid, ownablecar)
 		modelid = car_market_data[marketid][ownablecar][0];
 	else
 		modelid = ownablecar - 1000;
-
-/*	if(marketid != 0 && marketid != 2)
-	{
-		if(GetPlayerHouse(playerid, HOUSE_TYPE_HOME) == -1 &&
-		GetPlayerHouse(playerid, HOUSE_TYPE_HOTEL) == -1 &&
-		GetPlayerHouse(playerid, HOUSE_TYPE_ROOM) == -1)
-		{
-			SendClientMessage(playerid, 0xCECECEFF, "Для покупки транспорта этого класса нужно иметь недвижимость");
-			return -1;
-		}
-	}
-
-	if(GetPlayerOwnableCar(playerid) != INVALID_VEHICLE_ID)
-	{
-		SendClientMessage(playerid, 0xCECECEFF, "Для покупки транспорта нужно выгрузить уже загруженный транспорт с сервера");
-		return -1;
-	}
-	*/
 	
 	new fam = GetPlayerData(playerid, P_FAMILY) + 1;
 	if(!GetPlayerData(playerid, P_FAMILY)) return SendClientMessage(playerid, 0xCECECEFF, "Вы не состоите в семье");
@@ -41344,18 +41228,6 @@ stock BuyOwnableCar(playerid, marketid, ownablecar)
 		modelid = ownablecar - 1000;
 
 	printf("modelid = %d | ownablecar = %d", modelid, ownablecar);
-
-/*if(marketid != 0 && marketid != 2)
-	{
-		if(GetPlayerHouse(playerid, HOUSE_TYPE_HOME) == -1 &&
-		GetPlayerHouse(playerid, HOUSE_TYPE_HOTEL) == -1 &&
-		GetPlayerHouse(playerid, HOUSE_TYPE_ROOM) == -1)
-		{
-			SendClientMessage(playerid, 0x999999FF, "Для покупки транспорта этого класса нужно иметь недвижимость");
-			return -1;
-		}
-	}*/
-
 
 	if(GetPlayerMoneyEx(playerid) < GetVehicleInfo(modelid - 400, VI_PRICE))
 	{
@@ -43063,13 +42935,6 @@ stock EndPlayerTempJob(playerid, job, bool:annul = false)
 					GameTextForPlayer(playerid, fmt_str, 5000, 3);
 				}
 				else SendClientMessage(playerid, 0xFF6600FF, "Вы покинули территорию склада. Заработок был аннулирован");
-
-				/*items = GetPlayerVehicleID(playerid); // в items временно хранится ид авто
-				if(GetVehicleData(items, V_ACTION_TYPE) == VEHICLE_ACTION_TYPE_LOADER)
-				{
-					SetVehicleToRespawn(items);
-				}
-				ApplyAnimationEx(playerid, "CARRY", "crry_prtial", 4.1, 0, 0, 0, 0, 1, 0, USE_ANIM_TYPE_NONE);*/
 			}
 			case TEMP_JOB_MINER:
 			{
@@ -43403,51 +43268,11 @@ stock SetVehicleSpeed(vehicleid, Float: speed)
         y = speed * floatcos(-angle, degrees);
 
         return SetVehicleVelocity(vehicleid, x, y, z - speed / 1000.0);
-
-/*
-		speed = floatsqroot(x*x+y*y+z*z);
-
-		if(speed > 0)
-		{
-			multiple = (kmh / (speed * 100));
-
-			return SetVehicleVelocity(vehicleid, x * multiple, y * multiple, z * multiple);
-		}
-*/
 	}
 
 	return 0;
 }
 
-/*
-stock SetVehicleSpeed(vehicleid, Float: kmh)
-{
-      new Float:Vx, Float:Vy, Float:Vz ,Float:speeds, Float:multiple;
-      GetVehicleVelocity(vehicleid,Vx,Vy,Vz);
-      speeds = floatsqroot(Vx*Vx + Vy*Vy + Vz*Vz);
-      if(speeds > 0)
-      {
-          multiple = (mph / (speeds * 250));
-          return SetVehicleVelocity(vehicleid, Vx*multiple, Vy*multiple, Vz*multiple);
-      }
-      return 0;
-}
-
-stock SetVehicleSpeed(vehicleid, Float:Speed)
-{
-        new
-            Float:X,
-            Float:Y,
-            Float:Z,
-            Float:Angle;
-
-        GetVehicleZAngle(vehicleid, Angle);
-        Speed = Speed/200;
-        X = Speed * floatsin(-Angle, degrees);
-        Y = Speed * floatcos(-Angle, degrees);
-        SetVehicleVelocity(vehicleid, X, Y, Z);
-}
-*/
 stock IsPlayerDriver(playerid) // сидит ли игрок за рулем ТС
 {
 	return (IsPlayerInAnyVehicle(playerid) && GetPlayerState(playerid) == PLAYER_STATE_DRIVER);
@@ -43460,34 +43285,10 @@ stock IsPlayerPassenger(playerid) // сидит ли игрок как пассажир
 
 stock Speedometr01ShowForPlayer(playerid)
 {
-	//for(new idx; idx < sizeof speedometr_PTD[]; idx ++)
-	// PlayerTextDrawShow(playerid, speedometr_PTD[playerid][idx]);
-	// PlayerTextDrawShow(playerid, speedometr_PTD[playerid][0]);
-	// PlayerTextDrawShow(playerid, speedometr_PTD[playerid][1]);
-	// PlayerTextDrawShow(playerid, speedometr_PTD[playerid][2]);
-	// PlayerTextDrawShow(playerid, speedometr_PTD[playerid][3]);
-	// PlayerTextDrawShow(playerid, speedometr_PTD[playerid][4]);
-	// PlayerTextDrawShow(playerid, speedometr_PTD[playerid][5]);
-	// PlayerTextDrawShow(playerid, speedometr_PTD[playerid][6]);
-	// PlayerTextDrawShow(playerid, speedometr_PTD[playerid][7]);
-		
-    //for(new idx; idx < sizeof speedometr_TD; idx ++)
-	//	TextDrawShowForPlayer(playerid, speedometr_TD[idx]);
 }
 
 stock SpeedometrHideForPlayer(playerid)
 {
-	/*for(new idx; idx < sizeof speedometr_PTD[]; idx ++)
-		PlayerTextDrawHide(playerid, speedometr_PTD[playerid][idx]);
-		
-    for(new idx; idx < sizeof speedometr_TD; idx ++)
-		TextDrawHideForPlayer(playerid, speedometr_TD[idx]);
-		
-    for(new idx; idx < sizeof speedometr02_PTD[]; idx ++)
-		PlayerTextDrawHide(playerid, speedometr02_PTD[playerid][idx]);
-
-    for(new idx; idx < sizeof speedometr02_TD; idx ++)
-		TextDrawHideForPlayer(playerid, speedometr02_TD[idx]);*/
 
 }
 
@@ -44500,414 +44301,8 @@ TextDrawSetSelectable(reanimac_TD[16], true);
 	TextDrawFont(fon_TD[0], 4);
 	TextDrawSetProportional(fon_TD[0], 0);
 	TextDrawSetShadow(fon_TD[0], 0);
-	/*txd:brsalonbuy
-	txd:brsalonclose
-	txd:br_salonmain
-	txd:brsalonright
-	txd:brsalonleft
-	txd:brsaloninfo
-	txd:brsaloncastom
-	txd:brsalonnext
-	txd:brsalonback     */
-	/*avtsln_PTD[playerid][0] = CreatePlayerTextDraw(playerid, 194.1663, 417.3706, "txd:brsalonbuy"); // пусто
-	PlayerTextDrawTextSize(playerid, avtsln_PTD[playerid][0], 98.0000, 28.0000);
-	PlayerTextDrawAlignment(playerid, avtsln_PTD[playerid][0], 1);
-	PlayerTextDrawColor(playerid, avtsln_PTD[playerid][0], -1);
-	PlayerTextDrawBackgroundColor(playerid, avtsln_PTD[playerid][0], 255);
-	PlayerTextDrawFont(playerid, avtsln_PTD[playerid][0], 4);
-	PlayerTextDrawSetProportional(playerid, avtsln_PTD[playerid][0], 0);
-	PlayerTextDrawSetShadow(playerid, avtsln_PTD[playerid][0], 0);
-
-	avtsln_PTD[playerid][1] = CreatePlayerTextDraw(playerid, 357.0831, 417.3703, "txd:brsalonclose"); // пусто
-	PlayerTextDrawTextSize(playerid, avtsln_PTD[playerid][1], 89.0000, 28.0000);
-	PlayerTextDrawAlignment(playerid, avtsln_PTD[playerid][1], 1);
-	PlayerTextDrawColor(playerid, avtsln_PTD[playerid][1], -1);
-	PlayerTextDrawBackgroundColor(playerid, avtsln_PTD[playerid][1], 255);
-	PlayerTextDrawFont(playerid, avtsln_PTD[playerid][1], 4);
-	PlayerTextDrawSetProportional(playerid, avtsln_PTD[playerid][1], 0);
-	PlayerTextDrawSetShadow(playerid, avtsln_PTD[playerid][1], 0);
-
-	avtsln_PTD[playerid][2] = CreatePlayerTextDraw(playerid, 167.9167, 350.4815, "txd:br_salonmain"); // пусто
-	PlayerTextDrawTextSize(playerid, avtsln_PTD[playerid][2], 305.0000, 61.0000);
-	PlayerTextDrawAlignment(playerid, avtsln_PTD[playerid][2], 1);
-	PlayerTextDrawColor(playerid, avtsln_PTD[playerid][2], -1);
-	PlayerTextDrawBackgroundColor(playerid, avtsln_PTD[playerid][2], 255);
-	PlayerTextDrawFont(playerid, avtsln_PTD[playerid][2], 4);
-	PlayerTextDrawSetProportional(playerid, avtsln_PTD[playerid][2], 0);
-	PlayerTextDrawSetShadow(playerid, avtsln_PTD[playerid][2], 0);
-
-	avtsln_PTD[playerid][3] = CreatePlayerTextDraw(playerid, 549.1669, 380.0369, "txd:brsalonright"); // пусто
-	PlayerTextDrawTextSize(playerid, avtsln_PTD[playerid][3], 30.0000, 33.0000);
-	PlayerTextDrawAlignment(playerid, avtsln_PTD[playerid][3], 1);
-	PlayerTextDrawColor(playerid, avtsln_PTD[playerid][3], -1);
-	PlayerTextDrawBackgroundColor(playerid, avtsln_PTD[playerid][3], 255);
-	PlayerTextDrawFont(playerid, avtsln_PTD[playerid][3], 4);
-	PlayerTextDrawSetProportional(playerid, avtsln_PTD[playerid][3], 0);
-	PlayerTextDrawSetShadow(playerid, avtsln_PTD[playerid][3], 0);
-
-	avtsln_PTD[playerid][4] = CreatePlayerTextDraw(playerid, 65.4165, 381.0743, "txd:brsalonleft"); // пусто
-	PlayerTextDrawTextSize(playerid, avtsln_PTD[playerid][4], 30.0000, 33.0000);
-	PlayerTextDrawAlignment(playerid, avtsln_PTD[playerid][4], 1);
-	PlayerTextDrawColor(playerid, avtsln_PTD[playerid][4], -1);
-	PlayerTextDrawBackgroundColor(playerid, avtsln_PTD[playerid][4], 255);
-	PlayerTextDrawFont(playerid, avtsln_PTD[playerid][4], 4);
-	PlayerTextDrawSetProportional(playerid, avtsln_PTD[playerid][4], 0);
-	PlayerTextDrawSetShadow(playerid, avtsln_PTD[playerid][4], 0);
-
-	avtsln_PTD[playerid][5] = CreatePlayerTextDraw(playerid, 493.7499, 135.2962, "txd:brsaloninfo"); // пусто
-	PlayerTextDrawTextSize(playerid, avtsln_PTD[playerid][5], 138.0000, 114.0000);
-	PlayerTextDrawAlignment(playerid, avtsln_PTD[playerid][5], 1);
-	PlayerTextDrawColor(playerid, avtsln_PTD[playerid][5], -1);
-	PlayerTextDrawBackgroundColor(playerid, avtsln_PTD[playerid][5], 255);
-	PlayerTextDrawFont(playerid, avtsln_PTD[playerid][5], 4);
-	PlayerTextDrawSetProportional(playerid, avtsln_PTD[playerid][5], 0);
-	PlayerTextDrawSetShadow(playerid, avtsln_PTD[playerid][5], 0);
-
-	avtsln_PTD[playerid][6] = CreatePlayerTextDraw(playerid, 4.9998, 147.2220, "txd:brsaloncastom"); // пусто
-	PlayerTextDrawTextSize(playerid, avtsln_PTD[playerid][6], 134.0000, 106.0000);
-	PlayerTextDrawAlignment(playerid, avtsln_PTD[playerid][6], 1);
-	PlayerTextDrawColor(playerid, avtsln_PTD[playerid][6], -1);
-	PlayerTextDrawBackgroundColor(playerid, avtsln_PTD[playerid][6], 255);
-	PlayerTextDrawFont(playerid, avtsln_PTD[playerid][6], 4);
-	PlayerTextDrawSetProportional(playerid, avtsln_PTD[playerid][6], 0);
-	PlayerTextDrawSetShadow(playerid, avtsln_PTD[playerid][6], 0);
-
-	avtsln_PTD[playerid][7] = CreatePlayerTextDraw(playerid, 116.2500, 221.3703, "txd:brsalonnext"); // пусто
-	PlayerTextDrawTextSize(playerid, avtsln_PTD[playerid][7], 21.0000, 29.0000);
-	PlayerTextDrawAlignment(playerid, avtsln_PTD[playerid][7], 1);
-	PlayerTextDrawColor(playerid, avtsln_PTD[playerid][7], -1);
-	PlayerTextDrawBackgroundColor(playerid, avtsln_PTD[playerid][7], 255);
-	PlayerTextDrawFont(playerid, avtsln_PTD[playerid][7], 4);
-	PlayerTextDrawSetProportional(playerid, avtsln_PTD[playerid][7], 0);
-	PlayerTextDrawSetShadow(playerid, avtsln_PTD[playerid][7], 0);
-
-	avtsln_PTD[playerid][8] = CreatePlayerTextDraw(playerid, 116.2500, 187.1480, "txd:brsalonnext"); // пусто
-	PlayerTextDrawTextSize(playerid, avtsln_PTD[playerid][8], 21.0000, 29.0000);
-	PlayerTextDrawAlignment(playerid, avtsln_PTD[playerid][8], 1);
-	PlayerTextDrawColor(playerid, avtsln_PTD[playerid][8], -1);
-	PlayerTextDrawBackgroundColor(playerid, avtsln_PTD[playerid][8], 255);
-	PlayerTextDrawFont(playerid, avtsln_PTD[playerid][8], 4);
-	PlayerTextDrawSetProportional(playerid, avtsln_PTD[playerid][8], 0);
-	PlayerTextDrawSetShadow(playerid, avtsln_PTD[playerid][8], 0);
-
-	avtsln_PTD[playerid][9] = CreatePlayerTextDraw(playerid, 5.8333, 220.8518, "txd:brsalonback"); // пусто
-	PlayerTextDrawTextSize(playerid, avtsln_PTD[playerid][9], 21.0000, 29.0000);
-	PlayerTextDrawAlignment(playerid, avtsln_PTD[playerid][9], 1);
-	PlayerTextDrawColor(playerid, avtsln_PTD[playerid][9], -1);
-	PlayerTextDrawBackgroundColor(playerid, avtsln_PTD[playerid][9], 255);
-	PlayerTextDrawFont(playerid, avtsln_PTD[playerid][9], 4);
-	PlayerTextDrawSetProportional(playerid, avtsln_PTD[playerid][9], 0);
-	PlayerTextDrawSetShadow(playerid, avtsln_PTD[playerid][9], 0);
-
-	avtsln_PTD[playerid][10] = CreatePlayerTextDraw(playerid, 5.8333, 186.6296, "txd:brsalonback"); // пусто
-	PlayerTextDrawTextSize(playerid, avtsln_PTD[playerid][10], 21.0000, 29.0000);
-	PlayerTextDrawAlignment(playerid, avtsln_PTD[playerid][10], 1);
-	PlayerTextDrawColor(playerid, avtsln_PTD[playerid][10], -1);
-	PlayerTextDrawBackgroundColor(playerid, avtsln_PTD[playerid][10], 255);
-	PlayerTextDrawFont(playerid, avtsln_PTD[playerid][10], 4);
-	PlayerTextDrawSetProportional(playerid, avtsln_PTD[playerid][10], 0);
-	PlayerTextDrawSetShadow(playerid, avtsln_PTD[playerid][10], 0);
-
-	avtsln_PTD[playerid][11] = CreatePlayerTextDraw(playerid, 356.2502, 389.6296, "20.000 РУБ"); // пусто
-	PlayerTextDrawLetterSize(playerid, avtsln_PTD[playerid][11], 0.4000, 1.6000);
-	PlayerTextDrawAlignment(playerid, avtsln_PTD[playerid][11], 1);
-	PlayerTextDrawColor(playerid, avtsln_PTD[playerid][11], -1);
-	PlayerTextDrawBackgroundColor(playerid, avtsln_PTD[playerid][11], 255);
-	PlayerTextDrawFont(playerid, avtsln_PTD[playerid][11], 1);
-	PlayerTextDrawSetProportional(playerid, avtsln_PTD[playerid][11], 1);
-	PlayerTextDrawSetShadow(playerid, avtsln_PTD[playerid][11], 0);
-
-	avtsln_PTD[playerid][12] = CreatePlayerTextDraw(playerid, 595.4168, 177.0368, "160 км/ч"); // пусто
-	PlayerTextDrawLetterSize(playerid, avtsln_PTD[playerid][12], 0.4000, 1.6000);
-	PlayerTextDrawTextSize(playerid, avtsln_PTD[playerid][12], 64.0000, 0.0000);
-	PlayerTextDrawAlignment(playerid, avtsln_PTD[playerid][12], 1);
-	PlayerTextDrawColor(playerid, avtsln_PTD[playerid][12], -1);
-	PlayerTextDrawBackgroundColor(playerid, avtsln_PTD[playerid][12], 255);
-	PlayerTextDrawFont(playerid, avtsln_PTD[playerid][12], 1);
-	PlayerTextDrawSetProportional(playerid, avtsln_PTD[playerid][12], 1);
-	PlayerTextDrawSetShadow(playerid, avtsln_PTD[playerid][12], 0);
-
-	avtsln_PTD[playerid][13] = CreatePlayerTextDraw(playerid, 596.2500, 215.9258, "37 сек"); // пусто
-	PlayerTextDrawLetterSize(playerid, avtsln_PTD[playerid][13], 0.4000, 1.6000);
-	PlayerTextDrawTextSize(playerid, avtsln_PTD[playerid][13], 64.0000, 0.0000);
-	PlayerTextDrawAlignment(playerid, avtsln_PTD[playerid][13], 1);
-	PlayerTextDrawColor(playerid, avtsln_PTD[playerid][13], -1);
-	PlayerTextDrawBackgroundColor(playerid, avtsln_PTD[playerid][13], 255);
-	PlayerTextDrawFont(playerid, avtsln_PTD[playerid][13], 1);
-	PlayerTextDrawSetProportional(playerid, avtsln_PTD[playerid][13], 1);
-	PlayerTextDrawSetShadow(playerid, avtsln_PTD[playerid][13], 0);
-
-	avtsln_PTD[playerid][14] = CreatePlayerTextDraw(playerid, 254.1665, 357.4815, "ZAZ 968"); // пусто
-	PlayerTextDrawLetterSize(playerid, avtsln_PTD[playerid][14], 0.4000, 1.6000);
-	PlayerTextDrawAlignment(playerid, avtsln_PTD[playerid][14], 1);
-	PlayerTextDrawColor(playerid, avtsln_PTD[playerid][14], -1);
-	PlayerTextDrawBackgroundColor(playerid, avtsln_PTD[playerid][14], 255);
-	PlayerTextDrawFont(playerid, avtsln_PTD[playerid][14], 1);
-	PlayerTextDrawSetProportional(playerid, avtsln_PTD[playerid][14], 1);
-	PlayerTextDrawSetShadow(playerid, avtsln_PTD[playerid][14], 0);
-
-*/
 	
 	
-	/*avtsln_PTD[playerid][0] = TextDrawCreate(194.1663, 417.3706, "txd:brsalonbuy"); // пусто
-	TextDrawTextSize(avtsln_PTD[playerid][0], 98.0000, 28.0000);
-	TextDrawAlignment(avtsln_PTD[playerid][0], 1);
-	TextDrawColor(avtsln_PTD[playerid][0], -1);
-	TextDrawBackgroundColor(avtsln_PTD[playerid][0], 255);
-	TextDrawFont(avtsln_PTD[playerid][0], 4);
-	TextDrawSetProportional(avtsln_PTD[playerid][0], 0);
-	TextDrawSetShadow(avtsln_PTD[playerid][0], 0);
-
-	avtsln_PTD[playerid][1] = TextDrawCreate(357.0831, 417.3703, "txd:brsalonclose"); // пусто
-	TextDrawTextSize(avtsln_PTD[playerid][1], 89.0000, 28.0000);
-	TextDrawAlignment(avtsln_PTD[playerid][1], 1);
-	TextDrawColor(avtsln_PTD[playerid][1], -1);
-	TextDrawBackgroundColor(avtsln_PTD[playerid][1], 255);
-	TextDrawFont(avtsln_PTD[playerid][1], 4);
-	TextDrawSetProportional(avtsln_PTD[playerid][1], 0);
-	TextDrawSetShadow(avtsln_PTD[playerid][1], 0);
-
-	avtsln_PTD[playerid][2] = TextDrawCreate(167.9167, 350.4815, "txd:br_salonmain"); // пусто
-	TextDrawTextSize(avtsln_PTD[playerid][2], 305.0000, 61.0000);
-	TextDrawAlignment(avtsln_PTD[playerid][2], 1);
-	TextDrawColor(avtsln_PTD[playerid][2], -1);
-	TextDrawBackgroundColor(avtsln_PTD[playerid][2], 255);
-	TextDrawFont(avtsln_PTD[playerid][2], 4);
-	TextDrawSetProportional(avtsln_PTD[playerid][2], 0);
-	TextDrawSetShadow(avtsln_PTD[playerid][2], 0);
-
-	avtsln_PTD[playerid][3] = TextDrawCreate(549.1669, 380.0369, "txd:brsalonright"); // пусто
-	TextDrawTextSize(avtsln_PTD[playerid][3], 30.0000, 33.0000);
-	TextDrawAlignment(avtsln_PTD[playerid][3], 1);
-	TextDrawColor(avtsln_PTD[playerid][3], -1);
-	TextDrawBackgroundColor(avtsln_PTD[playerid][3], 255);
-	TextDrawFont(avtsln_PTD[playerid][3], 4);
-	TextDrawSetProportional(avtsln_PTD[playerid][3], 0);
-	TextDrawSetShadow(avtsln_PTD[playerid][3], 0);
-
-	avtsln_PTD[playerid][4] = TextDrawCreate(65.4165, 381.0743, "txd:brsalonleft"); // пусто
-	TextDrawTextSize(avtsln_PTD[playerid][4], 30.0000, 33.0000);
-	TextDrawAlignment(avtsln_PTD[playerid][4], 1);
-	TextDrawColor(avtsln_PTD[playerid][4], -1);
-	TextDrawBackgroundColor(avtsln_PTD[playerid][4], 255);
-	TextDrawFont(avtsln_PTD[playerid][4], 4);
-	TextDrawSetProportional(avtsln_PTD[playerid][4], 0);
-	TextDrawSetShadow(avtsln_PTD[playerid][4], 0);
-
-	avtsln_PTD[playerid][5] = TextDrawCreate(493.7499, 135.2962, "txd:brsaloninfo"); // пусто
-	TextDrawTextSize(avtsln_PTD[playerid][5], 138.0000, 114.0000);
-	TextDrawAlignment(avtsln_PTD[playerid][5], 1);
-	TextDrawColor(avtsln_PTD[playerid][5], -1);
-	TextDrawBackgroundColor(avtsln_PTD[playerid][5], 255);
-	TextDrawFont(avtsln_PTD[playerid][5], 4);
-	TextDrawSetProportional(avtsln_PTD[playerid][5], 0);
-	TextDrawSetShadow(avtsln_PTD[playerid][5], 0);
-
-	avtsln_PTD[playerid][6] = TextDrawCreate(4.9998, 147.2220, "txd:brsaloncastom"); // пусто
-	TextDrawTextSize(avtsln_PTD[playerid][6], 134.0000, 106.0000);
-	TextDrawAlignment(avtsln_PTD[playerid][6], 1);
-	TextDrawColor(avtsln_PTD[playerid][6], -1);
-	TextDrawBackgroundColor(avtsln_PTD[playerid][6], 255);
-	TextDrawFont(avtsln_PTD[playerid][6], 4);
-	TextDrawSetProportional(avtsln_PTD[playerid][6], 0);
-	TextDrawSetShadow(avtsln_PTD[playerid][6], 0);
-
-	avtsln_PTD[playerid][7] = TextDrawCreate(116.2500, 221.3703, "txd:brsalonnext"); // пусто
-	TextDrawTextSize(avtsln_PTD[playerid][7], 21.0000, 29.0000);
-	TextDrawAlignment(avtsln_PTD[playerid][7], 1);
-	TextDrawColor(avtsln_PTD[playerid][7], -1);
-	TextDrawBackgroundColor(avtsln_PTD[playerid][7], 255);
-	TextDrawFont(avtsln_PTD[playerid][7], 4);
-	TextDrawSetProportional(avtsln_PTD[playerid][7], 0);
-	TextDrawSetShadow(avtsln_PTD[playerid][7], 0);
-
-	avtsln_PTD[playerid][8] = TextDrawCreate(116.2500, 187.1480, "txd:brsalonnext"); // пусто
-	TextDrawTextSize(avtsln_PTD[playerid][8], 21.0000, 29.0000);
-	TextDrawAlignment(avtsln_PTD[playerid][8], 1);
-	TextDrawColor(avtsln_PTD[playerid][8], -1);
-	TextDrawBackgroundColor(avtsln_PTD[playerid][8], 255);
-	TextDrawFont(avtsln_PTD[playerid][8], 4);
-	TextDrawSetProportional(avtsln_PTD[playerid][8], 0);
-	TextDrawSetShadow(avtsln_PTD[playerid][8], 0);
-
-	avtsln_PTD[playerid][9] = TextDrawCreate(5.8333, 220.8518, "txd:brsalonback"); // пусто
-	TextDrawTextSize(avtsln_PTD[playerid][9], 21.0000, 29.0000);
-	TextDrawAlignment(avtsln_PTD[playerid][9], 1);
-	TextDrawColor(avtsln_PTD[playerid][9], -1);
-	TextDrawBackgroundColor(avtsln_PTD[playerid][9], 255);
-	TextDrawFont(avtsln_PTD[playerid][9], 4);
-	TextDrawSetProportional(avtsln_PTD[playerid][9], 0);
-	TextDrawSetShadow(avtsln_PTD[playerid][9], 0);
-
-	avtsln_PTD[playerid][10] = TextDrawCreate(5.8333, 186.6296, "txd:brsalonback"); // пусто
-	TextDrawTextSize(avtsln_PTD[playerid][10], 21.0000, 29.0000);
-	TextDrawAlignment(avtsln_PTD[playerid][10], 1);
-	TextDrawColor(avtsln_PTD[playerid][10], -1);
-	TextDrawBackgroundColor(avtsln_PTD[playerid][10], 255);
-	TextDrawFont(avtsln_PTD[playerid][10], 4);
-	TextDrawSetProportional(avtsln_PTD[playerid][10], 0);
-	TextDrawSetShadow(avtsln_PTD[playerid][10], 0);
-
-	avtsln_PTD[playerid][11] = TextDrawCreate(356.2502, 389.6296, "20.000 РУБ"); // пусто
-	TextDrawLetterSize(avtsln_PTD[playerid][11], 0.4000, 1.6000);
-	TextDrawAlignment(avtsln_PTD[playerid][11], 1);
-	TextDrawColor(avtsln_PTD[playerid][11], -1);
-	TextDrawBackgroundColor(avtsln_PTD[playerid][11], 255);
-	TextDrawFont(avtsln_PTD[playerid][11], 1);
-	TextDrawSetProportional(avtsln_PTD[playerid][11], 1);
-	TextDrawSetShadow(avtsln_PTD[playerid][11], 0);
-
-	avtsln_PTD[playerid][12] = TextDrawCreate(595.4168, 177.0368, "160 км/ч"); // пусто
-	TextDrawLetterSize(avtsln_PTD[playerid][12], 0.4000, 1.6000);
-	TextDrawTextSize(avtsln_PTD[playerid][12], 64.0000, 0.0000);
-	TextDrawAlignment(avtsln_PTD[playerid][12], 1);
-	TextDrawColor(avtsln_PTD[playerid][12], -1);
-	TextDrawBackgroundColor(avtsln_PTD[playerid][12], 255);
-	TextDrawFont(avtsln_PTD[playerid][12], 1);
-	TextDrawSetProportional(avtsln_PTD[playerid][12], 1);
-	TextDrawSetShadow(avtsln_PTD[playerid][12], 0);
-
-	avtsln_PTD[playerid][13] = TextDrawCreate(596.2500, 215.9258, "35 сек"); // пусто
-	TextDrawLetterSize(avtsln_PTD[playerid][13], 0.4000, 1.6000);
-	TextDrawTextSize(avtsln_PTD[playerid][13], 64.0000, 0.0000);
-	TextDrawAlignment(avtsln_PTD[playerid][13], 1);
-	TextDrawColor(avtsln_PTD[playerid][13], -1);
-	TextDrawBackgroundColor(avtsln_PTD[playerid][13], 255);
-	TextDrawFont(avtsln_PTD[playerid][13], 1);
-	TextDrawSetProportional(avtsln_PTD[playerid][13], 1);
-	TextDrawSetShadow(avtsln_PTD[playerid][13], 0);
-
-	avtsln_PTD[playerid][14] = TextDrawCreate(254.1665, 357.4815, "ZAZ 968"); // пусто
-	TextDrawLetterSize(avtsln_PTD[playerid][14], 0.4000, 1.6000);
-	TextDrawAlignment(avtsln_PTD[playerid][14], 1);
-	TextDrawColor(avtsln_PTD[playerid][14], -1);
-	TextDrawBackgroundColor(avtsln_PTD[playerid][14], 255);
-	TextDrawFont(avtsln_PTD[playerid][14], 1);
-	TextDrawSetProportional(avtsln_PTD[playerid][14], 1);
-	TextDrawSetShadow(avtsln_PTD[playerid][14], 0);
-*/
-
-
-
-/*
-    20.000.000 РУБ
-    350 км/ч
-    3.5 сек
-    Lamborgini Aventador S
-*/
-	//
-	/*avtosalonpysto[0] = TextDrawCreate(15.000000, -20.000000, "txd:pysto");
-	TextDrawLetterSize(avtosalonpysto[0], 0.000000, 0.000000);
-	TextDrawTextSize(avtosalonpysto[0], 650.000000, 467.166717);
-	TextDrawAlignment(avtosalonpysto[0], 1);
-	TextDrawColor(avtosalonpysto[0], -1);
-	TextDrawSetShadow(avtosalonpysto[0], 0);
-	TextDrawSetOutline(avtosalonpysto[0], 0);
-	TextDrawFont(avtosalonpysto[0], 4);
-	TextDrawSetProportional(avtosalonpysto[0], 1);
-
-	avtosalonpysto[1] = TextDrawCreate(373.879699, 367.499694, "999999999 rub");
-	TextDrawLetterSize(avtosalonpysto[1], 0.190907, 1.640831);
-	TextDrawAlignment(avtosalonpysto[1], 1);
-	TextDrawColor(avtosalonpysto[1], -1);
-	TextDrawSetShadow(avtosalonpysto[1], 0);
-	TextDrawSetOutline(avtosalonpysto[1], 1);
-	TextDrawBackgroundColor(avtosalonpysto[1], 51);
-	TextDrawFont(avtosalonpysto[1], 2);
-	TextDrawSetProportional(avtosalonpysto[1], 1);
-
-	avtosalonpysto[2] = TextDrawCreate(134.934005, 302.749969, "100 KM/Ч");
-	TextDrawLetterSize(avtosalonpysto[2], 0.188565, 1.652500);
-	TextDrawAlignment(avtosalonpysto[2], 1);
-	TextDrawColor(avtosalonpysto[2], -1);
-	TextDrawSetShadow(avtosalonpysto[2], 0);
-	TextDrawSetOutline(avtosalonpysto[2], 1);
-	TextDrawBackgroundColor(avtosalonpysto[2], 51);
-	TextDrawFont(avtosalonpysto[2], 2);
-	TextDrawSetProportional(avtosalonpysto[2], 1);
-
-	avtosalonpysto[3] = TextDrawCreate(26.237213, 146.416732, "LD_SPAC:white");
-	TextDrawLetterSize(avtosalonpysto[3], 0.000000, 0.000000);
-	TextDrawTextSize(avtosalonpysto[3], 26.237182, 29.750000);
-	TextDrawAlignment(avtosalonpysto[3], 1);
-	TextDrawColor(avtosalonpysto[3], -256);
-	TextDrawSetShadow(avtosalonpysto[3], 0);
-	TextDrawSetOutline(avtosalonpysto[3], 0);
-	TextDrawFont(avtosalonpysto[3], 4);
-	TextDrawSetSelectable(avtosalonpysto[3], true);
-
-	avtosalonpysto[4] = TextDrawCreate(26.705612, 183.749984, "LD_SPAC:white");
-	TextDrawLetterSize(avtosalonpysto[4], 0.000000, 0.000000);
-	TextDrawTextSize(avtosalonpysto[4], 24.831604, 29.750015);
-	TextDrawAlignment(avtosalonpysto[4], 1);
-	TextDrawColor(avtosalonpysto[4], -256);
-	TextDrawSetShadow(avtosalonpysto[4], 0);
-	TextDrawSetOutline(avtosalonpysto[4], 0);
-	TextDrawFont(avtosalonpysto[4], 4);
-	TextDrawSetSelectable(avtosalonpysto[4], true);
-
-	avtosalonpysto[5] = TextDrawCreate(147.584213, 183.750076, "LD_SPAC:white");
-	TextDrawLetterSize(avtosalonpysto[5], 0.000000, 0.000000);
-	TextDrawTextSize(avtosalonpysto[5], 24.831634, 30.333374);
-	TextDrawAlignment(avtosalonpysto[5], 1);
-	TextDrawColor(avtosalonpysto[5], -256);
-	TextDrawSetShadow(avtosalonpysto[5], 0);
-	TextDrawSetOutline(avtosalonpysto[5], 0);
-	TextDrawFont(avtosalonpysto[5], 4);
-	TextDrawSetSelectable(avtosalonpysto[5], true);
-
-	avtosalonpysto[6] = TextDrawCreate(147.584259, 146.416580, "LD_SPAC:white");
-	TextDrawLetterSize(avtosalonpysto[6], 0.000000, 0.000000);
-	TextDrawTextSize(avtosalonpysto[6], 25.768707, 30.916624);
-	TextDrawAlignment(avtosalonpysto[6], 1);
-	TextDrawColor(avtosalonpysto[6], -256);
-	TextDrawSetShadow(avtosalonpysto[6], 0);
-	TextDrawSetOutline(avtosalonpysto[6], 0);
-	TextDrawFont(avtosalonpysto[6], 4);
-	TextDrawSetSelectable(avtosalonpysto[6], true);
-
-	avtosalonpysto[7] = TextDrawCreate(141.493408, 379.166778, "LD_SPAC:white");
-	TextDrawLetterSize(avtosalonpysto[7], 0.000000, 0.000000);
-	TextDrawTextSize(avtosalonpysto[7], 25.300155, 32.083339);
-	TextDrawAlignment(avtosalonpysto[7], 1);
-	TextDrawColor(avtosalonpysto[7], -256);
-	TextDrawSetShadow(avtosalonpysto[7], 0);
-	TextDrawSetOutline(avtosalonpysto[7], 0);
-	TextDrawFont(avtosalonpysto[7], 4);
-	TextDrawSetSelectable(avtosalonpysto[7], true);
-
-	avtosalonpysto[8] = TextDrawCreate(511.688140, 379.000122, "LD_SPAC:white");
-	TextDrawLetterSize(avtosalonpysto[8], 0.000000, 0.000000);
-	TextDrawTextSize(avtosalonpysto[8], 25.300155, 32.083339);
-	TextDrawAlignment(avtosalonpysto[8], 1);
-	TextDrawColor(avtosalonpysto[8], -256);
-	TextDrawSetShadow(avtosalonpysto[8], 0);
-	TextDrawSetOutline(avtosalonpysto[8], 0);
-	TextDrawFont(avtosalonpysto[8], 4);
-	TextDrawSetSelectable(avtosalonpysto[8], true);
-
-	avtosalonpysto[9] = TextDrawCreate(219.736465, 399.000000, "LD_SPAC:white");
-	TextDrawLetterSize(avtosalonpysto[9], 0.000000, 0.000000);
-	TextDrawTextSize(avtosalonpysto[9], 129.780364, 32.083312);
-	TextDrawAlignment(avtosalonpysto[9], 1);
-	TextDrawColor(avtosalonpysto[9], -256);
-	TextDrawSetShadow(avtosalonpysto[9], 0);
-	TextDrawSetOutline(avtosalonpysto[9], 0);
-	TextDrawFont(avtosalonpysto[9], 4);
-	TextDrawSetSelectable(avtosalonpysto[9], true);
-
-	avtosalonpysto[10] = TextDrawCreate(352.796508, 399.000061, "LD_SPAC:white");
-	TextDrawLetterSize(avtosalonpysto[10], 0.000000, 0.000000);
-	TextDrawTextSize(avtosalonpysto[10], 104.480224, 32.083374);
-	TextDrawAlignment(avtosalonpysto[10], 1);
-	TextDrawColor(avtosalonpysto[10], -256);
-	TextDrawSetShadow(avtosalonpysto[10], 0);
-	TextDrawSetOutline(avtosalonpysto[10], 0);
-	TextDrawFont(avtosalonpysto[10], 4);
-	TextDrawSetSelectable(avtosalonpysto[10], true);
-	
-	//
-	*/
 	enter_speedometr_TD[0] = TextDrawCreate(151.4990, 134.6741, "txd:enter_speedometr"); // ?????
 	TextDrawTextSize(enter_speedometr_TD[0], 341.0000, 186.0000);
 	TextDrawAlignment(enter_speedometr_TD[0], 1);
@@ -45054,15 +44449,6 @@ TextDrawSetSelectable(reanimac_TD[16], true);
 	TextDrawFont(buy_car_number_TD[10], 4);
 	TextDrawSetProportional(buy_car_number_TD[10], 0);
 	TextDrawSetShadow(buy_car_number_TD[10], 0);
-
-	/*buy_car_number_TD[11] = TextDrawCreate(290.0000, 190.0000, "TDEditor"); // ?????
-	TextDrawLetterSize(buy_car_number_TD[11], 0.4000, 1.6000);
-	TextDrawAlignment(buy_car_number_TD[11], 1);
-	TextDrawColor(buy_car_number_TD[11], -1);
-	TextDrawBackgroundColor(buy_car_number_TD[11], 255);
-	TextDrawFont(buy_car_number_TD[11], 1);
-	TextDrawSetProportional(buy_car_number_TD[11], 1);
-	TextDrawSetShadow(buy_car_number_TD[11], 0);*/
 
 	buy_car_number_TD[12] = TextDrawCreate(383.0000, 172.4221, "txd:flag_UA"); // ?????
 	TextDrawLetterSize(buy_car_number_TD[12], 91.0000, 117.0000);
@@ -45400,65 +44786,6 @@ TextDrawSetSelectable(reanimac_TD[16], true);
 	TextDrawSetShadow(autosalon_select_TD[2], 0);
 	TextDrawSetSelectable(autosalon_select_TD[2], true);
 
-/*	server_logo_TD[0] = TextDrawCreate(11.5238, 423.8132, "Истинная Россия");
-    TextDrawLetterSize(server_logo_TD[0], 0.3356, 1.2245);
-    TextDrawAlignment(server_logo_TD[0], 1);
-    TextDrawColor(server_logo_TD[0], 865730559);
-    TextDrawBackgroundColor(server_logo_TD[0], 255);
-    TextDrawFont(server_logo_TD[0], 2);
-    TextDrawSetProportional(server_logo_TD[0], 1);
-    TextDrawSetShadow(server_logo_TD[0], 1);
-
-    server_logo_TD[1] = TextDrawCreate(33.6190, 433.1999, SERVER_SITE);
-    TextDrawLetterSize(server_logo_TD[1], 0.2689, 1.0026);
-    TextDrawAlignment(server_logo_TD[1], 1);
-    TextDrawColor(server_logo_TD[1], -1);
-    TextDrawBackgroundColor(server_logo_TD[1], 255);
-    TextDrawFont(server_logo_TD[1], 2);
-    TextDrawSetProportional(server_logo_TD[1], 1);
-    TextDrawSetShadow(server_logo_TD[1], 1);*/
-
-/*	server_logo_TD[0] = TextDrawCreate(548.000305, 6.968833, "T");
-	TextDrawLetterSize(server_logo_TD[0], 0.733106, 3.317331);
-	TextDrawAlignment(server_logo_TD[0], 1);
-	TextDrawColor(server_logo_TD[0], 865730559);
-	TextDrawSetShadow(server_logo_TD[0], 1);
-	TextDrawSetOutline(server_logo_TD[0], 0);
-	TextDrawBackgroundColor(server_logo_TD[0], 85);
-	TextDrawFont(server_logo_TD[0], 2);
-	TextDrawSetProportional(server_logo_TD[0], 1);
-
-	server_logo_TD[1] = TextDrawCreate(554.221801, 24.888874, " ruee RP");
-	TextDrawLetterSize(server_logo_TD[1], 0.193999, 0.982752);
-	TextDrawAlignment(server_logo_TD[1], 1);
-	TextDrawColor(server_logo_TD[1], -1);
-	TextDrawSetShadow(server_logo_TD[1], 1);
-	TextDrawSetOutline(server_logo_TD[1], 0);
-	TextDrawBackgroundColor(server_logo_TD[1], 51);
-	TextDrawFont(server_logo_TD[1], 2);
-	TextDrawSetProportional(server_logo_TD[1], 1);
-
-	server_logo_TD[2] = TextDrawCreate(615.556152, 19.413391, "beta server");
-	TextDrawLetterSize(server_logo_TD[2], 0.160221, 0.957865);
-	TextDrawAlignment(server_logo_TD[2], 3);
-	TextDrawColor(server_logo_TD[2], 2006581247);
-	TextDrawSetShadow(server_logo_TD[2], 0);
-	TextDrawSetOutline(server_logo_TD[2], 0);
-	TextDrawBackgroundColor(server_logo_TD[2], 51);
-	TextDrawFont(server_logo_TD[2], 2);
-	TextDrawSetProportional(server_logo_TD[2], 1);
-
-	server_logo_TD[3] = TextDrawCreate(583.666809, 31.862302, SERVER_SITE);
-	TextDrawLetterSize(server_logo_TD[3], 0.149554, 0.888175);
-	TextDrawAlignment(server_logo_TD[3], 2);
-	TextDrawColor(server_logo_TD[3], 51);
-	TextDrawSetShadow(server_logo_TD[3], 0);
-	TextDrawSetOutline(server_logo_TD[3], 0);
-	TextDrawBackgroundColor(server_logo_TD[3], 51);
-	TextDrawFont(server_logo_TD[3], 2);
-	TextDrawSetProportional(server_logo_TD[3], 1);
-	*/
-
 	gps_TD[0] = TextDrawCreate(5.0000, 278.9467, "gui:gpstd"); // пусто
 TextDrawTextSize(gps_TD[0], 90.0000, 28.0000);
 TextDrawAlignment(gps_TD[0], 1);
@@ -45478,98 +44805,6 @@ TextDrawSetShadow(gps_TD[0], 0);
 	TextDrawSetShadow(stop_anim_TD[0], 0);
 	TextDrawSetSelectable(stop_anim_TD[0], true);
 	
-
-/*
-	speedometr_TD[0] = TextDrawCreate(405.777832, 353.926574, "usebox");
-	TextDrawLetterSize(speedometr_TD[0], 0.000000, 8.921848);
-	TextDrawTextSize(speedometr_TD[0], 232.444549, 0.000000);
-	TextDrawAlignment(speedometr_TD[0], 1);
-	TextDrawColor(speedometr_TD[0], 0);
-	TextDrawUseBox(speedometr_TD[0], true);
-	TextDrawBoxColor(speedometr_TD[0], 102);
-	TextDrawSetShadow(speedometr_TD[0], 0);
-	TextDrawSetOutline(speedometr_TD[0], 0);
-	TextDrawFont(speedometr_TD[0], 0);
-
-	speedometr_TD[1] = TextDrawCreate(405.889160, 353.931030, "usebox");
-	TextDrawLetterSize(speedometr_TD[1], 0.000000, -0.189257);
-	TextDrawTextSize(speedometr_TD[1], 232.444549, 0.000000);
-	TextDrawAlignment(speedometr_TD[1], 1);
-	TextDrawColor(speedometr_TD[1], 0);
-	TextDrawUseBox(speedometr_TD[1], true);
-	TextDrawBoxColor(speedometr_TD[1], 865730457);
-	TextDrawSetShadow(speedometr_TD[1], 0);
-	TextDrawSetOutline(speedometr_TD[1], 0);
-	TextDrawFont(speedometr_TD[1], 0);
-
-	speedometr_TD[2] = TextDrawCreate(318.444274, 369.848968, "км/ч");
-	TextDrawLetterSize(speedometr_TD[2], 0.260666, 1.127110);
-	TextDrawAlignment(speedometr_TD[2], 2);
-	TextDrawColor(speedometr_TD[2], -1);
-	TextDrawSetShadow(speedometr_TD[2], 1);
-	TextDrawSetOutline(speedometr_TD[2], 0);
-	TextDrawBackgroundColor(speedometr_TD[2], 51);
-	TextDrawFont(speedometr_TD[2], 2);
-	TextDrawSetProportional(speedometr_TD[2], 1);
-
-	speedometr_TD[3] = TextDrawCreate(319.333618, 377.813262, "llllllllllllllllllllllllllllllllllllllllllllllll");
-	TextDrawLetterSize(speedometr_TD[3], 0.359777, 1.898668);
-	TextDrawAlignment(speedometr_TD[3], 2);
-	TextDrawColor(speedometr_TD[3], -2004318055);
-	TextDrawSetShadow(speedometr_TD[3], 1);
-	TextDrawSetOutline(speedometr_TD[3], 0);
-	TextDrawBackgroundColor(speedometr_TD[3], 51);
-	TextDrawFont(speedometr_TD[3], 1);
-	TextDrawSetProportional(speedometr_TD[3], 1);
-
-	speedometr_TD[4] = TextDrawCreate(238.888977, 396.231140, "hud:radar_centre");
-	TextDrawLetterSize(speedometr_TD[4], 0.000000, 0.000000);
-	TextDrawTextSize(speedometr_TD[4], 14.222206, 11.946636);
-	TextDrawAlignment(speedometr_TD[4], 1);
-	TextDrawColor(speedometr_TD[4], -1);
-	TextDrawSetShadow(speedometr_TD[4], 0);
-	TextDrawSetOutline(speedometr_TD[4], 0);
-	TextDrawFont(speedometr_TD[4], 4);
-
-	speedometr_TD[5] = TextDrawCreate(240.333435, 409.177795, "hud:radar_modgarage");
-	TextDrawLetterSize(speedometr_TD[5], 0.000000, 0.000000);
-	TextDrawTextSize(speedometr_TD[5], 11.555538, 11.946636);
-	TextDrawAlignment(speedometr_TD[5], 1);
-	TextDrawColor(speedometr_TD[5], -1);
-	TextDrawSetShadow(speedometr_TD[5], 0);
-	TextDrawSetOutline(speedometr_TD[5], 0);
-	TextDrawFont(speedometr_TD[5], 4);
-
-	speedometr_TD[6] = TextDrawCreate(274.888916, 423.111022, "ключ");
-	TextDrawLetterSize(speedometr_TD[6], 0.189998, 1.052443);
-	TextDrawAlignment(speedometr_TD[6], 3);
-	TextDrawColor(speedometr_TD[6], -1);
-	TextDrawSetShadow(speedometr_TD[6], 1);
-	TextDrawSetOutline(speedometr_TD[6], 0);
-	TextDrawBackgroundColor(speedometr_TD[6], 51);
-	TextDrawFont(speedometr_TD[6], 2);
-	TextDrawSetProportional(speedometr_TD[6], 1);
-
-	speedometr_TD[7] = TextDrawCreate(287.777770, 386.773406, "~b~~h~~h~~h~l");
-	TextDrawLetterSize(speedometr_TD[7], 0.151776, 6.055101);
-	TextDrawAlignment(speedometr_TD[7], 2);
-	TextDrawColor(speedometr_TD[7], -1);
-	TextDrawSetShadow(speedometr_TD[7], 0);
-	TextDrawSetOutline(speedometr_TD[7], 0);
-	TextDrawBackgroundColor(speedometr_TD[7], 51);
-	TextDrawFont(speedometr_TD[7], 1);
-	TextDrawSetProportional(speedometr_TD[7], 1);
-
-	speedometr_TD[8] = TextDrawCreate(353.555541, 417.635589, "~b~~h~~h~~h~-");
-	TextDrawLetterSize(speedometr_TD[8], 9.387352, 0.903110);
-	TextDrawAlignment(speedometr_TD[8], 2);
-	TextDrawColor(speedometr_TD[8], -1);
-	TextDrawSetShadow(speedometr_TD[8], 1);
-	TextDrawSetOutline(speedometr_TD[8], 0);
-	TextDrawBackgroundColor(speedometr_TD[8], 51);
-	TextDrawFont(speedometr_TD[8], 1);
-	TextDrawSetProportional(speedometr_TD[8], 1);
-	*/
 
 	select_TD[0] = TextDrawCreate(229.575424, 395.499969, "<<");
 	TextDrawLetterSize(select_TD[0], 0.449999, 1.600000);
@@ -45798,252 +45033,12 @@ stock CreateMenus()
     AddMenuItem(admin_spec_menu, 0, "Info");
     AddMenuItem(admin_spec_menu, 0, "-EXIT-");
 
-
-	/*
-	reg_select_skin_menu = CreateMenu("Skin", 1, 150.0, 250.0, 60.0, 60.0);
-	AddMenuItem(reg_select_skin_menu, 0, "Next >>");
-    AddMenuItem(reg_select_skin_menu, 0, "<< Prev");
-    AddMenuItem(reg_select_skin_menu, 0, "OK");
-	*/
-
 	print("[Menu]: Все меню созданы");
 }
 
 stock CreateVehicles()
 {
 	new spawn_time = 60 * 5; // 5 минут
-
-	// --------------- Автобусы
-	AddStaticVehicleEx(418,758.8998,723.5314,12.2439,248.7655,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_BUS_DRIVER); // Маршрутка 1
-	/*AddStaticVehicleEx(418,757.3745,719.7014,12.1885,249.3062,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_BUS_DRIVER); // Маршрутка 2
-	AddStaticVehicleEx(418,755.6907,715.4114,12.1333,248.9229,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_BUS_DRIVER); // Маршрутка 3
-	AddStaticVehicleEx(418,754.1324,711.1880,12.0992,249.3299,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_BUS_DRIVER); // Маршрутка 4
-	AddStaticVehicleEx(418,752.6511,707.2150,12.0903,248.8002,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_BUS_DRIVER); // Маршрутка 5
-	AddStaticVehicleEx(418,750.8207,702.5714,12.0930,248.1884,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_BUS_DRIVER); // Маршрутка 6
-	AddStaticVehicleEx(418,749.1871,698.3358,12.0932,249.0095,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_BUS_DRIVER); // Маршрутка 7
-	AddStaticVehicleEx(418,747.5515,694.0026,12.0930,249.3973,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_BUS_DRIVER); // Маршрутка 8
-	AddStaticVehicleEx(418,745.9255,689.8022,12.0931,249.8988,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_BUS_DRIVER); // Маршрутка 9
-	AddStaticVehicleEx(418,744.3026,685.6509,12.0931,249.3905,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_BUS_DRIVER); // Маршрутка 10
-	AddStaticVehicleEx(418,742.6512,681.3754,12.0930,249.4450,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_BUS_DRIVER); // Маршрутка 11
-	AddStaticVehicleEx(418,741.0107,677.0425,12.0931,249.4603,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_BUS_DRIVER); // Маршрутка 12
-	AddStaticVehicleEx(418,739.3386,672.7777,12.0929,249.4026,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_BUS_DRIVER); // Маршрутка 13
-	AddStaticVehicleEx(418,737.7796,668.5155,12.0930,249.2589,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_BUS_DRIVER); // Маршрутка 14
-	AddStaticVehicleEx(418,736.0520,663.8519,12.0930,250.1295,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_BUS_DRIVER); // Маршрутка 15
-	AddStaticVehicleEx(418,734.3118,659.4240,12.0928,249.0372,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_BUS_DRIVER); // Маршрутка 16
-	AddStaticVehicleEx(418,732.4960,654.7409,12.0930,249.3797,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_BUS_DRIVER); // Маршрутка 17
-	AddStaticVehicleEx(418,730.8508,650.4247,12.0930,249.0664,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_BUS_DRIVER); // Маршрутка 18
-	AddStaticVehicleEx(418,729.2156,645.9833,12.0930,249.3153,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_BUS_DRIVER); // Маршрутка 19
-	AddStaticVehicleEx(418,727.4211,641.1423,12.0930,249.6270,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_BUS_DRIVER); // Маршрутка 20
-*/
-	/*такси
-	AddStaticVehicleEx(421,1872.5802,2260.5298,15.1562,90.4024,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_TAXI_DRIVER); // Автошкола, такси 1
-	AddStaticVehicleEx(421,1872.5099,2264.3132,15.1572,90.1363,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_TAXI_DRIVER); // Автошкола, такси 2
-	AddStaticVehicleEx(421,1872.5029,2267.6094,15.1456,90.0060,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_TAXI_DRIVER); // Автошкола, такси 3
-	AddStaticVehicleEx(421,1872.4307,2270.8154,15.1490,90.4211,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_TAXI_DRIVER); // Автошкола, такси 4
-	AddStaticVehicleEx(421,1872.4064,2273.9580,15.1511,90.3450,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_TAXI_DRIVER); // Автошкола, такси 5
-
-	AddStaticVehicleEx(421,-2490.6890,2846.5657,37.5173,89.6803,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_TAXI_DRIVER); // Эдово, такси 1
-	AddStaticVehicleEx(421,-2490.6812,2842.3467,37.5189,89.4857,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_TAXI_DRIVER); // Эдово, такси 2
-	AddStaticVehicleEx(421,-2490.6860,2838.0046,37.5068,90.3039,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_TAXI_DRIVER); // Эдово, такси 3
-	AddStaticVehicleEx(421,-2490.7419,2833.7920,37.5068,90.2202,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_TAXI_DRIVER); // Эдово, такси 4
-	AddStaticVehicleEx(421,-2490.8013,2829.9333,37.5071,89.7149,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_TAXI_DRIVER); // Эдово, такси 5
-
-	AddStaticVehicleEx(421,-245.0356,453.3494,12.7324,73.8823,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_TAXI_DRIVER); // Больница, такси 1
-	AddStaticVehicleEx(421,-246.2037,449.3405,12.7325,74.0256,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_TAXI_DRIVER); // Больница, такси 2
-	AddStaticVehicleEx(421,-247.3436,445.4543,12.7325,73.9557,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_TAXI_DRIVER); // Больница, такси 3
-	AddStaticVehicleEx(421,-248.5921,441.2789,12.7437,73.4070,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_TAXI_DRIVER); // Больница, такси 4
-	AddStaticVehicleEx(421,-249.6691,437.3716,12.7437,73.7906,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_TAXI_DRIVER); // Больница, такси 5
-
-	AddStaticVehicleEx(421,-2399.8335,197.4634,21.0467,258.4910,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_TAXI_DRIVER); // Лыткарино, такси 1
-	AddStaticVehicleEx(421,-2400.6265,193.7770,21.0451,258.1457,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_TAXI_DRIVER); // Лыткарино, такси 2
-	AddStaticVehicleEx(421,-2401.4087,189.9429,21.0426,258.7071,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_TAXI_DRIVER); // Лыткарино, такси 3
-	AddStaticVehicleEx(421,-2402.0530,186.2944,21.0539,259.4415,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_TAXI_DRIVER); // Лыткарино, такси 4
-	AddStaticVehicleEx(421,-2402.9199,182.1572,21.0538,259.6259,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_TAXI_DRIVER); // Лыткарино, такси 5
-*/
-/*	// --------------- Развозчики прод
-	CreateVehicle(609,559.9359,1733.5430,12.1656,180.2581,3,3, spawn_time, 0, VEHICLE_ACTION_TYPE_TRUCKER); //
-	CreateVehicle(609,563.3645,1733.5222,12.1624,179.9105,3,3, spawn_time, 0, VEHICLE_ACTION_TYPE_TRUCKER); //
-	CreateVehicle(609,566.7790,1733.4283,12.1592,180.1140,3,3, spawn_time, 0, VEHICLE_ACTION_TYPE_TRUCKER); //
-	CreateVehicle(609,570.2552,1733.3171,12.1605,180.4367,3,3, spawn_time, 0, VEHICLE_ACTION_TYPE_TRUCKER); //
-	CreateVehicle(514,577.0301,1732.2271,12.4212,180.8919,3,3, spawn_time, 0, VEHICLE_ACTION_TYPE_TRUCKER); //
-	CreateVehicle(514,580.5125,1732.1981,12.4211,178.5292,3,3, spawn_time, 0, VEHICLE_ACTION_TYPE_TRUCKER); //
-
-	// --------------- Развозчики топлива
-	CreateVehicle(514,583.8480,1732.2230,12.4207,178.4962,3,3, spawn_time, 0, VEHICLE_ACTION_TYPE_TRUCKER);*/
-
-	// --------------- Механики
-	/*CreateVehicle(525,1856.6643,-106.4669,15.5701,205.9911,1,1, spawn_time, 0, VEHICLE_ACTION_TYPE_MECHANIC); // Механики 1
-	CreateVehicle(525,1846.6710,-111.2327,15.5693,205.0836,1,1, spawn_time, 0, VEHICLE_ACTION_TYPE_MECHANIC); // Механики 2
-	CreateVehicle(525,1836.6302,-116.0337,15.5716,205.5031,1,1, spawn_time, 0, VEHICLE_ACTION_TYPE_MECHANIC); // Механики 3
-	CreateVehicle(525,1826.5474,-120.8417,15.5719,205.3838,1,1, spawn_time, 0, VEHICLE_ACTION_TYPE_MECHANIC); // Механики 4
-	CreateVehicle(525,1816.5082,-125.6350,15.5664,205.5100,1,1, spawn_time, 0, VEHICLE_ACTION_TYPE_MECHANIC); // Механики 5*/
-
-	// --------------- МЧС (Пожарник)
-	/*
-	// батырево
-	CreateVehicle(544,1833.9083,2522.2378,15.8410,126.4627,3,1, spawn_time, 0, VEHICLE_ACTION_TYPE_NONE);
-	CreateVehicle(544,1830.9589,2526.5569,15.8433,125.1378,3,1, spawn_time, 0, VEHICLE_ACTION_TYPE_NONE);
-	CreateVehicle(407,1839.2209,2506.0569,15.8813,123.6029,3,1, spawn_time, 0, VEHICLE_ACTION_TYPE_NONE);
-	CreateVehicle(407,1842.2141,2501.6240,15.8911,125.9585,3,1, spawn_time, 0, VEHICLE_ACTION_TYPE_NONE);
-	CreateVehicle(407,1836.1093,2510.9060,15.8818,124.8976,3,1, spawn_time, 0, VEHICLE_ACTION_TYPE_NONE);
-
-	// Арзамасская
-	CreateVehicle(544,1577.5398,-287.9251,4.1764,88.8271,3,1, spawn_time, 0, VEHICLE_ACTION_TYPE_NONE);
-	CreateVehicle(544,1577.6602,-282.3537,4.1783,88.0708,3,1, spawn_time, 0, VEHICLE_ACTION_TYPE_NONE);
-	CreateVehicle(407,1574.9150,-267.0268,4.2169,88.4024,3,1, spawn_time, 0, VEHICLE_ACTION_TYPE_NONE);
-	CreateVehicle(407,1573.9773,-302.7855,4.2166,88.7209,3,1, spawn_time, 0, VEHICLE_ACTION_TYPE_NONE);
-	*/
-
-	// --------------- траснпорт на аренду
-	/*
-	for(new i; i < sizeof rent_cars_data; i ++)
-	{
-		rent_cars_data[i][rent_car_tenant_id] = INVALID_PLAYER_ID;
-		rent_car_id[i] = CreateVehicle(rent_cars_data[i][rent_car_modelid], rent_cars_data[i][rent_car_pos_x], rent_cars_data[i][rent_car_pos_y], rent_cars_data[i][rent_car_pos_z], rent_cars_data[i][rent_car_angle], -1, -1, 600);
-	}
-	*/
-
-/*	// --------------- Правительство
-	CreateVehicle(405,-112.2823,632.1828,11.8647,262.1775,1,1, spawn_time, 0, VEHICLE_ACTION_TYPE_GOV_CAR); // Правительство. Паджеро (К) 1
-	CreateVehicle(405,-112.8945,628.6407,11.8654,261.8431,1,1, spawn_time, 0, VEHICLE_ACTION_TYPE_GOV_CAR); // Правительство. Лимузин (К) 1
-	CreateVehicle(579,-126.4343,613.5458,12.0994,262.7750,1,1, spawn_time, 0, VEHICLE_ACTION_TYPE_GOV_CAR); // Правительство. Паджеро (К) 2
-	CreateVehicle(579,-125.8978,616.8631,12.0719,262.0505,1,1, spawn_time, 0, VEHICLE_ACTION_TYPE_GOV_CAR); // Правительство. Паджеро 3
-	CreateVehicle(579,-125.3645,622.8160,12.0355,261.4984,1,1, spawn_time, 0, VEHICLE_ACTION_TYPE_GOV_CAR); // Правительство. Паджеро 4
-	CreateVehicle(579,-124.9747,626.0245,12.0353,262.3873,1,1, spawn_time, 0, VEHICLE_ACTION_TYPE_GOV_CAR); // Правительство. Паджеро 5
-
-	// --------------- Армия
-	CreateVehicle(433,1643.2213,1783.7754,16.1457,178.3940,99,99, spawn_time, 0, VEHICLE_ACTION_TYPE_ARMY_CAR);
-	CreateVehicle(433,1624.8214,1784.5745,16.1437,182.2602,99,99, spawn_time, 0, VEHICLE_ACTION_TYPE_ARMY_CAR);
-	CreateVehicle(433,1637.0369,1783.8199,16.1448,180.6668,99,99, spawn_time, 0, VEHICLE_ACTION_TYPE_ARMY_CAR);
-	CreateVehicle(433,1631.1500,1784.2634,16.1456,178.9016,99,99, spawn_time, 0, VEHICLE_ACTION_TYPE_ARMY_CAR);
-	CreateVehicle(578,1634.2886,1766.6494,16.0713,269.5823,99,99, spawn_time, 0, VEHICLE_ACTION_TYPE_ARMY_CAR);//
-	CreateVehicle(470,1678.4862,1697.5649,15.9925,270.3940,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_ARMY_CAR);
-	CreateVehicle(470,1678.6205,1691.7412,15.9946,268.4553,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_ARMY_CAR);
-	CreateVehicle(470,1678.5873,1685.6942,15.9925,270.0685,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_ARMY_CAR);
-	CreateVehicle(470,1678.5808,1679.6937,15.9924,269.0610,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_ARMY_CAR);
-	CreateVehicle(470,1704.5851,1697.6337,15.9928,89.0024,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_ARMY_CAR);//
-	CreateVehicle(470,1704.5321,1691.7560,15.9942,90.9812,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_ARMY_CAR);
-	CreateVehicle(470,1704.5664,1685.5950,15.9940,88.8577,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_ARMY_CAR);
-	CreateVehicle(470,1704.5837,1679.7170,15.9939,91.4316,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_ARMY_CAR);
-	CreateVehicle(425,1691.5505,1627.0763,16.8365,359.1029,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_ARMY_CAR);
-	CreateVehicle(425,1748.7424,1655.9851,16.8010,88.6654,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_ARMY_CAR);//
-	CreateVehicle(432,1535.2101,1658.5985,16.0110,270.7559,1,1, spawn_time, 0, VEHICLE_ACTION_TYPE_ARMY_CAR);
-	CreateVehicle(432,1534.9117,1670.6539,16.0107,271.3260,1,1, spawn_time, 0, VEHICLE_ACTION_TYPE_ARMY_CAR);
-
-	// --------------- Больница
-	CreateVehicle(416,-238.7698,550.8733,12.8994,172.9392,1,3, spawn_time, 0, VEHICLE_ACTION_TYPE_MED_CAR); // Карета 1
-	CreateVehicle(416,-242.7097,551.2446,12.8732,172.6469,1,3, spawn_time, 0, VEHICLE_ACTION_TYPE_MED_CAR); // Карета 2
-	CreateVehicle(416,-246.4461,551.7439,12.8284,173.2092,1,3, spawn_time, 0, VEHICLE_ACTION_TYPE_MED_CAR); // Карета 3
-	CreateVehicle(416,-250.5226,552.2697,12.7723,173.1097,1,3, spawn_time, 0, VEHICLE_ACTION_TYPE_MED_CAR); // Карета 4
-	CreateVehicle(416,-254.7837,552.7803,12.7358,172.8184,1,3, spawn_time, 0, VEHICLE_ACTION_TYPE_MED_CAR); // Карета 5
-	CreateVehicle(416,-259.3213,553.0524,12.7474,173.1399,1,3, spawn_time, 0, VEHICLE_ACTION_TYPE_MED_CAR); // Карета 6
-	CreateVehicle(416,-263.5467,553.6649,12.7380,172.5578,1,3, spawn_time, 0, VEHICLE_ACTION_TYPE_MED_CAR); // Карета 7
-	CreateVehicle(551,-268.3803,554.4357,12.2997,173.0043,3,1, spawn_time, 0, VEHICLE_ACTION_TYPE_MED_CAR); // Волга 1
-	CreateVehicle(551,-272.1465,554.9032,12.2546,173.1070,3,1, spawn_time, 0, VEHICLE_ACTION_TYPE_MED_CAR); // Волга 2
-	CreateVehicle(487,-215.8927,548.0470,12.6525,170.4808,1,3, spawn_time, 0, VEHICLE_ACTION_TYPE_MED_CAR); // Вертолет
-
-	// --------------- Радио ТРК ритм
-	CreateVehicle(488,-347.8155,789.8935,13.2867,0.3074,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_RADIO_CAR); // ORP, репортеры, вертолет
-	CreateVehicle(582,-342.4899,761.2209,13.1179,270.2607,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_RADIO_CAR); // ORP, репортеры, фургон 1
-	CreateVehicle(582,-342.5310,769.6465,13.1147,271.1894,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_RADIO_CAR); // ORP, репортеры, фургон 2
-	CreateVehicle(582,-342.4580,765.3802,13.1140,269.6879,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_RADIO_CAR); // ORP, репортеры, фургон 3
-	CreateVehicle(436,-307.6978,774.4358,12.8307,269.2672,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_RADIO_CAR); // ORP, репортеры, фургон 5
-	CreateVehicle(436,-314.1729,774.4270,12.8307,270.6675,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_RADIO_CAR); // ORP, репортеры, Марк 2
-    CreateVehicle(436,-320.8231,774.3403,12.8306,269.9083,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_RADIO_CAR); // ORP, репортеры, Марк 2
-    CreateVehicle(436,-327.6737,774.2808,12.8306,270.2942,6,1, spawn_time, 0, VEHICLE_ACTION_TYPE_RADIO_CAR); // ORP, репортеры, Марк 2
-
-	// --------------- ГИБДД
-	CreateVehicle(497,1931.8230,-2188.8899,11.8762,0.0267,7,7, spawn_time, 0, VEHICLE_ACTION_TYPE_DPS_CAR); // ORP, ????
-	CreateVehicle(598,1880.1023,-2212.1838,10.9975,0.3477,7,7, spawn_time, 0, VEHICLE_ACTION_TYPE_DPS_CAR); // ORP, 2114 (1)
-	CreateVehicle(598,1883.1862,-2212.1328,10.9976,0.2257,7,7, spawn_time, 0, VEHICLE_ACTION_TYPE_DPS_CAR); // ORP, 2114 (2)
-	CreateVehicle(598,1886.3611,-2212.1938,10.9976,359.9777,7,7, spawn_time, 0, VEHICLE_ACTION_TYPE_DPS_CAR); // ORP, 2114 (3)
-	CreateVehicle(598,1889.4093,-2212.2568,10.9975,359.3611,7,7, spawn_time, 0, VEHICLE_ACTION_TYPE_DPS_CAR); // ORP, 2114 (4)
-	CreateVehicle(598,1892.5190,-2212.2109,10.9976,0.0868,7,7, spawn_time, 0, VEHICLE_ACTION_TYPE_DPS_CAR); // ORP, 2114 (5)
-	CreateVehicle(598,1895.6697,-2212.2500,10.9975,359.6567,7,7, spawn_time, 0, VEHICLE_ACTION_TYPE_DPS_CAR); // ORP, Lancer (1)
-	CreateVehicle(598,1898.7358,-2212.2239,10.9976,0.0120,7,7, spawn_time, 0, VEHICLE_ACTION_TYPE_DPS_CAR); // ORP, Lancer (2)
-	CreateVehicle(405,1915.9124,-2211.7017,11.1142,0.6291,7,7, spawn_time, 0, VEHICLE_ACTION_TYPE_DPS_CAR); // ORP, ??? (1)
-	CreateVehicle(405,1919.2542,-2211.6953,11.1138,359.7451,7,7, spawn_time, 0, VEHICLE_ACTION_TYPE_DPS_CAR); // ORP, ??? (2)
-	CreateVehicle(427,1945.7332,-2211.8752,11.7312,0.2200,7,7, spawn_time, 0, VEHICLE_ACTION_TYPE_DPS_CAR); // ORP, ?? (1)
-	CreateVehicle(427,1942.4802,-2211.8374,11.7306,359.8291,7,7, spawn_time, 0, VEHICLE_ACTION_TYPE_DPS_CAR); // ORP, ?? (2)
-
-	// --------------- УМВД
-	CreateVehicle(599,2560.7986,-2408.1597,22.2194,89.9931,1,7, spawn_time, 0, VEHICLE_ACTION_TYPE_PPS_CAR); // ORP, УАЗ 1
-	CreateVehicle(599,2560.7788,-2411.9888,22.2036,89.9236,1,7, spawn_time, 0, VEHICLE_ACTION_TYPE_PPS_CAR); // ORP, УАЗ 2
-	CreateVehicle(599,2560.7996,-2416.0906,22.2035,90.0734,1,7, spawn_time, 0, VEHICLE_ACTION_TYPE_PPS_CAR); // ORP, УАЗ 3
-	CreateVehicle(599,2560.8000,-2420.1050,22.2025,89.9610,1,7, spawn_time, 0, VEHICLE_ACTION_TYPE_PPS_CAR); // ORP, УАЗ 4
-	CreateVehicle(599,2560.7986,-2423.9609,22.2015,90.0278,1,7, spawn_time, 0, VEHICLE_ACTION_TYPE_PPS_CAR); // ORP, УАЗ 5
-	CreateVehicle(483,2544.2998,-2446.5334,22.0704,272.3640,7,1, spawn_time, 0, VEHICLE_ACTION_TYPE_PPS_CAR); // Поливалка 1
-	CreateVehicle(405,2574.6765,-2445.7793,21.8628,0.4627,7,1, spawn_time, 0, VEHICLE_ACTION_TYPE_PPS_CAR); // Поливалка 2
-	CreateVehicle(497,2548.1506,-2415.8462,22.2703,182.6345,7,1, spawn_time, 0, VEHICLE_ACTION_TYPE_PPS_CAR); // ORP, вертолет
-
-	// --------------- ФСБ
-	CreateVehicle(436,1791.7882,2132.8452,15.6173,186.7860,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_FBI_CAR); // Марк 2 (1)
-	CreateVehicle(436,1795.6742,2133.1658,15.6197,184.4205,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_FBI_CAR); // Марк 2 (2)
-	CreateVehicle(411,1821.8221,2134.1011,15.4769,269.9896,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_FBI_CAR); // Буритто 1
-	CreateVehicle(490,1785.8453,2082.2854,15.9843,359.6827,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_FBI_CAR); // Буритто 2
-	CreateVehicle(490,1789.5758,2082.3005,15.9831,359.9913,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_FBI_CAR); // Ранчер 1
-	CreateVehicle(490,1793.3331,2082.2737,15.9832,359.7090,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_FBI_CAR); // Ранчер 2
-	CreateVehicle(490,1797.0198,2082.2732,15.9897,359.9627,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_FBI_CAR); // Ранчер 3
-	CreateVehicle(497,1791.2578,2074.6387,18.7589,0.6484,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_FBI_CAR); // Ранчер 4
-
-	// --------------- ОПГ Арзамасская
-	CreateVehicle(492,487.8650,740.6981,11.9774,69.3225,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_ARZ_CAR); // авто Арзамасская ОПГ
-	CreateVehicle(492,489.2836,744.6002,11.9768,68.9850,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_ARZ_CAR); // авто Арзамасская ОПГ
-	CreateVehicle(404,490.6520,748.3609,11.9282,69.4498,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_ARZ_CAR); // авто Арзамасская ОПГ
-	CreateVehicle(404,492.0961,752.2858,11.9286,69.9391,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_ARZ_CAR); // авто Арзамасская ОПГ
-	CreateVehicle(482,472.4447,742.4490,12.1203,70.8132,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_ARZ_CAR); // авто Арзамасская ОПГ
-
-	// --------------- ОПГ Батырево
-	CreateVehicle(463,1948.7590,2167.8774,15.2449,89.2575,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_BAT_CAR); // ОПГ Батырево, мото 1
-	CreateVehicle(463,1948.6904,2164.2683,15.2448,89.8878,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_BAT_CAR); // ОПГ Батырево, мото 2
-	CreateVehicle(463,1948.6851,2160.5647,15.2423,91.4960,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_BAT_CAR); // ОПГ Батырево, мото 3
-	CreateVehicle(463,1948.7839,2156.7493,15.2449,89.4765,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_BAT_CAR); // ОПГ Батырево, мото 4
-	CreateVehicle(482,1932.6991,2170.4280,15.8223,269.8936,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_BAT_CAR); // ОПГ Батырево, Буритто 1
-	CreateVehicle(482,1932.6681,2174.2288,15.8255,270.3850,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_BAT_CAR); // ОПГ Батырево Буритто 2
-
-	CreateVehicle(461,1938.2802,2166.0913,15.2826,272.8900,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_BAT_CAR); //
-	CreateVehicle(461,1938.1625,2163.5066,15.2761,270.5090,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_BAT_CAR); //
-
-	// --------------- Лыткаринская ОПГ
-	CreateVehicle(551,-2340.2644,104.5932,20.4217,259.5525,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_LYT_CAR); // Волга 1 (1)
-	CreateVehicle(551,-2341.0471,100.8282,20.4220,258.7062,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_LYT_CAR); // Волга 1 (2)
-	CreateVehicle(445,-2341.6548,97.2001,20.8720,259.0891,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_LYT_CAR); // Волга 2 (1)
-	CreateVehicle(445,-2342.4653,93.2930,20.8720,258.3354,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_LYT_CAR); // Волга 2 (2)
-	CreateVehicle(482,-2343.4084,89.1208,21.1174,258.7979,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_LYT_CAR); // Буритто 1
-	CreateVehicle(482,-2344.3076,84.8594,21.1200,258.6470,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_LYT_CAR); // Буритто 2
-
-	CreateVehicle(489,-2345.0205,80.8984,21.0643,258.3234,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_LYT_CAR); //
-	CreateVehicle(516,-2345.7017,77.4525,20.7411,258.9327,0,0, spawn_time, 0, VEHICLE_ACTION_TYPE_LYT_CAR); //
-
-	// --------------- Авто для аренды
-	for(new i; i < sizeof rent_cars_data; i++)
-	{
-		new rent_market_id,
-			vehicleid;
-
-		switch(i)
-		{
-			case 0..10: rent_market_id = 0;
-			case 11..24: rent_market_id = 1;
-			case 25..40: rent_market_id = 2;
-			case 41..54: rent_market_id = 3;
-		}
-
-		rent_cars_data[i][rent_car_tenant_id] = INVALID_PLAYER_ID;
-		vehicleid = CreateVehicle
-		(
-			rent_cars_data[i][rent_car_modelid],
-			rent_cars_data[i][rent_car_pos_x],
-			rent_cars_data[i][rent_car_pos_y],
-			rent_cars_data[i][rent_car_pos_z],
-			rent_cars_data[i][rent_car_angle],
-			-1, -1, spawn_time, 0,
-			VEHICLE_ACTION_TYPE_RENT_CAR, rent_market_id
-		);
-
-		if(i == 0) first_rent_car_id = vehicleid;
-	}
-	*/
 
 	print("[Vehicle]: Все транспортные средства созданы");
 }
@@ -46121,24 +45116,6 @@ stock IsPlayerInRangeOfAnyCasinoTable(playerid)
 
 	return 0;
 }
-
-/*stock CreateTrainObjects()
-{
-	for(new idx; idx < sizeof train_objects; idx ++)
-	{
-		train_objects[idx][T_OBJECT_ID] = CreateDynamicObject
-		(
-			train_objects[idx][T_OBJECT],
-			train_objects[idx][T_POS_X], train_objects[idx][T_POS_Y], train_objects[idx][T_POS_Z],
-			train_objects[idx][T_ROT_X], train_objects[idx][T_ROT_Y], train_objects[idx][T_ROT_Z]
-		);
-
-		if(!idx)
-			Streamer_SetIntData(STREAMER_TYPE_OBJECT, train_objects[idx][T_OBJECT_ID], E_STREAMER_EXTRA_ID, OBJECT_TYPE_TRAIN);
-	}
-
-	return 1;
-}*/
 
 stock ShowPlayerPayForRentDialog(playerid)
 {
@@ -46272,8 +45249,6 @@ stock ShowPlayerBankAccountOperation(playerid)
 
 stock ShowPlayerBankAccountTransfer(playerid, accountid)
 {
-	/*if(!PlayerTotalOnline(playerid, 24))
-		return SendClientMessage(playerid, 0x999999FF, "Для перевода денег необходимо отыграть 24 часа");*/
 
 	if(IsValidBankAccount(playerid, accountid))
 	{
@@ -46532,136 +45507,6 @@ stock DrivingSchoolInit()
 	}
 }
 
-/*stock GatesInit()
-{
-	new type;
-	new Float: x, Float: y, Float: z;
-	new Float: angle, Float: dist = 3.5;
-
-	for(new idx; idx < sizeof g_gate; idx ++)
-	{
-		type = GetGateData(idx, G_TYPE);
-
-		x = GetGateData(idx, G_POS_X);
-		y = GetGateData(idx, G_POS_Y);
-		z = GetGateData(idx, G_POS_Z);
-		angle = GetGateData(idx, G_ANGLE);
-
-		switch(type)
-		{
-			case
-				GATE_TYPE_BARRIER,
-				GATE_TYPE_BARRIER_MSG,
-				GATE_TYPE_BARRIER_BUTTON:
-			{
-				g_gate[idx][G_OBJECT_ID][0] = CreateDynamicObject(966, x, y, z, 0.0, 0.0, angle, -1, -1, -1, 300.0, 200.0);
-				g_gate[idx][G_OBJECT_ID][1] = CreateDynamicObject(968, x, y, z + 0.8, 0.0, 0.0, angle, -1, -1, -1, 300.0, 200.0);
-
-				if(type != GATE_TYPE_BARRIER_BUTTON)
-				{
-					angle += 90.0;
-
-					SetGateData(idx, G_OPEN_POS_X, x + (dist * floatsin(-angle, degrees)));
-					SetGateData(idx, G_OPEN_POS_Y, y + (dist * floatcos(-angle, degrees)));
-					SetGateData(idx, G_OPEN_POS_Z, z);
-				}
-				else
-				{
-					type = g_gate_buttons_count;
-
-					g_gate_button[type][1] = idx;
-					g_gate_button[type][0] = CreateButton(GetGateData(idx, G_OPEN_POS_X), GetGateData(idx, G_OPEN_POS_Y), GetGateData(idx, G_OPEN_POS_Z), GetGateData(idx, G_OPEN_ANGLE));
-
-					g_gate_buttons_count ++;
-				}
-				// CreateDynamic3DTextLabel("Шлагбаум", 0xFF6600FF, GetGateData(idx, G_OPEN_POS_X), GetGateData(idx, G_OPEN_POS_Y), GetGateData(idx, G_OPEN_POS_Z), 10.0);
-			}
-			case GATE_TYPE_NORMAL:
-			{
-
-			}
-		}
-		SetGateStatus(idx, GetGateData(idx, G_STATUS), -1);
-	}
-	print("[Gates]: Все шлагбаумы созданы");
-}
-
-stock IsGateButtonID(buttonid)
-{
-	return (g_gate_button[0][0] <= buttonid <= g_gate_button[g_gate_buttons_count - 1][0]);
-}
-
-stock GetNearestGate(playerid, Float: dist = 10.0)
-{
-	if(!(0.0 <= dist <= 20.0))
-	{
-		dist = 10.0;
-	}
-	//if(dist == 0.0)
-	//	dist = FLOAT_INFINITY;
-
-	new gateid = -1;
-	new Float: my_dist;
-
-	for(new idx; idx < sizeof g_gate; idx ++)
-	{
-		if(GetGateData(idx, G_TYPE) == GATE_TYPE_BARRIER_BUTTON) continue;
-
-		my_dist = GetPlayerDistanceFromPoint(playerid, GetGateData(idx, G_OPEN_POS_X), GetGateData(idx, G_OPEN_POS_Y), GetGateData(idx, G_OPEN_POS_Z));
-		if(my_dist < dist)
-		{
-			dist = my_dist,
-			gateid = idx;
-		}
-	}
-	return gateid;
-}*/
-
-/*stock AtmsInit()
-{
-	new Float: x, Float: y, Float: z, Float: rot_z;
-	new Float: dist = 0.6; // дистацния пикапа от банкомата
-
-	for(new idx; idx < sizeof g_atm; idx ++)
-	{
-		x = GetATMInfo(idx, A_POS_X);
-		y = GetATMInfo(idx, A_POS_Y);
-		z = GetATMInfo(idx, A_POS_Z);
-		rot_z = GetATMInfo(idx, A_ROT_Z);
-
-	//	CreateDynamicObject(2942, x, y, z, 0.0, 0.0, rot_z, 0, 0, -1, STREAMER_OBJECT_SD, 100.0);
-		//SetDynamicObjectMaterialText(buffer, 2, "Банкомат\n\n\n\n\n", OBJECT_MATERIAL_SIZE_256x256, "Tahoma", 48, 1, 0xFF000000, 0xFFFF9966, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
-
-		CreateDynamic3DTextLabel("Банкомат\n{FFCC33}Нажмите ~k~~SNEAK_ABOUT~", 0x00CC00FE, x, y, z + 0.7, 3.0); // 0x00CC00EE
-
-		#if defined ATM_CREATED_PICKUP
-		rot_z += 180.0;
-		CreatePickup(1212, 23, x + dist * -floatsin(rot_z, degrees), y + dist * floatcos(rot_z, degrees), z, -1, PICKUP_ACTION_TYPE_ATM, idx);
-		#endif
-	}
-	print("[ATM]: Все банкоматы созданы");
-}
-
-stock GetPlayerNearestATM(playerid, Float: dist = 1.3)
-{
-	if(dist == 0.0)
-		dist = FLOAT_INFINITY;
-
-	new atmid = -1;
-	new Float: my_dist;
-
-	for(new idx; idx < sizeof g_atm; idx ++)
-	{
-		my_dist = GetPlayerDistanceFromPoint(playerid, GetATMInfo(idx, A_POS_X), GetATMInfo(idx, A_POS_Y), GetATMInfo(idx, A_POS_Z));
-		if(my_dist < dist)
-		{
-			dist = my_dist,
-			atmid = idx;
-		}
-	}
-	return atmid;
-}*/
-
 stock ShowPlayerATMDialog(playerid)
 {
 	Dialog
@@ -46898,22 +45743,6 @@ stock TempJobsInit()
 	AddStaticVehicleEx(584,-1121.6831, 2190.3965, 38.0457, 263.2740, 1, 1, 180, 0, VEHICLE_ACTION_TYPE_FACTORY, true); // цистерна
 	AddStaticVehicleEx(584,-1121.6831, 2181.3005, 38.0457, 263.2740, 1, 1, 180, 0, VEHICLE_ACTION_TYPE_FACTORY, true); // цистерна
 }
-
-/*stock InfoPickupsInit()
-{
-	new title_color[16];
-	for(new idx; idx < sizeof info_pickup; idx ++)
-	{
-		CreatePickup(1239, 23, GetInfoPickupData(idx, IP_POS_X), GetInfoPickupData(idx, IP_POS_Y), GetInfoPickupData(idx, IP_POS_Z), -1, PICKUP_ACTION_TYPE_INFO_PICKUP, idx);
-
-		format(title_color, sizeof title_color, "{%s}", GetInfoPickupData(idx, IP_TITLE_COLOR) >>> 8);
-		strins(GetInfoPickupData(idx, IP_TITLE), title_color, 0, 64);
-
-		strins(GetInfoPickupData(idx, IP_INFO), "{FFFFFF}", 0, 1024);
-		if(strlen(GetInfoPickupData(idx, IP_LABEL_INFO)) > 3)
-			CreateDynamic3DTextLabel(GetInfoPickupData(idx, IP_LABEL_INFO), 0x99CC00DD, GetInfoPickupData(idx, IP_POS_X), GetInfoPickupData(idx, IP_POS_Y), GetInfoPickupData(idx, IP_POS_Z) + 0.7, 9.5);
-	}
-}*/
 
 stock BusRoutesInit()
 {
@@ -47346,22 +46175,6 @@ stock ShowPlayerRegDialog(playerid, step)
 				"Далее", ""
 			);
 		}
-	/*	case REGISTER_STATE_EMAIL:
-		{
-			Dialog
-			(
-				playerid, DIALOG_REGISTER, DIALOG_STYLE_INPUT,
-				"{66CCFF}Email",
-				"{FFFFFF}Введите адрес Вашей электронной почты\n"\
-				"Используя его, вы сможете восстановить доступ к аккаунту\n"\
-				"в случае взлома или если забудете пароль.\n\n"\
-				"На email мы вышлем ссылку. В течение 14 дней Вы можете\n"\
-				"перейти по ней для подтверждения почты.\n\n"\
-				"Убедитесь в правильности ввода и нажмите \"Далее\"",
-				"Далее", ""
-			);
-		}
-		*/
 		case REGISTER_STATE_REFER:
 		{
 			Dialog
@@ -48838,20 +47651,6 @@ stock SendPlayerOffer(playerid, to_player, type, value_1 = 0, value_2 = 0)
 				format(fmt_str, sizeof fmt_str, "Вы предложили %s пересмотреть его дело за %d руб.", GetPlayerNameEx(to_player), value_1);
 				SendClientMessage(playerid, 0x3399FFFF, fmt_str);
 			}
-			/*
-			case PROPOSITION_TYPE_SELL_GOODS:
-			{
-				new marketid = player_use_market[playerid];
-
-				format(fmt_str, sizeof fmt_str, "%s предлагает Вам купить %s по цене %d руб", GetPlayerNameEx(playerid), market[marketid][m_name], value_1);
-				SendClientMessage(to_player, 0x3399FFFF, fmt_str);
-
-				SendClientMessage(to_player, -1, "Нажмите {00CC00}Y {FFFFFF}чтобы сделать покупку или {FF6600}N {FFFFFF}для отказа");
-
-				format(fmt_str, sizeof fmt_str, "Вы предложили %s купить %s по цене %d руб", GetPlayerNameEx(to_player), market[marketid][m_name], value_1);
-				SendClientMessage(playerid, 0x3399FFFF, fmt_str);
-			}
-			*/
 			default: return 1;
 		}
 
@@ -49994,13 +48793,6 @@ CMD:gmx(playerid, params[])
 	return GameModeExit();
 }
 
-/*CMD:hide(playerid)
-{
-	for(new idx; idx < sizeof logo_TD; idx ++)
-		TextDrawHideForPlayer(playerid, logo_TD[idx]);
-	return 1;
-}*/
-
 CMD:save_pos(playerid)
 {
 	new Float:POS[4];
@@ -50012,12 +48804,6 @@ CMD:save_pos(playerid)
 	SendClientMessage(playerid, -1, fmt_str);
 	return 1;
 }
-/*CMD:report(playerid, params[])
-{
-	//ShowPlayerReportDialog(playerid);
-	ShowPlayerReportMenuDialog(playerid);
-	return 1;
-}*/
 CMD:report(playerid)
 {
     if(gettime() < AntiSpamReport[playerid])
@@ -50187,27 +48973,6 @@ CMD:e(playerid, params[])
 	{
 		if(!IsPlayerDriver(playerid))
 			return SendClientMessage(playerid, 0xCECECEFF, "Вы не за рулем");
-
-		/*if(IsAOwnableCar(vehicleid))
-		{
-			//new index = GetVehicleData(vehicleid, V_ACTION_ID);
-			if(!GetOwnableCarData(index, OC_KEY_IN))
-			{
-				return GameTextForPlayer(playerid, "~n~~n~~n~~r~~h~NOT KEY~n~USE /key", 1200, 5);
-			}
-		}
-		else if(GetVehicleData(vehicleid, V_ACTION_TYPE) == VEHICLE_ACTION_TYPE_RENT_CAR && !(GetPlayerRentCar(playerid) == vehicleid && rent_cars_data[vehicleid - first_rent_car_id][rent_car_tenant_id] == playerid))
-		{
-			TogglePlayerControllable(playerid, true);
-			return RemovePlayerFromVehicle(playerid);
-		}
-		else if(IsAJobCar(vehicleid))
-		{
-			if(GetPlayerJobCar(playerid) != vehicleid)
-			{
-				return RemovePlayerFromVehicle(playerid);
-			}
-		}*/
 
 		if(GetVehicleData(vehicleid, V_FUEL) <= 0.0)
 			return GameTextForPlayer(playerid, "~r~no fuel", 4000, 1);
@@ -50391,21 +49156,6 @@ CMD:time(playerid, params[])
 
 	return 1;
 }
-
-/*CMD:take(playerid, params[])
-{
-	new vehicleid = GetPlayerVehicleID(playerid);
-	if(GetPlayerTempJob(playerid) == TEMP_JOB_LOADER)
-	{
-		if(GetVehicleData(vehicleid, V_ACTION_TYPE) == VEHICLE_ACTION_TYPE_LOADER)
-		{
-			//new TODO;
-
-			return 1;
-		}
-	}
-	return SendClientMessage(playerid, 0x999999FF, "Вы должны работать на погрузчике");
-}*/
 
 CMD:id(playerid, params[])
 {
@@ -50607,92 +49357,6 @@ CMD:buyprod(playerid, params[])
 
 	return 1;
 }
-
-/*CMD:bizlist(playerid, params[])
-{
-	if(!(GetPlayerJob(playerid) == JOB_TRUCKER && !GetPlayerTeamEx(playerid)))
-		return SendClientMessage(playerid, 0x999999FF, "Вы должны работать дальнобойщиком");
-
-	new vehicleid = GetPlayerVehicleID(playerid);
-
-	if(vehicleid == -1)
-		return SendClientMessage(playerid, 0x999999FF, "Вы должны находиться в рабочем транспорте");
-
-	if(GetVehicleData(vehicleid, V_ACTION_TYPE) != VEHICLE_ACTION_TYPE_TRUCKER || GetTruckIndex(vehicleid) != 0)
-		return SendClientMessage(playerid, 0x999999FF, "Вы должны находиться в транспорте для доставки продуктов");
-
-	new text[1500];
-	new fmt_str[75];
-	new count;
-	new status_color;
-
-	for(new index; index < sizeof g_order; index ++)
-	{
-		if(!GetOrderData(index, O_AMOUNT)) continue;
-		if(GetOrderData(index, O_TYPE) != ORDER_TYPE_BUSINESS) continue;
-		SetPlayerListitemValue(playerid, count, index);
-
-		if(GetPlayerData(playerid, P_ORDER) == index)
-			status_color = 0xFFCC00FF;
-		else if(GetOrderData(index, O_USED))
-			status_color = 0xFF3300FF;
-		else
-			status_color = 0x66CC00FF;
-
-		format(fmt_str, sizeof fmt_str, "Бизнес №%d:\t%d прод. по %d руб.\t|Итого: %d руб. {%s}*\n",
-		GetOrderData(index, O_COMPANY_ID), GetOrderData(index, O_AMOUNT), GetOrderData(index, O_PRICE), GetOrderData(index, O_AMOUNT) * GetOrderData(index, O_PRICE), status_color >>> 8);
-
-		strcat(text, fmt_str);
-		count ++;
-	}
-	if(!count) return SendClientMessage(playerid, 0xCECECEFF, "Сейчас нет ни одного заказа");
-
-	Dialog(playerid, DIALOG_BIZ_ORDERS, DIALOG_STYLE_LIST, "{99FF00}Заказы продуктов от бизнесов", text, "Выполнить", "Закрыть");
-	return 1;
-}
-
-CMD:fuellist(playerid, params[])
-{
-	if(!(GetPlayerJob(playerid) == JOB_TRUCKER && !GetPlayerTeamEx(playerid)))
-		return SendClientMessage(playerid, 0x999999FF, "Вы должны работать дальнобойщиком");
-
-	new vehicleid = GetPlayerVehicleID(playerid);
-
-	if(vehicleid == -1)
-		return SendClientMessage(playerid, 0x999999FF, "Вы должны находиться в рабочем транспорте");
-
-	if(GetVehicleData(vehicleid, V_ACTION_TYPE) != VEHICLE_ACTION_TYPE_TRUCKER || GetTruckIndex(vehicleid) != 1)
-		return SendClientMessage(playerid, 0x999999FF, "Вы должны находиться в транспорте для доставки топлива");
-
-	new text[1500];
-	new fmt_str[75];
-	new count;
-	new status_color;
-
-	for(new index; index < sizeof g_order; index ++)
-	{
-		if(!GetOrderData(index, O_AMOUNT)) continue;
-		if(GetOrderData(index, O_TYPE) != ORDER_TYPE_FUEL_STATION) continue;
-		SetPlayerListitemValue(playerid, count, index);
-
-		if(GetPlayerData(playerid, P_ORDER) == index)
-			status_color = 0xFFCC00FF;
-		else if(GetOrderData(index, O_USED))
-			status_color = 0xFF3300FF;
-		else
-			status_color = 0x66CC00FF;
-
-		format(fmt_str, sizeof fmt_str, "АЗС №%d:\t%d л. по %d руб.\t|Итого: %d руб. {%s}*\n",
-		GetOrderData(index, O_COMPANY_ID), GetOrderData(index, O_AMOUNT), GetOrderData(index, O_PRICE), GetOrderData(index, O_AMOUNT) * GetOrderData(index, O_PRICE), status_color >>> 8);
-
-		strcat(text, fmt_str);
-		count ++;
-	}
-	if(!count) return SendClientMessage(playerid, 0xCECECEFF, "Сейчас нет ни одного заказа");
-
-	Dialog(playerid, DIALOG_FS_ORDERS, DIALOG_STYLE_LIST, "{99FF00}Заказы продуктов от АЗС", text, "Выполнить", "Закрыть");
-	return 1;
-}*/
 
 CMD:buym(playerid, params[])
 {
@@ -50920,41 +49584,6 @@ CMD:givemet(playerid, params[])
 
 	return 1;
 }
-
-/*CMD:givemyrub(playerid, params[])
-{
-	extract params -> new to_player, give; else return SendClientMessage(playerid, 0x999999FF, "Используйте: /givemyrub [id игрока] [кол-во]");
-
-	if(!IsPlayerConnected(to_player) || !IsPlayerLogged(to_player) || to_player == playerid)
-		return SendClientMessage(playerid, 0x999999FF, "Такого игрока нет");
-
-	if(give <= 0) return SendClientMessage(playerid, 0x999999FF, "Неверное количество");
-
-	if(give > GetPlayerData(playerid, P_DONATE_RUB))
-		return SendClientMessage(playerid, 0xCECECEFF, "У Вас нет такого количества донат-рублей");
-
-	new fmt_text[80];
-
-	AddPlayerData(playerid, P_DONATE_RUB, -, give);
-	UpdatePlayerDatabaseInt(playerid, "rub", GetPlayerData(playerid, P_DONATE_RUB));
-
-	AddPlayerData(to_player, P_DONATE_RUB, +, give);
-	UpdatePlayerDatabaseInt(to_player, "rub", GetPlayerData(to_player, P_DONATE_RUB));
-
-	format(fmt_text, sizeof fmt_text, "~b~-%d rub", give);
-	GameTextForPlayer(playerid, fmt_text, 4000, 1);
-
-	format(fmt_text, sizeof fmt_text, "~b~+%d rub", give);
-	GameTextForPlayer(to_player, fmt_text, 4000, 1);
-
-	format(fmt_text, sizeof fmt_text, "Вы передали донат рубли игроку %s в количестве %d", GetPlayerNameEx(to_player), give);
-	SendClientMessage(playerid, 0x3399FFFF, fmt_text);
-
-	format(fmt_text, sizeof fmt_text, "Игрок %s передал Вам донат-коины в количестве %d", GetPlayerNameEx(playerid), give);
-	SendClientMessage(to_player, 0x3399FFFF, fmt_text);
-
-	return 1;
-}*/
 
 CMD:givepatr(playerid, params[])
 {
@@ -51438,20 +50067,7 @@ CMD:weap(playerid, params[])
 
 CMD:stats(playerid, params[])
 {
-	/*if(GetPlayerAdminEx(playerid) < 2) return 1;
-
-	extract params -> new to_player; else return SendClientMessage(playerid, 0xCECECEFF, "Используйте: /stats [id игрока]");
-
-	if(!IsPlayerConnected(to_player) || !IsPlayerLogged(to_player))
-		return SendClientMessage(playerid, 0x999999FF, "Такого игрока нет");
-
-	ShowPlayerStats(to_player, playerid);
-
-	new fmt_text[55];
-
-	format(fmt_text, sizeof fmt_text, "Смотрит статистику %s[acc:%d]", GetPlayerNameEx(to_player), GetPlayerAccountID(to_player));
-	SendLog(playerid, LOG_TYPE_ADMIN_ACTION, fmt_text);*/
-
+	//TODO: realize stats
 	return 1;
 }
 
@@ -53283,67 +51899,6 @@ CMD:fullfuels(playerid, params[])
 
 	return 1;
 }
-/*
-CMD:addbiz(playerid, params[])
-{
-	if(GetPlayerAdminEx(playerid) != 6) return 1;
-
-	extract params -> new type, price, rent_price; else return SendClientMessage(playerid, 0xCECECEFF, "Используйте: /addbiz [тип] [стоимость] [цена аренды]");
-
-	new fmt_text[300];
-
-	if(!(1 <= type <= 11))
-		return SendClientMessage(playerid, 0x999999FF, "Типы бизнесов: 1-24/7, 2-Клуб, 3-Управление стат., 4-Риэлторск., 5-Одежда, 6-Отель, 7-Авторынок, 8-Казино, 9-Сотовый салон 10 - Тюнинг салон 11-Магазин оружия");
-
-	if(price < 1) return SendClientMessage(playerid, 0x999999FF, "Стоимость бизнеса не может быть меньше 1");
-
-	if(rent_price < 1) return SendClientMessage(playerid, 0x999999FF, "Стоимость аренды не может быть меньше 1");
-
-	new Cache: result,
-		idx = g_business_loaded;
-
-	GetPlayerPos(playerid, g_business[idx][B_POS_X], g_business[idx][B_POS_Y], g_business[idx][B_POS_Z]);
-
-	SetBusinessData(idx, B_PRICE,			price);
-	SetBusinessData(idx, B_RENT_PRICE,		rent_price);
-	SetBusinessData(idx, B_TYPE,			type);
-
-	format
-	(
-		fmt_text, sizeof fmt_text,
-		"INSERT INTO business \
-		(type, price, rent_price, x, y, z)\
-		VALUES ('%d', '%d', '%f', '%f', '%f', '%f')",
-		type, price, rent_price,
-		GetBusinessData(idx, B_POS_X),
-		GetBusinessData(idx, B_POS_Y),
-		GetBusinessData(idx, B_POS_Z)
-	);
-
-	result = mysql_query(mysql, fmt_text, true);
-
-	SetBusinessData(idx, B_SQL_ID, 		cache_insert_id());
-
-	cache_delete(result);
-
-	g_business_loaded ++;
-
-	CreatePickup(1318, 23, GetBusinessData(idx, B_POS_X), GetBusinessData(idx, B_POS_Y), GetBusinessData(idx, B_POS_Z), 0, PICKUP_ACTION_TYPE_BIZ_ENTER, idx);
-
-	UpdateBusinessLabel(idx);
-
-	new city[MAX_ZONES_NAME + 1], area[MAX_ZONES_NAME + 1];
-	GetCityName(GetBusinessData(idx, B_POS_X), GetBusinessData(idx, B_POS_Y), city);
-	GetAreaName(GetBusinessData(idx, B_POS_X), GetBusinessData(idx, B_POS_Y), area);
-	format(fmt_text, sizeof fmt_text, "[A] %s[%d] создал бизнес №%d (%s / %s)", GetPlayerNameEx(playerid), playerid, idx, x, city, area);
-
-	SendMessageToAdmins(fmt_text, 0x66CC33FF);
-
-	SendClientMessage(playerid, 0x3399FFFF, "Используйте {FFFF00}/bsetexitpos{3399FF}, чтобы завершить создание бизнеса");
-
-	return 1;
-}
-*/
 
 CMD:addbiz(playerid, params[])
 {
@@ -53524,59 +52079,7 @@ CMD:addfuelst(playerid, params[])
 	return 1;
 }
 
-/*CMD:addpadik(playerid, params[])
-{
-	if(GetPlayerAdminEx(playerid) < 6) return 1;
 
-	new fmt_text[300];
-
-
-	new Cache: result,
-		idx = g_entera;
-
-	GetPlayerPos(playerid, g_house[idx][H_POS_X], g_house[idx][H_POS_Y], g_house[idx][H_POS_Z]);
-
-	SetHouseData(idx, H_PRICE,			price);
-	SetHouseData(idx, H_RENT_PRICE,		rent_price);
-	SetHouseData(idx, H_TYPE,			type);
-
-	SetHouseData(idx, H_ENTRACE,		-1);
-
-	format
-	(
-		fmt_text, sizeof fmt_text,
-		"INSERT INTO houses \
-		(type, price, rent_price, x, y, z)\
-		VALUES ('%d', '%d', '%f', '%f', '%f', '%f')",
-		type, price, rent_price,
-		GetHouseData(idx, H_POS_X),
-		GetHouseData(idx, H_POS_Y),
-		GetHouseData(idx, H_POS_Z)
-	);
-
-	result = mysql_query(mysql, fmt_text, true);
-
-	SetHouseData(idx, H_SQL_ID, 		cache_insert_id());
-
-	cache_delete(result);
-
-	g_house_loaded ++;
-
-	UpdateHouse(idx);
-
-	new city[MAX_ZONES_NAME + 1], area[MAX_ZONES_NAME + 1];
-	GetCityName(GetHouseData(idx, H_POS_X), GetHouseData(idx, H_POS_Y), city);
-	GetAreaName(GetHouseData(idx, H_POS_X), GetHouseData(idx, H_POS_Y), area);
-	format(fmt_text, sizeof fmt_text, "[A] %s[%d] создал дом №%d (%s / %s)", GetPlayerNameEx(playerid), playerid, idx, city, area);
-
-	SendMessageToAdmins(fmt_text, 0x66CC33FF);
-
-	SendClientMessage(playerid, 0x3399FFFF, "Используйте {FFFF00}/setexitpos и /setcarpos{3399FF}, чтобы завершить создание дома");
-
-	return 1;
-}
-
-*/
 CMD:addhouse(playerid, params[])
 {
 	if(GetPlayerAdminEx(playerid) < 6) return 1;
@@ -54519,9 +53022,6 @@ CMD:pay(playerid, params[])
 {
 	extract params -> new to_player, cash; else return SendClientMessage(playerid, 0xCECECEFF, ""SC"Используйте: /pay [id игрока] [сумма]");
 
-	/*if(!PlayerTotalOnline(playerid, 2))
-			return SendClientMessage(playerid, 0x999999FF, ""USC"Для перевода денег необходимо отыграть 2 часа");*/
-
 	if(!IsPlayerConnected(to_player) || !IsPlayerLogged(to_player))
 		return SendClientMessage(playerid, 0x999999FF, "Такого игрока нет");
 
@@ -55346,57 +53846,6 @@ CMD:fuel(playerid, params[])
 	return Dialog(playerid, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX, "{FFCD00}Заправочные станции", string, "Закрыть", "");
 }
 
-/*CMD:buyrepaircar(playerid)
-{
-    ShowPlayerBuyRepairCar(playerid);
-}
-
-stock ShowPlayerBuyRepairCar(playerid)
-{
-	new stationid = GetPVarInt(playerid, "buy_jerrican_in_fuelst");
-	DeletePVar(playerid, "buy_jerrican_in_fuelst");
-
-	if(IsPlayerInRangeOfPoint(playerid, 10.0, GetFuelStationData(stationid, FS_POS_X), GetFuelStationData(stationid, FS_POS_Y), GetFuelStationData(stationid, FS_POS_Z)))
-	{
-		new price = 100000;
-		if(GetPlayerMoneyEx(playerid) >= price)
-		{
-			new query[150];
-
-			if(IsFuelStationOwned(stationid))
-			{
-
-				AddFuelStationData(stationid, FS_FUELS, -, 15);
-				AddFuelStationData(stationid, FS_BALANCE, +, 100000);
-
-				format(query, sizeof query, "UPDATE accounts a,fuel_stations f SET a.money=%d,f.fuels=%d,f.balance=%d WHERE a.id=%d AND f.id=%d", GetPlayerMoneyEx(playerid)-price, GetFuelStationData(stationid, FS_FUELS), GetFuelStationData(stationid, FS_BALANCE), GetPlayerAccountID(playerid), GetFuelStationData(stationid, FS_SQL_ID));
-			}
-			else format(query, sizeof query, "UPDATE accounts SET money=%d WHERE id=%d LIMIT 1", GetPlayerMoneyEx(playerid)-price, GetPlayerAccountID(playerid));
-
-			mysql_query(mysql, query, false);
-			if(!mysql_errno())
-			{
-				new buy_fuel_pay = GetPVarInt(playerid, "buy_fuel_pay_j");
-				SetPVarInt(playerid, "buy_fuel_pay_j", buy_fuel_pay + 100000);
-
-				GivePlayerMoneyEx(playerid, 100000, "Покупка канистры на АЗС", false, true);
-
-				SetPVarInt(playerid, "have_jerrican", 1);
-			//	SetPlayerAttachedObject(playerid, A_OBJECT_SLOT_HAND, 1650, A_OBJECT_BONE_LEFT_HAND, 0.15, 0.0, 0.0, 0.0, -90.0, 180.0, 1.0, 1.0, 1.0, 0);
-			
-			    AddPlayerData(playerid, P_REPCARID, +, 1);
-				UpdatePlayerDatabaseInt(playerid, "repcarid",GetPlayerData(playerid, P_REPCARID));
-
-				SendClientMessage(playerid, 0x66CC00FF, "Вы купили рем. комплекс");
-				SendClientMessage(playerid, 0x3399FFFF, "введите /repaircar чтобы починить машину");
-				//SendClientMessage(playerid, 0xCECECEFF, "Примечание: Вы не должны двигаться во время заправки. ПКМ - правая кнопка мышки");
-			}
-			else SendClientMessage(playerid, 0xFF6600FF, "Ошибка сохранения, повторите попытку {FF0000}(equ-code 19)");
-		}
-		else SendClientMessage(playerid, 0x999999FF, "Недостаточно денег для покупки канистры");
-	}
-}*/
-
 CMD:buyrepaircar(playerid, params[])
 {
     ShowPlayerBuyRepairCarDialog(playerid, GetNearestFuelStation(playerid, 10.0));
@@ -55414,13 +53863,6 @@ CMD:fill(playerid, params[])
 	if(GetPlayerJob(playerid) != JOB_MECHANIC)
 		return SendClientMessage(playerid, 0xCECECEFF, "Вы не автомеханик");
 
-	/*if(!IsPlayerInJob(playerid))
-		return SendClientMessage(playerid, 0xCECECEFF, "Вы должны работать автомехаником");
-
-	new job_car = GetPlayerJobCar(playerid);
-	if(!IsPlayerInVehicle(playerid, job_car) || GetVehicleData(job_car, V_ACTION_ID) == VEHICLE_ACTION_ID_NONE)
-		return SendClientMessage(playerid, 0xCECECEFF, "Вы должны работать автомехаником и находиться в рабочем транспорте");
-*/
 	if(!strlen(params))
 		return SendClientMessage(playerid, 0xCECECEFF, "Использование: /fill [id игрока] [кол-во топлива] [стоимость]");
 
@@ -55452,13 +53894,6 @@ CMD:repair(playerid, params[])
 {
 	if(GetPlayerJob(playerid) != JOB_MECHANIC)
 		return SendClientMessage(playerid, 0xCECECEFF, "Вы не автомеханик");
-
-	/*if(!IsPlayerInJob(playerid))
-		return SendClientMessage(playerid, 0xCECECEFF, "Вы должны работать автомехаником");
-
-	new job_car = GetPlayerJobCar(playerid);
-	if(!IsPlayerInVehicle(playerid, job_car) || GetVehicleData(job_car, V_ACTION_ID) == VEHICLE_ACTION_ID_NONE)
-		return SendClientMessage(playerid, 0xCECECEFF, "Вы должны работать автомехаником и находиться в рабочем транспорте");*/
 
 	if(!strlen(params))
 		return SendClientMessage(playerid, 0xCECECEFF, "Использование: /repair [id игрока] [стоимость]");
@@ -55972,16 +54407,6 @@ CMD:offdis(playerid)
     return 1;
 }
 
-
-/*CMD:gate(playerid, params[])
-{
-	if(!CheckNearestGate(playerid))
-	{
-		CallRemoteFunction("FS_PlayerUseButton", "i", playerid);
-	}
-	return 1;
-}*/
-
 CMD:home(playerid, params[])
 {
 	new houseid = GetPlayerHouse(playerid, HOUSE_TYPE_HOME);
@@ -56286,83 +54711,6 @@ CMD:lift(playerid, params[])
 	return 1;
 }
 alias:lock("lk")
-/*CMD:lock(playerid, params[])
-{
-	if(!strlen(params))
-		return SendClientMessage(playerid, 0x999999FF, "Используйте: /lock [тип] (1-Личный транспорт 2-Арендованная машина 3-Рабочий транспорт 4-Доверенный транспорт)");
-
-	new type;
-
-	new Float: radius = 20.0;
-	new vehicleid = INVALID_VEHICLE_ID;
-
-	switch(type)
-	{
-		case 1:
-		{
-			vehicleid = GetPlayerOwnableCar(playerid);
-
-			if(vehicleid == INVALID_VEHICLE_ID)
-			{
-				if(GetPlayerOwnableCars(playerid) == 0)
-					return SendClientMessage(playerid, 0x999999FF, "У Вас нет личного транспорта");
-				else
-					return SendClientMessage(playerid, 0x999999FF, "Ваш личный транспорт не загружен на сервер");
-			}
-		}
-		case 2:
-		{
-			vehicleid = GetPlayerRentCar(playerid);
-
-			if(vehicleid == INVALID_VEHICLE_ID)
-				return SendClientMessage(playerid, 0x999999FF, "У Вас нет арендованной машины");
-		}
-		case 3:
-		{
-			vehicleid = GetPlayerJobCar(playerid);
-
-			if(vehicleid == INVALID_VEHICLE_ID)
-				return SendClientMessage(playerid, 0x999999FF, "Вы не можете использовать эту функцию");
-		}
-		case 4:
-		{
-			vehicleid = GetPlayerAllowedCar(playerid);
-
-			if(vehicleid == INVALID_VEHICLE_ID)
-				return SendClientMessage(playerid, 0x999999FF, "У Вас нет доверенного транспорта");
-		}
-		default:
-			return SendClientMessage(playerid, 0xCECECEFF, "Используйте: /lock [тип] (1-Личный транспорт 2-Арендованная машина 3-Рабочий транспорт 4-Доверенный транспорт)");
-	}
-
-	new Float: x, Float: y, Float: z;
-	GetVehiclePos(vehicleid, x, y, z);
-
-	if(IsPlayerInRangeOfPoint(playerid, radius, x, y, z))
-	{
-		new status = GetVehicleParam(vehicleid, V_LOCK);
-		if(status)
-		{
-			if(type == 1)
-			{
-				Action(playerid, "открыл(-a) личный транспорт", _, true);
-			}
-			GameTextForPlayer(playerid,"~w~~n~~n~~n~~n~~n~~n~~n~~n~~n~~n~ЏPAмCЊOPЏ~g~ OЏKP‘Џ", 3000, 3);
-		}
-		else
-		{
-			if(type == 1)
-			{
-				Action(playerid, "закрыл(-a) личный транспорт", _, true);
-			}
-			GameTextForPlayer(playerid,"~w~~n~~n~~n~~n~~n~~n~~n~~n~~n~~n~ЏPAмCЊOPЏ~r~ €AKP‘Џ", 3000, 3);
-		}
-		SetVehicleParam(vehicleid, V_LOCK, status ^ VEHICLE_PARAM_ON);
-	}
-	else SendClientMessage(playerid, 0x999999FF, "Вы должны стоять рядом с транспортом");
-
-	return 1;
-}*/
 CMD:lock(playerid, params[])
 {
     if(GetPlayerOwnableCar(playerid) == INVALID_VEHICLE_ID)
@@ -56461,47 +54809,6 @@ CMD:getmycar(playerid, params[])
 
 	return 0;
 }
-
-/*CMD:sellfcar(playerid, params[])
-{
-	new vehicleid = GetPlayerVehicleID(playerid);
-	new action_id = GetVehicleData(vehicleid, V_ACTION_ID);
-
-	if(g_family_car[action_id][F_OWNER_ID] != GetPlayerData(playerid, P_FAMILY) + 1)
-	{
-		if(GetPlayerData(playerid, P_FAMILY_RANK) != 5)
-			return SendClientMessage(playerid, 0x999999FF, "Вы не лидер семьи");
-
-		new model_id = GetVehicleData(vehicleid, V_MODELID);
-		if(model_id)
-		{
-			new fmt_str[256];
-
-			new price = GetVehicleInfo(model_id-400, VI_PRICE);
-			new percent = price * 20 / 100;
-
-			format
-			(
-				fmt_str, sizeof fmt_str,
-				"{FFFFFF}Модель:\t%s (№%d)\n"\
-				"Стоимость:\t%d руб\n\n"\
-				"Вы уверены что хотите продать транспорт?\n"\
-				"На Ваш банковский счет семьи будет начислено %d руб",
-				GetVehicleName(vehicleid),
-				model_id,
-				price,
-				price - percent
-			);
-			Dialog(playerid, DIALOG_FAMILY_CAR_SELL, DIALOG_STYLE_MSGBOX, "{FFCD00}Продажа семейного транспорта", fmt_str, "Да", "Нет");
-		}
-	}
-	else
-	{
-		SendClientMessage(playerid, 0x999999FF, "Это не транспорт вашей семьи.");
-	}
-
-	return 1;
-}*/
 
 CMD:sellcar(playerid, params[])
 {
@@ -56786,141 +55093,6 @@ CMD:trunk(playerid, params[])
 	return 1;
 }
 
-
-/*CMD:ta(playerid, params[])
-{
-	if(!strlen(params))
-		return SendClientMessage(playerid, 0xCECECEFF, "Используйте: /ta [vehicleid] [item] [amount]");
-
-	extract params -> new vehicleid, item, amount;
-
-	if(AddTrunkItem(vehicleid, item, amount))
-	{
-		new fmt_str[128];
-
-		format(fmt_str, sizeof fmt_str, "Вы положили \"%s\" в багажник, кол-во: %d %s", GetItemInfo(item, I_NAME), amount, GetItemInfo(item, I_NAME_COUNT));
-		SendClientMessage(playerid, 0x3399FFFF, fmt_str);
-	}
-	else SendClientMessage(playerid, 0x999999FF, "Неверный тип предмета");
-
-	return 1;
-}*/
-
-
-/*CMD:finit(playerid, params[])
-{
-	new query[128];
-
-	new floor, flat;
-	for(new idx; idx < 46; idx ++)
-	{
-		for(floor = 0; floor < GetEntranceData(idx, E_FLOORS); floor ++)
-		{
-			for(flat = 0; flat < 4; flat ++)
-			{
-				format(query, sizeof query, "INSERT INTO houses (price,rent_price,type,entrance) VALUES (%d,%d,%d,%d)", 400000 + (!random(3) ? 50000 : 100000), 500, 0, idx);
-				mysql_query(mysql, query, false);
-			}
-		}
-	}
-	return 1;
-}*/
-/*
-CMD:money(playerid, params[])
-{
-	if(!strlen(params))
-		return SendClientMessage(playerid, 0xCECECEFF, "Используйте: /money [кол-во]");
-
-	extract params -> new money;
-
-	if(!(1 <= money <= 100_000))
-		return SendClientMessage(playerid, 0xCECECEFF, "За раз можно взять от 1 до 100.000");
-
-	return GivePlayerMoneyEx(playerid, money, "test", true, true);
-}*/
-/*
-CMD:test(playerid, params[])
-{
-	new vehicleid = GetPlayerVehicleID(playerid);
-	if(IsAOwnableCar(vehicleid))
-	{
-		new index = GetVehicleData(vehicleid, V_ACTION_ID);
-		new bool: param = GetOwnableCarData(index, OC_KEY_IN);
-
-		SetOwnableCarData(index, OC_KEY_IN, param ^ true);
-	}
-	//SetRandomWeather();
-
-	//new fmt_str[32];
-
-	//format(fmt_str, sizeof fmt_str, "in_biz: %d", GetPlayerInBiz(playerid));
-	//SendClientMessage(playerid, 0xCECECEFF, fmt_str);
-
-	//new param = GetPVarInt(playerid, "test");
-	//SetPVarInt(playerid, "test", param ^ 1);
-
-	//extract params-> new itemid;
-	//GivePlayerDrinkItem(playerid, itemid);
-
-
-	if(!strlen(params))
-		return SendClientMessage(playerid, 0xCECECEFF, "Используй: /test [action id]");
-
-	extract params -> new action_id;
-	SetPlayerSpecialAction(playerid, action_id);
-
-
-	return 1;
-}
-*/
-
-/*CMD:veh(playerid, params[])
-{
-    if(!GetPlayerAdminCMDAllow(playerid, CMD_VEH))
-	{
-		SendClientMessage(playerid, -1, "У вас не куплена данная комманда /adonate -> покупка платных команд");
-		return 1;
-	}
-
-    extract params -> new model_id, color_1, color_2; else return SendClientMessage(playerid, 0xCECECEFF, "Используйте: /veh [id модели] [цвет 1] [цвет 2] [доступ игроков (не обязательно)]");
-
-    if(!(400 <= model_id <= 611)) return SendClientMessage(playerid, 0xCECECEFF, "Используйте модель от 400 до 611");
-
-    new status;
-
-    sscanf(params, "{d}{d}{d}d", status);
-
-    if(!(0 <= status <= 1))
-        return SendClientMessage(playerid, 0x999999FF, "Доступ игроков к транспорту: 0 - Нет доступа, 1 - Доступно любому игроку");
-
-    new Float: x,
-        Float: y,
-        Float: z,
-        Float: a;
-
-    GetPlayerPos(playerid, x, y, z);
-    GetPlayerFacingAngle(playerid, a);
-
-    new vehicleid = CreateVehicle(model_id, x, y, z, a, color_1, color_2, -1, 0, VEHICLE_ACTION_TYPE_ADMIN_CAR, status);
-    PutPlayerInVehicle(playerid, vehicleid, 0);
-
-    new fmt_text[100];
-
-    if(GetPlayerAdminEx(playerid) <= 5)
-    {
-        format(fmt_text, sizeof fmt_text, "[A] Администратор %s[%d] создал транспорт (%d, %d, %d)",
-        GetPlayerNameEx(playerid), playerid, model_id, color_1, color_2);
-
-        SendMessageToAdmins(fmt_text, 0x999999FF);
-    }
-
-    format(fmt_text, sizeof fmt_text, "Создал транспорт (%d, %d, %d)", model_id, color_1, color_2);
-    SendLog(playerid, LOG_TYPE_ADMIN_ACTION, fmt_text);
-
-    return 1;
-}
-*/
-
 CMD:delveh(playerid)
 {
     if(GetPlayerAdminEx(playerid) < 2) return 1;
@@ -56945,8 +55117,8 @@ CMD:delveh(playerid)
 
 CMD:coord(playerid)
 {
-	new Float:x, Float:y, Float:z; // ??????????
-	GetPlayerPos(playerid, x, y, z); // ?????????? ??????????
+	new Float:x, Float:y, Float:z;
+	GetPlayerPos(playerid, x, y, z);
 	printf("%f,%f,%f.", x, y, z);
 	return true;
 }
@@ -57067,64 +55239,6 @@ CMD:rn(playerid, params[])
 	return 1;
 }
 
-/*CMD:ff(playerid, params[])
-{
-	if(!(1 <= GetPlayerTeamEx(playerid) < MAX_ORG)) return SendClientMessage(playerid, 0x999999FF, "Вы не состоите в организациях");
-	if(IsPlayerMuted(playerid) > 0) return SendClientMessage(playerid, 0xFF6600FF, "Доступ в чат заблокирован. Время до разблокировки: {66CC33}/time");
-	if(!strlen(params)) return SendClientMessage(playerid, 0xCECECEFF, "Используйте: /ff [текст]");
-
-	new fmt_msg[144];
-	format(fmt_msg, sizeof fmt_msg, "(( [ %s ] %s %s[%d]: %s ))", GetPlayerJobAndRankName(playerid), GetPlayerNameEx(playerid), playerid, params);
-
-	if(IsAIP(params))
-	{
-      	SendClientMessage(playerid, -1, "Подозрения в рекламе!");
-       	return false;
-    }
-
-	for(new i; i < MAX_PLAYERS; i ++)
-	{
-		if(!IsPlayerConnected(i)) continue;
-		if(!IsPlayerLogged(i)) continue;
-		if(!GetPlayerTeamEx(i)) continue;
-		if(GetPlayerData(i, P_ADVISOR_BLOCK_CHAT)) continue;
-
-		if(GetFamilyChatID(GetPlayerTeamEx(i)) != GetFamilyChatID(GetPlayerTeamEx(playerid))) continue;
-
-		SendClientMessage(i, 0x6699CCFF, fmt_msg);
-	}
-	return 1;
-}*/
-
-/*CMD:r(playerid, params[])
-{
-	if(!(1 <= GetPlayerTeamEx(playerid) < MAX_ORG)) return SendClientMessage(playerid, 0x999999FF, "Вы не состоите в организациях");
-	if(IsPlayerMuted(playerid) > 0) return SendClientMessage(playerid, 0xFF6600FF, "Доступ в чат заблокирован. Время до разблокировки: {66CC33}/time");
-	if(!strlen(params)) return SendClientMessage(playerid, 0xCECECEFF, "Используйте: /f [текст]");
-
-	new fmt_msg[144];
-	format(fmt_msg, sizeof fmt_msg, "[ %s ] %s %s[%d]: %s", GetPlayerJobAndRankName(playerid), GetPlayerNameEx(playerid), playerid, params);
-
-	if(IsAIP(params))
-	{
-      	SendClientMessage(playerid, -1, "Подозрения в рекламе!");
-       	return false;
-    }
-
-	for(new i; i < MAX_PLAYERS; i ++)
-	{
-		if(!IsPlayerConnected(i)) continue;
-		if(!IsPlayerLogged(i)) continue;
-		if(!GetPlayerTeamEx(i)) continue;
-		if(GetPlayerData(i, P_ADVISOR_BLOCK_CHAT)) continue;
-
-		if(GetFamilyChatID(GetPlayerTeamEx(i)) != GetFamilyChatID(GetPlayerTeamEx(playerid))) continue;
-
-		SendClientMessage(i, 0x6699CCFF, fmt_msg);
-	}
-	return 1;
-}*/
-
 CMD:gnews(playerid, params[])
 {
 	if(!(TEAM_GOVERNMENT <= GetPlayerTeamEx(playerid) <= TEAM_FBI)) return SendClientMessage(playerid, 0x999999FF, "Вам недоступна данная функция");
@@ -57177,22 +55291,12 @@ CMD:uninvite(playerid, params[])
 
 	if(!(1 <= strlen(reason) <= 32))
 		return SendClientMessage(playerid, 0xCECECEFF, "Введите причину увольнения");
-	/*
-	if(GetPlayerTeamEx(playerid) == TEAM_GOVERNMENT && GetPlayerJob(playerid) >= 10)
-	{
-		if(!(1 <= GetPlayerTeamEx(to_player) <= TEAM_PPS) || GetPlayerJob(to_player) == 10)
-			return SendClientMessage(playerid, 0xCECECEFF, "Вы можете уволить любого сотрудника гос. организации, кроме ФСБ");
-	}
-	else
-	{*/
 
 	if(GetPlayerTeamEx(to_player) != GetPlayerTeamEx(playerid))
 		return SendClientMessage(playerid, 0xCECECEFF, "Этот игрок не состоит в Вашей организации");
 
 	if(GetPlayerJob(to_player) >= GetPlayerJob(playerid))
 		return SendClientMessage(playerid, 0xCECECEFF, "Нельзя уволить уволить заместителя/лидера организации");
-
-	// }
 
 	UnInvite(playerid, to_player, reason);
 
@@ -58466,25 +56570,6 @@ CMD:ptickets(playerid, params[])
 	return 1;
 }
 
-/*CMD:radar(playerid, params[])
-{
-	if(GetPlayerTeamEx(playerid) != TEAM_DPS) return SendClientMessage(playerid, 0x999999FF, "Вы не работник ГИБДД");
-
-	Dialog
-	(
-		playerid, DIALOG_RADAR_SELECT, DIALOG_STYLE_LIST,
-		"{FFCD00}Установка регистратора скорости",
-		"1. Дворовые территории (20 км/ч)\n"\
-		"2. Населенные пункты (60 км/ч)\n"\
-		"3. Вне населенных пунктов (90 км/ч)\n"\
-		"4. Автомагистрали (110 км/ч)\n"\
-		"{888888}5. Удалить регистратор скорости",
-		"Выбор", "Отмена"
-	);
-
-	return 1;
-}*/
-
 CMD:makegun(playerid, params[])
 {
 	if(GetPlayerTeamEx(playerid) != TEAM_ARMY && !(TEAM_OPG_ARZAMASKAYA <= GetPlayerTeamEx(playerid) <= TEAM_OPG_LYTKARINSKAYA))
@@ -59180,22 +57265,6 @@ CMD:fmenu(playerid, params[])
 }
 alias:fmenu("fm")
 
-
-/*CMD:settint(playerid, params[])
-{
-	extract params -> new tint_id, tint_color; else return SendClientMessage(playerid, 0xCECECEFF, "Используйте: /settint [id раскраски] [id цвета]");
-
-	if(!(0 <= tint_id <= MAX_WEAPON_TINTS - 1)) return SendClientMessage(playerid, 0x999999FF, "Некорректный идентификатор раскраски");
-
-	if(!(0 <= tint_color <= sizeof weapon_tints)) return SendClientMessage(playerid, 0x999999FF, "Некорректный идентификатор цвета");
-
-	g_player[playerid][P_WEAPON_TINT][tint_id] = tint_color;
-
-	SendClientMessage(playerid, -1, "Успешно изменено");
-
-	return 1;
-}*/
-
 CMD:ad(playerid, params[])
 {
 	if(!GetPlayerPhone(playerid))
@@ -59215,11 +57284,6 @@ CMD:ad(playerid, params[])
 
 		format(fmt_text, sizeof fmt_text, "Ваше объявление уже находится в очереди под {00CC99}номером %d", GetAdvertIndexInQueue(idx));
 		SendClientMessage(playerid, 0xCECECEFF, fmt_text);
-
-		/*
-		if(idx)
-			SendClientMessage(playerid, 0xCECECEFF, "Вы можете ускорить его публикацию {FF9900}с помощью команды /up. {CECECE}Услуга стоит {33CCFF}2000 руб");
-		*/
 
 		return 1;
 	}
@@ -59345,145 +57409,6 @@ CMD:givemic(playerid, params[])
 	return 1;
 }
 
-/*CMD:gangzonegovnozhopa(playerid, params[])
-{
-	new gang_zone[100][4] =
-	{
-		{-2667, 149, -2567, 249},
-		{-2567, 149, -2467, 249},
-		{-2467, 149, -2367, 249},
-		{-2367, 149, -2267, 249},
-		{-2267, 149, -2167, 249},
-		{-2167, 149, -2067, 249},
-		{-2167, 49, -2067, 149},
-		{-2267, 49, -2167, 149},
-		{-2367, 49, -2267, 149},
-		{-2467, 49, -2367, 149},
-		{-2567, 49, -2467, 149},
-		{-2667, 49, -2567, 149},
-		{-2667, -51, -2567, 49},
-		{-2567, -51, -2467, 49},
-		{-2467, -51, -2367, 49},
-		{-2367, -51, -2267, 49},
-		{-2267, -51, -2167, 49},
-		{-2167, -51, -2067, 49},
-		{-2167, -151, -2067, -51},
-		{-2267, -151, -2167, -51},
-		{-2367, -151, -2267, -51},
-		{-2467, -151, -2367, -51},
-		{-2567, -151, -2467, -51},
-		{-2667, -151, -2567, -51},
-		{-2667, -251, -2567, -151},
-		{-2567, -251, -2467, -151},
-		{-2467, -251, -2367, -151},
-		{-2367, -251, -2267, -151},
-		{-2267, -251, -2167, -151},
-		{-2167, -251, -2067, -151},
-		{1974, 2007, 2074, 2107},
-		{1874, 2007, 1974, 2107},
-		{1774, 2007, 1874, 2107},
-		{1674, 2007, 1774, 2107},
-		{1574, 2007, 1674, 2107},
-		{1574, 2107, 1674, 2207},
-		{1674, 2107, 1774, 2207},
-		{1774, 2107, 1874, 2207},
-		{1874, 2107, 1974, 2207},
-		{1974, 2107, 2074, 2207},
-		{1974, 2207, 2074, 2307},
-		{1874, 2207, 1974, 2307},
-		{1774, 2207, 1874, 2307},
-		{1674, 2207, 1774, 2307},
-		{1574, 2207, 1674, 2307},
-		{1574, 2307, 1674, 2407},
-		{1674, 2307, 1774, 2407},
-		{1774, 2307, 1874, 2407},
-		{1874, 2307, 1974, 2407},
-		{1974, 2307, 2074, 2407},
-		{1974, 2407, 2074, 2507},
-		{1874, 2407, 1974, 2507},
-		{1774, 2407, 1874, 2507},
-		{1674, 2407, 1774, 2507},
-		{1574, 2407, 1674, 2507},
-		{1574, 2507, 1674, 2607},
-		{1674, 2507, 1774, 2607},
-		{1774, 2507, 1874, 2607},
-		{1874, 2507, 1974, 2607},
-		{1974, 2507, 2074, 2607},
-		{1751, -311, 1851, -211},
-		{1751, -411, 1851, -311},
-		{1651, -411, 1751, -311},
-		{1651, -311, 1751, -211},
-		{1551, -311, 1651, -211},
-		{1551, -411, 1651, -311},
-		{1451, -411, 1551, -311},
-		{1451, -311, 1551, -211},
-		{981, -265, 1081, -165},
-		{981, -365, 1081, -265},
-		{981, -465, 1081, -365},
-		{881, -465, 981, -365},
-		{881, -365, 981, -265},
-		{881, -265, 981, -165},
-		{781, -265, 881, -165},
-		{781, -365, 881, -265},
-		{781, -465, 881, -365},
-		{681, -465, 781, -365},
-		{681, -365, 781, -265},
-		{681, -265, 781, -165},
-		{581, -265, 681, -165},
-		{581, -365, 681, -265},
-		{581, -465, 681, -365},
-		{481, -465, 581, -365},
-		{481, -365, 581, -265},
-		{481, -265, 581, -165},
-		{381, -265, 481, -165},
-		{381, -365, 481, -265},
-		{381, -465, 481, -365},
-		{281, -365, 381, -265},
-		{2401, -330, 2501, -230},
-		{2501, -330, 2601, -230},
-		{2501, -230, 2601, -130},
-		{2501, -130, 2601, -30},
-		{2401, -230, 2501, -130},
-		{2401, -130, 2501, -30},
-		{2301, -230, 2401, -130},
-		{2601, -330, 2701, -230},
-		{2601, -230, 2701, -130},
-		{2201, -230, 2301, -130}
-	};
-
-	for(new i; i < sizeof gang_zone; i ++)
-	{
-		new query[110];
-
-		mysql_format(mysql, query, sizeof query, "INSERT INTO gang_zones (min_x, min_y, max_x, max_y) VALUES (%d, %d, %d, %d)", gang_zone[i][0], gang_zone[i][1], gang_zone[i][2], gang_zone[i][3]);
-		mysql_query(mysql, query, false);
-	}
-
-	LoadGangZones();
-
-	ShowGangZonesForPlayer(playerid);
-
-	return 1;
-}*/
-
-/*stock KickForSoft(playerid)
-{
-	new fmt_text[80];
-
-	format(fmt_text, sizeof fmt_text, "[A] %s[%d] пытается подключиться с запрещенным софтом", GetPlayerNameEx(playerid), playerid);
-	SendMessageToAdmins(fmt_text, 0xFF5533FF);
-
-	SendClientMessage(playerid, 0xFF5533FF, "Вы используете запрещенное программное обеспечение");
-	SendClientMessage(playerid, 0xFF6600FF, "Доступ к серверу невозможен. Переустановите игру и подключитесь снова");
-	SendClientMessage(playerid, 0xFFFFFFFF, "");
-
-	printf("%s[%d] kicked. Reason: Forbidden software");
-
-	Kick:(playerid, _, 1000);
-
-	return 1;
-}*/
-
 stock CreateGreenZones()
 {
 	for(new idx; idx < sizeof g_green_zones; idx ++)
@@ -59509,23 +57434,9 @@ stock ShowPlayerGreenZoneText(playerid)
 
 stock HidePlayerGreenZoneText(playerid)
 {
-    // -- this is old real russia & fuss rp
-	//TextDrawHideForPlayer(playerid, green_zone_TD[0]);
-
-	// -- this is new client (fix) zone
 	HideZona(playerid);
 	return 1;
 }
-
-/*public OnPlayerCheat(playerid,code)
-{
-	new fmt_text[80];
-
-	format(fmt_text, sizeof fmt_text, "[A] Подозрение на читерство: %s[%d] (код: #%d)", GetPlayerNameEx(playerid), playerid, code);
-	SendMessageToAdmins(fmt_text, 0xFF5533FF);
-
-	return 1;
-}*/
 
 stock IsPlayerUseForbiddenSoftware(playerid)
 {
@@ -60357,7 +58268,7 @@ stock IsBusinessNoEnter(action_id) //автосалоны
 {
 	switch(GetBusinessData(action_id, B_SQL_ID))
 	{
-		case 31, 32, 33:/*, 34, 35: //34, 35, 36, 37:*/
+		case 31, 32, 33:
 		{
 			return 1;
 		}
@@ -60732,20 +58643,6 @@ CMD:delyt(playerid, params[])
 	return 1;
 }
 
-/*public AntiBH(playerid)
-{
-	ApplyAnimation(playerid,"PED","getup_front",4.0,0,0,0,0,0);
-	times[playerid] = false;
-
-	SetTimerEx("AntiBH1",1500,false,"i",playerid);
-
-	return 1;
-}
-public AntiBH1(playerid)
-{
-	times[playerid] = true;
-}
-*/
 stock RandomReklama(text)
 {
     switch(text)
@@ -61910,28 +59807,6 @@ CMD:frang(playerid, params[])
 
 	return 1;
 }
-/*CMD:sellmyskin(playerid, params[])
-{
-	new skinid = GetPlayerData(playerid, P_SKIN);
-	if(skinid == 252) return false;
-	if(GetPlayerSkin(playerid) == 252) return SendClientMessage(playerid, -1, "{FFFF00}[Информация]{FFFFFF} Вы не можете продать скин!");
-	if(!strlen(params))
-	return SendClientMessage(playerid, 0xCECECEFF, "Используйте: /sellmyskin [id игрока] [стоимость]");
-
-	extract params -> new to_player, price;
-	if(price == 0) return false;
-	if(!IsPlayerConnected(to_player) || !IsPlayerLogged(to_player) || to_player == playerid)
-		return SendClientMessage(playerid, 0xCECECEFF, "Такого игрока нет");
-
-   	if(!IsPlayerInRangeOfPlayer(playerid, to_player, 6.0))
-		return SendClientMessage(playerid, 0xCECECEFF, "Игрок находится далеко от Вас");
-
-	if(GetPlayerMoneyEx(to_player) < price)
-		return SendClientMessage(playerid, 0xCECECEFF, "У этого игрока нет такой суммы");
-
-	SendPlayerOffer(playerid, to_player, OFFER_TYPE_SELL_SKIN, skinid, price);
-	return 1;
-}*/
 
 CMD:f(playerid, params[])
 {
@@ -62106,19 +59981,6 @@ stock ShowFamilyColorSet(playerid)
 
 }
 
-/*CMD:hihi(playerid, params[])
-{
-	if(GetPlayerAdminEx(playerid) < 5) return 1;
-	
-	Send(playerid, -1,"test");
-
-	SetPlayerData(playerid, P_HELPER, 0);
-	UpdatePlayerDatabaseInt(playerid, "helper", 0);
-
-	return 1;
-
-}*/
-
 CMD:addpadik(playerid, params[])
 {
     if(GetPlayerAdminEx(playerid) < 6) return 1;
@@ -62191,14 +60053,7 @@ CMD:addkvart(playerid, params[])
     new type = 2;       // Тип дома
     new price = 450000; // Стоимость дома
     new rent_price = 1000; // Цена аренды
-/*
-new house_coords[4][3] = {
-    {567.2014, 25.2727, 1049.2656},
-    {565.1951, 26.6265, 1049.2656},
-    {554.5970, 26.6261, 1049.2656},
-    {553.0098, 25.2907, 1049.2656}
-};
-*/
+
     for (new worldId = 0; worldId < 300; worldId++)
     {
         
@@ -62540,20 +60395,6 @@ CMD:fpark(playerid, params[])
     if(g_family_car[action_id][F_OWNER_ID] != GetPlayerData(playerid, P_FAMILY)+1)
         return SendClientMessage(playerid, 0xCECECEFF, "Вы должны находиться в транспорте семьи");
 
-/*	new green_zone_id = GetPVarInt(playerid, "player_in_green_zone") - 1;
-
-	if(green_zone_id != -1)
-	{
-		if(!g_green_zones[green_zone_id][GZ_ALLOW_PARK])
-		{
-			new fmt_text[144];
-
-			format(fmt_text, sizeof fmt_text, "На территории {FFFF00}'%s' {1E90FF}парковка личного транспорта запрещена. Выберите другое место для парковки", g_green_zones[green_zone_id][GZ_NAME]);
-			SendClientMessage(playerid, 0x1E90FFFF, fmt_text);
-
-			return 1;
-		}
-	}*/
 	new query[200];
 	
 	new index = GetVehicleData(vehicleid, V_ACTION_ID);
@@ -62573,15 +60414,6 @@ CMD:fpark(playerid, params[])
 
     mysql_format(mysql, query, sizeof query, "UPDATE family_cars SET pos_x = '%f', pos_y = '%f', pos_z = '%f', angle = '%f' WHERE id='%d'", veh_x, veh_y, veh_z, veh_angle, idx);
     mysql_query(mysql, query, false);
-
-/*	new index = GetPlayerVehicleID(playerid);
-
-	GetVehiclePos(vehicleid, GetFamilyCarData(index, F_POS_X), GetFamilyCarData(index, F_POS_Y), GetFamilyCarData(index, F_POS_Z));
-	GetVehicleZAngle(vehicleid, GetFamilyCarData(index, F_ANGLE));*/
-
-//	SetOwnableCarData(index, OC_World, GetPlayerVirtualWorld(playerid));
-
-//	SetOwnableCarData(index, OC_Int, GetPlayerInterior(playerid));
 
 	SendClientMessage(playerid, 0x66CC00FF, "Транспорт семьи припаркован");
 	
@@ -62798,44 +60630,6 @@ sendQuickMessage(playerid, string_qm[]) //Обработчик текста
 	strmid(str, string_qm, 0, strlen(string_qm), 255);
 
 	GetPlayerName( playerid, p_name, MAX_PLAYER_NAME );
-/*	if(strfind(str, "@name", true) != -1)
-	{
-		new macros = strfind(str, "@name");
-		strdel(str, macros, macros + strlen("@name"));
-		strins(str, p_name, macros, strlen(str));
-	}
-	if(strfind(str, "@frac", true)!= -1)
-	{
-		new macros = strfind(str, "@frac");
-		strdel(str, macros, macros + strlen("@frac"));
-		new string[ 24 ]; format(string, sizeof string, "%s", GetPlayerTeamName(playerid));
-		strins(str, string, macros, strlen(str));
-	}
-	if(strfind(str, "@pass", true)!= -1)
-	{
-		new macros = strfind(str, "@pass");
-		strdel(str, macros, macros + strlen("@pass"));
-		new string[16 + 1];
-		format(string, sizeof(string), "(( /pass %d ))", playerid);
-		strins(str, string, macros, strlen(str));
-	}
-	if(strfind(str, "@lic", true)!= -1)
-	{
-		new macros = strfind(str, "@lic");
-
-		strdel(str, macros, macros + strlen("@lic"));
-		new string[15 + 1];
-		format(string, sizeof(string), "(( /lic %d ))", playerid);
-		strins(str, string, macros, strlen(str));
-	}
-	if(strfind(str, "@alldoc", true)!= -1)
-	{
-		new macros = strfind(str, "@alldoc");
-		strdel(str, macros, macros + strlen("@alldoc"));
-		new string[25 + 1];
-		format(string, sizeof(string), "(( /pass %d /lic %d ))", playerid, playerid);
-		strins(str, string, macros, strlen(str));
-	}*/
 	if(strfind(str, "/me", true) != -1)
 	{
 		new macros = strfind(str, "/me ");
@@ -63209,95 +61003,6 @@ CMD:vacancy(playerid)
 	return 1;
 }
 
-/*CMD:duel(playerid, params[])
-{
-	new id,
-		cash,
-		string[400];
-
-	if(GetPVarInt(playerid, "antifloodduel") > gettime()) return SendClientMessage(playerid, -1, "Предлагать дуэли можно раз в минуту!");
-
-	if(sscanf(params, "ii", id, cash)) return SendClientMessage(playerid, -1, "Используй: /duel [id игрока] [ставка]");
-
-	if(!ProxDetectorS(10, playerid, id)) return SendClientMessage(playerid, -1, "Вы далеко друг от друга!");
-
-	if(DuelOffer[id] != -1)return SendClientMessage(playerid, -1, "Данному игроку уже предложили дуэль!");
-
-	if(DuelOffer[id] == playerid)return SendClientMessage(playerid, -1, "Вы уже предложили дуэль данному игроку!");
-
-	if(cash < 1000 || cash > 10000000)return SendClientMessage(playerid, -1, "Нельзя предложить меньше 1.000$ или больше 10.000.000$!");
-
-	if(playerid == id)return SendClientMessage(playerid, -1, "Нельзя самому себе предложить дуэль!");
-
-	new bool: gun = false;
-
-	new ammo,
-		gunid;
-
-	new ammo2,
-		gunid2;
-
-	for(new i; i < 13; i ++)
-	{
-		GetPlayerWeaponData(id, i, gunid, ammo);
-		GetPlayerWeaponData(playerid, i, gunid2, ammo2);
-
-		if(!gunid || !ammo) continue;
-		if(!gunid2 || !ammo2) continue;
-		gun = true;
-		break;
-	}
-	if(!gun)return SendClientMessage(playerid, -1, "У Вас или же у Вашего соперника нет оружия!");
-	
-	SendClientMessage(playerid, -1, "Вы успешно предложили игроку дуэль!");
-
-	new Name[MAX_PLAYER_NAME];
-
-	GetPlayerName(playerid, Name, MAX_PLAYER_NAME); f("Игрок {99CC00}%s[%d] {ffffff}предлагает Вам дуэль на {99CC00}%d${ffffff}!", Name, playerid, cash);
-
-	Dialog(id, 3000, 0, "Дуэль", string, "Принять", "Отклонить");
-
-	DuelOffer[id] = playerid;
-	DuelCash[id] = cash;
-	DuelCash[playerid] = cash;
-	DuelOffer[playerid] = id;
-
-	return true;
-}
-forward DuelOn(playerid, id);
-public DuelOn(playerid, id)
-{
-	new string[50];
-	timeduel[playerid]--;
-	f("~g~Duel: %d", timeduel[playerid]);
-	GameTextForPlayer(playerid, string, 1000, 3);
-	GameTextForPlayer(id, string, 1000, 3);
-	if(timeduel[playerid] <= 0)
-	{
-		if(!IsPlayerConnected(id) || !IsPlayerConnected(playerid))
-		{
-			SendClientMessage(id, -1, "Один из игроков вышел!");
-			SendClientMessage(playerid, -1, "Один из игроков вышел!");
-
-			KillTimer(DuelTimer[playerid]);
-			timeduel[playerid] = 11;
-			DuelOffer[playerid] = -1;
-			DuelOffer[id] = -1;
-			DuelCash[id] = 0;
-			DuelCash[playerid] = 0;
-
-			return false;
-		}
-		KillTimer(DuelTimer[playerid]);
-		timeduel[playerid] = 11;
-		SendClientMessage(playerid, -1, "Дуэль началась!");
-		SendClientMessage(id, -1, "Дуэль началась!");
-		TogglePlayerControllable(id, 1);
-		TogglePlayerControllable(playerid, 1);
-	}
-	return true;
-}
-*/
 stock ProxDetectorS(Float:radi, playerid, targetid, spec = 0)
 {
 	new Float:p[3];
@@ -63588,9 +61293,6 @@ CMD:testoff(playerid)
 
 stock MessageInSpawn()
 {
-	/*new query[70];
-    format(query, sizeof query, "Добро пожаловать");
-	SendClientMessage(playerid, COR_SERVER, query);*/
 	return 1;
 }
 
@@ -63722,12 +61424,6 @@ public OnPlayerPickUpDynamicPickup(playerid, pickupid)
 		return 1;
 	}
 	if (s_autorace_Pos_PickupID[1] == pickupid) {
-		/*SetPlayerVirtualWorld(playerid, AUTORACE_EXIT_WORLD);
-		SetPlayerInterior(playerid, AUTORACE_EXIT_INTERIOR);
-		SetPlayerPos(playerid, AUTORACE_EXIT_POS);
-		SetPlayerFacingAngle(playerid, AUTORACE_EXIT_F_ANGLE);
-		TogglePlayerDynamicCP(playerid, s_autorace_Main_CPID, true);
-		SetCameraBehindPlayer(playerid);*/
 
 		new
 			AutoRaceType:ar_type = s_autorace_Server_Type;
@@ -63784,9 +61480,7 @@ public OnPlayerEnterDynamicRaceCP(playerid, checkpointid)
 					p_autorace_Player_VehicleID[playerid] = INVALID_VEHICLE_ID;
 				}
 				p_autorace_Player_RaceCPID[playerid] = INVALID_STREAMER_ID;
-				GameTextForPlayer(playerid, "~g~Finish", 5000, 3);
-				//SetPlayerVirtualWorld(playerid, AUTORACE_EXIT_WORLD);
-				//SetPlayerInterior(playerid, AUTORACE_EXIT_INTERIOR);
+			//	GameTextForPlayer(playerid, "~g~Finish", 5000, 3);
 
 				switch (++s_autorace_Server_Places[_:ar_type]) {
 					case 1: {
@@ -63799,19 +61493,9 @@ public OnPlayerEnterDynamicRaceCP(playerid, checkpointid)
 						format(string, sizeof(string), "[Информация]: Второе место в гонке одержал %s и получает приз 10 донат рублей", GetPlayerNameEx(playerid));
 						SendClientMessageToAll(COR_SERVER, string);
 					}
-					/*case 3: {
-						AddPlayerData(playerid, P_COINS, +, 500);
-						UpdatePlayerDatabaseInt(playerid, "coins", GetPlayerData(playerid, P_COINS));
-						format(string, sizeof(string), "[Информация]: Третье место в гонке одержал %s и получает приз 500 донат монет", GetPlayerNameEx(playerid));
-						SendClientMessageToAll(COR_SERVER, string);
-					}*/
 				}
 
-				/*new
-					rand = random(sizeof(s_autorace_Player_Spawn));
 
-				SetPlayerPos(playerid, s_autorace_Player_Spawn[rand][0], s_autorace_Player_Spawn[rand][1], s_autorace_Player_Spawn[rand][2]);
-				SetPlayerFacingAngle(playerid, s_autorace_Player_Spawn[rand][3]);*/
 				SetPlayerPos(playerid, 156.5571,779.7189,11.9949);
 				SetCameraBehindPlayer(playerid);
 				return 1;
@@ -64263,13 +61947,6 @@ CMD:setboomboxx(playerid, params[])
 			"c_b"Музыкант: "c_s"Макс Корж\n\
 			"c_b"Музыканты: "c_s"Miyagi & Эндшпиль\n\
 			"c_b"Музыкант: "c_s"Канги",
-			/*Мэвл\n\
-			Канги\n\
-			Country\n\
-			Morgenshtern\n\
-			Slava Marlow\n\
-			VAVAN\n\
-			Выключить",*/
 			"Далее", "Закрыть");
 		}
 		else
@@ -64495,18 +62172,6 @@ stock CreateAutosalonTextDraws(playerid)
 	for(new idx; idx < sizeof avtsln_PTD[]; idx ++)//autosalon_select_TD
 	PlayerTextDrawShow(playerid, avtsln_PTD[playerid][idx]);//autosalon_select_TD
 	SelectTextDraw(playerid, COR_SERVER);
-
-    /*for(new idx; idx < sizeof autosalon_price_TD; idx ++)//
-		TextDrawShowForPlayer(playerid, autosalon_price_TD[idx]);
-
-    for(new idx; idx < sizeof autosalon_price_PTD[]; idx ++)
-		PlayerTextDrawShow(playerid, autosalon_price_PTD[playerid][idx]);*/
-
-    /*for(new idx; idx < sizeof avtsln_PTD[]; idx ++)//autosalon_select_PTD
-		PlayerTextDrawShow(playerid, avtsln_PTD[playerid][idx]);//autosalon_select_PTD*/
-
-    /*for(new idx; idx < sizeof autosalon_color_TD; idx ++)
-		TextDrawShowForPlayer(playerid, autosalon_color_TD[idx]);*/
 		
     format(fmt_str, sizeof fmt_str, "%d РУБ", GetVehicleInfo(modelid - 400, VI_PRICE));
 	PlayerTextDrawSetString(playerid, avtsln_PTD[playerid][11], fmt_str);
@@ -64527,21 +62192,6 @@ stock HideAutosalonTextDraws(playerid)
 {
     for(new idx; idx < sizeof avtsln_PTD[]; idx ++)
 		PlayerTextDrawHide(playerid, avtsln_PTD[playerid][idx]);
-		/*
-	for(new idx; idx < sizeof autosalon_select_TD; idx ++)
-		TextDrawHideForPlayer(playerid, autosalon_select_TD[idx]);
-
-    for(new idx; idx < sizeof autosalon_price_TD; idx ++)
-		TextDrawHideForPlayer(playerid, autosalon_price_TD[idx]);
-
-    for(new idx; idx < sizeof autosalon_color_TD; idx ++)
-		TextDrawHideForPlayer(playerid, autosalon_color_TD[idx]);
-
-    for(new idx; idx < sizeof autosalon_price_PTD[]; idx ++)
-		PlayerTextDrawHide(playerid, autosalon_price_PTD[playerid][idx]);
-		
-    for(new idx; idx < sizeof autosalon_select_PTD[]; idx ++)
-		PlayerTextDrawHide(playerid, autosalon_select_PTD[playerid][idx]);*/
 		
     CancelSelectTextDraw(playerid);
 
@@ -64549,25 +62199,6 @@ stock HideAutosalonTextDraws(playerid)
 
 stock CreateTDAutosalon(playerid)
 {
-	/*autosalon_select_PTD[playerid][0] = CreatePlayerTextDraw(playerid, 297.1998, 399.5642, "BMW_X5"); // ?????
-	PlayerTextDrawLetterSize(playerid, autosalon_select_PTD[playerid][0], 0.3619, 1.2017);
-	PlayerTextDrawAlignment(playerid, autosalon_select_PTD[playerid][0], 1);
-	PlayerTextDrawColor(playerid, autosalon_select_PTD[playerid][0], -2139062017);
-	PlayerTextDrawBackgroundColor(playerid, autosalon_select_PTD[playerid][0], 255);
-	PlayerTextDrawFont(playerid, autosalon_select_PTD[playerid][0], 1);
-	PlayerTextDrawSetProportional(playerid, autosalon_select_PTD[playerid][0], 1);
-	PlayerTextDrawSetShadow(playerid, autosalon_select_PTD[playerid][0], 0);
-
-
-	autosalon_price_PTD[playerid][0] = CreatePlayerTextDraw(playerid, 89.6000, 214.3911, "25000000_P"); // пусто
-	PlayerTextDrawLetterSize(playerid, autosalon_price_PTD[playerid][0], 0.3615, 1.4805);
-	PlayerTextDrawTextSize(playerid, autosalon_price_PTD[playerid][0], -20.0000, 0.0000);
-	PlayerTextDrawAlignment(playerid, autosalon_price_PTD[playerid][0], 1);
-	PlayerTextDrawColor(playerid, autosalon_price_PTD[playerid][0], 8388863);
-	PlayerTextDrawBackgroundColor(playerid, autosalon_price_PTD[playerid][0], 255);
-	PlayerTextDrawFont(playerid, autosalon_price_PTD[playerid][0], 1);
-	PlayerTextDrawSetProportional(playerid, autosalon_price_PTD[playerid][0], 1);
-	PlayerTextDrawSetShadow(playerid, autosalon_price_PTD[playerid][0], 0);*/
 
 }
 
@@ -64795,24 +62426,6 @@ stock CreateTDBuyCarNumber(playerid)
 
 }
 
-/*stock CreateLogo(playerid)
-{
-	logo_PTD[playerid][1] = CreatePlayerTextDraw(playerid, 79.1998, 430.4266, "1/1000"); // ?????
-	PlayerTextDrawLetterSize(playerid, logo_PTD[playerid][1], 0.2107, 1.0325);
-	PlayerTextDrawAlignment(playerid, logo_PTD[playerid][1], 1);
-	PlayerTextDrawColor(playerid, logo_PTD[playerid][1], -1061109505);
-	PlayerTextDrawBackgroundColor(playerid, logo_PTD[playerid][1], 255);
-	PlayerTextDrawFont(playerid, logo_PTD[playerid][1], 1);
-	PlayerTextDrawSetProportional(playerid, logo_PTD[playerid][1], 1);
-	PlayerTextDrawSetShadow(playerid, logo_PTD[playerid][1], 0);
-	
-	for(new idx; idx < sizeof logo_TD; idx ++)
-		TextDrawShowForPlayer(playerid, logo_TD[idx]);
-		
-    for(new idx; idx < sizeof logo_PTD[]; idx ++)
-		PlayerTextDrawShow(playerid, logo_PTD[playerid][idx]);
-}*/
-
 stock report_Send(playerid, const text[])
 {
 	mysql_query_[0] = EOS;
@@ -64841,7 +62454,7 @@ stock report_Send(playerid, const text[])
 
 	format(stringer1, sizeof (stringer1), ""c_server"[ANS] %s[%d]: %s (%d в очереди) {FFFFFF}[/reps %d]",GetPlayerData(playerid,P_NAME), playerid, text, rows, report_id);
 	
-	SendMessageToAdmins(stringer1, COLOR_WHITE)/*, stringer1[0] = EOS*/;
+	SendMessageToAdmins(stringer1, COLOR_WHITE);
 
 	return true;
 }
@@ -64981,9 +62594,6 @@ CMD:ans(playerid, params[])
 			);
 			SendMessageToAdmins(stringer1,0xFfa500AA);
 
-            /*if(PlayerInfo[playerid][pAdmin]) PlayerInfo[playerid][pRepAdm]++;
-            else PlayerInfo[playerid][pHotvet] ++;*/
-
 			cache_delete(result);
 
 		} else {
@@ -65005,9 +62615,6 @@ CMD:ans(playerid, params[])
 				GetPlayerNameEx(playerid), playerid, GetPlayerData(targetid, P_NAME), targetid, text
 			);
 			SendMessageToAdmins(stringer1,0xFfa500AA);
-
-            /*if(PlayerInfo[playerid][pAdmin]) PlayerInfo[playerid][pRepAdm]++;
-            else PlayerInfo[playerid][pHotvet] ++;*/
 
 			stringer1[0] = EOS;
 		}
@@ -65040,37 +62647,15 @@ report_OnPlayerDisconnect(playerid) {
 
 stock SpeedometrShowForPlayer(playerid)
 {
-	/*if(GetPlayerData(playerid, P_SPEEDOMETR) == 0)
-	{
-	    SpeedometrEnterShowForPlayer(playerid);
-	}
-	
-	if(GetPlayerData(playerid, P_SPEEDOMETR) == 1)
-	{
-        Speedometr01ShowForPlayer(playerid);
-	}
-	
-	if(GetPlayerData(playerid, P_SPEEDOMETR) == 2)
-	{
-        Speedometr02ShowForPlayer(playerid);
-	}*/
 }
 
 stock SpeedometrEnterShowForPlayer(playerid)
 {
-  /*  SelectTextDraw(playerid, COR_SERVER);
-    
-    for(new idx; idx < sizeof enter_speedometr_TD; idx ++)
-		TextDrawShowForPlayer(playerid, enter_speedometr_TD[idx]);*/
 		
 }
 
 stock SpeedometrEnterHideForPlayer(playerid)
 {
-    /*CancelSelectTextDraw(playerid);
-    
-    for(new idx; idx < sizeof enter_speedometr_TD; idx ++)
-		TextDrawHideForPlayer(playerid, enter_speedometr_TD[idx]);*/
 		
     RemovePlayerFromVehicle(playerid);
 }
@@ -65114,26 +62699,6 @@ L1:
     #emit    jump    L1    // #emit switch
     #emit    zero    cellmin
 }
-
-/*CMD:askin(playerid)
-{
-	if(GetPlayerAdminEx(playerid) < 1) return 1;
-	new oldskin;
-	if(!GetPVarInt(playerid, "askin"))
-	{
-		oldskin = GetPlayerSkin(playerid);
-		SetPlayerSkin(playerid, 122);
-		SetPVarInt(playerid, "askin", 1);
-		return 1;
-	}
-	if(GetPVarInt(playerid, "askin"))
-	{
-	    SetPlayerSkin(playerid, oldskin);
-	    DeletePVar(playerid, "askin");
-	    return 1;
-	}
-	return 1;
-}*/
 
 stock CreateActorEx(name[],text[], skinid, Float:posx,Float:posy,Float:posz,Float:rot,virt = 0,inter = 0,inv = 1)
 {
@@ -66593,11 +64158,6 @@ CMD:shablon(playerid, params[])
 
 CMD:setadmin(playerid, params[])
 {
-    /*if(!GetPlayerAdminCMDAllow(playerid, CMD_SETADMIN))
-    {
-        SendClientMessage(playerid, -1, "У вас не куплена данная комманда /adonate -> покупка платных команд");
-        return 1;
-    }*/
 
     if(GetPlayerAdminEx(playerid) < 6)
         return true;
@@ -67224,29 +64784,6 @@ stock GetFamName(playerid){
 	new fam_id = GetPlayerData(playerid, P_FAMILY) + 1; 
 	new name[64];
 	format(name, 64, "%s", GetFamilyData(fam_id, F_NAME));
-	 /*new fmt_text[640],
-			Cache: result,
-			id;
-			new fam_id = GetPlayerData(playerid, P_FAMILY);
-		mysql_format(mysql, fmt_text, sizeof fmt_text, "SELECT * FROM family WHERE id='%d'", fam_id + 1);
-		result = mysql_query(mysql, fmt_text, true);
-
-		new rows = cache_num_rows();
-		
-			
-				new query[60],
-					name[60];
-
-				format(fmt_text, sizeof fmt_text, "");
-
-				for(new i = 0; i < rows; i ++)
-				{
-					cache_get_field_content(i, "name", name, mysql, 64);
-				}
-
-				print(name);
-                
-		cache_delete(result);*/
 		printf("name: %s id: %d", name, fam_id);
 		return name;
 }
