@@ -425,38 +425,62 @@ IPacket:251(playerid, BitStream:bs)
                 }
 
                 case 6:
-                {
-                    new password[24], hash[65], auto_login;
+{
+    new password[24], hash[65], auto_login;
+    JSON_GetString(json, "s", password);
+    JSON_GetInt(json, "r", auto_login);
 
-                    JSON_GetString(json, "s", password);
-                    JSON_GetInt(json, "r", auto_login);
-                    
-                    strmid(CheckPass[playerid], password, 0, strlen(password), 65);
-                    SHA256_PassHash(CheckPass[playerid], GetPlayerData(playerid, P_SALT), hash, 65);
+    strmid(CheckPass[playerid], password, 0, strlen(password), 65);
+    SHA256_PassHash(CheckPass[playerid], GetPlayerData(playerid, P_SALT), hash, 65);
 
-                    if(!strcmp(hash, GetPlayerData(playerid, P_PASSWORD)))
-                    {
-                        SetPlayerData(playerid, P_AUTH_TIME, -1);
-			            LoadPlayerData(playerid);
+    if(!strcmp(hash, GetPlayerData(playerid, P_PASSWORD)))
+    {
+        SetPlayerData(playerid, P_AUTH_TIME, -1);
+        LoadPlayerData(playerid);
+        SetPlayerLogged(playerid, true);
 
-                        SetPlayerLogged(playerid, true);
+        // проверка фингерпринта
+        new fingerprint_active = 0;
+        if(strcmp(GetPlayerData(playerid, P_REG_IP), GetPlayerData(playerid, P_LAST_IP)) == 0)
+        {
+            fingerprint_active = 1; // IP совпадают — можно активировать кнопку
+        }
 
-                        JSON_SetInt(json_packet_data, "c", 1);
+        JSON_SetInt(json_packet_data, "c", 1);  // успешный логин
+        JSON_SetBool(json_packet_data, "fingerprint", fingerprint_active); // клиент включает кнопку
+        JSON_Stringify(json_packet_data, outcoming_data);
+        OnPacketIncoming(playerid, 38, outcoming_data);
 
-                        JSON_Stringify(json_packet_data, outcoming_data);
-                        OnPacketIncoming(playerid, 38, outcoming_data);
+        JSON_Cleanup(json_packet_data);
+    }
+    else
+    {
+        ShowNewNotification(playerid, 2, 5, -1, -1, "Неверный пароль!");
+    }
 
-                        JSON_Cleanup(json_packet_data);
-                    } 
-                    else
-                    {
-                        ShowNewNotification(playerid, 2, 5, -1, -1, "Неверный пароль!");
-                    }
-
-                    return;
-                }
+    return;
+}
             }
         }
+		
+		case 12: 
+{
+    new fingerprint_active = 0;
+
+    // Проверяем совпадение IP
+    if(strcmp(GetPlayerData(playerid, P_REG_IP), GetPlayerData(playerid, P_LAST_IP)) == 0)
+    {
+        fingerprint_active = 1;
+    }
+
+    JSON_SetInt(json_packet_data, "active", fingerprint_active);
+
+    JSON_Stringify(json_packet_data, outcoming_data);
+    OnPacketIncoming(playerid, 12, outcoming_data);
+    JSON_Cleanup(json_packet_data);
+
+    return;
+}
         
         case 50:
         {
