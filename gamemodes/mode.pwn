@@ -65321,39 +65321,10 @@ stock text_uper(text[]){
 	return newtext;
 }
 stock get_fam_color(playerid){
-	/*new fmt_text[640],
-			Cache: result;
-			new fam_id = GetPlayerData(playerid, P_FAMILY);
-		mysql_format(mysql, fmt_text, sizeof fmt_text, "SELECT * FROM family WHERE id='%d'", fam_id + 1);
-		result = mysql_query(mysql, fmt_text, true);
-
-		new rows = cache_num_rows();
-		
-			
-				new query[60],
-					color[15];
-
-				format(fmt_text, sizeof fmt_text, "");
-				cache_get_field_content(0, "color_chat", color, mysql, 64);
-				
-				g_family[fam_id][F_COLOR] = color;
-
-                
-		cache_delete(result);*/
 		new fam_id = GetPlayerData(playerid, P_FAMILY) + 1;
 		return g_family[fam_id][F_COLOR];
 }
 stock destroy_fam_all_veh(vehicleid){
-	/*new rows, vehicleid;
-    new Cache: result;
-	result = mysql_query(mysql, "SELECT * FROM `family_cars` WHERE 1", true);
-    rows = cache_num_rows();
-	
-    for(new idx; idx < rows; idx ++)
-    {
-		
-		new query[55];
-		vehicleid = cache_get_field_content_int(idx, "temp_vehid");*/
 		if(IsAFamilyCar(vehicleid)){
 			new id = GetVehicleData(vehicleid, V_ACTION_ID);
 			
@@ -65363,44 +65334,9 @@ stock destroy_fam_all_veh(vehicleid){
 			DestroyVehicle(vehicleid);
 			printf("test");
 		}
-	
-		/*format(query, sizeof query, "UPDATE family_cars SET temp_vehid=%d WHERE id='%d'",\
-    	-1, idx + 1);
-		
-
-        mysql_query(mysql, query, false);
-	}*/
-
 }
 stock spawn_fam_car(playerid, id){
     if(get_family_car_rang(id) > GetPlayerData(playerid, P_FAMILY_RANK)) return ShowNewNotification(playerid, 2, 5, 1, 10, "Вам недоступен этот транспорт!", "ОК");
-	/*new Float: x,
-		Float: y,
-		Float: z,
-		Float: a;
-		new query[100];
-
-			new fmt_text[640],
-			Cache: result;
-			new vehicleid ;
-		mysql_format(mysql, query, sizeof query, "SELECT * FROM family_cars WHERE id='%d'", id);
-		result = mysql_query(mysql, query, true);
-		new rows = cache_num_rows();
-        new modelid, color1, color2, fuel, rang;
-
-		modelid = cache_get_field_content_int(0, "model_id");
-		color1 = cache_get_field_content_int(0, "color_1");
-		color2 = cache_get_field_content_int(0, "color_2");
-		fuel = cache_get_field_content_float(0, "fuel");
-
-		x = cache_get_field_content_float(0, "pos_x");
-        y = cache_get_field_content_float(0, "pos_y");
-        z = cache_get_field_content_float(0, "pos_z");
-        a = cache_get_field_content_float(0, "angle");
-		rang = cache_get_field_content_int(0, "rang");
-			
-		
-		cache_delete(result);*/
 		new fmt_text[640];
 		format(fmt_text, sizeof fmt_text, "{FF9900}Семья: %s", GetFamName(playerid));
 		g_family_car[id][F_NAME_FAM] = Create3DTextLabel(fmt_text, COLOR_WHITE, 12.77, 12.77, 12.77, 25.0, 0, 1 ); 
@@ -65587,20 +65523,8 @@ stock add_notif_fam(playerid, text[]){
 
 }
 stock load_name_rang(playerid){
-	//new fmt_text[64],
-			//Cache: result;
 			new name[5][64];
 			new fam_id = GetPlayerData(playerid, P_FAMILY) + 1;
-		/*mysql_format(mysql, fmt_text, sizeof fmt_text, "SELECT * FROM family WHERE id=%d", GetPlayerData(playerid, P_FAMILY) + 1);
-		result = mysql_query(mysql, fmt_text, true);
-		new rows = cache_num_rows();*/
-        
-
-		/*cache_get_field_content(0, "rank1", name[0], mysql, 32);
-		cache_get_field_content(0, "rank2", name[1], mysql, 32);
-		cache_get_field_content(0, "rank3", name[2], mysql, 32);
-		cache_get_field_content(0, "rank4", name[3], mysql, 32);
-		cache_get_field_content(0, "rank5", name[4], mysql, 32);*/
 		format(name[0], 64, "%s", GetFamilyData(fam_id, F_RANK1));
 		format(name[1], 64, "%s", GetFamilyData(fam_id, F_RANK2));
 		format(name[2], 64, "%s", GetFamilyData(fam_id, F_RANK3));
@@ -65609,13 +65533,7 @@ stock load_name_rang(playerid){
 	
 
 		for(new i = 0; i < sizeof(name); i++){
-			//LoadNameRang(playerid, name[i]);
-		
 		}
-		//namerang = name;
-
-        //cache_delete(result);
-    
 		return 1;
 }
 stock set_color_chat_family(playerid, color[]){
@@ -65627,31 +65545,7 @@ stock set_color_chat_family(playerid, color[]){
 }
 
 stock get_access_fam(playerid){
-	//new fmt_text[64],
-			//Cache: result;
 			new famid = GetPlayerData(playerid, P_FAMILY);
-		/*mysql_format(mysql, fmt_text, sizeof fmt_text, "SELECT * FROM family WHERE id=%d", GetPlayerData(playerid, P_FAMILY) + 1);
-		result = mysql_query(mysql, fmt_text, true);
-		new rows = cache_num_rows();
-        
-		
-		new take_money = cache_get_field_content_int(0, "r_TakeMoney");
-		new invite = cache_get_field_content_int(0, "r_Inv");
-		new uninvite = cache_get_field_content_int(0, "r_UnInv");
-		new mute = cache_get_field_content_int(0, "r_Mute");
-		new giverang = cache_get_field_content_int(0, "r_GiveRang");
-		
-		g_family_structure[GetPlayerData(playerid, P_FAMILY) + 1][sclads] = take_money;
-		g_family_structure[GetPlayerData(playerid, P_FAMILY) + 1][finvite] = invite;
-		g_family_structure[GetPlayerData(playerid, P_FAMILY) + 1][funinvite] = uninvite;
-		g_family_structure[GetPlayerData(playerid, P_FAMILY) + 1][fmute] = mute;
-		g_family_structure[GetPlayerData(playerid, P_FAMILY) + 1][fgiverang] = giverang;
-
-		GetAccessRang(playerid, g_family_structure[GetPlayerData(playerid, P_FAMILY) + 1][sclads], g_family_structure[GetPlayerData(playerid, P_FAMILY) + 1][finvite], g_family_structure[GetPlayerData(playerid, P_FAMILY) + 1][funinvite], g_family_structure[GetPlayerData(playerid, P_FAMILY) + 1][fmute], g_family_structure[GetPlayerData(playerid, P_FAMILY) + 1][fgiverang]);*/
-		
-		//GetAccessRang(playerid, GetFamilyData(famid + 1, F_TAKE_MONEY), GetFamilyData(famid + 1, F_RANG_INV), GetFamilyData(famid + 1, F_RANG_UNINV), GetFamilyData(famid + 1, F_RANG_MUTE), GetFamilyData(famid + 1, F_RANG_GIVER));
-        //cache_delete(result);
-    
 		return 1;
 }
 stock edit_name_rang(playerid, rang, name[]){
@@ -66428,35 +66322,6 @@ stock UnFreezePlayer(playerid)
     pInfo[playerid][pFreeze] = false;
     return 1;
 }
-
-/*stock SendCustomRPC(playerid, rpcid, ...)
-{
-    new BitStream:bitstream = BS_New();
-    BS_WriteValue(bitstream, PR_UINT8, PACKET_CUSTOMRPC);
-	BS_WriteValue(bitstream, PR_UINT32, rpcid);
-    for (new i = 0; i < numargs()-2; ++i)
-    {
-        BS_WriteValue(bitstream, PR_UINT32, getarg(i+2));
-    }
-
-    PR_SendPacket(bitstream, playerid, PR_HIGH_PRIORITY, PR_RELIABLE);
-
-	BS_Delete(bitstream);
-}
-
-
-stock TogglePlayerHudElement(playerid, hudid, value)
-{
-    SendCustomRPC(playerid, CUSTOM_RPC_TOGGLE_HUD_ELEMENT, hudid, value);
-}
-
-stock TogglePlayerAllHudElements(playerid, value)
-{
-	for(new i = 0; i < 7; i++)
-	{
-		SendCustomRPC(playerid, CUSTOM_RPC_TOGGLE_HUD_ELEMENT, i, value);
-	}
-}*/
 
 stock RusText(string[])
 {
