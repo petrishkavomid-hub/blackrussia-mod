@@ -35259,16 +35259,6 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 	{
 		SetPVarInt(playerid, "player_in_ammo_cp", 1);
 	}
-/*	else if(miner_job_load_cp[0] <= checkpointid <= sizeof miner_job_load_cp - 1)
-	{
-		SetPlayerMinerJobLoadCP(playerid);
-
-		if(GetPlayerTempJob(playerid) == TEMP_JOB_MINER && GetPlayerTempJobState(playerid) == TEMP_JOB_STATE_MINER_LOAD)
-		{
-			ApplyAnimationEx(playerid, "BASEBALL", "Bat_4", 3.1, 1, 1, 1, 0, 0, 0, USE_ANIM_TYPE_NONE - 1);
-			SetTimerEx("SetPlayerMinerJobTakeOre", 15_000, false, "ii", playerid, 1);
-		}
-	}*/
 	return 1;
 }
 
@@ -35384,15 +35374,6 @@ public OnPlayerEnterDynamicArea(playerid, areaid)
 		SetPVarInt(playerid, "buy_fuel_pay_j",	0);
 		SetPVarInt(playerid, "buy_fuel_pay", 	0);
 	}
-	/*else if(GetGangZoneData(0, GZ_AREA) <= areaid <= GetGangZoneData(g_gang_zones_loaded - 1, GZ_AREA))
-	{
-		if(TEAM_OPG_ARZAMASKAYA <= GetPlayerTeamEx(playerid) <= TEAM_OPG_LYTKARINSKAYA)
-		{
-			//new gangzoneid = GetGangZoneData(areaid - GetGangZoneData(0, GZ_AREA), GZ_ZONE);
-			//UpdateGangZone(gangzoneid);
-			return 1;
-		}
-	}*/
 	else if(areaid == factory_put_zone)
 	{
 		if(GetPlayerTempJob(playerid) == TEMP_JOB_FACTORY)
@@ -35492,279 +35473,19 @@ public OnPlayerLeaveDynamicArea(playerid, areaid)
 	return 1;
 }
 
-/*public OnDynamicObjectMoved(objectid)
-{
-	new type = Streamer_GetIntData(STREAMER_TYPE_OBJECT, objectid, E_STREAMER_EXTRA_ID);
-	switch(type)
-	{
-		case OBJECT_TYPE_FACTORY:
-		{
-			//DestroyDynamicObject(objectid);
-			type = GetRepositoryData(REPOSITORY_TYPE_FACTORY, REPOSITORY_ACTION_FACTORY_PROD, R_AMOUNT);
-
-			SetRepositoryData(REPOSITORY_TYPE_FACTORY, REPOSITORY_ACTION_FACTORY_PROD, R_AMOUNT, type + 1);
-			UpdateRepository(REPOSITORY_TYPE_FACTORY, REPOSITORY_ACTION_FACTORY_PROD);
-		}
-		case OBJECT_TYPE_CARRIAGE:
-		{
-			miner_carriage[0][MC_IN_MOVE] = false;
-
-			MinerCarriageSetState(0);
-		}
-		case OBJECT_TYPE_WOOD:
-		{
-			new Float: object_x,
-				Float: object_y,
-				Float: object_z,
-				index;
-
-			GetDynamicObjectPos(objectid, object_x, object_y, object_z);
-			DestroyDynamicObject(objectid);
-
-			index = object_x == 2399.2898 ? 0 : 1;
-
-			if(index)
-			{
-			//	new object = CreateDynamicObject(1448, object_x, object_y, object_z, 0.0, 0.0, 0.0);
-			//	MoveDynamicObject(object, 2399.2898, object_y, object_z, 2.0, 0.0, 0.0, 0.0);
-			}
-			else
-			{
-				type = GetRepositoryData(REPOSITORY_TYPE_SAWMILL, REPOSITORY_ACTION_SAWMILL_WOOD, R_AMOUNT);
-
-				SetRepositoryData(REPOSITORY_TYPE_SAWMILL, REPOSITORY_ACTION_SAWMILL_WOOD, R_AMOUNT, type + 1);
-				UpdateRepository(REPOSITORY_TYPE_SAWMILL, REPOSITORY_ACTION_SAWMILL_WOOD);
-			}
-		}
-		case OBJECT_TYPE_TRAIN:
-		{
-			if(train_objects_status)
-			{
-				for(new idx; idx < sizeof train_objects; idx ++)
-					MoveDynamicObject(train_objects[idx][T_OBJECT_ID], train_objects[idx][T_POS_X], train_objects[idx][T_POS_Y], train_objects[idx][T_POS_Z], TRAIN_MOVE_SPEED);
-			}
-			else
-			{
-				for(new idx; idx < sizeof train_objects; idx ++)
-					MoveDynamicObject(train_objects[idx][T_OBJECT_ID], train_objects[idx][T_POS_X] - 13.6841, train_objects[idx][T_POS_Y] - 184.81617, train_objects[idx][T_POS_Z], TRAIN_MOVE_SPEED);
-			}
-
-			train_objects_status = train_objects_status ^ true;
-		}
-	}*/
-
-//	return 1;
-//	}
-//}
-
-/*public OnPlayerEditObject(playerid, playerobject, objectid, response, Float:x, Float:y, Float:z, Float:rx, Float:ry, Float:rz)
-{
-	if(objectid == player_radar_object[playerid] && response != 2)
-	{
-		DestroyPlayerObject(playerid, objectid);
-		player_radar_object[playerid] = INVALID_OBJECT_ID;
-
-		if(response == 1)
-		{
-			switch(GetPVarInt(playerid, "radar_stage"))
-			{
-				case 1:
-				{
-					player_radar_position[playerid][0] = x;
-					player_radar_position[playerid][1] = y;
-					player_radar_position[playerid][2] = z;
-					player_radar_position[playerid][3] = rx;
-					player_radar_position[playerid][4] = ry;
-					player_radar_position[playerid][5] = rz;
-
-					printf("stage 1: %f %f %f %f %f %f", x, y, z, rx, ry, rz);
-
-					player_radar_object[playerid] = CreatePlayerObject
-					(
-						playerid,
-						1239,
-						x + 1.0, y, z,
-						0.0, 0.0, 0.0
-					);
-
-					EditPlayerObject(playerid, player_radar_object[playerid]);
-
-					SetPVarInt(playerid, "radar_stage", 2);
-
-					SendClientMessage(playerid, 0x66CC33FF, "Позиция радара установлена");
-					SendClientMessage(playerid, 0xFFCD00FF, "Установите место на дороге, куда будет направлена камера радара");
-				}
-				case 2:
-				{
-					player_radar_position[playerid][6] = x;
-					player_radar_position[playerid][7] = y;
-					player_radar_position[playerid][8] = z;
-
-					new limiter[4] = {20, 60, 90, 110},
-						radar_object[2] = {10164, 18880};
-
-					CreateRadar
-					(
-						playerid,
-						player_radar_position[playerid][0],
-						player_radar_position[playerid][1],
-						player_radar_position[playerid][2],
-						player_radar_position[playerid][3],
-						player_radar_position[playerid][4],
-						player_radar_position[playerid][5],
-						player_radar_position[playerid][6],
-						player_radar_position[playerid][7],
-						player_radar_position[playerid][8],
-						limiter[ GetPVarInt(playerid, "radar_type") - 1 ],
-						radar_object[ GetPVarInt(playerid, "radar_object") - 1 ]
-					);
-
-					printf("createradar(%d, %f, %f, %f, %f, %f, %f, %f, %f, %f, %d, %d)",
-						playerid,
-						player_radar_position[playerid][0],
-						player_radar_position[playerid][1],
-						player_radar_position[playerid][2],
-						player_radar_position[playerid][3],
-						player_radar_position[playerid][4],
-						player_radar_position[playerid][5],
-						player_radar_position[playerid][6],
-						player_radar_position[playerid][7],
-						player_radar_position[playerid][8],
-						limiter[ GetPVarInt(playerid, "radar_type") - 1 ],
-						radar_object[ GetPVarInt(playerid, "radar_object") - 1 ]);
-
-					SendClientMessage(playerid, 0x66CC33FF, "Регистратор скорости установлен");
-				}
-			}
-		}
-	}
-}
-
-public Streamer_OnPluginError(const error[])
-{
-	print("- Streamer_OnPluginError -");
-	print(error);
-	print("- Streamer_OnPluginError -\n");
-
-	return 1;
-}
-
-public OnPlayerPressButton(playerid, buttonid)
-{
-	if(IsGateButtonID(buttonid))
-	{
-		new index = buttonid - g_gate_button[0][0];
-		new gateid = g_gate_button[index][1];
-
-		new bool: gate_status = GetGateData(gateid, G_STATUS);
-		if(gate_status == GATE_STATUS_CLOSE)
-		{
-			SetPlayerChatBubble(playerid, "Открывает шлагбаум", 0x00CC00FF, 15.0, 2000);
-		}
-		else SetPlayerChatBubble(playerid, "Закрывает шлагбаум", 0xFF3333FF, 15.0, 2000);
-
-		SetGateStatus(gateid, gate_status ^ GATE_STATUS_OPEN, -1);
-	}
-	return 0;
-}*/
-
-// ------------------------------------------
 public: LoadGangZones()
 {
-	/*new idx;
-	new Cache: result, rows;
-
-	result = mysql_query(mysql, "SELECT * FROM gang_zones", true);
-	rows = cache_num_rows();
-
-	if(rows > MAX_GZ)
-	{
-		rows = MAX_GZ;
-		print("[GangZones]: DB rows > MAX_GZ");
-	}
-
-	for(idx = 0; idx < rows; idx ++)
-	{
-		SetGangZoneData(idx, GZ_MIN_X,	cache_get_field_content_float(idx, "min_x"));
-		SetGangZoneData(idx, GZ_MIN_Y,	cache_get_field_content_float(idx, "min_y"));
-		SetGangZoneData(idx, GZ_MAX_X,	cache_get_field_content_float(idx, "max_x"));
-		SetGangZoneData(idx, GZ_MAX_Y,	cache_get_field_content_float(idx, "max_y"));
-
-		SetGangZoneData(idx, GZ_GANG,	cache_get_field_content_int(idx, "fraction"));
-
-		// ----------------------------------------------------------------------------------
-		g_gang_zone[idx][GZ_ZONE] = GangZoneCreate
-		(
-			GetGangZoneData(idx, GZ_MIN_X),
-			GetGangZoneData(idx, GZ_MIN_Y),
-			GetGangZoneData(idx, GZ_MAX_X),
-			GetGangZoneData(idx, GZ_MAX_Y)
-		);
-
-		// ----------------------------------------------------------------------------------
-		g_gang_zone[idx][GZ_AREA] = CreateDynamicRectangle
-		(
-			GetGangZoneData(idx, GZ_MIN_X),
-			GetGangZoneData(idx, GZ_MIN_Y),
-			GetGangZoneData(idx, GZ_MAX_X),
-			GetGangZoneData(idx, GZ_MAX_Y)
-		);
-	}
-
-	g_gang_zones_loaded = rows;
-	cache_delete(result);
-
-	printf("[GangZones]: Гангзон загружено: %d", g_gang_zones_loaded);*/
+	
 	return 1;
 }
 
 stock ShowGangZonesForPlayer(playerid)
 {
-	/*for(new idx; idx < sizeof g_gang_zone; idx ++)
-	{
-		GangZoneShowForPlayer(playerid, GetGangZoneData(idx, GZ_ZONE), gang_zone_colors[ GetGangZoneData(idx, GZ_GANG) ]);
-	}
-
-	if(g_capture[C_STATUS])
-		GangZoneFlashForPlayer(playerid, GetGangZoneData(g_capture[C_GANG_ZONE], GZ_ZONE), gang_zone_colors[ g_capture[C_ATTACK_TEAM] ]);*/
 		return 1;
 }
 
 stock UpdateGangZone(idx)
 {
-	/*if(!GetGangZoneData(idx, GZ_GANG))
-	{
-		new area_players[3];
-
-		foreach(new i : Player)
-		{
-			if(!IsPlayerConnected(i)) continue;
-			else if(!IsPlayerLogged(i)) continue;
-			else if(!IsPlayerInDynamicArea(i, GetGangZoneData(idx, GZ_AREA))) continue;
-			else if(!(TEAM_OPG_ARZAMASKAYA <= GetPlayerTeamEx(i) <= TEAM_OPG_LYTKARINSKAYA)) continue;
-
-			area_players[ GetPlayerTeamEx(i) - TEAM_OPG_ARZAMASKAYA ] ++;
-		}
-
-		for(new i; i < 3; i++)
-		{
-			if(area_players[i] < MIN_PLAYERS_FOR_CAPTURE) continue;
-
-			SetGangZoneData(idx, GZ_GANG, i + 1);
-			SaveGangZone(idx + 1);
-
-			GangZoneShowForAll(GetGangZoneData(idx, GZ_ZONE), gang_zone_colors[i + 1]);
-
-			new fmt_text[50];
-
-			format(fmt_text, sizeof fmt_text, "%s захватили новую территорию", GetTeamName(i + TEAM_OPG_ARZAMASKAYA));
-			SendMessageToGang(fmt_text, 0xFF5533FF);
-
-			UpdateGangRepository(i);
-
-			break;
-		}
-	}*/
 	return 1;
 }
 
@@ -35960,26 +35681,7 @@ public: LoadEntrances()
 
 	CreateDynamic3DTextLabel("- Подъезд -\n{FFFFFF}Используйте: {FF9900}/lift", 0x3399FFFF, 560.7483, 23.6653, 1049.2731 + 1.0, 8.0); // лифт
 	//CreateDynamic3DTextLabel("- Подъезд -\n{FFFFFF}Используйте: {FF9900}/lift", 0x3399FFFF, 11.1776, 1377.5216, 1508.4163 + 1.0, 8.0); // лифт
-/*
-	for(idx = 0, k = 0; idx < MAX_ENTRANCE_FLOORS; idx ++)
-	{
-		format(query, sizeof query, "Этаж: %d", idx + 1);
-		CreateDynamic3DTextLabel(query, 0xFFCD00FFF, 9.6966, 1376.0, 1508.4100 + 0.7, 8.0, _, _, _, _, idx + 2);
 
-		for(j = 0; j < 4; j ++)
-		{
-			format(query, sizeof query, "Квартира\n{FFFFFF}Номер: %d", k + 1);
-			CreateDynamic3DTextLabel(query, 0x3399FFFF, g_entrance_flat_pos[j][0], g_entrance_flat_pos[j][1], g_entrance_flat_pos[j][2] + 1.6, 6.0, _, _, _, _, idx + 2);
-
-			k ++;
-		}
-	}
-
-	for(idx = 0; idx < 4; idx ++)
-	{
-		CreatePickup(1318, 23, g_entrance_flat_pos[idx][0], g_entrance_flat_pos[idx][1], g_entrance_flat_pos[idx][2], -1, PICKUP_ACTION_TYPE_ENTRANCE_FLA, idx);
-	}
-*/	
 	printf("[Entrances]: Подъездов загружено: %d", g_entrance_loaded);
 }
 
@@ -36181,11 +35883,6 @@ stock UnloadPlayerOwnableCar(playerid, bool: ignore_time = false)
 	{
 		return -1;
 	}
-
-	/*if((GetVehicleData(vehicleid, V_LAST_LOAD_TIME) > gettime() - 300) && !ignore_time)
-	{
-		return 0;
-	}*/
 
 	new index = GetVehicleData(vehicleid, V_ACTION_ID);
 
@@ -37350,11 +37047,6 @@ public: UpdateFuelStationLabel(stationid)
 			GetFuelStationData(stationid, FS_FUEL_PRICE) * 10
 		);
 
-		/*if(GetFuelStationData(stationid, FS_LOCK_STATUS))
-		{
-			strcat(fmt_str, "{FF6600}Станция закрыта");
-		}
-		else format(fmt_str, sizeof fmt_str, "%s{FFFFFF}Цена за 10 литров: {FFCD00}%d руб", fmt_str, GetFuelStationData(stationid, FS_FUEL_PRICE) * 10);*/
 	}
 	UpdateDynamic3DTextLabelText(GetFuelStationData(stationid, FS_LABEL), 0x3399FFFF, fmt_str);
 }
@@ -37533,12 +37225,6 @@ public: OnMinuteTimer(bool: new_day)
         }
     	case 03,07,13,19,25,31,37,43,49,55:
         {
-           	    /*SendMessageToAdmins("{3399FF}[AINFO]{ffffff} Ув. админы, не игнорируйте репорт! В случае игнора вы получите административный выговор !", 0xB8FF1AFF);
-                SendMessageToAdmins("{3399FF}[AINFO]{ffffff} Также существуют 'не отвеченные репорты', которые сохраняются и при вводите команды /define Вы можете ответить на них.", 0xB8FF1AFF);
-                SendMessageToAdmins("{3399FF}[AINFO]   >>>> за игнор /define выдаются админ-выговоры всем! <<<<", 0xB8FF1AFF);
-                SendMessageToAdmins("{3399FF}[AINFO]{ffffff} Снять свой админ-выговор, купить команду или новые функции можно только в > /adonate !", 0xB8FF1AFF);
-                SendMessageToAdmins("{3399FF}[AINFO]{ffffff} Администрации запрещено участвовать в розыгрышах или мероприятиях. Получить донат рубли можно только пополнив свой донат-счет !", 0xB8FF1AFF);
-				*/
         }
 	    case 0:
         {
@@ -38144,22 +37830,6 @@ public: OnPayDay()
 					{
 						CallLocalFunction("OnGiveReferBonus", "i", GetPlayerData(playerid, P_REFER));
 					}
-					/*
-					case 3:
-						SendClientMessage(playerid, 0x66CC00FF, "Доступна новая работа таксиста");
-
-					case 4:
-						SendClientMessage(playerid, 0x66CC00FF, "Доступна новая работа дальнобойщика");
-
-					case 5:
-						SendClientMessage(playerid, 0x66CC00FF, "Доступна новая работа автоменаника");
-
-					case 6:
-						SendClientMessage(playerid, 0x66CC00FF, "Доступна новая работа уличного торговца");
-
-					case 7:
-						SendClientMessage(playerid, 0x66CC00FF, "Доступна новая работа сотрудника МЧС");
-					*/
 				}
 			}
 			format(fmt_str, sizeof fmt_str, "UPDATE accounts SET level=%d,exp=%d,bank=%d,wage=0,last_login=%d,game_for_hour=0,get_adm_hour=%d,totalhour = %d WHERE id=%d LIMIT 1", GetPlayerLevel(playerid), GetPlayerExp(playerid), GetPlayerBankMoney(playerid), cur_time, GetPlayerData(playerid, P_ADMIN_HOUR), GetPlayerData(playerid, P_TOTALHOUR), GetPlayerAccountID(playerid));
