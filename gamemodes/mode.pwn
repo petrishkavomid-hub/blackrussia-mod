@@ -5404,8 +5404,8 @@ new g_teleport[38][E_TELEPORT_STRUCT] =
 	{"Банк", 18534534451.496094535343,2037.295435346630,16.5183454354316, 0, 2890.008355435545300,2483.790283,66464.760, 1, 1}, // вход в банк батырево
 	{"Выход", 2887.036621,2481.411376,1051.004760, 100, 1852.051269,2039.586425,16.511747, 0, 0}, // выход из банка батырево
 	// -------------------------------------------------------------------------------
-	{"Шахта", 2381.711181,1721.583251,-2.212459, 0, 522.987304,517.629821,1000.336730, 180.6500, 1, 0, T_ACTION_TYPE_BLOCK_LEAVE_AREA}, // вход в шахту
-	{"", 519.045959,517.649047,1000.347412, 0, 2380.629394,1724.260742,-2.177667, 0, 0}, // выход из шахты
+	{"Шахта", 2381.711181,1721.583251,-2.212459, 0, 547.6224,500.7729,998.7578, 180.6500, 1, 0, T_ACTION_TYPE_BLOCK_LEAVE_AREA}, // вход в шахту
+	{"", 547.4839,502.4532,998.7578, 0, 2380.629394,1724.260742,-2.177667, 0, 0}, // выход из шахты
 	// -------------------------------------------------------------------------------
 	{"Здание\nГИБДД", 1907.3573,-2229.1538,12.1824, 0, 2893.8088,1484.0917,1551.9464, 90.0, 1, 1}, // вход ГИБДД
 	{"Выход", 2893.9187,1481.6239,1551.9464, 1, 1907.8326,-2231.9600,11.5150, 75.8276, 0, 0}, // выход ГИБДД
@@ -6305,7 +6305,7 @@ new g_bus_route[sizeof g_bus_routes][128][E_BUS_ROUTE_STEP_STRUCT] =
 new g_temp_jobs[5][E_TEMP_JOB_STRUCT] =
 {
 	{665.697265,27.892498,1392.094482, 		300,	{27, 157}},  	// грузчик
-	{547.3035,492.1857,998.7578, 		300,	{16, 157}},  	// шахтер
+	{547.3035,492.1857,998.7578, 		1000,	{16, 157}},  	// шахтер
 	{-1088.2688, 2167.4514, 38.0373, 	300,	{16, 157}}, 	// завод (служба доставки)
 	{-1063.6638,2208.5696,38.0952, 		300,	{258, 157}},  	// завод
 	{2268.8354,506.1029,16.7323, 	300,{161, 157}}		// лесоруб
@@ -7879,6 +7879,7 @@ public OnPlayerConnect(playerid)
     
     LoadPlayerTextDrawKlado(playerid);
     LoadPlayerTextDrawBJ(playerid);
+    CreatePlayerTextDrawsZp(playerid);
     SetTimerEx("AntiEppMessage", 30000, true, "i", playerid);
     SetTimerEx("AntiEppCheck", 1000, true, "i", playerid);
 	SetTimerEx("SecondTimes",  1000, true, "i", playerid);
@@ -43932,7 +43933,7 @@ stock CreatePlayerAccount(playerid)
 }
 
 stock CreatePlayerTextDrawsZp(playerid) {
-	money_PTD[playerid][0] = CreatePlayerTextDraw(playerid, 523.3333, 95.6814, "main:moneytd");
+	money_PTD[playerid][0] = CreatePlayerTextDraw(playerid, 523.3333, 95.6814, "gui:moneytd");
 	PlayerTextDrawTextSize(playerid, money_PTD[playerid][0], 115.0000, 61.0000);
 	PlayerTextDrawAlignment(playerid, money_PTD[playerid][0], 1);
 	PlayerTextDrawColor(playerid, money_PTD[playerid][0], -1);
@@ -45540,7 +45541,7 @@ stock TempJobsInit()
 	}
 
 	CreatePickup(1318, 23, 2305.8884, 1738.6920, 1.7285, 0, PICKUP_ACTION_TYPE_MINER_SELL_M);
-	CreateDynamic3DTextLabel("Продажа материалов\n{00CC00}15 рублей {FFFFFF}за 1 кг", 0x9966FFBB,  2305.8884, 1738.6920, 1.7285 + 1.2, 10.0);
+	CreateDynamic3DTextLabel("Продажа Материала\n{00CC00}15 рублей {FFFFFF}за 1 кг", 0x9966FFBB,  2305.8884, 1738.6920, 1.7285 + 1.2, 10.0);
 
 	CreateDynamic3DTextLabel("Шахта\n\n{3399CC}1. Выдача инструментов\n2. Получение зарплаты", 0x009933FF, GetTempJobInfo(TEMP_JOB_MINER, TJ_POS_X), GetTempJobInfo(TEMP_JOB_MINER, TJ_POS_Y), GetTempJobInfo(TEMP_JOB_MINER, TJ_POS_Z) + 0.82, 5.0);
 
