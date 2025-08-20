@@ -760,8 +760,6 @@ new Float:zakazlist[3][11] =
 //-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 #define MAX_BJ_LOBBY 6
 
-
-
 new Text:bj_fon;
 
 new Text:bj_double;
@@ -805,7 +803,7 @@ new PlayerText:bj_panel_info[MAX_PLAYERS];
 
 
 new Text3D: BlackJackText[MAX_BJ_LOBBY+1];
-
+new UpdateBJTimer[MAX_BJ_LOBBY+1];
 new Float:BlackJackPos[MAX_BJ_LOBBY+1][3] =
 {
 	{0.0,0.0,0.0},
@@ -7954,6 +7952,13 @@ public OnPlayerDisconnect(playerid, reason)
 {
     pInfo[playerid][pFWarPoint] = 0;
     pInfo[playerid][pFWar] = 0;
+    
+    if(pBJInfo[playerid][OnLobby]) {
+    new l = pBJInfo[playerid][pBJLobby];
+    new t = pBJInfo[playerid][pBJTable];
+    BlackJackLobby[l][Table1Id + t - 1] = 1000; // освобождаем стол
+    pBJInfo[playerid][OnLobby] = false;
+}
 
 	if(g_player_music[playerid][mPlayning]){
 		foreach(Player, i)
@@ -67433,7 +67438,8 @@ stock LoadBlackJack()
 
         //LoadTextDraw();
 
-		SetTimerEx("TimerSecondUpdateBJ", 1000, true, "d", lobby+1);
+  if(UpdateBJTimer[lobby+1] != 0) KillTimer(UpdateBJTimer[lobby+1]);
+		UpdateBJTimer[lobby+1] = SetTimerEx("TimerSecondUpdateBJ", 1000, true, "d", lobby+1);
 
 		TextDrawSetString(bj_text_point_table[lobby+1][0], RusText("очки: 0"));
 		TextDrawSetString(bj_text_point_table[lobby+1][1], RusText("очки: 0"));
@@ -68701,10 +68707,10 @@ stock CheckTableBlackJack(lobby, table)
 			if(BlackJackLobby[lobby][Table2Point] == 21) GiveTableBlackJack(lobby, BlackJackLobby[lobby][Table2Id], table);
 			else if(BlackJackLobby[lobby][Table2Point] > 21) GiveTableLose(lobby, BlackJackLobby[lobby][Table2Id]);
 		}
-	    case 3:
+     case 3:
 		{
 			if(BlackJackLobby[lobby][Table3Point] == 21) GiveTableBlackJack(lobby, BlackJackLobby[lobby][Table3Id], table);
-			else if(BlackJackLobby[lobby][Table4Point] > 21) GiveTableLose(lobby, BlackJackLobby[lobby][Table3Id]);
+			else if(BlackJackLobby[lobby][Table3Point] > 21) GiveTableLose(lobby, BlackJackLobby[lobby][Table3Id]);
 		}
 	    case 4:
 		{
@@ -68783,29 +68789,48 @@ stock ShowMembersCardBJL(lobby, table, card, suit, type)
 
 CMD:blackjack(playerid)
 {
-	if(pBJInfo[playerid][OnLobby] == false)
-	{
-		new bool:distance;
-		for(new i = 1; i <= MAX_BJ_LOBBY; i++)
-		{
-			if(CheckPlayerDistanceToPoint(playerid, BlackJackPos[i][0], BlackJackPos[i][1], BlackJackPos[i][2], 5))
-		    {
-	     		distance = true;
-				if(BlackJackLobby[i][StartedLobby] == false)
-				{
-					if(BlackJackLobby[i][Table1Id] == 1000) 	 { BlackJackLobby[i][Table1Id] = playerid; pBJInfo[playerid][OnLobby] = true; pBJInfo[playerid][pBJLobby] = i; InitPlayerLobby(playerid, i, 1); }
-					else if(BlackJackLobby[i][Table2Id] == 1000) { BlackJackLobby[i][Table2Id] = playerid; pBJInfo[playerid][OnLobby] = true; pBJInfo[playerid][pBJLobby] = i; InitPlayerLobby(playerid, i, 2); }
-					else if(BlackJackLobby[i][Table3Id] == 1000) { BlackJackLobby[i][Table3Id] = playerid; pBJInfo[playerid][OnLobby] = true; pBJInfo[playerid][pBJLobby] = i; InitPlayerLobby(playerid, i, 3); }
-					else if(BlackJackLobby[i][Table4Id] == 1000) { BlackJackLobby[i][Table4Id] = playerid; pBJInfo[playerid][OnLobby] = true; pBJInfo[playerid][pBJLobby] = i; InitPlayerLobby(playerid, i, 4); }
-					else SCM(playerid, CLRED, "| "CW"Данный стол уже занят.");
-				}
-				else SCM(playerid, CLRED, "| "CW"На этом столе уже началась игра.");
-		    }
-		    else continue;
-		}
-		if(distance == false) SCM(playerid, CLRED, "| "CW"Вы находитесь слишком далеко!");
-	}
-	return 1;
+    if(pBJInfo[playerid][OnLobby]) return 1;
+
+    new bool:distance = false;
+
+    for(new i = 1; i <= MAX_BJ_LOBBY; i++)
+    {
+        if(!CheckPlayerDistanceToPoint(playerid, BlackJackPos[i][0], BlackJackPos[i][1], BlackJackPos[i][2], 5))
+            continue;
+
+        distance = true;
+
+        if(BlackJackLobby[i][StartedLobby])
+        {
+            SCM(playerid, CLRED, "| "CW"На этом столе уже началась игра.");
+            continue;
+        }
+
+        new assigned = false;
+
+        for(new slot = Table1Id; slot <= Table4Id; slot++)
+        {
+            if(BlackJackLobby[i][slot] == 1000)
+            {
+                BlackJackLobby[i][slot] = playerid;
+                pBJInfo[playerid][OnLobby] = true;
+                pBJInfo[playerid][pBJLobby] = i;
+                InitPlayerLobby(playerid, i, slot - Table1Id + 1);
+                assigned = true;
+                break;
+            }
+        }
+
+        if(!assigned)
+            SCM(playerid, CLRED, "| "CW"Данный стол уже заполнен.");
+
+        break;
+    }
+
+    if(!distance)
+        SCM(playerid, CLRED, "| "CW"Вы находитесь слишком далеко!");
+
+    return 1;
 }
 
 CMD:test28(playerid)
