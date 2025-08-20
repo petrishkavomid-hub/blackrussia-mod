@@ -27607,7 +27607,7 @@ new id = SetLeader[playerid];
 
 						SetPlayerTempJobState(playerid, TEMP_JOB_STATE_MINER_LOAD);
 						SetPlayerMinerJobLoadCP(playerid);
-      					ShowZP(playerid, 0);
+      					ShowZP(playerid, GetPlayerJobLoadItems(playerid) * GetTempJobInfo(GetPlayerTempJob(playerid), TJ_PAY_FOR_LOAD));
 						SendClientMessage(playerid, 0x3399FFFF, "Вы начали работу шахтера");
 						SendClientMessage(playerid, 0x66CC00FF, "Ищите месторождения железной руды на территории шахты");
 						SendClientMessage(playerid, 0x66CC00FF, "Добытое сырье относите на склад для переплавки");
@@ -27686,7 +27686,7 @@ new id = SetLeader[playerid];
 
 							SendClientMessage(playerid, 0x3399FFFF, "Вы начали работу в производственном цеху завода");
 							SendClientMessage(playerid, 0x66CC00FF, "Для получения информации воспользуйтесь инструкцией у входа в цех");
-                            ShowZP(playerid, 0);
+                            ShowZP(playerid, GetPlayerJobLoadItems(playerid) * GetTempJobInfo(GetPlayerTempJob(playerid), TJ_PAY_FOR_LOAD));
 							DeletePVar(playerid, "factory_skill");
 							DeletePVar(playerid, "factory_bad_prods");
 							DeletePVar(playerid, "factory_take_metall");
@@ -70612,11 +70612,6 @@ forward UpdateTextDrawsZP(playerid, zp);
 public UpdateTextDrawsZP(playerid, zp)
 {
     PlayerTextDrawHide(playerid, money_PTD[playerid][1]);
-
-    if (zp != GetPlayerJobLoadItems(playerid) * GetTempJobInfo(GetPlayerTempJob(playerid), TJ_PAY_FOR_LOAD))
-    {
-        PlayerTextDrawSetString(money_PTD[playerid][1], zp);
-    }
 
     PlayerTextDrawShow(playerid, money_PTD[playerid][1]);
     return 1;
