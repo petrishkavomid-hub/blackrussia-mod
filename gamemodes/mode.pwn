@@ -8275,65 +8275,41 @@ public OnPlayerSpawn(playerid)
 
 public OnPlayerDeath(playerid, killerid, reason)
 {
-	if(pInfo[playerid][OnFamily] == true && pInfo[playerid][pFamilyId] > 0)
-	{
-		for(new war; war < 5; war++)
-		{
-			if(IsFamilyWar[war][pInfo[playerid][pFamilyId]] == true)
-			{
-			    if(IsPlayerInArea(playerid, fwarzone_info[war][0],fwarzone_info[war][1], fwarzone_info[war][2], fwarzone_info[war][3]))
-			 	{
-				    if(CheckIsFamilyWar(war, pInfo[playerid][pFamilyId]))
-					{
-					    new strkbass[144];
+	if(pInfo[playerid][OnFamily] && pInfo[playerid][pFamilyId] > 0)
+    {
+        for(new war = 0; war < 5; war++)
+        {
+            if(IsFamilyWar[war][pInfo[playerid][pFamilyId]] &&
+               IsPlayerInArea(playerid, fwarzone_info[war][0], fwarzone_info[war][1], fwarzone_info[war][2], fwarzone_info[war][3]) &&
+               CheckIsFamilyWar(war, pInfo[playerid][pFamilyId]))
+            {
+                new killer = (killerid != INVALID_PLAYER_ID) ? killerid : pInfo[playerid][pLastGiveDamageId];
 
-						if(killerid != 65535)
-						{
-							if(pInfo[killerid][OnFamily] == true && pInfo[killerid][pFamilyId] > 0)
-							{
-								if(pInfo[playerid][pFamilyId] != pInfo[killerid][pFamilyId])
-								{
-								    if(IsFamilyWar[war][pInfo[killerid][pFamilyId]] == true)  pInfo[killerid][pFWarPoint] += pInfo[playerid][pFWarPoint];//FamilyWarPoint[war][pInfo[killerid][pFamilyId]] += intround(FamilyWarPoint[war][pInfo[playerid][pFamilyId]]/2);
-								}
-								else print("killer fam == killed fam");
-						    }
-					    }
-					    else
-					    {
-							new killer = pInfo[playerid][pLastGiveDamageId];
-							if(pInfo[killer][OnFamily] == true && pInfo[killer][pFamilyId] > 0)
-							{
-								if(pInfo[playerid][pFamilyId] != pInfo[killer][pFamilyId])
-								{
-								    if(IsFamilyWar[war][pInfo[killer][pFamilyId]] == true)
-									{
-										pInfo[killer][pFWarPoint] += pInfo[playerid][pFWarPoint];//FamilyWarPoint[war][pInfo[killer][pFamilyId]] += intround(FamilyWarPoint[war][pInfo[playerid][pFamilyId]]/2);
+                if(killer != INVALID_PLAYER_ID && pInfo[killer][OnFamily] && pInfo[killer][pFamilyId] > 0 && pInfo[playerid][pFamilyId] != pInfo[killer][pFamilyId] && IsFamilyWar[war][pInfo[killer][pFamilyId]])
+                {
+                    pInfo[killer][pFWarPoint] += pInfo[playerid][pFWarPoint];
+                    new msg[144];
+                    format(msg, sizeof msg, "[%s] Игрок %s[%d] убил врага и заработал %d очков",
+                        GetFamilyData(pInfo[killer][pFamilyId], F_NAME),
+                        GetPlayerData(killer, P_NAME), killer, pInfo[playerid][pFWarPoint]);
+                    SMF(pInfo[killer][pFamilyId], msg);
+                }
 
-										format(strkbass, sizeof strkbass, "[%s] Игрок %s[%d] убил врага и заработал %d очков", GetFamilyData(GetPlayerData(killer, P_FAMILY)+1, F_NAME), GetPlayerData(killer, P_NAME), killer, pInfo[playerid][pFWarPoint]);
-										//format(strkbass, sizeof strkbass, "{%06x}[%s] %s", family_colors[GetFamilyData(GetPlayerData(playerid, P_FAMILY), GetFamilyData(family, F_NAME), str);
-          								SMF(pInfo[killer][pFamilyId], strkbass); //Отправка в фаму игрока.
-									}
-								}
-								else print("killer fam == killed fam");
-						    }
-					    }
+                new msg2[144];
+                format(msg2, sizeof msg2, "[%s] Игрок %s[%d] был убит на сражении и потерял %d очков",
+                    GetFamilyData(pInfo[playerid][pFamilyId], F_NAME),
+                    GetPlayerData(playerid, P_NAME), playerid, pInfo[playerid][pFWarPoint]);
+                SMF(pInfo[playerid][pFamilyId], msg2);
 
-						format(strkbass, sizeof strkbass, "[%s] Игрок %s[%d] был убит на сражении и потерял %d очков", GetFamilyData(GetPlayerData(playerid, P_FAMILY)+1, F_NAME), GetPlayerData(playerid, P_NAME), playerid, pInfo[playerid][pFWarPoint]);
-						SMF(pInfo[playerid][pFamilyId], strkbass); //Отправка в фаму игрока.
-						pInfo[playerid][pFWarPoint] = 0;
-					}
-				}
-			}
-		}
-	}
-	
-	
-	
-	
-	CheckPlayerFlood(playerid, true, MAX_FLOOD_RATE, 500, FLOOD_RATE_KICK);
+                pInfo[playerid][pFWarPoint] = 0;
+            }
+        }
+    }
+
+ CheckPlayerFlood(playerid, true, MAX_FLOOD_RATE, 500, FLOOD_RATE_KICK);
 	PlayerIsDalnoboi[playerid] = 0;
  	PlayerIsInkasator[playerid] = 0;
-	
+
     if(IsPlayerLogged(playerid))
     {
 		SetPlayerData(playerid, P_HOSPITAL, true);
@@ -8365,37 +8341,32 @@ public OnPlayerDeath(playerid, killerid, reason)
 	SetPlayerData(playerid, P_IN_ENTRANCE_FLOOR,-1);
 
 	new fmt_text[120];
+	new fmt[120];
 
-	if(killerid == INVALID_PLAYER_ID || reason >= 47 || !reason)
-	{
-		format(fmt_text, sizeof fmt_text, "[A] %s[%d] убил себя", GetPlayerNameEx(playerid), playerid);
-		SendMessageToAdmins(fmt_text, 0x999999FF);
-	}
-	else
-	{
-		format(fmt_text, sizeof fmt_text, "[A] %s[%d] убил %s[%d] (%s)", GetPlayerNameEx(killerid), killerid, GetPlayerNameEx(playerid), playerid, GetWeaponName(reason));
-		SendMessageToAdmins(fmt_text, 0x999999FF);
-	}
+  if(killerid == INVALID_PLAYER_ID || reason >= 47 || !reason)
+        format(fmt, sizeof fmt, "[A] %s[%d] убил себя", GetPlayerNameEx(playerid), playerid);
+    else
+        format(fmt, sizeof fmt, "[A] %s[%d] убил %s[%d] (%s)", GetPlayerNameEx(killerid), killerid, GetPlayerNameEx(playerid), playerid, GetWeaponName(reason));
+    SendMessageToAdmins(fmt, 0x999999FF);
 
-	if(killerid != INVALID_PLAYER_ID)
-	{
-		if(GetPlayerSuspect(playerid) && IsPlayerInPoliceTeam(killerid))
-		{
-			format(fmt_text, sizeof fmt_text, "[Всем постам] %s %s нейтрализовал преступника %s", GetPlayerJobAndRankName(killerid), GetPlayerNameEx(killerid), GetPlayerNameEx(playerid));
-			SendMessageToPoliceTeam(fmt_text, 0x00CCFFFF);
+ if(killerid != INVALID_PLAYER_ID)
+    {
+        if(GetPlayerSuspect(playerid) && IsPlayerInPoliceTeam(killerid))
+        {
+            format(fmt, sizeof fmt, "[Всем постам] %s %s нейтрализовал преступника %s",
+                GetPlayerJobAndRankName(killerid), GetPlayerNameEx(killerid), GetPlayerNameEx(playerid));
+            SendMessageToPoliceTeam(fmt, 0x00CCFFFF);
 
-			JailPlayer(playerid, GetPlayerSuspect(playerid) * 5);
+            JailPlayer(playerid, GetPlayerSuspect(playerid) * 5);
+            SetPlayerData(playerid, P_SUSPECT, 0);
+            UpdatePlayerDatabaseInt(playerid, "suspect", 0);
+            SetPlayerSuspectInit(playerid);
 
-			SetPlayerData(playerid, P_SUSPECT, 0);
-			UpdatePlayerDatabaseInt(playerid, "suspect", 0);
+            SendClientMessage(playerid, 0x66CC33FF, "Вы были нейтрализованы сотрудником правоохранительных органов");
+            SendClientMessage(playerid, 0xCECECEFF, "Время до окончания заключения: {CCCC00}/time");
+        }
 
-			SetPlayerSuspectInit(playerid);
-
-			SendClientMessage(playerid, 0x66CC33FF, "Вы были нейтрализованы сотрудником правоохранительных органов");
-			SendClientMessage(playerid, 0xCECECEFF, "Время до окончания заключения: {CCCC00}/time");
-		}
-
-		if(g_capture[C_STATUS])
+  if(g_capture[C_STATUS])
 		{
 			if(TEAM_OPG_ARZAMASKAYA <= GetPlayerTeamEx(killerid) <= TEAM_OPG_LYTKARINSKAYA)
 			{
@@ -8413,11 +8384,11 @@ public OnPlayerDeath(playerid, killerid, reason)
 
 					else if(gang_id[0] == g_capture[C_PROTECT_TEAM] && gang_id[1] == g_capture[C_ATTACK_TEAM])
 						g_capture[C_PROTECTOR_KILLS] ++;
-						
-						
+
+
 					AddPlayerData(killerid, P_CAPT_KILL, +, 1);
 	    			UpdatePlayerDatabaseInt(killerid, "capt_kills", GetPlayerData(killerid, P_CAPT_KILL));
-	    			
+
 	    			AddPlayerData(killerid, P_F_QUEST_EXP_2, +, 1);
 					UpdatePlayerDatabaseInt(killerid, "FracQuestExp2", GetPlayerData(killerid, P_F_QUEST_EXP_2));
 
@@ -8430,7 +8401,7 @@ public OnPlayerDeath(playerid, killerid, reason)
 
 					    SetPlayerData(killerid, P_F_QUEST_2, 1);
 					    UpdatePlayerDatabaseInt(killerid, "FracQuest2", 1);
-					    
+
 					    AddPlayerData(killerid, P_TOP_5, +, 1);
 						UpdatePlayerDatabaseInt(killerid, "TOP_Quest", GetPlayerData(killerid, P_TOP_5));
 					}
@@ -8440,33 +8411,23 @@ public OnPlayerDeath(playerid, killerid, reason)
 	}
 
 	if(GetPlayerData(playerid, P_BUY_CAR) != INVALID_VEHICLE_ID)
-	{
-		DestroyVehicle(GetPlayerData(playerid, P_BUY_CAR));
-		SetPlayerData(playerid, P_BUY_CAR, INVALID_VEHICLE_ID);
-
-		//BuyCarTDsHideForPlayer(playerid);
-		//HidePlayerSelectPanel(playerid);
-		
-		HideAutosalonTextDraws(playerid);
-	}
+    {
+        DestroyVehicle(GetPlayerData(playerid, P_BUY_CAR));
+        SetPlayerData(playerid, P_BUY_CAR, INVALID_VEHICLE_ID);
+        HideAutosalonTextDraws(playerid);
+    }
 
 	if(GetPlayerRentCar(playerid) != INVALID_VEHICLE_ID)
-	{
-		new vehicleid = GetPlayerRentCar(playerid);
-
-		rent_cars_data[vehicleid - first_rent_car_id][rent_car_tenant_id] = INVALID_PLAYER_ID;
-
-		SetVehicleToRespawn(vehicleid);
-
-		//SendClientMessage(playerid, 0xFF5533FF, "Арендованный транспорт уничтожен. Договор аренды расторгнут");
-
-		SetPlayerData(playerid, P_RENT_CAR, INVALID_VEHICLE_ID);
-	}
+    {
+        new vehicleid = GetPlayerRentCar(playerid);
+        rent_cars_data[vehicleid - first_rent_car_id][rent_car_tenant_id] = INVALID_PLAYER_ID;
+        SetVehicleToRespawn(vehicleid);
+        SetPlayerData(playerid, P_RENT_CAR, INVALID_VEHICLE_ID);
+    }
 
 	SetPlayerJobLoadItems(playerid, 0);
-	SetPlayerTempJob(playerid, TEMP_JOB_NONE);
-
-	SetPlayerSpawnInit(playerid);
+    SetPlayerTempJob(playerid, TEMP_JOB_NONE);
+    SetPlayerSpawnInit(playerid);
 
 	return 1;
 }
@@ -32312,7 +32273,7 @@ new id = SetLeader[playerid];
 					}
 					case 5:
 					{
-						Dialog_Show::A_UPONLINE(playerid);
+//						Dialog_Show::A_UPONLINE(playerid);
 					}
 				}
 				return 1;
@@ -69149,8 +69110,7 @@ stock startrean(playerid)
     SetTimer("updatetrean",1000*1,true);
 
 }
-//апдейт типа да всего SetTimer("updatetrean",1000,true);
-//апдей времени да SetTimer("updatetreantime",1000,true);
+
 forward updatetrean(playerid);
 public updatetrean(playerid)
 {
