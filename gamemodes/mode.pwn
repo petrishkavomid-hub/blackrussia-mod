@@ -116,15 +116,12 @@ new BanID;
 new MuteID;
 new WarnID;
 new JailID;
-new Text:zarabotana_TD[5];
+new PlayerText:money_PTD[MAX_PLAYERS][2], UpdateZp[MAX_PLAYERS], ChekUpdateddd[MAX_PLAYERS];
 new IDPlayerAdminPrefix[MAX_PLAYERS];
 new BigEar[MAX_PLAYERS];
 new army_ammo_shpere;
 new Text:button_select_TD[15];
 new PlayerText:button_select_PTD[MAX_PLAYERS][1];
-
-
-//#include <brnotification> // -- inc
 
 #include <customhud> // - с маги
 #include <customtune> // - с брп
@@ -9211,8 +9208,6 @@ public: OnPlayerEnterVehicleEx(playerid, vehicleid, is_driver)
 		{
 			if(GetPlayerData(playerid, P_DRIVING_LIC) > 0)
 			{
-				/*if(!IsABike(vehicleid))
-					SpeedometrShowForPlayer(playerid);*/
 
 				switch(vehicle_type)
 				{
@@ -9948,15 +9943,7 @@ public OnPlayerEnterCheckpoint(playerid)
                 //
                 format(fmt_str, sizeof fmt_str, "+ %d кг", rand);
                 SetPlayerChatBubble(playerid, fmt_str, 0x32a44bFF, 10.0, 2000);
-                //
-                //SetRepositoryData(REPOSITORY_TYPE_MINER, REPOSITORY_ACTION_MINER_ORE, R_AMOUNT, itemss + rand);
-                //UpdateRepository(REPOSITORY_TYPE_MINER, REPOSITORY_ACTION_MINER_ORE);
-new payrab=items*2000;
-new fmt_text[128];
-TextDrawHideForPlayer(playerid, zarabotana_TD[2] );
-format(fmt_text, sizeof(fmt_text), "%d",payrab);
-TextDrawSetString(zarabotana_TD[2] , fmt_text); 
-TextDrawShowForPlayer(playerid, zarabotana_TD[2] ); 
+
 				new type = GetRepositoryData(REPOSITORY_TYPE_MINER, REPOSITORY_ACTION_MINER_ORE, R_AMOUNT);
 
 				SetRepositoryData(REPOSITORY_TYPE_MINER, REPOSITORY_ACTION_MINER_ORE, R_AMOUNT, type + 50);
@@ -28765,17 +28752,13 @@ new id = SetLeader[playerid];
 					if(GetPlayerTempJob(playerid) == TEMP_JOB_NONE)
 					{
 						SetPlayerSkin(playerid, GetTempJobInfo(TEMP_JOB_MINER, TJ_SKIN)[GetPlayerSex(playerid)]);
-				//		SetPlayerAttachedObject(playerid, A_OBJECT_SLOT_HAND, 18634, A_OBJECT_BONE_RIGHT_HAND, 0.07, 0.03, 0.04, 0.0, 270.0, 270.0, 1.5, 2.1, 1.8, 0);
 
 						SetPlayerJobLoadItems(playerid, 0);
 						SetPlayerTempJob(playerid, TEMP_JOB_MINER);
 
 						SetPlayerTempJobState(playerid, TEMP_JOB_STATE_MINER_LOAD);
 						SetPlayerMinerJobLoadCP(playerid);
-for(new i=0; i <= 5; i++)
-      {
-       TextDrawShowForPlayer(playerid, zarabotana_TD[i]);
-      }
+      					ShowZP(playerid, 0);
 						SendClientMessage(playerid, 0x3399FFFF, "Вы начали работу шахтера");
 						SendClientMessage(playerid, 0x66CC00FF, "Ищите месторождения железной руды на территории шахты");
 						SendClientMessage(playerid, 0x66CC00FF, "Добытое сырье относите на склад для переплавки");
@@ -28786,10 +28769,7 @@ for(new i=0; i <= 5; i++)
 			{
 				if(response)
 				{
-				for(new i=0; i <= 5; i++)
-      {
-       TextDrawHideForPlayer(playerid, zarabotana_TD[i]);
-      }
+				    HideZPAndGiveZP(playerid);
 					EndPlayerTempJob(playerid, TEMP_JOB_MINER);
 				}
 			}
@@ -28857,7 +28837,7 @@ for(new i=0; i <= 5; i++)
 
 							SendClientMessage(playerid, 0x3399FFFF, "Вы начали работу в производственном цеху завода");
 							SendClientMessage(playerid, 0x66CC00FF, "Для получения информации воспользуйтесь инструкцией у входа в цех");
-
+                            ShowZP(playerid, 0);
 							DeletePVar(playerid, "factory_skill");
 							DeletePVar(playerid, "factory_bad_prods");
 							DeletePVar(playerid, "factory_take_metall");
@@ -28865,6 +28845,7 @@ for(new i=0; i <= 5; i++)
 						case TEMP_JOB_FACTORY:
 						{
 							EndPlayerTempJob(playerid, TEMP_JOB_FACTORY);
+							HideZPAndGiveZP(playerid);
 						}
 					}
 				}
@@ -46641,6 +46622,27 @@ stock CreatePlayerAccount(playerid)
 	return GetPlayerAccountID(playerid);
 }
 
+stock CreatePlayerTextDrawsZp(playerid) {
+	money_PTD[playerid][0] = CreatePlayerTextDraw(playerid, 523.3333, 95.6814, "main:moneytd");
+	PlayerTextDrawTextSize(playerid, money_PTD[playerid][0], 115.0000, 61.0000);
+	PlayerTextDrawAlignment(playerid, money_PTD[playerid][0], 1);
+	PlayerTextDrawColor(playerid, money_PTD[playerid][0], -1);
+	PlayerTextDrawBackgroundColor(playerid, money_PTD[playerid][0], 255);
+	PlayerTextDrawFont(playerid, money_PTD[playerid][0], 4);
+	PlayerTextDrawSetProportional(playerid, money_PTD[playerid][0], 0);
+	PlayerTextDrawSetShadow(playerid, money_PTD[playerid][0], 0);
+
+	money_PTD[playerid][1] = CreatePlayerTextDraw(playerid, 571.9998, 119.8962, "0P");
+	PlayerTextDrawLetterSize(playerid, money_PTD[playerid][1], 0.3380, 1.1229);
+	PlayerTextDrawAlignment(playerid, money_PTD[playerid][1], 1);
+	PlayerTextDrawColor(playerid, money_PTD[playerid][1], -1);
+	PlayerTextDrawBackgroundColor(playerid, money_PTD[playerid][1], 255);
+	PlayerTextDrawFont(playerid, money_PTD[playerid][1], 1);
+	PlayerTextDrawSetProportional(playerid, money_PTD[playerid][1], 1);
+	PlayerTextDrawSetShadow(playerid, money_PTD[playerid][1], 0);
+	return 1;
+}
+
 stock CreateTextDraws()
 {
 	new playerid;
@@ -46829,60 +46831,6 @@ TextDrawSetSelectable(reanimac_TD[16], true);
 	TextDrawFont(ask_edit_TD, 1);
 	TextDrawSetProportional(ask_edit_TD, 1);
 	TextDrawSetShadow(ask_edit_TD, 0);
-	
-	zarabotana_TD[0] = TextDrawCreate(558.8001, 222.8533, "Box"); // пусто
-TextDrawLetterSize(zarabotana_TD[0], 0.0000, 3.9200);
-TextDrawTextSize(zarabotana_TD[0], 637.0000, 0.0000);
-TextDrawAlignment(zarabotana_TD[0], 1);
-TextDrawColor(zarabotana_TD[0], -1);
-TextDrawUseBox(zarabotana_TD[0], 1);
-TextDrawBoxColor(zarabotana_TD[0], 255);
-TextDrawBackgroundColor(zarabotana_TD[0], 255);
-TextDrawFont(zarabotana_TD[0], 1);
-TextDrawSetProportional(zarabotana_TD[0], 1);
-TextDrawSetShadow(zarabotana_TD[0], 0);
-
-zarabotana_TD[1] = TextDrawCreate(559.5997, 257.9466, "Box"); // пусто
-TextDrawLetterSize(zarabotana_TD[1], 0.0000, -0.1600);
-TextDrawTextSize(zarabotana_TD[1], 641.0000, 0.0000);
-TextDrawAlignment(zarabotana_TD[1], 1);
-TextDrawColor(zarabotana_TD[1], -16776961);
-TextDrawUseBox(zarabotana_TD[1], 1);
-TextDrawBoxColor(zarabotana_TD[1], -16776961);
-TextDrawBackgroundColor(zarabotana_TD[1], -16776961);
-TextDrawFont(zarabotana_TD[1], 1);
-TextDrawSetProportional(zarabotana_TD[1], 1);
-TextDrawSetShadow(zarabotana_TD[1], 0);
-
-zarabotana_TD[2] = TextDrawCreate(589.2000, 237.0401, "0"); // пусто
-TextDrawLetterSize(zarabotana_TD[2], 0.4000, 1.6000);
-TextDrawAlignment(zarabotana_TD[2], 1);
-TextDrawColor(zarabotana_TD[2], -1);
-TextDrawBackgroundColor(zarabotana_TD[2], 255);
-TextDrawFont(zarabotana_TD[2], 1);
-TextDrawSetProportional(zarabotana_TD[2], 1);
-TextDrawSetShadow(zarabotana_TD[2], 0);
-
-zarabotana_TD[3] = TextDrawCreate(558.7999, 222.1067, "Box"); // пусто
-TextDrawLetterSize(zarabotana_TD[3], 0.0000, 1.2000);
-TextDrawTextSize(zarabotana_TD[3], 636.0000, 0.0000);
-TextDrawAlignment(zarabotana_TD[3], 1);
-TextDrawColor(zarabotana_TD[3], -1);
-TextDrawUseBox(zarabotana_TD[3], 1);
-TextDrawBoxColor(zarabotana_TD[3], -16776961);
-TextDrawBackgroundColor(zarabotana_TD[3], 255);
-TextDrawFont(zarabotana_TD[3], 1);
-TextDrawSetProportional(zarabotana_TD[3], 1);
-TextDrawSetShadow(zarabotana_TD[3], 0);
-
-zarabotana_TD[4] = TextDrawCreate(561.1999, 218.3733, "Заработано:"); // пусто
-TextDrawLetterSize(zarabotana_TD[4], 0.4000, 1.6000);
-TextDrawAlignment(zarabotana_TD[4], 1);
-TextDrawColor(zarabotana_TD[4], -1);
-TextDrawBackgroundColor(zarabotana_TD[4], 255);
-TextDrawFont(zarabotana_TD[4], 1);
-TextDrawSetProportional(zarabotana_TD[4], 1);
-TextDrawSetShadow(zarabotana_TD[4], 0);
 
 	fon_TD[0] = TextDrawCreate(-8.9999, -27.1037, "fon:fon"); // ?????
 	TextDrawTextSize(fon_TD[0], 661.0000, 480.0000);
@@ -75691,4 +75639,44 @@ cmd:launch(playerid)
 new veh = GetPlayerVehicleID(playerid);
 SetVehicleLaunchControl(veh, 1);
 return 1;
+}
+
+stock ShowZP(playerid, zp) {
+	CreatePlayerTextDrawsZp(playerid);
+	for(new i; i > 2; i++) PlayerTextDrawShow(playerid, money_PTD[playerid][i]);
+	UpdateZp[playerid] = SetTimerEx("UpdateTextDrawsZP", 1000, true, "ii", playerid, zp);
+	ChekUpdateddd[playerid] = 1;
+	return 1;
+}
+
+stock HideZPAndGiveZP(playerid) {
+ 	KillTimer(UpdateZp[playerid]);
+	ChekUpdateddd[playerid] = 0;
+	
+	PlayerTextDrawHide(playerid, money_PTD[playerid][1]);
+	PlayerTextDrawHide(playerid, money_PTD[playerid][0]);
+	return 1;
+}
+
+forward UpdateTextDrawsZP(playerid, zp);
+public UpdateTextDrawsZP(playerid, zp)
+{
+    PlayerTextDrawHide(playerid, money_PTD[playerid][1]);
+
+    if (zp != GetPlayerJobLoadItems(playerid) * GetTempJobInfo(GetPlayerTempJob(playerid), TJ_PAY_FOR_LOAD))
+    {
+        PlayerTextDrawSetString(money_PTD[playerid][1], zp);
+    }
+    else
+    {
+        return 1;
+    }
+
+    PlayerTextDrawShow(playerid, money_PTD[playerid][1]);
+    return 1;
+}
+
+stock SetZP(playerid, zp, sum) {
+	zp += sum;
+	return 1;
 }
