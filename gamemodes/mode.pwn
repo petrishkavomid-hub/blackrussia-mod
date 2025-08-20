@@ -37935,10 +37935,6 @@ public: OnPlayerTimer(playerid)
 			else format(fmt_str, sizeof fmt_str, "На паузе %d сек.", afk_seconds);
 
 			SetPlayerChatBubble(playerid, fmt_str, 0xFF0000FF, 7.0, 1500);
-
-		/*	if(afk_minutes >= MAX_AFK_TIME && GetPlayerAdminEx(playerid) < 5)
-				Kick:(playerid, "Превышено максимально допустимое время паузы");
-				*/
 		}
 		else
 		{
@@ -38018,12 +38014,6 @@ public: OnPlayerTimer(playerid)
 		{
 			SetPlayerData(playerid, P_HEALTH, player_health);
 		}
-
-	/*	if(GetPlayerData(playerid, P_JAIL) > 0 && !IsPlayerInRangeOfPoint(playerid, 70.0, 2035.7643,1416.3625,999.7344))
-		{
-
-		}
-*/
 		if(GetPlayerData(playerid, P_OCCUPIED_BED) != -1)
 		{
 			if(!IsPlayerInRangeOfPoint(playerid, 70.0, 2035.7643,1416.3625,999.7344))
@@ -38075,92 +38065,6 @@ public: OnPlayerTimer(playerid)
 					}
 					else SetVehicleData(vehicleid, V_FUEL, fuels - 0.05);
 				}
-					//new modelid = GetVehicleModel(vehicleid) - 400;
-
-				/*format(fmt_str, sizeof fmt_str, "%03i", speed);
-				PlayerTextDrawSetString(playerid, speedometr_PTD[playerid][1], fmt_str);
-
-				format(fmt_str, sizeof fmt_str, "%d L", floatround(fuels));
-				PlayerTextDrawSetString(playerid, speedometr_PTD[playerid][2], fmt_str);
-
-				format(fmt_str, sizeof fmt_str, "%d %", floatround(health / 10));
-				PlayerTextDrawSetString(playerid, speedometr_PTD[playerid][3], fmt_str);
-				
-				format(fmt_str, sizeof fmt_str, "%s", GetVehicleInfo(modelid, VI_NAME));
-				PlayerTextDrawSetString(playerid, speedometr_PTD[playerid][0], fmt_str);
-
-				format
-				(
-					fmt_str, sizeof fmt_str,
-					"%s.",
-					GetVehicleParamEx(vehicleid, V_ENGINE) == VEHICLE_PARAM_ON ? ("") : ("~r~")
-				);
-				PlayerTextDrawSetString(playerid, speedometr_PTD[playerid][6], fmt_str);
-
-				format
-				(
-					fmt_str, sizeof fmt_str,
-					"%s.",
-					GetVehicleParamEx(vehicleid, V_LIGHTS) == VEHICLE_PARAM_ON ? ("") : ("~r~")
-				);
-				PlayerTextDrawSetString(playerid, speedometr_PTD[playerid][5], fmt_str);
-
-				format
-				(
-					fmt_str, sizeof fmt_str,
-					"%s.",
-					GetVehicleParamEx(vehicleid, V_LOCK) == VEHICLE_PARAM_ON ? ("") : ("~r~")
-				);
-				PlayerTextDrawSetString(playerid, speedometr_PTD[playerid][4], fmt_str);
-
-				format(fmt_str, sizeof fmt_str, " %05ikm", floatround(GetVehicleData(vehicleid, V_MILEAGE)));
-				PlayerTextDrawSetString(playerid, speedometr_PTD[playerid][7], fmt_str);
-				
-				format(fmt_str, sizeof fmt_str, "%03i", speed);
-				PlayerTextDrawSetString(playerid, speedometr02_PTD[playerid][1], fmt_str);
-
-				format(fmt_str, sizeof fmt_str, "%dL", floatround(fuels));
-				PlayerTextDrawSetString(playerid, speedometr02_PTD[playerid][6], fmt_str);
-
-				format(fmt_str, sizeof fmt_str, "%d%", floatround(health / 10));
-				PlayerTextDrawSetString(playerid, speedometr02_PTD[playerid][7], fmt_str);
-
-				format(fmt_str, sizeof fmt_str, "%s", GetVehicleInfo(modelid, VI_NAME));
-				PlayerTextDrawSetString(playerid, speedometr02_PTD[playerid][0], fmt_str);
-
-				format
-				(
-					fmt_str, sizeof fmt_str,
-					"%s.",
-					GetVehicleParamEx(vehicleid, V_ENGINE) == VEHICLE_PARAM_ON ? ("") : ("~r~")
-				);
-				PlayerTextDrawSetString(playerid, speedometr02_PTD[playerid][5], fmt_str);
-
-				format
-				(
-					fmt_str, sizeof fmt_str,
-					"%s.",
-					GetVehicleParamEx(vehicleid, V_LIGHTS) == VEHICLE_PARAM_ON ? ("") : ("~r~")
-				);
-				PlayerTextDrawSetString(playerid, speedometr02_PTD[playerid][4], fmt_str);
-
-				format
-				(
-					fmt_str, sizeof fmt_str,
-					"%s.",
-					GetVehicleParamEx(vehicleid, V_LOCK) == VEHICLE_PARAM_ON ? ("") : ("~r~")
-				);
-				PlayerTextDrawSetString(playerid, speedometr02_PTD[playerid][3], fmt_str);
-
-
-
-				format(fmt_str, sizeof fmt_str, "%05ikm", floatround(GetVehicleData(vehicleid, V_MILEAGE)));
-				PlayerTextDrawSetString(playerid, speedometr02_PTD[playerid][2], fmt_str);*/
-				
-				//
-
-//				CheckRadars(playerid);
-
 			}
 		}
 		else if(IsPlayerPassenger(playerid))
@@ -38226,11 +38130,6 @@ public: OnPlayerTimer(playerid)
 				soldiers_count++;
 			}
 
-			/*if(soldiers_count < 3 && GetPlayerTeamEx(playerid) != TEAM_ARMY)
-				SendClientMessage(playerid, 0x999999FF, "Чтобы воровать Патроны со склада, должно быть хотя бы 3 военнослужащих в сети");
-
-			else
-			{*/
 				if(army_ammo == 0)
 					GameTextForPlayer(playerid, "~g~loading...", 1100, 6);
 				else
@@ -38263,17 +38162,6 @@ public: OnPlayerTimer(playerid)
 				//}
 			}
 		}
-		/*
-		if(GetPlayerSurfingVehicleID(playerid) != INVALID_VEHICLE_ID)
-		{
-			new Float: x,
-				Float: y,
-				Float: z;
-
-			GetPlayerPos(playerid, x, y, z);
-			SetPlayerPos(playerid, x + 1.0, y + 1.0, z);
-		}
-		*/
 	}
 	else
 	{
@@ -38711,9 +38599,6 @@ new
 			mysql_format(mysql, query, sizeof query, "UPDATE accounts SET last_ip='%e',last_login=%d, online = 1 WHERE id=%d LIMIT 1", GetPlayerIpEx(playerid), time, GetPlayerAccountID(playerid));
 			mysql_tquery(mysql, query, "", "");
 
-			/*format(query, sizeof query, "~y~Добро Пожаловать ~n~~b~%s", GetPlayerNameEx(playerid));
-			GameTextForPlayer(playerid, query, 3000, 1);*/
-
 			if(IsPlayerHasDonations(playerid))
 				SendClientMessage(playerid, 0x3399FFFF, "У Вас есть новые пополнения счёта. Введите {ff9900}/donat{3399ff}, чтобы зачислить их");
 
@@ -38769,14 +38654,6 @@ new
 					SendClientMessage(playerid, 0xFF6600FF, "После 3 предупреждения аккаунт будет заблокирован");
 				}
 			}
-
-		/*	if(!GetPlayerData(playerid, P_CONFIRM_EMAIL))
-			{
-				SendClientMessage(playerid, 0xFFA040FF, "При регистрации Вы указали Email, но не подтвердили его");
-				SendClientMessage(playerid, 0xFFA040FF, "Вы можете сделать это прямо сейчас, через /menu > Настройки безопасности");
-				SendClientMessage(playerid, 0xFFA040FF, "Без подтверждения Email восстановить доступ к аккаунту будет невозможно");
-			}
-			*/
 			if((buffer = GetPlayerHouse(playerid, HOUSE_TYPE_HOME)) != -1)
 			{
 				if(GetElapsedTime(GetHouseData(buffer, H_RENT_DATE), time, CONVERT_TIME_TO_DAYS) < 5)
@@ -38814,26 +38691,6 @@ new
 public: ShowPlayerLoginDialog(playerid, step, wrong_pass)
 {
 	if(GetPlayerData(playerid, P_ACCOUNT_STATE) != ACCOUNT_STATE_LOGIN) return 0;
-
-	/*
-	new request_type = REQUEST_TYPE_OFF;
-	if(strcmp(GetPlayerIpEx(playerid), GetPlayerData(playerid, P_LAST_IP)) != 0)
-	{
-		request_type = REQUEST_TYPE_IP;
-	}
-	else
-	{
-		new subnet_last_ip[16], subnet_cur_ip[16];
-
-		GetSubnet(subnet_cur_ip, GetPlayerIpEx(playerid));
-		GetSubnet(subnet_last_ip, GetPlayerData(playerid, P_LAST_IP));
-
-		if(strcmp(subnet_cur_ip, subnet_last_ip) != 0)
-		{
-			request_type = REQUEST_TYPE_SUBNET;
-		}
-	}
-	*/
 
 	new fmt_str[256];
 	switch(step)
@@ -39037,43 +38894,8 @@ public: SetPlayerLoaderJobLoad(playerid) // брать груз
 
 public: SetPlayerMinerJobTakeOre(playerid, step)
 {
-/*	if(GetPlayerTempJob(playerid) == TEMP_JOB_MINER)
-	{
-		new time = 500;
-
-		switch(step)
-		{
-			case 1:
-			{*/
-/*		RemovePlayerAttachedObject(playerid, A_OBJECT_SLOT_HAND);
-
-		ClearAnimations(playerid);
-		ApplyAnimationEx(playerid, "CARRY", "liftup", 8.0, 0, 0, 0, 0, 0, 0);
-
-			//	SetPlayerAttachedObject(playerid, A_OBJECT_SLOT_HAND, 905, A_OBJECT_BONE_LEFT_HAND, 0.1, 0.05, -0.1, 0.0, 90.0, 0.0, 0.2, 0.2, 0.2, 0);
-			//	SetPlayerAttachedObject(playerid, A_OBJECT_SLOT_HAND + 1, 2936, A_OBJECT_BONE_RIGHT_HAND, 0.1, 0.05, 0.1, 0.0, 90.0, 0.0, 0.2, 0.2, 0.2, 0);
-			}
-			case 2:
-			{
-				ApplyAnimationEx(playerid, "GHANDS", "gsign3LH", 4.1, 0, 1, 1, 1, 2250, 0);
-
-				time = 2500;
-			}
-			case 3:
-			{
-				RemovePlayerAttachedObjectEx(playerid, A_OBJECT_SLOT_HAND, A_OBJECT_SLOT_HAND + 1);
-
-			//	SetPlayerAttachedObject(playerid, A_OBJECT_SLOT_SPINE, 1458, A_OBJECT_BONE_SPINE, -0.9, 0.7, 0.02, 0.0, 90.0, 0.0, 0.58, 0.6, 0.4, 0);
-			//	SetPlayerAttachedObject(playerid, A_OBJECT_SLOT_SPINE + 1, 816, A_OBJECT_BONE_SPINE, -0.63, 1.3, 0.0, 270.0, 75.0, 0.0, 0.5, 0.4, 0.8, 0);*/
     ClearAnimations(playerid);
 	SetPlayerMinerJobUnLoadCP(playerid);
-/*				return ;
-			}
-			default:
-				return ;
-		}
-		SetTimerEx("SetPlayerMinerJobTakeOre", time, false, "ii", playerid, step + 1);*/
-//	}
 }
 
 public: SetPlayerLumberJackTakeWood(playerid)
@@ -39370,43 +39192,6 @@ public: EndPlayerJob(playerid)
 
 			return 1;
 		}
-		/*
-		case JOB_PITCHMAN:
-		{
-			new marketid = player_use_market[playerid];
-			player_use_market[playerid] = -1;
-
-			if(marketid != -1)
-			{
-				market_status[marketid] = false;
-				UpdateMarket(marketid);
-			}
-
-			salary = player_job_load_items[playerid];
-
-			format(fmt_str, sizeof fmt_str, "Общее количество покупателей: {00FF00}%d", market_buyers_count[playerid]);
-			SendClientMessage(playerid, -1, fmt_str);
-
-			format(fmt_str, sizeof fmt_str, "Всего продано товаров на {00FF00}%d руб", salary);
-			SendClientMessage(playerid, -1, fmt_str);
-		}
-
-		case JOB_FIREFIGHTER:
-		{
-			check_extinguish_the_fire{playerid} = false;
-
-			DisablePlayerRaceCheckpoint(playerid);
-			TextDrawHideForPlayer(playerid, time_to_fire_TD);
-
-			salary = player_job_load_items[playerid];
-
-			format(fmt_str, sizeof fmt_str, "Потушено очагов возгорания: {FF3333}%d", extinguished_fires_count[playerid]);
-			SendClientMessage(playerid, -1, fmt_str);
-
-			format(fmt_str, sizeof fmt_str, "Заработано {0099CC}%d руб", salary);
-			SendClientMessage(playerid, -1, fmt_str);
-		}
-		*/
 		default:
 		{
 			switch(GetPlayerTempJob(playerid))
@@ -39972,101 +39757,6 @@ public: ShowPlayerLotteryDialog(playerid)
 		Dialog(playerid, DIALOG_BIZ_LOTTERY, DIALOG_STYLE_INPUT, "{66CC00}Лотерея", fmt_str, "Ок", "");
 	}
 }
-
-/*public: SetGateStatus(gateid, bool: status, open_time)
-{
-	if(open_time != -1)
-		SetTimerEx("SetGateStatus", open_time * 1000, false, "iii", gateid, status ^ GATE_STATUS_OPEN, -1);
-
-	switch(GetGateData(gateid, G_TYPE))
-	{
-		case
-			GATE_TYPE_BARRIER,
-			GATE_TYPE_BARRIER_MSG,
-			GATE_TYPE_BARRIER_BUTTON:
-		{
-			MoveDynamicObject(g_gate[gateid][G_OBJECT_ID][1], GetGateData(gateid, G_POS_X) + (status == GATE_STATUS_CLOSE ? 0.01 : -0.01), GetGateData(gateid, G_POS_Y), GetGateData(gateid, G_POS_Z) + 0.8, 0.01, 0.0, status == GATE_STATUS_CLOSE ? -90.0 : -10.0, GetGateData(gateid, G_ANGLE));
-		}
-		case GATE_TYPE_NORMAL:
-		{
-
-		}
-	}
-	SetGateData(gateid, G_STATUS, status);
-}
-
-public: CheckNearestGate(playerid)
-{
-	new gateid = GetNearestGate(playerid, 10.0);
-	if(gateid != -1)
-	{
-		new open_time = 8;
-		new bool: access = false;
-
-		switch(gateid)
-		{
-			case GATE_ID_DRIVING_SCHOOL:
-			{
-				new vehicleid = GetPlayerVehicleID(playerid);
-				new type = GetVehicleData(vehicleid, V_ACTION_TYPE);
-
-				if(type == VEHICLE_ACTION_TYPE_DRIVING_SCH)
-				{
-					if(GetPlayerDrivingExamInfo(playerid, DE_POINTS) >= 9)
-					{
-						access = true;
-					}
-				}
-			}
-			default:
-				access = true;
-		}
-
-		if(access)
-		{
-			OnGateOpened(playerid, gateid, open_time);
-		}
-		return 1;
-	}
-	return 0;
-}
-
-public: OnGateOpened(playerid, gateid, open_time)
-{
-	new type = GetGateData(gateid, G_TYPE);
-	new bool: status = GetGateData(gateid, G_STATUS);
-
-	switch(type)
-	{
-		case GATE_TYPE_BARRIER, GATE_TYPE_BARRIER_MSG:
-		{
-			if(status == GATE_STATUS_OPEN) return 0;
-
-			if(type == GATE_TYPE_BARRIER_MSG)
-			{
-				new fmt_str[64];
-
-				if(strlen(GetGateData(gateid, G_DESCRIPTION)))
-				{
-					format(fmt_str, sizeof fmt_str, "[%s] Шлагбаум закроется через %d секунд", GetGateData(gateid, G_DESCRIPTION), open_time - 3);
-				}
-				else format(fmt_str, sizeof fmt_str, "Шлагбаум закроется через %d секунд", open_time - 3);
-				SendClientMessage(playerid, 0x66CC00FF, fmt_str);
-			}
-		}
-		case GATE_TYPE_BARRIER_BUTTON:
-		{
-			open_time = -1;
-		}
-		case GATE_TYPE_NORMAL:
-		{
-
-		}
-	}
-	SetGateStatus(gateid, status ^ GATE_STATUS_OPEN, open_time);
-
-	return 1;
-}*/
 
 public: UpdateFactoryDesk(deskid)
 {
