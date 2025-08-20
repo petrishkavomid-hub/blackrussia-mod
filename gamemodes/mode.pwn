@@ -37109,144 +37109,98 @@ public: SpeedBooster()
 
 public: OnSecondTimer()
 {
-	//new minute;
-	//gettime(_, minute);
+    new hour, minute, second;
+    gettime(hour, minute, second);
 
-	new newhour,minute,newsecond;
-    gettime(newhour, minute, newsecond);
+    new cur_time = gettime();
+    if(minute && !second)
+    {
+        OnMinuteTimer(GetElapsedTime(cur_time, g_last_m_timer_time, CONVERT_TIME_TO_DAYS));
+    }
 
-	new time = gettime();
-	if(minute && !newsecond)
-	{
-			OnMinuteTimer(bool: GetElapsedTime(time, g_last_m_timer_time, CONVERT_TIME_TO_DAYS));
-	}
+    foreach(new playerid : Player)
+    {
+        CallLocalFunction("OnPlayerTimer", "i", playerid);
+    }
 
-	foreach(new playerid : Player)
-	{
-		CallLocalFunction("OnPlayerTimer", "i", playerid);
-	}
+    for(new carriageid; carriageid < sizeof miner_carriage; carriageid++)
+        MinerCarriageUpdate(carriageid);
 
-	for(new carriageid; carriageid < sizeof miner_carriage; carriageid ++)
-		MinerCarriageUpdate(carriageid);
+    if(g_capture[C_STATUS] && g_capture[C_TIME] > 0)
+    {
+        --g_capture[C_TIME];
+        UpdateCaptureTextDraw();
+        if(g_capture[C_TIME] == 0)
+            EndCapture();
+    }
 
-	if(g_capture[C_STATUS] && g_capture[C_TIME] > 0)
-	{
-		-- g_capture[C_TIME];
-
-		UpdateCaptureTextDraw();
-
-		if(g_capture[C_TIME] == 0)
-			EndCapture();
-	}
-
-	UpdateReporterText();
-
-	OnTimerMinuteOne();
+    UpdateReporterText();
+    OnTimerMinuteOne();
 }
 
 public: OnMinuteTimer(bool: new_day)
 {
-	new time;
-	new hour, minute, second;
+    new time = gettime();
+    new hour, minute, second;
+    gettime(hour, minute, second);
 
-	time = gettime();
-	gettime(hour, minute, second);
-
-
-	switch(minute)
-	{
-	    //case 10: SendClientMessageToAll(COR_SERVER, "[Информация]: {FFFFFF}На сервере есть DeathMatch Zone "c_s"/gps > Развлечения > DeathMatch Zone!");
-	    //case 15: SendClientMessageToAll(COR_SERVER, "[Информация]: {FFFFFF}На сервере есть Система дуэлей. "c_s"/duel");
-	    //case 20: SendClientMessageToAll(COR_SERVER, "[Информация]: {FFFFFF}Каждый день за 3 часа игры Вы будете получать бесплатно донат-кейс. "c_s"/opencase - открыть кейс");
-		//case 27: SendClientMessageToAll(-1, "{ffff00}| Весь не занятый транспорт будет автоматически зареспавнен системой через 1 минуту!");
-        //case 28: SendClientMessageToAll(-1, "{ffff00}| Весь не занятый транспорт будет автоматически зареспавнен системой через 1 минуту!");
-        case 29: SendClientMessageToAll(-1, "{ffff00}| Весь незанятый транспорт будет автоматически зареспавнен системой через 1 минуту!");
-        case 30:
-        {
-
-                new vehicles_count;
+    switch(minute)
+    {
+        case 29:
+            {
                 for(new i = 1; i < MAX_VEHICLES; i++)
                 {
                     if(!IsValidVehicle(i)) continue;
-                    else if(IsVehicleOccupied(i)) continue;
-                    else if(IsTrailerAttachedToAnyVehicle(i)) continue;
-					destroy_fam_all_veh(i);
-					destroy_ownable_car(i);
+                    if(IsVehicleOccupied(i)) continue;
+                    if(IsTrailerAttachedToAnyVehicle(i)) continue;
+
+                    destroy_fam_all_veh(i);
+                    destroy_ownable_car(i);
                     DestroyVehicle(i);
-					foreach(Player, is){
-						if(g_player_music[is][vehmusicid] == i && g_player_music[is][mPlayning] == true){
-							//StopAudioRPC(is, g_player_music[is][SOUND_ID]);
-							g_player_music[is][mPlayning] = false;
-						}
-					}
-				
-                    vehicles_count++;
+
+                    foreach(Player, p)
+                    {
+                        if(g_player_music[p][vehmusicid] == i && g_player_music[p][mPlayning] == true)
+                            g_player_music[p][mPlayning] = false;
+                    }
                 }
-
                 SendClientMessageToAll(-1, "{ffff00}| Весь незанятый транспорт был автоматически зареспавнен системой");
-        }
-        case 35:
-        {
-            //SendClientMessageToAll(COR_SERVER, "[Информация]: "c_b"В данный момент на сервере есть квесты в честь Международного Дня Женщин. Подробнее: "c_i"/8marta");
-			//SendClientMessageToAll(COR_SERVER, "[Информация]: "c_b"С 1 мая по 10 июня действует акция, каждый час Вам будут выдаваться монеты.");
-			//SendClientMessageToAll(COR_SERVER, "[Информация]: "c_b"Монеты можно будет обменять на транспорт. Подробнее "c_s"/gps > Обмен монет");
-	    }
-
-
-    	case 12,24,36,48,59:
-        {
+            }
+        case 12,24,36,48,59:
             RandomReklama(random(3));
-        }
-    	case 03,07,13,19,25,31,37,43,49,55:
-        {
-        }
-	    case 0:
-        {
+        case 0:
             if(GetElapsedTime(time, g_last_pay_day_time) >= 1)
             {
                 OnPayDay();
-
                 for(new fam_id = g_family_loaded - 1; fam_id != -1; fam_id--)
                 {
-                    new fmt_text[348];
                     AddFamilyData(fam_id, F_EXP, +, g_doubling[DOUBLING_EXP] * 5);
-
                     if(GetFamilyData(fam_id, F_EXP) > 500)
                     {
                         SetFamilyData(fam_id, F_EXP, 0);
                         AddFamilyData(fam_id, F_LEVEL, +, 1);
                     }
 
-                    mysql_format(mysql, fmt_text, sizeof fmt_text, "UPDATE family SET score='%d',exp='%d' WHERE id='%d' LIMIT 1", GetFamilyData(fam_id, F_LEVEL), GetFamilyData(fam_id, F_EXP), fam_id);
+                    new fmt_text[348];
+                    mysql_format(mysql, fmt_text, sizeof fmt_text, "UPDATE family SET score='%d',exp='%d' WHERE id='%d' LIMIT 1",
+                        GetFamilyData(fam_id, F_LEVEL), GetFamilyData(fam_id, F_EXP), fam_id);
                     mysql_query(mysql, fmt_text, false);
                 }
             }
-        }
-		case 1:
-		{
-			if(GetElapsedTime(time, g_last_pay_day_time) >= 1)
-			{
-				OnPayDay();
-			}
-		}
-		case 2:
-		{
-			if(GetElapsedTime(time, g_last_lottery_time) >= 1)
-			{
-				OnLottery();
-			}
-		}
-	}
+        case 1:
+            if(GetElapsedTime(time, g_last_pay_day_time) >= 1)
+                OnPayDay();
+        case 2:
+            if(GetElapsedTime(time, g_last_lottery_time) >= 1)
+                OnLottery();
+    }
 
-	if(new_day)
-	{
-		SetTimer("ClearBanList", 15_000, false);
-	}
+    if(new_day)
+        SetTimer("ClearBanList", 15000, false);
 
-	SetWorldTime(hour);
-	OnPlayersWorldTimeInit(hour, minute);
-
-	g_last_m_timer_time = time;
+    SetWorldTime(hour);
+    OnPlayersWorldTimeInit(hour, minute);
+    g_last_m_timer_time = time;
 }
 
 
