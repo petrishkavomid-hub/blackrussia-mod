@@ -30559,8 +30559,6 @@ new id = SetLeader[playerid];
 				if(response)
 				{
 					new vehicleid = GetPlayerVehicleID(playerid);
-					/*if(vehicleid != INVALID_VEHICLE_ID)
-					{*/
 					new model_id = GetVehicleData(vehicleid, V_MODELID);
 
 					if(DestroyFamilyCar(vehicleid))
@@ -31131,34 +31129,7 @@ new id = SetLeader[playerid];
 							}
 					    }
 					}
-
-			    //ShowPlayerDonateMenu(playerid);
 			}
-			/*case DIALOG_DONATE_SKIN: // Скины сюда
-			{
-			    if(response)
-			    {
-                    new list_id = listitem + 1;
-
-					//new str_len = strval(inputtext);
-					if(GetPlayerDonateRub(playerid) >= GetDonatePrice(DONATE_PRICE_SKIN))
-			        {
-			            GivePlayerDonateRub(playerid, -GetDonatePrice(DONATE_PRICE_SKIN), "Покупка unical skin");
-			            SetPlayerSkin(playerid,g_skin_donate[list_id-1]);
-			            UpdatePlayerDatabaseInt(playerid, "skin", g_skin_donate[list_id-1]);
-			            SetPlayerData(playerid, P_SKIN, g_skin_donate[list_id-1]);
-			            SendClientMessage(playerid, -1, "{1E90FF}[Информация]{FFFFFF} Поздравляем вас с покупкой уникального скина!");
-					}
-					else
-	    			{
-						new fmt_text[128];
-	    				format(fmt_text, sizeof fmt_text, "Для покупки уникального скина необходимо иметь на счету %d. Рублей",
-						GetDonatePrice(DONATE_PRICE_SKIN));
-						SendClientMessage(playerid,-1,fmt_text);
-		    		}
-                }
-			}*/
-			// -----------------------------------------------------------------
 			case DIALOG_DONATE_INFO:
 			{
 				ShowPlayerDonateMenu(playerid);
@@ -31310,42 +31281,6 @@ new id = SetLeader[playerid];
 					{
 						//callcmd::drub(playerid, "");
 					}
-					/*
-					case 11:
-					{
-						if(0 <= GetPlayerAdminEx(playerid) <= 3)
-						{
-							new fmt_text[144];
-
-							if(GetPlayerDonateMoney(playerid) >= GetDonatePrice(DONATE_PRICE_ADMIN_LVL))
-							{
-								AddPlayerData(playerid, P_ADMIN, +, 1);
-
-								new current_lvl = GetPlayerAdminEx(playerid);
-
-								UpdatePlayerDatabaseInt(playerid, "admin", current_lvl);
-
-								format(fmt_text, sizeof fmt_text, "Покупка %d уровня адм", current_lvl);
-
-								GivePlayerDonate(playerid, -GetDonatePrice(DONATE_PRICE_ADMIN_LVL), fmt_text, true, true);
-
-								format(fmt_text, sizeof fmt_text, "Вы увеличили свой уровень администратора. Текущий уровень: %d", current_lvl);
-								SendClientMessage(playerid, 0x66CC33FF, fmt_text);
-							}
-							else
-							{
-								format(fmt_text, sizeof fmt_text, "Для покупки %d уровня администратора необходимо иметь на счету %d.00 руб",
-								GetPlayerAdminEx(playerid) + 1, GetDonatePrice(DONATE_PRICE_ADMIN_LVL));
-
-								SendClientMessage(playerid, 0x999999FF, fmt_text);
-							}
-						}
-						else
-							SendClientMessage(playerid, 0x999999FF, "Вы не можете повысить свой уровень администратора");
-
-						ShowPlayerDonateMenu(playerid);
-					}
-					*/
 				}
 			}
 			case DIALOG_DONATE_CONVERT:
@@ -31965,8 +31900,6 @@ new id = SetLeader[playerid];
 						new owner_player = GetPlayerIDBySqlID(GetHouseData(sell_houseid, H_OWNER_ID));
 						if(IsPlayerConnected(owner_player) && IsPlayerLogged(owner_player))
 						{
-							/*if(GetPlayerHouse(owner_player, HOUSE_TYPE_HOME) == sell_houseid)
-							{*/
 							SetPlayerData(owner_player, P_HOUSE, -1);
 							SendClientMessage(owner_player, 0xFF6600FF, "Вы были выселены из дома/квартиры за неуплату услуг");
 							//}
@@ -32067,8 +32000,6 @@ new id = SetLeader[playerid];
 						new owner_player = GetPlayerIDBySqlID(GetBusinessData(sell_biz_id, B_OWNER_ID));
 						if(IsPlayerConnected(owner_player) && IsPlayerLogged(owner_player))
 						{
-							/*if(GetPlayerBusiness(owner_player) == sell_biz_id)
-							{*/
 							SetPlayerData(owner_player, P_BUSINESS, -1);
 							SendClientMessage(owner_player, 0xFF6600FF, "Ваше предприятие было изъято государством за неуплату налогов");
 							//}
@@ -32174,8 +32105,6 @@ new id = SetLeader[playerid];
 						new owner_player = GetPlayerIDBySqlID(GetFuelStationData(sell_fs_id, FS_OWNER_ID));
 						if(IsPlayerConnected(owner_player) && IsPlayerLogged(owner_player))
 						{
-							/*if(GetPlayerFuelStation(owner_player) == sell_fs_id)
-							{*/
 							SetPlayerData(owner_player, P_FUEL_ST, -1);
 							SendClientMessage(owner_player, 0xFF6600FF, "Ваше предприятие было изъято государством за неуплату налогов");
 							//}
@@ -32613,89 +32542,6 @@ new id = SetLeader[playerid];
 					SendLog(playerid, LOG_TYPE_ADMIN_ACTION, fmt_text);
 				}
 			}
-			// -----------------------------------------------------------------
-/*			case DIALOG_RADAR_SELECT:
-			{
-				if(response)
-				{
-					switch(listitem + 1)
-					{
-						case 1..4:
-						{
-							SetPVarInt(playerid, "radar_type", listitem + 1);
-
-							Dialog
-							(
-								playerid, DIALOG_RADAR_OBJECT, DIALOG_STYLE_LIST,
-								"{FFCD00}Выберите тип радара",
-								"1. Регистратор на штативе\n"\
-								"2. Стационарный регистратор скорости",
-								"Выбор", "Отмена"
-							);
-						}
-						default:
-						{
-							Dialog
-							(
-								playerid, DIALOG_RADAR_REMOVE, DIALOG_STYLE_INPUT,
-								"{FFCD00}Удаление регистратора скорости",
-								"{FFFFFF}Введите номер регистратора,\n"\
-								"который Вы хотите удалить:",
-								"Далее", "Отмена"
-							);
-						}
-					}
-				}
-			}
-			case DIALOG_RADAR_OBJECT:
-			{
-				if(response)
-				{
-					SetPVarInt(playerid, "radar_object", listitem + 1);
-
-					new radar_object[2] = {10164, 18880},
-						Float: x,
-						Float: y,
-						Float: z;
-
-					GetPlayerPos(playerid, x, y, z);
-
-					player_radar_object[playerid] = CreatePlayerObject
-					(
-						playerid,
-						radar_object[listitem],
-						x + 1.0, y, z,
-						0.0, 0.0, 0.0
-					);
-
-					EditPlayerObject(playerid, player_radar_object[playerid]);
-
-					SetPVarInt(playerid, "radar_stage", 1);
-				}
-				else callcmd::radar(playerid, "");
-			}
-			case DIALOG_RADAR_REMOVE:
-			{
-				if(response)
-				{
-					new radar_id = strval(inputtext);
-
-					if(!(0 <= radar_id <= g_radars_created - 1))
-						return SendClientMessage(playerid, 0x999999FF, "Регистратор скорости с таким порядковым номером не найден");
-
-					if(!IsValidDynamicObject(GetRadarData(radar_id, R_OBJECT)))
-						return SendClientMessage(playerid, 0x999999FF, "Регистратор скорости с таким порядковым номером не найден");
-
-					new fmt_text[38];
-
-					format(fmt_text, sizeof fmt_text, "Вы удалили регистратор скорости №%d", radar_id);
-					SendClientMessage(playerid, 0x66CC33FF, fmt_text);
-
-					RemoveRadar(radar_id);
-				}
-				else callcmd::radar(playerid, "");
-			}*/
-			// -----------------------------------------
 			case DIALOG_GANG_REPOSITORY:
 			{
 				if(response)
@@ -34424,10 +34270,6 @@ public OnPlayerClickMap(playerid, Float:fX, Float:fY, Float:fZ)
         }
 }
 
-/*
-	Вызывается перед обработкой команды. В ней можно указать условия выполнения команды.
-	При этом с помощью return 1/0 можно разрешить/запретить выполнение команды.
-*/
 public OnPlayerCommandReceived(playerid, cmd[], params[], flags)
 {
 	if (strcmp(cmd, "/starttruckjob", true) == 0)
@@ -34452,21 +34294,9 @@ public OnPlayerCommandReceived(playerid, cmd[], params[], flags)
 		return 0;
 	}
 
-	/*
-    if(PlayerInfo[playerid][pMute] == 1) // если у игрока затычка (/mute)
-    {
-        SendClientMessage(playerid, -1, "Дождитесь окончания действия заглушки!");
-        return 0; // передать плагину, чтобы он не выполнял команду
-    }
-	*/
-    return 1; // разрешить выполнение команды
+    return 1;
 }
 
-/*
-	Вызывается после выполнения команды.
-	При этом если success = 1 - команда выполнилась успешно, success = 0 - с ошибкой, success = -1 - команда не найдена.
-	Таким образом можно самостоятельно сделать поддержку стандартных команд:
-*/
 public OnPlayerCommandPerformed(playerid, cmd[], params[], result, flags)
 {
     if ( result == -1 )
@@ -34494,13 +34324,7 @@ public OnPlayerCommandPerformed(playerid, cmd[], params[], result, flags)
 	if(GetPlayerData(playerid, P_ADMIN) && !GetPlayerData(playerid, P_ADMIN_LOGGED))
 		return AdminAuthorization(playerid);
 
-	/*
-    if(success == -1) // если команда не найдена
-    {
-        return OnPlayerCommandText(playerid, cmd);
-    }
-	*/
-    return 1; // разрешить выполнение команды
+    return 1;
 }
 
 public OnPlayerClickTextDraw(playerid, Text:clickedid)
@@ -34875,24 +34699,6 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
     {
         ClearPlayerUseAnim(playerid);
     }
-    /*if(clickedid == enter_speedometr_TD[1])
-    {
-        SpeedometrEnterHideForPlayer(playerid);
-        
-        SetPlayerData(playerid, P_SPEEDOMETR, 1);
-		UpdatePlayerDatabaseInt(playerid, "speedometr", 1);
-    }
-    if(clickedid == enter_speedometr_TD[2])
-    {
-        SpeedometrEnterHideForPlayer(playerid);
-        
-        SetPlayerData(playerid, P_SPEEDOMETR, 2);
-		UpdatePlayerDatabaseInt(playerid, "speedometr", 2);
-    }
-    if(clickedid == enter_speedometr_TD[3])
-    {
-        SpeedometrEnterHideForPlayer(playerid);
-    }*/
     if(clickedid == buy_car_number_TD[2])
     {
     
@@ -35058,86 +34864,6 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
     {
         HideBusinessMenuTextDraws(playerid);
 	}
- 	/*if(clickedid == avtsln_PTD[playerid][4])
-    {
-    	//if(GetPlayerData(playerid, P_BUY_CAR) == INVALID_VEHICLE_ID) return 1;
-    	Send(playerid, -1, "111");
-		CarMarketShowNextCar(playerid, '-');
-	}
-	if(clickedid == avtsln_PTD[playerid][3])//OnPlayerClickTextDraw
-    {
-        //if(GetPlayerData(playerid, P_BUY_CAR) == INVALID_VEHICLE_ID) return 1;
-        Send(playerid, -1, "111");
-		CarMarketShowNextCar(playerid, '+');
-	}
-	if(clickedid == avtsln_PTD[playerid][0])
-    {
-        //if(GetPlayerData(playerid, P_BUY_CAR) == INVALID_VEHICLE_ID) return 1;
-        Send(playerid, -1, "111");
-	    ShowBuyCarFamilyAndOwnable(playerid);
-	}
-    if(clickedid == avtsln_PTD[playerid][1])
-    {
-        //if(GetPlayerData(playerid, P_BUY_CAR) == INVALID_VEHICLE_ID) return 1;
-        Send(playerid, -1, "111");
-        ExitPlayerBuyCarMarket(playerid);
-	}*/
-/*	if(clickedid == autosalon_color_TD[1])
-    {
-        if(GetPlayerData(playerid, P_BUY_CAR) == INVALID_VEHICLE_ID) return 1;
-
-	    SetPlayerData(playerid, P_AUTOSALON_COLOR, 3);
-	    CallLocalFunction("BuyCarPTDUpdate", "i", playerid);
-	}
-	if(clickedid == autosalon_color_TD[2])
-    {
-        if(GetPlayerData(playerid, P_BUY_CAR) == INVALID_VEHICLE_ID) return 1;
-
-	    SetPlayerData(playerid, P_AUTOSALON_COLOR, 86);
-	    CallLocalFunction("BuyCarPTDUpdate", "i", playerid);
-	}
-	if(clickedid == autosalon_color_TD[3])
-    {
-        if(GetPlayerData(playerid, P_BUY_CAR) == INVALID_VEHICLE_ID) return 1;
-
-	    SetPlayerData(playerid, P_AUTOSALON_COLOR, 2);
-	    CallLocalFunction("BuyCarPTDUpdate", "i", playerid);
-	}
-	if(clickedid == autosalon_color_TD[4])
-    {
-        if(GetPlayerData(playerid, P_BUY_CAR) == INVALID_VEHICLE_ID) return 1;
-
-	    SetPlayerData(playerid, P_AUTOSALON_COLOR, 5);
-	    CallLocalFunction("BuyCarPTDUpdate", "i", playerid);
-	}
-	if(clickedid == autosalon_color_TD[5])
-    {
-        if(GetPlayerData(playerid, P_BUY_CAR) == INVALID_VEHICLE_ID) return 1;
-
-	    SetPlayerData(playerid, P_AUTOSALON_COLOR, 0);
-	    CallLocalFunction("BuyCarPTDUpdate", "i", playerid);
-	}
-	if(clickedid == autosalon_color_TD[6])
-    {
-        if(GetPlayerData(playerid, P_BUY_CAR) == INVALID_VEHICLE_ID) return 1;
-
-	    SetPlayerData(playerid, P_AUTOSALON_COLOR, 1);
-	    CallLocalFunction("BuyCarPTDUpdate", "i", playerid);
-	}
-	if(clickedid == autosalon_color_TD[7])
-    {
-        if(GetPlayerData(playerid, P_BUY_CAR) == INVALID_VEHICLE_ID) return 1;
-
-	    SetPlayerData(playerid, P_AUTOSALON_COLOR, 13);
-	    CallLocalFunction("BuyCarPTDUpdate", "i", playerid);
-	}
-	if(clickedid == autosalon_color_TD[8])
-    {
-        if(GetPlayerData(playerid, P_BUY_CAR) == INVALID_VEHICLE_ID) return 1;
-
-	    SetPlayerData(playerid, P_AUTOSALON_COLOR, 6);
-	    CallLocalFunction("BuyCarPTDUpdate", "i", playerid);
-	}*/
 	if(clickedid == select_TD[0])
 	{
 									if(!IsPlayerLogged(playerid))
@@ -35243,245 +34969,6 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
 								}
 							}
 	}
-	/*if(clickedid == Text:INVALID_TEXT_DRAW) //коммент потому что хз
-	{
-		if(GetPlayerPinCodeState(playerid) != PIN_CODE_STATE_NONE)
-		{
-			HidePlayerPinCodePTD(playerid);
-			if(!IsPlayerLogged(playerid))
-			{
-				Kick:(playerid);
-			}
-		}
-		switch(GetPlayerData(playerid, P_USE_SELECT_PANEL))
-		{
-			case SELECT_PANEL_TYPE_CLOTHING:
-			{
-				ExitPlayerClothingShopPanel(playerid);
-			}
-			case SELECT_PANEL_TYPE_REG_SKIN:
-			{
-				if(!IsPlayerLogged(playerid))
-				{
-					if(GetPlayerData(playerid, P_ACCOUNT_STATE) == ACCOUNT_STATE_REG_SKIN)
-					{
-						SelectTextDraw(playerid, 0x009900FF);
-					}
-				}
-			}
-			case SELECT_PANEL_TYPE_CAR_MARKET:
-			{
-				SelectTextDraw(playerid, 0x00FF00FF);
-			}
-		}
-	}
-	if(select_TD[0] <= clickedid <= select_TD[3])
-	{
-		new use_type = GetPlayerData(playerid, P_USE_SELECT_PANEL);
-		if(use_type != SELECT_PANEL_TYPE_NONE)
-		{
-			buffer = 0;
-			new index = _:(clickedid - select_TD[0]);
-
-
-			switch(index)
-			{
-				case 2: // выбрать
-				{
-					switch(use_type)
-					{
-						case SELECT_PANEL_TYPE_CLOTHING:
-						{
-							buffer = GetPlayerSelectSkin(playerid);
-							if(buffer != -1)
-							{
-								Dialog
-								(
-									playerid, DIALOG_BIZ_CLOTHING_BUY, DIALOG_STYLE_MSGBOX,
-									"{FFCD00}Магазин одежды",
-									"{FFFFFF}Вы действительно хотите приобрести этот набор одежды?",
-									"Да", "Нет"
-								);
-							}
-						}
-						case SELECT_PANEL_TYPE_REG_SKIN:
-						{
-							if(!IsPlayerLogged(playerid))
-							{
-								if(GetPlayerData(playerid, P_ACCOUNT_STATE) == ACCOUNT_STATE_REG_SKIN)
-								{
-									new sex = GetPlayerSex(playerid);
-
-									buffer = GetPlayerSelectSkin(playerid);
-
-									if(buffer != -1)
-									{
-										SetPlayerData(playerid, P_SKIN, reg_skin_data[sex][buffer]);
-
-										new query[90];
-										mysql_format(mysql, query, sizeof query, "UPDATE accounts SET skin=%d,last_login=%d WHERE id=%d LIMIT 1", GetPlayerSkinEx(playerid), gettime(), GetPlayerAccountID(playerid));
-										mysql_query(mysql, query, false);
-
-										if(!mysql_errno())
-										{
-										    new bonus_money = bonuscash;//бонус при регистрации
-										    new bonus_donate = bonusdon;
-										    new bonus_lvl = bonuslvl;
-										    
-											SetPlayerData(playerid, P_MONEY, bonus_money);
-											UpdatePlayerDatabaseInt(playerid, "money", bonus_money);
-
-											SetPlayerData(playerid, P_SELECT_SKIN, -1);
-
-											SetPlayerData(playerid, P_DRIVING_LIC, vodprava);
-											UpdatePlayerDatabaseInt(playerid, "driving_lic", vodprava);
-
-											if(licoresh == 1)
-											{
-											    SetPlayerData(playerid, P_DRIVING_LIC, 3);
-												UpdatePlayerDatabaseInt(playerid, "driving_lic", 3);
-											}
-
-											SetPlayerData(playerid, P_DONATE_MONEY, bonus_donate);
-											UpdatePlayerDatabaseInt(playerid, "donate_current", bonus_donate);
-
-											SetPlayerData(playerid, P_LEVEL, bonus_lvl);
-											UpdatePlayerDatabaseInt(playerid, "level", bonus_lvl);
-
-											HidePlayerSelectPanel(playerid);
-											HidePerson(playerid);
-											HidePlayerSelectPanelPrice(playerid);
-											new rand_spawn = random(sizeof(spawn_pos_data));
-											SetPlayerSpawnInit(playerid);
-											SpawnPlayer(playerid);
-
-										    // -- фикс замораживания при реге
-										    // -- RemovePlayerAttachedObject(playerid, A_OBJECT_SLOT_FOREARM);
-											SetPlayerInit(playerid);
-
-											//SendClientMessage(playerid, 0xFFFF00FF, "Добро пожаловать на наш сервер! Задайте вопросы в /mm > Связь с администрацией");
-											//SendClientMessage(playerid, 0xFFFF00FF, "{006600}| {FFFFFF}Добро пожаловать на {990000}TEST SERVER {111111}RolePlay!");
-											ShowSpawnSelectorForPlayer(playerid, GetPlayerData(playerid, P_TEAM), 0, GetPlayerData(playerid, P_HOUSE));
-											return 1;
-										}
-										else SendClientMessage(playerid, 0xFF6600FF, "Ошибка сохранения, повторите попытку {FF0000}(equ-code 01)");
-									}
-								}
-							}
-						}
-						case SELECT_PANEL_TYPE_CAR_MARKET:
-						{
-							if(GetPlayerData(playerid, P_BUY_CAR) == INVALID_VEHICLE_ID) return 1;
-							
-							ShowBuyCarFamilyAndOwnable(playerid);
-
-							Dialog
-							(
-								playerid, DIALOG_BIZ_CAR_MARKET_BUY_CAR, DIALOG_STYLE_MSGBOX,
-								"{FFCC00}Автосалон",
-								"{FFFFFF}Вы действительно хотите приобрести этот транспорт?",
-								"Да", "Нет"
-							);
-						}
-					}
-				}
-				case 1: // вправо
-				{
-					switch(use_type)
-					{
-						case SELECT_PANEL_TYPE_CLOTHING:
-						{
-							buffer = GetPlayerSelectSkin(playerid);
-							if(!(0 <= ++buffer <= sizeof g_business_clothing_skins[] - 1))
-							{
-								buffer = 0;
-							}
-							SetPlayerSelectClothingSkin(playerid, buffer);
-						}
-						case SELECT_PANEL_TYPE_REG_SKIN:
-						{
-							if(!IsPlayerLogged(playerid))
-							{
-								if(GetPlayerData(playerid, P_ACCOUNT_STATE) == ACCOUNT_STATE_REG_SKIN)
-								{
-									new sex = GetPlayerSex(playerid);
-									buffer = GetPlayerSelectSkin(playerid);
-
-									if(!(0 <= ++buffer <= sizeof(reg_skin_data[])-1))
-									{
-										buffer = 0;
-									}
-									else if(!reg_skin_data[sex][buffer])
-									{
-										buffer = 0;
-									}
-									SetPlayerSelectSkin(playerid, buffer, reg_skin_data[sex][buffer]);
-								}
-							}
-						}
-						case SELECT_PANEL_TYPE_CAR_MARKET:
-						{
-							if(GetPlayerData(playerid, P_BUY_CAR) == INVALID_VEHICLE_ID) return 1;
-							CarMarketShowNextCar(playerid, '+');
-						}
-					}
-				}
-				case 0: // влево
-				{
-					switch(use_type)
-					{
-						case SELECT_PANEL_TYPE_CLOTHING:
-						{
-							buffer = GetPlayerSelectSkin(playerid);
-							if(!(0 <= --buffer <= sizeof g_business_clothing_skins[] - 1))
-							{
-								buffer = sizeof g_business_clothing_skins[] - 1;
-							}
-							SetPlayerSelectClothingSkin(playerid, buffer);
-						}
-						case SELECT_PANEL_TYPE_REG_SKIN:
-						{
-							if(!IsPlayerLogged(playerid))
-							{
-								if(GetPlayerData(playerid, P_ACCOUNT_STATE) == ACCOUNT_STATE_REG_SKIN)
-								{
-									new sex = GetPlayerSex(playerid);
-									buffer = GetPlayerSelectSkin(playerid);
-
-									if(!(0 <= --buffer <= sizeof(reg_skin_data[])-1))
-									{
-										buffer = sizeof(reg_skin_data[])-1;
-										if(!sex)
-											buffer -= 2;
-									}
-									SetPlayerSelectSkin(playerid, buffer, reg_skin_data[sex][buffer]);
-								}
-							}
-						}
-						case SELECT_PANEL_TYPE_CAR_MARKET:
-						{
-							if(GetPlayerData(playerid, P_BUY_CAR) == INVALID_VEHICLE_ID) return 1;
-							CarMarketShowNextCar(playerid, '-');
-						}
-					}
-				}
-				case 3: // закрыть
-				{
-					switch(use_type)
-					{
-						case SELECT_PANEL_TYPE_CLOTHING:
-						{
-							ExitPlayerClothingShopPanel(playerid);
-						}
-						case SELECT_PANEL_TYPE_CAR_MARKET:
-						{
-							ExitPlayerBuyCarMarket(playerid);
-						}
-					}
-				}
-			}
-		}
-	}*/
 
     return 1;
 }
@@ -35508,33 +34995,6 @@ public OnPlayerClickPlayerTextDraw(playerid, PlayerText:playertextid)
         if(GetPlayerData(playerid, P_BUY_CAR) == INVALID_VEHICLE_ID) return 1;
         ExitPlayerBuyCarMarket(playerid);
 	}
-	/*if(playertextid == avtsln_PTD[playerid][7])
-    {
-        new color2;
-        Send(playerid, -1, "sdsll");
-        ChangeVehicleColor(GetPlayerVehicleID(playerid), 1, 1);
-        SetPlayerData(playerid, P_AUTOSALON_COLOR1, 1);//
-	    CallLocalFunction("BuyCarPTDUpdate", "i", playerid);
-    }
-    if(playertextid == avtsln_PTD[playerid][8])
-    {
-        new color1;
-        SetPlayerData(playerid, P_AUTOSALON_COLOR1, 1);//
-	    CallLocalFunction("BuyCarPTDUpdate", "i", playerid);
-    }
-    if(playertextid == avtsln_PTD[playerid][9])
-    {
-        new color2;
-        SetPlayerData(playerid, P_AUTOSALON_COLOR1, 1);//
-	    CallLocalFunction("BuyCarPTDUpdate", "i", playerid);
-    }
-    if(playertextid == avtsln_PTD[playerid][10])
-    {
-        new color1;
-        SetPlayerData(playerid, P_AUTOSALON_COLOR1, 1);//
-	    CallLocalFunction("BuyCarPTDUpdate", "i", playerid);
-    }
-*/
 	if(pin_code_PTD[playerid][0] <= playertextid <= pin_code_PTD[playerid][9])
 	{
 		new pc_state = GetPlayerPinCodeState(playerid);
