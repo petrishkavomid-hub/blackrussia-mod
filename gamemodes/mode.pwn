@@ -13,17 +13,17 @@ main();
 #pragma warning disable 228
 #pragma warning disable 215
 
-/* ИСПОЛЬЗОВАНИЕ УВЕДОВ
+/* How to use notifications
 ShowNewNotification(playerid, type, duration, id, subId, caption, btnCaption);
 
-Параметры:
-playerid — ID игрока.
-type — типы уведомления - 0 - красная с рублем, 1 - зеленая с рублем, 2 - красная, 3 - зеленая, 4 или 5 - с кнопкой
-duration — время показа уведомления (в секундах).
-id — ID для группировки уведомлений (например, для квестов можно использовать одинаковый ID для закрытия всех уведомлений этой группы одной командой).
-subId — ID для отслеживания уведомлений (например, для выполнения действия при нажатии кнопки).
-caption — текст уведомления.
-btnCaption — текст кнопки (если тип уведомления включает кнопку).*/
+Params:
+playerid — player ID.
+type — notification types - 0 - red with a ruble, 1 - green with a ruble, 2 - red, 3 - green, 4 or 5 - with a button
+duration — notification display time (in secs).
+id — ID for grouping notifications (for example, for quests, you can use the same ID to close all notifications in this group with one command).
+subId — ID for tracking notifications (for example, to perform an action when a button is pressed).
+caption — notification text.
+btnCaption — button text (if the notification type includes a button).*/
 
 #define OFFER_YES 2
 #define ENTER_ENGINE	3
@@ -65,9 +65,9 @@ btnCaption — текст кнопки (если тип уведомления включает кнопку).*/
 
 #include "../include/lib/m_crp.inc"
 
-#include <voicechat> // -- от вайновских олд
+#include <voicechat>
 
-//#include <pawncmd> // -- новое
+//#include <pawncmd>
 #include <pawnraknet> // -- fix  
 
 
@@ -78,9 +78,9 @@ new puls = 23;
 new adrenalin = 3;
 new defibrilator = 1;
 new timereanim = 40;
-#define sost1   "отличное"
-#define sost2   "умеренное"
-#define sost3   "плохое"
+#define sost1   "excellent"
+#define sost2   "moderate"
+#define sost3   "bad"
 //=====================================reanim end
 
 
@@ -91,7 +91,7 @@ new timereanim = 40;
 //#define FOREACH_I_Bot 0
 //#define FOREACH_I_Character 0
 #define ShowAdminFormDialog
-#define MAX_DAMAGE_HITS 8 // Максимальное количество ударов
+#define MAX_DAMAGE_HITS 8
 #define HIT_DAMAGE 5 // Урон от удара
 
 
@@ -124,7 +124,7 @@ new Text:button_select_TD[15];
 new PlayerText:button_select_PTD[MAX_PLAYERS][1];
 
 
-#include <brnotification> // -- inc 
+//#include <brnotification> // -- inc
 
 #include <customhud> // - с маги
 #include <customtune> // - с брп
@@ -159,16 +159,16 @@ AntiDeAMX();
 //#include <nex-ac_ru.lang> //or any other
 //#include <nex-ac>
 
-// -- Настройки сервера
-#define SERVER_NAME 	"Prizma Mobile"
+// -- SERVER SETTINGS
+#define SERVER_NAME 	"TEST ROLEPLAY"
 #define SERVER_SITE 	"idk"
 #define SERVER_MAP_NAME "v2.27"
 #define SERVER_VERSION	"2.0"
-#define SERVER_VK       "idk" //ВКонтакте сервера
-#define SERVER_TG       "idk" //Телеграм сервера
-#define SERVER_FORUM   "idk" //Форум сервера
+#define SERVER_VK       "idk"
+#define SERVER_TG       "idk"
+#define SERVER_FORUM   "idk"
 
-// -- Подключение к базе данных
+// -- MYSQL CONNECT
 #define KNYAZEV_HOST    "127.0.0.1"
 #define KNYAZEV_USER     "gs71596"
 #define KNYAZEV_DB     	"gs71596"
@@ -176,7 +176,7 @@ AntiDeAMX();
 
 #include "../include/json.inc"
 new boadcar[MAX_PLAYERS];
-// -- Цвета
+// -- COLORS
 #define CWHITE 		0xFFFFFFFF
 #define CRED 		0xFF0000FF
 #define CCYAN 		0x0000FFFF
@@ -224,7 +224,7 @@ new boadcar[MAX_PLAYERS];
 
 
 
-//================================ КОНТЫ =======================================
+//================================ Containers =======================================
 
 #define MAX_CONT 12
 
@@ -309,10 +309,10 @@ new Float: ContBuyTextPos[MAX_CONT+1][3] =
 	{638.91901, 1695.93994, 14.73000}
 };
 
-//================================ ВОДОЛАЗ ===================================
+//================================ DIVER ===================================
 
-new rabotavodolaz; // работа водолаз
-static vodolazboad[][5] = { // Переменная, хранящая ид и цену авто
+new rabotavodolaz;
+static vodolazboad[][5] = {
 	{493, 2, 1},
 	{493, 4, 1},
 	{493, 7, 1},
@@ -329,7 +329,7 @@ static const Float:zakazvodolazvodo[7][3] =
         {664.448486, 172.818130, 2.041145},
         {664.448486, 172.818130, 2.041145}
 };
-new ZakazVodolaz[MAX_PLAYERS]; // водолаз
+new ZakazVodolaz[MAX_PLAYERS];
 static const Float:RandomSpawnsV[][] =
 {
         {681.035278, 158.846069, 0.098801},
@@ -338,10 +338,10 @@ static const Float:RandomSpawnsV[][] =
         {650.863952, 157.184448, 0.099895},
         {640.109191, 158.485565, 0.098753}
 };
-//================================ ФАМ-КАПТЫ ===================================
+//================================ Family-war ===================================
 
-#define MAX_FAMILY              (300) // максимальное кол-во семей
-#define MAX_GIFT                (100) // максимальное кол-во подков
+#define MAX_FAMILY              (300)
+#define MAX_GIFT                (100)
 #define MAX_FAMILY_NAME 		64
 
 new bool:IsFamilyWar[5][MAX_FAMILY+1];
@@ -373,11 +373,11 @@ enum F_war_3dtext_info
 }
 new fwar_3dtext_info[5][F_war_3dtext_info] =
 {
-	{"Вышка сотовой связи №1", 894, 1911, 25},
-	{"Вышка сотовой связи №2", 2673, 568, 15},
-	{"Вышка сотовой связи №3", 255, -1478, 36},
-	{"Ферма Гарель", 2322, -264, 1.5},
-	{"Завод Бусаево", -573, -1971, 42}
+	{"Cell tower №1", 894, 1911, 25},
+	{"Cell tower №2", 2673, 568, 15},
+	{"Cell tower №3", 255, -1478, 36},
+	{"Garel Farm", 2322, -264, 1.5},
+	{"Busaevo Plant", -573, -1971, 42}
 };
 new Text3D:pFamilyTag[MAX_PLAYERS];
 new Text3D:FWarText[5];
@@ -566,37 +566,31 @@ enum e_DIALOGS
 	p_SHOP_SHOW,// 0
 	p_BUY_SIM// 1
 }
-//enum cInfo
-//{
-//        cBenzin,
-//};
-//new CarInfo[MAX_VEHICLES][cInfo];
 
 
-#define SERVER            "{ffff00}" // - Цветовая гамма сервера
+#define SERVER            "{ffff00}"
 #define SC              "{ffff00}| {ffffff}"
 #define USC             "{ff2400}| {ffffff}"
-new bonusdon; // Бонус доната
-new bonuscash; // Бонус денег
-new vodprava; // Водительские права [1 - Есть | 0 - Нет ]
-new licoresh; // Лицензия на оружие [1 - Есть | 0 - Нет ]
+new bonusdon;
+new bonuscash;
+new vodprava;
+new licoresh;
 new bonuslvl;
-//new SV_GSTREAM:gstream = SV_NULL;
-//new SV_LSTREAM:lstream[MAX_PLAYERS] = { SV_NULL, ... };
+
 new Text:fon_TD[1];
 new BizName[MAX_PLAYER_NAME], BizCapital[MAX_PLAYER_NAME];
 new BizMaterial[MAX_PLAYER_NAME], BizWorkers[MAX_PLAYER_NAME];
 new GetFreeReportSlot;
-new HelperChatName[MAX_PLAYERS][MAX_PLAYER_NAME]; // массив для хранения никнейма текущего собеседника в чате хелперов каждого игрока
+new HelperChatName[MAX_PLAYERS][MAX_PLAYER_NAME];
 new player_car[MAX_PLAYERS];
-new	TruckDriverJobData[MAX_PLAYERS][2],   // Данные работы дальнобойщика для каждого игрока
-	IsPlayerOnJob[MAX_PLAYERS];           // Флаг, указывающий, находится ли игрок на работе
-new BindData[15][2]; // двумерный массив для хранения данных о биндах
+new	TruckDriverJobData[MAX_PLAYERS][2],
+	IsPlayerOnJob[MAX_PLAYERS];
+new BindData[15][2];
 static
 	shops_name	[ 2 ] [ ] =
 	{
-		"Телефонная сим-карта",
-		"Телефон"
+		"Phone SIM-card",
+		"Phone"
 	};
 static
 	price_shops_products [ 2 ] =
@@ -604,21 +598,12 @@ static
 		250,
 		150
 	};
-new g_HitCount[MAX_PLAYERS]; // Количество ударов для каждого игрока
-new g_HelperChatName[MAX_PLAYERS][MAX_PLAYER_NAME];
-new TOTALCONTACT;
 new AntiSpam[MAX_PLAYERS];
 
 const DLG_PHONEMENU = 79,
       DLG_ADDCONTACT = 80,
       DLG_CONTACTLIST = 81,
       DLG_PHONEPLAYERMENU = 82;
-new Float:antiEppZones[][4] = 
-{
-    {100.0, 200.0, 10.0, 20.0},
-    {300.0, 400.0, 30.0, 40.0},
-    // добавляем нужные координаты полей
-};
 new Float:pos[MAX_PLAYERS][3];
 
 main(){
@@ -636,9 +621,6 @@ AntiDeAMX2()
         #pragma unused a
 }
 
-// -- flame fixx
-//#define M_DIALOG_DialogForPlayer 1
-
 #define RPC_SHOW_INVENTORY 0x34
 
 #define COLOR_YELLOW       0xFFFF00AA
@@ -649,7 +631,6 @@ new cont3 = 10;
 new Text3D:vehiclefamname;
 new gPlayerLoggin[MAX_PLAYERS char];
 
-//new DuelOffer[999];
 new timeduel[MAX_PLAYERS]; 
 new DuelTimer[MAX_PLAYERS]; 
 new DuelCash[MAX_PLAYERS];
@@ -670,7 +651,6 @@ new PlayerText:buy_car_number_PTD[MAX_PLAYERS][2];
 new PlayerText:logo_PTD[MAX_PLAYERS][2];
 new mysql_query_[512];
 new PlayerText:speedometr02_PTD[MAX_PLAYERS][8];
-new Text:speedometr02_TD[1];
 new Text:enter_speedometr_TD[4];
 new WorkName[MAX_PLAYER_NAME], WorkRank[MAX_PLAYER_NAME], WorkExp[MAX_PLAYER_NAME];
 
@@ -760,7 +740,6 @@ new TempReportInfo[MAX_PLAYERS][TEMP_REPORT_E];
 // -- подключение базы данных
 // #define LAN_MODE
 //РАБОТЫ ____________________________________________________________________________________________________________________________
-//АВТОБУС **/////////////////////*/
 new buspick1;
 new buspick2;
 new buspick3;
@@ -814,14 +793,14 @@ new Text:bj_result_table[MAX_BJ_LOBBY+1][4];
 
 
 
-new PlayerText:bj_bet[MAX_PLAYERS]; //Ставка
-new PlayerText:bj_money[MAX_PLAYERS]; //Деньги игрока
+new PlayerText:bj_bet[MAX_PLAYERS]; //BET
+new PlayerText:bj_money[MAX_PLAYERS]; //PLAYER MONEY
 
 new PlayerText:bj_dealer_point[MAX_PLAYERS];
 
-new PlayerText:bj_members_name[MAX_PLAYERS][4]; //НИКИ УЧАСТНИКОВ
+new PlayerText:bj_members_name[MAX_PLAYERS][4]; //PLAYERS NICKNAMES
 
-new PlayerText:bj_card_table[MAX_PLAYERS][5][4]; //Карты игрока стола
+new PlayerText:bj_card_table[MAX_PLAYERS][5][4]; //CARDS
 
 new PlayerText:bj_panel_info[MAX_PLAYERS];
 
@@ -849,20 +828,20 @@ enum BJ_Card_struct
 
 new BlackJackCard[13][4][BJ_Card_struct] =
 {
-	{{2, "txd:cards2c"}, {2, "txd:cards2d"}, {2, "txd:cards2h"}, {2, "txd:cards2s"}}, //двойки
-	{{3, "txd:cards3c"}, {3, "txd:cards3d"}, {3, "txd:cards3h"}, {3, "txd:cards3s"}}, //тройки
-	{{4, "txd:cards4c"}, {4, "txd:cards4d"}, {4, "txd:cards4h"}, {4, "txd:cards4s"}}, //четверки
-	{{5, "txd:cards5c"}, {5, "txd:cards5d"}, {5, "txd:cards5h"}, {5, "txd:cards5s"}}, //пятерки
-	{{6, "txd:cards6c"}, {6, "txd:cards6d"}, {6, "txd:cards6h"}, {6, "txd:cards6s"}}, //шестерки
-	{{7, "txd:cards7c"}, {7, "txd:cards7d"}, {7, "txd:cards7h"}, {7, "txd:cards7s"}}, //семерки
-	{{8, "txd:cards8c"}, {8, "txd:cards8d"}, {8, "txd:cards8h"}, {8, "txd:cards8s"}}, //восьмерки
-	{{9, "txd:cards9c"}, {9, "txd:cards9d"}, {9, "txd:cards9h"}, {9, "txd:cards9s"}}, //девятки
-	{{10, "txd:cards10c"}, {10, "txd:cards10d"}, {10, "txd:cards10h"}, {10, "txd:cards10s"}}, //десятки
+	{{2, "txd:cards2c"}, {2, "txd:cards2d"}, {2, "txd:cards2h"}, {2, "txd:cards2s"}}, //2
+	{{3, "txd:cards3c"}, {3, "txd:cards3d"}, {3, "txd:cards3h"}, {3, "txd:cards3s"}}, //3
+	{{4, "txd:cards4c"}, {4, "txd:cards4d"}, {4, "txd:cards4h"}, {4, "txd:cards4s"}}, //4
+	{{5, "txd:cards5c"}, {5, "txd:cards5d"}, {5, "txd:cards5h"}, {5, "txd:cards5s"}}, //5
+	{{6, "txd:cards6c"}, {6, "txd:cards6d"}, {6, "txd:cards6h"}, {6, "txd:cards6s"}}, //6
+	{{7, "txd:cards7c"}, {7, "txd:cards7d"}, {7, "txd:cards7h"}, {7, "txd:cards7s"}}, //7
+	{{8, "txd:cards8c"}, {8, "txd:cards8d"}, {8, "txd:cards8h"}, {8, "txd:cards8s"}}, //8
+	{{9, "txd:cards9c"}, {9, "txd:cards9d"}, {9, "txd:cards9h"}, {9, "txd:cards9s"}}, //9
+	{{10, "txd:cards10c"}, {10, "txd:cards10d"}, {10, "txd:cards10h"}, {10, "txd:cards10s"}}, //10
 
-	{{10, "txd:cardsjc"}, {10, "txd:cardsjd"}, {10, "txd:cardsjh"}, {10, "txd:cardsjs"}}, //валет
-	{{10, "txd:cardsqc"}, {10, "txd:cardsqd"}, {10, "txd:cardsqh"}, {10, "txd:cardsqs"}}, //дама
-	{{10, "txd:cardskc"}, {10, "txd:cardskd"}, {10, "txd:cardskh"}, {10, "txd:cardsks"}}, //король
-	{{11, "txd:cardsac"}, {11, "txd:cardsad"}, {11, "txd:cardsah"}, {11, "txd:cardsas"}}  //туз
+	{{10, "txd:cardsjc"}, {10, "txd:cardsjd"}, {10, "txd:cardsjh"}, {10, "txd:cardsjs"}}, //J
+	{{10, "txd:cardsqc"}, {10, "txd:cardsqd"}, {10, "txd:cardsqh"}, {10, "txd:cardsqs"}}, //Q
+	{{10, "txd:cardskc"}, {10, "txd:cardskd"}, {10, "txd:cardskh"}, {10, "txd:cardsks"}}, //K
+	{{11, "txd:cardsac"}, {11, "txd:cardsad"}, {11, "txd:cardsah"}, {11, "txd:cardsas"}}  //A
 };
 
 
@@ -921,10 +900,10 @@ new Inkasator[7];
 new PlayerIsInkasator[MAX_PLAYERS];
 new Float:gInkasator[3][11] =
 {
-{409.3833,742.8289,12.0027,338.7780},  // это отвечает за координаты куда ехать
+{409.3833,742.8289,12.0027,338.7780},
 {2376.4221,-2141.5938,21.9713,1.9811},
 {1846.0197,2038.5002,15.8865,17.6492}
-}; // это отвечает за координаты куда ехать
+};
 
 /******************************************************************************/
 /****************************** [ TUNING ] ************************************/
@@ -942,34 +921,14 @@ new Nitro[3][] = {
 };
 /*******************************************************************************/
 
-/*#if defined LAN_MODE
-
-	#define	MYSQL_HOST		"149.202.88.119"
-	#define MYSQL_USER		"gs197100"
-	#define MYSQL_BASE		"gs197100"
-	#define MYSQL_PASS		"J3wcYcniZqP0"
-
-#else*/
-
-/*	#define	MYSQL_HOST		""
-	#define MYSQL_USER		""
-	#define MYSQL_BASE		""
-	#define MYSQL_PASS		""
-
-	#define	MYSQL_HOST		"149.202.88.119"
-	#define MYSQL_USER		"gs197100"
-	#define MYSQL_BASE		"gs197100"
-	#define MYSQL_PASS		"J3wcYcniZqP0"
-#endif*/
-
 new l_string[64];
 
-#define MAX_FLOOD_RATE	(3000)
+#define MAX_FLOOD_RATE	(5000)
 #define FLOOD_RATE_INC	(1000)
-#define FLOOD_RATE_KICK	(5000)
-//курьер
-#define PizzaMoney  1000 // Цена за один чекпоинт
-#define PizzaTime 300 // Сколько игроку дается времени (в секундах) чтобы доставить пиццы
+#define FLOOD_RATE_KICK	(8000)
+//courier
+#define PizzaMoney  1000
+#define PizzaTime 300
 
 #define DONATE_CAR_ID_1 	1
 #define DONATE_CAR_ID_2 	1
@@ -993,41 +952,39 @@ new l_string[64];
 #define DONATE_CAR_PRICE_9 		1
 #define DONATE_CAR_PRICE_10 	1
 
-#define RAND_WEATHER				// система рандомной погоды
-#define ATM_CREATED_PICKUP			// создавать ли пикапы для банкоматов
-#define FUEL_ST_CREATED_PICKUP		// создавать ли пикапы для азс
+#define RAND_WEATHER
+#define ATM_CREATED_PICKUP
+#define FUEL_ST_CREATED_PICKUP
 
-#define ENTER_PASSWORD_ATTEMPS 	(3)  // кол-во попыток на ввод пароля
-#define REFER_BONUS_MONEY	(50_000) // бонус выдача денег реферу
+#define ENTER_PASSWORD_ATTEMPS 	(3)
+#define REFER_BONUS_MONEY	(50_000)
 
-#define MAX_AFK_TIME 			(30) // максимальное время афк (в минутах)
-#define MAX_BANK_ACCOUNTS 		(8)	 // максимальное кол счетов в банке
-#define MAX_PHONE_BOOK_CONTACTS (20) // макс. кол-во контактов для телефонной книги
-#define MAX_AUTHORIZATION_TIME	(90) // время на авторизацию (в секундах)
-#define MAX_FUEL_STATIONS		(18) // максимальное кол-во заправок
-#define MAX_BUSINESS			(200)// максимальное кол-во предприятий
-#define MAX_BUSINESS_GPS		(50) // максимальное кол-во предприятий в GPS
-#define MAX_HOUSES				(900)// максимальное кол-во домов
-#define MAX_HOUSE_ROOMS			(5)	 // максимальное кол-во комнат в доме
-#define MAX_GATES				(1)	 // максимальное кол-во шлагбаум/ворот
-#define MAX_ENTRANCES			(200) // максимальное кол-во подъездов
-#define MAX_ENTRANCE_FLOORS		(5)	 // максимальное кол-во этажей в подъезде
-#define MAX_OWNABLE_CARS		(1500)// максимальное кол-во личных ТС
-#define MAX_VEHICLE_TRUNK_SLOTS	(8)	 // максимальное кол-во слотов багажника
-#define MAX_GANG_REPOSITORIES	(3)  // максимальное кол-во складов для банд
-#define MAX_GZ					(101)// максимальное кол-во ганг-зон
-//#define MAX_RADARS				(100)// максимальное кол-во радаров
-//#define MAX_WEAPON_TINTS		(13) // максимальное кол-во раскрасок оружия
-#define MAX_ADVERTS				(100)// максимальное кол-во объявлений
-#define MAX_GREEN_ZONES			(13)	 // максимальное кол-во зеленых зон
+#define MAX_AFK_TIME 			(30)
+#define MAX_BANK_ACCOUNTS 		(8)
+#define MAX_PHONE_BOOK_CONTACTS (20)
+#define MAX_AUTHORIZATION_TIME	(90)
+#define MAX_FUEL_STATIONS		(18)
+#define MAX_BUSINESS			(200)
+#define MAX_BUSINESS_GPS		(50)
+#define MAX_HOUSES				(900)
+#define MAX_HOUSE_ROOMS			(5)
+#define MAX_GATES				(1)
+#define MAX_ENTRANCES			(200)
+#define MAX_ENTRANCE_FLOORS		(5)
+#define MAX_OWNABLE_CARS		(1500)
+#define MAX_VEHICLE_TRUNK_SLOTS	(8)
+#define MAX_GANG_REPOSITORIES	(3)
+#define MAX_GZ					(101)
+#define MAX_ADVERTS				(100)
+#define MAX_GREEN_ZONES			(13)
 
-#define MIN_PLAYERS_FOR_CAPTURE (1)	 // минимальное кол-во игроков для захвата территории
+#define MIN_PLAYERS_FOR_CAPTURE (1)
 
-#define BIZ_HEALTH_SERVICE_PRICE (150)	// стоимость использование аптечки в бизнесе
+#define BIZ_HEALTH_SERVICE_PRICE (150)
 
-#define ADVERT_SEND_PRICE		(250) // стоимость отправки объявления
+#define ADVERT_SEND_PRICE		(250)
 
-#define MAP_ICON_STREAM_DISTANCE (100.0) // прорисовка иконок на карте (радиус)
+#define MAP_ICON_STREAM_DISTANCE (100.0)
 
 #define MAX_ADMINS 14
 
@@ -1110,20 +1067,20 @@ new l_string[64];
 
 // ------------------------------------------
 #define PIN_CODE_STATE_NONE 	0
-#define PIN_CODE_STATE_SET 		1 // установка пин кода
-#define PIN_CODE_STATE_CHECK	2 // проверка пин кода
-#define PIN_CODE_STATE_CHANGE	3 // смена пин кода
-#define PIN_CODE_STATE_LOGIN_CHECK 4 // проверка пин кода при авторизации
+#define PIN_CODE_STATE_SET 		1
+#define PIN_CODE_STATE_CHECK	2
+#define PIN_CODE_STATE_CHANGE	3
+#define PIN_CODE_STATE_LOGIN_CHECK 4
 
 // ------------------------------------------
-#define HOUSE_TYPE_NONE		(-1) 	// нет
-#define HOUSE_TYPE_HOME		(0) 	// дом
-#define HOUSE_TYPE_ROOM		(1) 	// аренда комнаты
+#define HOUSE_TYPE_NONE		(-1)
+#define HOUSE_TYPE_HOME		(0)
+#define HOUSE_TYPE_ROOM		(1)
 
 // ------------------------------------------
 #define REALTOR_TYPE_NONE	(0)
-#define REALTOR_TYPE_HOUSE	(1) // дом
-#define REALTOR_TYPE_BIZ	(2) // биз
+#define REALTOR_TYPE_HOUSE	(1)
+#define REALTOR_TYPE_BIZ	(2)
 
 // ------------------------------------------
 #define GetItemInfo(%0,%1) 		g_item_type[%0][%1]
@@ -1149,7 +1106,7 @@ new l_string[64];
 #define SetEntranceData(%0,%1,%2) 		g_entrance[%0][%1] = %2
 #define AddEntranceData(%0,%1,%2,%3) 	g_entrance[%0][%1] %2= %3
 
-#define GetPlayerPremium(%0)				GetPlayerData(%0, P_PREMIUM)		// премиум-аккаунт
+#define GetPlayerPremium(%0)				GetPlayerData(%0, P_PREMIUM)
 #define pInfo[%0][pFamilyId]    			GetPlayerData(%0, P_FAMILY)
 
 #define GetFamilyCarData(%0,%1)        g_family_car[%0][%1]
@@ -1166,7 +1123,7 @@ new l_string[64];
 #define SetOrderData(%0,%1,%2)		g_order[%0][%1] = %2
 #define AddOrderData(%0,%1,%2,%3)	g_order[%0][%1] %2= %3
 
-#define	GetPlayerYouTubeEx(%0)	GetPlayerData(%0, P_YOUTUBE) 			// уровень ютуберки
+#define	GetPlayerYouTubeEx(%0)	GetPlayerData(%0, P_YOUTUBE)
 
 // ------------------------------------------
 #define AntiFloodPlayerInit(%0) 			g_player_flood[%0] = g_flood_default_values
@@ -1183,8 +1140,8 @@ new l_string[64];
 #define SetGiftData(%0,%1,%2)		g_gift[%0][%1] = %2
 #define AddGiftData(%0,%1,%2,%3) 	g_gift[%0][%1] %2= %3
 
-#define GetPlayerCurrentDonate(%0)      GetPlayerData(%0, P_DONATE_MONEY)     // текущий баланс донат-очков
-#define GetPlayerTotalDonate(%0)        GetPlayerData(%0, P_DONATE_TOTAL)   // всего пополнений баланса
+#define GetPlayerCurrentDonate(%0)      GetPlayerData(%0, P_DONATE_MONEY)
+#define GetPlayerTotalDonate(%0)        GetPlayerData(%0, P_DONATE_TOTAL)
 
 // ------------------------------------------
 #define GetPlayerPhoneBook(%0,%1,%2) 	g_player_phone_book[%0][%1][%2]
@@ -1299,93 +1256,93 @@ new l_string[64];
 #define GetPlayerData(%0,%1) 	g_player[%0][%1]
 
 //23
-#define	GetPlayerBoxEx(%0)	GetPlayerData(%0, P_BOXQUEST) 			// уровень админки
+#define	GetPlayerBoxEx(%0)	GetPlayerData(%0, P_BOXQUEST)
 //
 
 #define SetPlayerData(%0,%1,%2)	g_player[%0][%1] = %2
 #define AddPlayerData(%0,%1,%2,%3) g_player[%0][%1] %2= %3
 
-#define GetPlayerAccountID(%0)	GetPlayerData(%0, P_ACCOUNT_ID) 	// ид аккаунта
-#define GetPlayerIpEx(%0)		GetPlayerData(%0, P_IP) 			// ип игрока
-#define GetPlayerNameEx(%0)		GetPlayerData(%0, P_NAME) 			// имя игрока
-#define GetPlayerReason(%0)     GetPlayerData(%0, P_REASON)         // причина
-#define GetPlayerColorEx(%0)	GetPlayerData(%0, P_COLOR)			// цвет игрока
-#define GetPlayerSelectSkin(%0)	GetPlayerData(%0, P_SELECT_SKIN) 	// выбраный скин
-#define GetPlayerLevel(%0)		GetPlayerData(%0, P_LEVEL)			// уровень игрока
-#define GetPlayerExp(%0)		GetPlayerData(%0, P_EXP)			// очки опыта игрока
-#define GetPlayerSuspect(%0)	GetPlayerData(%0, P_SUSPECT)		// уровень розыска игрока
-#define GetExpToNextLevel(%0)	((GetPlayerData(%0, P_LEVEL)+1)*4) 	// очков опыта к следуйщему уровню
-#define GetPlayerPhone(%0)		GetPlayerData(%0, P_PHONE)			// номер телефона игрока
-#define GetPlayerSex(%0)		GetPlayerData(%0, P_SEX)			// пол игрока
-#define GetPlayerSexName(%0)	GetPlayerData(%0, P_SEX) ? ("Женский") : ("Мужской") // название пола
-#define GetPlayerChatType(%0)	GetPlayerData(%0, P_CHAT_TYPE) 		// тип чата GetPlayerRepCar
-#define GetPlayerRepCar(%0)	GetPlayerData(%0, P_REPCARID) 		// тип чата GetPlayerRepCar
-#define	GetPlayerAdminEx(%0)	GetPlayerData(%0, P_ADMIN) 			// уровень админки
+#define GetPlayerAccountID(%0)	GetPlayerData(%0, P_ACCOUNT_ID)
+#define GetPlayerIpEx(%0)		GetPlayerData(%0, P_IP)
+#define GetPlayerNameEx(%0)		GetPlayerData(%0, P_NAME)
+#define GetPlayerReason(%0)     GetPlayerData(%0, P_REASON)
+#define GetPlayerColorEx(%0)	GetPlayerData(%0, P_COLOR)
+#define GetPlayerSelectSkin(%0)	GetPlayerData(%0, P_SELECT_SKIN)
+#define GetPlayerLevel(%0)		GetPlayerData(%0, P_LEVEL)
+#define GetPlayerExp(%0)		GetPlayerData(%0, P_EXP)
+#define GetPlayerSuspect(%0)	GetPlayerData(%0, P_SUSPECT)
+#define GetExpToNextLevel(%0)	((GetPlayerData(%0, P_LEVEL)+1)*4)
+#define GetPlayerPhone(%0)		GetPlayerData(%0, P_PHONE)
+#define GetPlayerSex(%0)		GetPlayerData(%0, P_SEX)
+#define GetPlayerSexName(%0)	GetPlayerData(%0, P_SEX) ? ("Женский") : ("Мужской")
+#define GetPlayerChatType(%0)	GetPlayerData(%0, P_CHAT_TYPE)
+#define GetPlayerRepCar(%0)	GetPlayerData(%0, P_REPCARID)
+#define	GetPlayerAdminEx(%0)	GetPlayerData(%0, P_ADMIN)
 #define	GetPlayerWeaponLic(%0)	GetPlayerData(%0, P_WEAPON_LIC)
-#define	GetPlayerHelperEx(%0)	GetPlayerData(%0, P_HELPER) 			// уровень хелперки
-#define	GetPlayerSecretEx(%0)	GetPlayerData(%0, P_SECRET) 			// скрытность
-#define GetPlayerMoneyEx(%0)	GetPlayerData(%0, P_MONEY) 			// деньги игрока
-#define GetPlayerBankMoney(%0)	GetPlayerData(%0, P_BANK) 			// деньги игрока
-#define GetPlayerAFKTime(%0)	GetPlayerData(%0, P_AFK_TIME) 		// время афк
-#define GetPlayerLastVehicle(%0) GetPlayerData(%0, P_LAST_VEHICLE) 	// ид последнего авто в котором сидел
-#define GetPlayerJobCar(%0)		GetPlayerData(%0, P_JOB_CAR) 		// рабочий транспорт
-#define GetPlayerJob(%0)		GetPlayerData(%0, P_JOB) 			// работа
-#define GetPlayerInBiz(%0)		GetPlayerData(%0, P_IN_BUSINESS) 	// в какой бизнес вошел\находится
-#define GetPlayerInHouse(%0)	GetPlayerData(%0, P_IN_HOUSE) 		// в какой доме вошел\находится
-#define GetPlayerTeamEx(%0)		GetPlayerData(%0, P_TEAM)			// организация в которой состоит игрок
-#define GetPlayerHealthEx(%0)	GetPlayerData(%0, P_HEALTH)			// количество здоровья
-#define GetPlayerPremiumTime(%0)	GetPlayerData(%0, P_PREMIUM_TIME) // время действия премиум-аккаунта
+#define	GetPlayerHelperEx(%0)	GetPlayerData(%0, P_HELPER)
+#define	GetPlayerSecretEx(%0)	GetPlayerData(%0, P_SECRET)
+#define GetPlayerMoneyEx(%0)	GetPlayerData(%0, P_MONEY)
+#define GetPlayerBankMoney(%0)	GetPlayerData(%0, P_BANK)
+#define GetPlayerAFKTime(%0)	GetPlayerData(%0, P_AFK_TIME)
+#define GetPlayerLastVehicle(%0) GetPlayerData(%0, P_LAST_VEHICLE)
+#define GetPlayerJobCar(%0)		GetPlayerData(%0, P_JOB_CAR)
+#define GetPlayerJob(%0)		GetPlayerData(%0, P_JOB)
+#define GetPlayerInBiz(%0)		GetPlayerData(%0, P_IN_BUSINESS)
+#define GetPlayerInHouse(%0)	GetPlayerData(%0, P_IN_HOUSE)
+#define GetPlayerTeamEx(%0)		GetPlayerData(%0, P_TEAM)
+#define GetPlayerHealthEx(%0)	GetPlayerData(%0, P_HEALTH)
+#define GetPlayerPremiumTime(%0)	GetPlayerData(%0, P_PREMIUM_TIME)
 
-#define GetPlayerSpawnSetting(%0) 		GetPlayerData(%0, P_SPAWN)  // место спавна
-#define SetPlayerSpawnSetting(%0,%1) 	SetPlayerData(%0, P_SPAWN, %1)  // установка места спавна
+#define GetPlayerSpawnSetting(%0) 		GetPlayerData(%0, P_SPAWN)
+#define SetPlayerSpawnSetting(%0,%1) 	SetPlayerData(%0, P_SPAWN, %1)
 
-#define GetPlayerDonateRub(%0) 			GetPlayerData(%0, P_DONATE_RUB) 	// текущий баланс донат-рублей
+#define GetPlayerDonateRub(%0) 			GetPlayerData(%0, P_DONATE_RUB)
 
-#define GetPlayerDonateMoney(%0) 		GetPlayerData(%0, P_DONATE_MONEY) 	// текущий баланс донат-очков
-#define GetPlayerTotalDonate(%0) 		GetPlayerData(%0, P_DONATE_TOTAL) 	// всего пополнений баланса
+#define GetPlayerDonateMoney(%0) 		GetPlayerData(%0, P_DONATE_MONEY)
+#define GetPlayerTotalDonate(%0) 		GetPlayerData(%0, P_DONATE_TOTAL)
 
-#define GetPlayerInEntrance(%0)			GetPlayerData(%0, P_IN_ENTRANCE)		// в каком подъезде
-#define GetPlayerInEntranceFloor(%0)	GetPlayerData(%0, P_IN_ENTRANCE_FLOOR)	// на каком этаже в подъезде
+#define GetPlayerInEntrance(%0)			GetPlayerData(%0, P_IN_ENTRANCE)
+#define GetPlayerInEntranceFloor(%0)	GetPlayerData(%0, P_IN_ENTRANCE_FLOOR)
 
 #define GetPlayerJobName(%0) 	job_name[GetPlayerData(%0, P_JOB)]
 
-#define GetPlayerTempJob(%0) 			GetPlayerData(%0, P_TEMP_JOB) 		// временная работа
-#define GetPlayerTempJobState(%0) 		GetPlayerData(%0, P_TEMP_JOB_STATE) // что делать
-#define GetPlayerTempJobCheckAnim(%0)	GetPlayerData(%0, P_TEMP_JOB_CHECK) // проверка анимки
-#define GetPlayerJobLoadItems(%0) 		GetPlayerData(%0, P_JOB_LOAD_ITEMS) // загружено (...)
-#define GetPlayerJobWage(%0) 			GetPlayerData(%0, P_JOB_WAGE) 		// зарплата
+#define GetPlayerTempJob(%0) 			GetPlayerData(%0, P_TEMP_JOB)
+#define GetPlayerTempJobState(%0) 		GetPlayerData(%0, P_TEMP_JOB_STATE)
+#define GetPlayerTempJobCheckAnim(%0)	GetPlayerData(%0, P_TEMP_JOB_CHECK)
+#define GetPlayerJobLoadItems(%0) 		GetPlayerData(%0, P_JOB_LOAD_ITEMS)
+#define GetPlayerJobWage(%0) 			GetPlayerData(%0, P_JOB_WAGE)
 
-#define GetPlayerOwnableCar(%0)			GetPlayerData(%0, P_OWNABLE_CAR)	// ид личного ТС
-#define GetPlayerRentCar(%0)			GetPlayerData(%0, P_RENT_CAR)		// ид арендованного ТС
-#define GetPlayerAllowedCar(%0)			GetPlayerData(%0, P_ALLOWED_CAR)	// ид доверенного ТС
-#define GetPlayerUseTrunk(%0)			GetPlayerData(%0, P_USE_TRUNK)		// ид авто используемого багажника
+#define GetPlayerOwnableCar(%0)			GetPlayerData(%0, P_OWNABLE_CAR)
+#define GetPlayerRentCar(%0)			GetPlayerData(%0, P_RENT_CAR)
+#define GetPlayerAllowedCar(%0)			GetPlayerData(%0, P_ALLOWED_CAR)
+#define GetPlayerUseTrunk(%0)			GetPlayerData(%0, P_USE_TRUNK)
 
-#define GetPlayerCarSlots(%0)			GetPlayerData(%0, P_CAR_SLOTS)		// количество слотов для транспорта
+#define GetPlayerCarSlots(%0)			GetPlayerData(%0, P_CAR_SLOTS)
 
-#define GetPlayerAdminWarn(%0)			GetPlayerData(%0, P_ADMIN_WARN)		// количество админ варнов
+#define GetPlayerAdminWarn(%0)			GetPlayerData(%0, P_ADMIN_WARN)
 
-#define SetPlayerUseTrunk(%0,%1)			SetPlayerData(%0, P_USE_TRUNK,	%1)	// установить ид авто используемого багажника
-#define SetPlayerLogged(%0,%1)				SetPlayerData(%0, P_LOGGED, %1) 	// установить статус авторизации
-#define SetPlayerChatType(%0,%1)			SetPlayerData(%0, P_CHAT_TYPE, %1) 	// установить тип чата
+#define SetPlayerUseTrunk(%0,%1)			SetPlayerData(%0, P_USE_TRUNK,	%1)
+#define SetPlayerLogged(%0,%1)				SetPlayerData(%0, P_LOGGED, %1)
+#define SetPlayerChatType(%0,%1)			SetPlayerData(%0, P_CHAT_TYPE, %1)
 
-#define SetPlayerInBiz(%0,%1)				SetPlayerData(%0, P_IN_BUSINESS, %1)	// установить биз в котором находится
-#define SetPlayerInHouse(%0,%1)				SetPlayerData(%0, P_IN_HOUSE, %1)		// установить дом в котором находится
-#define SetPlayerTeamEx(%0,%1)				SetPlayerData(%0, P_TEAM, %1)			// организация в которой состоит игрок
+#define SetPlayerInBiz(%0,%1)				SetPlayerData(%0, P_IN_BUSINESS, %1)
+#define SetPlayerInHouse(%0,%1)				SetPlayerData(%0, P_IN_HOUSE, %1)
+#define SetPlayerTeamEx(%0,%1)				SetPlayerData(%0, P_TEAM, %1)
 
-#define SetPlayerInEntrance(%0,%1)			SetPlayerData(%0, P_IN_ENTRANCE, %1)		// установить подъезд в котором находится
-#define SetPlayerInEntranceFloor(%0,%1)		SetPlayerData(%0, P_IN_ENTRANCE_FLOOR, %1)  // установить этаж в подъезд котором находится
+#define SetPlayerInEntrance(%0,%1)			SetPlayerData(%0, P_IN_ENTRANCE, %1)
+#define SetPlayerInEntranceFloor(%0,%1)		SetPlayerData(%0, P_IN_ENTRANCE_FLOOR, %1)
 
-#define SetPlayerTempJob(%0,%1) 			SetPlayerData(%0, P_TEMP_JOB, %1) 		// временная работа
-#define SetPlayerTempJobState(%0,%1) 		SetPlayerData(%0, P_TEMP_JOB_STATE, %1)	// что делать
-#define SetPlayerTempJobCheckAnim(%0,%1)	SetPlayerData(%0, P_TEMP_JOB_CHECK, %1) // проверка анимки
-#define SetPlayerJobLoadItems(%0,%1) 		SetPlayerData(%0, P_JOB_LOAD_ITEMS, %1)	// загружено (...)
+#define SetPlayerTempJob(%0,%1) 			SetPlayerData(%0, P_TEMP_JOB, %1)
+#define SetPlayerTempJobState(%0,%1) 		SetPlayerData(%0, P_TEMP_JOB_STATE, %1)
+#define SetPlayerTempJobCheckAnim(%0,%1)	SetPlayerData(%0, P_TEMP_JOB_CHECK, %1)
+#define SetPlayerJobLoadItems(%0,%1) 		SetPlayerData(%0, P_JOB_LOAD_ITEMS, %1)
 
-#define IsPlayerLogged(%0)		GetPlayerData(%0, P_LOGGED)		// статус авторизации
-#define IsPlayerUseAnim(%0)		GetPlayerData(%0, P_USE_ANIM)	// использует ли анимку (/anim)
-#define IsPlayerInJob(%0)		GetPlayerData(%0, P_IN_JOB)		// на работе ли
-#define IsPlayerAFK(%0)			(GetPlayerData(%0, P_AFK_TIME) >= 5) // афк ли игрок
-#define IsPlayerMuted(%0)       GetPlayerData(%0, P_MUTE)       // есть ли мут
-#define IsPlayerFMuted(%0)       GetPlayerData(%0, P_FMUTE)       // есть ли мут
+#define IsPlayerLogged(%0)		GetPlayerData(%0, P_LOGGED)
+#define IsPlayerUseAnim(%0)		GetPlayerData(%0, P_USE_ANIM)
+#define IsPlayerInJob(%0)		GetPlayerData(%0, P_IN_JOB)
+#define IsPlayerAFK(%0)			(GetPlayerData(%0, P_AFK_TIME) >= 5)
+#define IsPlayerMuted(%0)       GetPlayerData(%0, P_MUTE)
+#define IsPlayerFMuted(%0)       GetPlayerData(%0, P_FMUTE)
 
 // ------------------------------------------
 #define GetHouseTypeInfo(%0,%1)		g_house_type[%0][%1]
@@ -1395,7 +1352,7 @@ new l_string[64];
 #define SetHouseData(%0,%1,%2)		g_house[%0][%1] = %2
 #define AddHouseData(%0,%1,%2,%3)	g_house[%0][%1] %2= %3
 
-#define IsHouseOwned(%0)			(GetHouseData(%0, H_OWNER_ID) > 0) // куплен ли дом
+#define IsHouseOwned(%0)			(GetHouseData(%0, H_OWNER_ID) > 0)
 
 // ------------------------------------------
 #define GetHouseRenterInfo(%0,%1,%2) 		g_house_renters[%0][%1][%2]
@@ -1439,7 +1396,6 @@ new l_string[64];
 
 #define GetWeaponName(%0)				weapon_names[%0]
 
-//#define GetWeaponTint(%0)				weapon_tints[%0]
 #define GetWeaponTintData(%0,%1)		g_weapon_tint[%0][%1]
 
 #define GetPlayerSpectateData(%0,%1)	g_spectate[%0][%1]
@@ -1448,13 +1404,6 @@ new l_string[64];
 // ------------------------------------------
 #define GetDonatePrice(%0)				g_donate_prices[%0]
 
-//
-
-// ------------------------------------------
-/*#define GetRadarData(%0,%1)				g_radar[%0][%1]
-#define SetRadarData(%0,%1,%2)			g_radar[%0][%1] = %2*/
-
-// ------------------------------------------
 #define GetAdvertData(%0,%1)			g_advert[%0][%1]
 #define SetAdvertData(%0,%1,%2)			g_advert[%0][%1] = %2
 //***********
@@ -1468,23 +1417,23 @@ new l_string[64];
 #define COR_RED             0xFF0000FF
 #define c_red               "{FF0000}"
 
-#define f_1					"{FFFFFF}" // белый
-#define f_2					"{CD5C5C}" // багровый
-#define f_3					"{FF0000}" // красный
-#define f_4					"{8B0000}" // темно-красный
-#define f_5					"{FFC0CB}" // светло-розовый
-#define f_6					"{FFA07A}" // цвет кожи
-#define f_7					"{FFFF00}" // желтый
-#define f_8					"{FFD700}" // золотой
-#define f_9					"{EE82EE}" // фиолетовый
-#define f_10				"{800080}" // темно-фиолетовый
-#define f_11				"{808080}" // серый
-#define f_12				"{C0C0C0}" // серебристый
-#define f_13				"{00FF00}" // лайм
-#define f_14				"{008000}" // зеленый
-#define f_15				"{228B22}" // лесной
-#define f_16				"{1E90FF}" // синий
-#define f_17				"{00BFFF}" // цвет неба
+#define f_1					"{FFFFFF}"
+#define f_2					"{CD5C5C}"
+#define f_3					"{FF0000}" 
+#define f_4					"{8B0000}"
+#define f_5					"{FFC0CB}"
+#define f_6					"{FFA07A}"
+#define f_7					"{FFFF00}"
+#define f_8					"{FFD700}"
+#define f_9					"{EE82EE}"
+#define f_10				"{800080}"
+#define f_11				"{808080}"
+#define f_12				"{C0C0C0}"
+#define f_13				"{00FF00}"
+#define f_14				"{008000}"
+#define f_15				"{228B22}"
+#define f_16				"{1E90FF}"
+#define f_17				"{00BFFF}"
 
 #define Send            SendClientMessage
 #define f( 				format(string, sizeof(string),
@@ -1507,16 +1456,12 @@ new VehicleColoursTableRGBA[128] = {
 	0x9B8B80FF, 0x620B1CFF, 0x5B5D5EFF, 0x624428FF, 0x731827FF, 0x1B376DFF, 0xEC6AAEFF, 0x000000FF
 };
 
-
-// ------------------------------------------
 stock Float: GetAngleToPoint(Float:x1, Float:y1, Float:x2, Float:y2)
 {
 	return atan2(y1-y2, x1-x2)-90.0;
 }
 
-// -------------------------------------------
 
-// ------------------------------------------
 stock Float: GetVehicleSpeed(vehicleid)
 {
 	new Float: speed = -1;
@@ -1563,7 +1508,7 @@ enum
 	CMD_NUM,
 };
 // ------------------------------------------
-enum E_PLAYER_STRUCT // структура игрока
+enum E_PLAYER_STRUCT // PLAYER STRUCTURE
 {
 	P_ACCOUNT_ID, 	// ид аккаунта
 	P_REFER,		// рефер
@@ -2422,22 +2367,6 @@ enum E_PLAYER_GPS_STRUCT
 	Float: G_POS_Y,
 	Float: G_POS_Z
 };
-
-bool:IsInAntiEppZone(playerid)
-{
-    for(new i = 0; i < sizeof(antiEppZones); i++)
-    {
-        if(GetPlayerPos(playerid, playerPos[i], playerPos[i] + 1, playerPos[i] + 2))
-        {
-            if(playerPos[i] >= antiEppZones[i][0] && playerPos[i + 1] >= antiEppZones[i][1]
-                && playerPos[i] <= antiEppZones[i][2] && playerPos[i + 1] <= antiEppZones[i][3])
-            {
-                return true;
-            }
-        }
-    }
-    return false;
-}
 
 enum E_GPS_STURCT
 {
@@ -8916,33 +8845,10 @@ public OnPlayerDeath(playerid, killerid, reason)
 
 public OnPlayerTakeDamage(playerid, issuerid, Float:amount, weaponid, bodypart)
 {
-    if(playerid != issuerid) // Проверяем, что игрок получил урон от другого игрока
-    {
-        g_HitCount[playerid]++; // Увеличиваем количество ударов для игрока
+    new fmt_text[700];
 
-        if(g_HitCount[playerid] > MAX_DAMAGE_HITS) // Проверяем, что игрок получил более 8 ударов
-        {
-            new issuername[MAX_PLAYER_NAME], playername[MAX_PLAYER_NAME];
-            GetPlayerName(issuerid, issuername, sizeof(issuername));
-            GetPlayerName(playerid, playername, sizeof(playername));
-
-            SendClientMessageToAll(COLOR_RED, "[ANTI-DM] Игрок %s бьет игрока %s", issuername, playername);
-
-            g_HitCount[playerid] = 0; // Сбрасываем количество ударов для игрока
-        }
-    }
-    //return 1;
-
-
-	/*
-
-	if(IsPlayerFly(playerid))
-	{
-		GetPlayerHealth(playerid, health);
-		SetPlayerHealth(playerid, health + amount);
-	}
-
-	*/
+    format(fmt_text, sizeof fmt_text, "{8A2BE2}[ANTI-DM]: Игрок %s[%d] атакует игрока %s[%d] без причины.", GetPlayerNameEx(issuerid), issuerid, GetPlayerNameEx(playerid), playerid);
+    SendMessageToAdmins(fmt_text, 0x009900FF);
 
 	if(issuerid == INVALID_PLAYER_ID){ return 1; }
 
@@ -9100,7 +9006,6 @@ public OnVehicleSpawn(vehicleid)
                 if(GetPlayerData(i, P_RENT_BIKE) != vehicleid) continue;
                 DestroyVehicle(vehicleid);
                 SetPlayerData(i,  P_RENT_BIKE, 0);
-                //SendClientMessage(i,-1,"Арендованный Т/С был возвращен на стоянку, договор аренды расторгнут!");
             }
         }
 
@@ -9121,12 +9026,6 @@ public OnVehicleDeath(vehicleid, killerid)
 
 public OnPlayerText(playerid, text[])
 {
- 	if(strcmp(text, "q", true) == 0)
-    {
-		SetPlayerChatBubble(playerid, "{FF5533}Показал(а) распальцовку", 0xFF5533FF, 10.5, 2000);
-		Action(playerid, "{FF5533}Показал(а) распальцовку");
-        return 0;
- 	}
 	if(GetPlayerAntiFloodData(playerid, AF_RATE) >= MAX_FLOOD_RATE)
 	{
 		SendClientMessage(playerid, 0x6B6B6BFF, "{6B6B6B}Не флудите");
@@ -29655,8 +29554,6 @@ for(new i=0; i <= 5; i++)
 
 											SetPlayerArmour(playerid, 100.0);
 											GivePlayerMoneyEx(playerid, -price, "Вы потратили 1000 рублей", false, true);
-											ShowNotification(playerid, 3, "Вы приобрели бронижелет в магазине оружия.", 5, "", "");
-											ShowNotification(playerid, 0, "Вы потратили 1000 рублей", 5, "", "");
 										}
 										else SendClientMessage(playerid, 0xCECECEFF, "Ошибка сохранения, повторите попытку {FF0000}(equ-code 28)");
 									}
@@ -46028,586 +45925,6 @@ stock CreateSpeedometr01ForPlayer(playerid)
 	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][7], 2);
 	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][7], 1);
 	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][7], 0);
-
-
-/*	speedometr_PTD[playerid][0] = CreatePlayerTextDrawBeta(playerid, 484.7380, 415.1671, "LD_BEAT:chit"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][0], 19.0000, 22.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][0], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][0], 7849983);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][0], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][0], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][0], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][0], 0);
-
-	speedometr_PTD[playerid][1] = CreatePlayerTextDrawBeta(playerid, 517.0651, 415.1671, "LD_BEAT:chit"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][1], 19.0000, 22.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][1], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][1], 7849983);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][1], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][1], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][1], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][1], 0);
-
-	speedometr_PTD[playerid][2] = CreatePlayerTextDrawBeta(playerid, 493.6398, 418.6671, "LD_SPAC:white"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][2], 33.0000, 15.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][2], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][2], 7849983);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][2], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][2], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][2], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][2], 0);
-
-	speedometr_PTD[playerid][3] = CreatePlayerTextDrawBeta(playerid, 468.8080, 369.0837, "LD_BEAT:chit"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][3], 19.0000, 22.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][3], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][3], 7849983);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][3], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][3], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][3], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][3], 0);
-
-	speedometr_PTD[playerid][4] = CreatePlayerTextDrawBeta(playerid, 501.1361, 369.0837, "LD_BEAT:chit"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][4], 19.0000, 22.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][4], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][4], 7849983);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][4], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][4], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][4], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][4], 0);
-
-	speedometr_PTD[playerid][5] = CreatePlayerTextDrawBeta(playerid, 477.7098, 372.5837, "LD_SPAC:white"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][5], 33.0000, 15.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][5], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][5], 7849983);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][5], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][5], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][5], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][5], 0);
-
-	speedometr_PTD[playerid][6] = CreatePlayerTextDrawBeta(playerid, 485.8424, 373.1666, "/"); // пусто
-	PlayerTextDrawLetterSize(playerid, speedometr_PTD[playerid][6], -1.2244, 4.0616);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][6], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][6], 7849983);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][6], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][6], 1);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][6], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][6], 0);
-
-	speedometr_PTD[playerid][7] = CreatePlayerTextDrawBeta(playerid, 493.8073, 395.9166, "/"); // пусто
-	PlayerTextDrawLetterSize(playerid, speedometr_PTD[playerid][7], -1.2244, 4.0616);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][7], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][7], 7849983);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][7], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][7], 1);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][7], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][7], 0);
-
-	speedometr_PTD[playerid][8] = CreatePlayerTextDrawBeta(playerid, 525.1973, 368.5002, "/"); // пусто
-	PlayerTextDrawLetterSize(playerid, speedometr_PTD[playerid][8], -1.2244, 4.0616);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][8], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][8], 7849983);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][8], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][8], 1);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][8], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][8], 0);
-
-	speedometr_PTD[playerid][9] = CreatePlayerTextDrawBeta(playerid, 532.6939, 390.0833, "/"); // пусто
-	PlayerTextDrawLetterSize(playerid, speedometr_PTD[playerid][9], -1.2244, 4.0616);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][9], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][9], 7849983);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][9], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][9], 1);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][9], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][9], 0);
-
-	speedometr_PTD[playerid][10] = CreatePlayerTextDrawBeta(playerid, 504.1156, 362.0835, "/"); // пусто
-	PlayerTextDrawLetterSize(playerid, speedometr_PTD[playerid][10], -2.6354, 8.3198);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][10], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][10], 7849983);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][10], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][10], 1);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][10], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][10], 0);
-
-	speedometr_PTD[playerid][11] = CreatePlayerTextDrawBeta(playerid, 533.1632, 361.5002, "/"); // пусто
-	PlayerTextDrawLetterSize(playerid, speedometr_PTD[playerid][11], -2.6354, 8.3198);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][11], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][11], 7849983);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][11], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][11], 1);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][11], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][11], 0);
-
-	speedometr_PTD[playerid][12] = CreatePlayerTextDrawBeta(playerid, 512.5490, 361.5002, "/"); // пусто
-	PlayerTextDrawLetterSize(playerid, speedometr_PTD[playerid][12], -2.6354, 8.3198);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][12], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][12], 7849983);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][12], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][12], 1);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][12], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][12], 0);
-
-	speedometr_PTD[playerid][13] = CreatePlayerTextDrawBeta(playerid, 526.6032, 365.5833, "/"); // пусто
-	PlayerTextDrawLetterSize(playerid, speedometr_PTD[playerid][13], -2.6354, 8.3198);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][13], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][13], 7849983);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][13], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][13], 1);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][13], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][13], 0);
-
-	speedometr_PTD[playerid][14] = CreatePlayerTextDrawBeta(playerid, 521.4497, 366.1666, "/"); // пусто
-	PlayerTextDrawLetterSize(playerid, speedometr_PTD[playerid][14], -2.6354, 8.3198);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][14], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][14], 7849983);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][14], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][14], 1);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][14], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][14], 0);
-
-	speedometr_PTD[playerid][15] = CreatePlayerTextDrawBeta(playerid, 525.6649, 374.9165, "/"); // пусто
-	PlayerTextDrawLetterSize(playerid, speedometr_PTD[playerid][15], -0.5655, 1.9033);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][15], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][15], 724249599);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][15], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][15], 1);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][15], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][15], 0);
-
-	speedometr_PTD[playerid][16] = CreatePlayerTextDrawBeta(playerid, 609.5313, 373.1665, "/"); // пусто
-	PlayerTextDrawLetterSize(playerid, speedometr_PTD[playerid][16], -0.5655, 1.9033);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][16], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][16], 724249599);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][16], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][16], 1);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][16], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][16], 0);
-
-	speedometr_PTD[playerid][17] = CreatePlayerTextDrawBeta(playerid, 521.2802, 383.0834, "LD_BEAT:chit"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][17], 9.0000, 11.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][17], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][17], 724249599);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][17], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][17], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][17], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][17], 0);
-
-	speedometr_PTD[playerid][18] = CreatePlayerTextDrawBeta(playerid, 518.0006, 373.1664, "LD_BEAT:chit"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][18], 9.0000, 11.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][18], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][18], 724249599);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][18], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][18], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][18], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][18], 0);
-
-	speedometr_PTD[playerid][19] = CreatePlayerTextDrawBeta(playerid, 601.3983, 383.0834, "LD_BEAT:chit"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][19], 9.0000, 11.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][19], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][19], 724249599);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][19], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][19], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][19], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][19], 0);
-
-	speedometr_PTD[playerid][20] = CreatePlayerTextDrawBeta(playerid, 598.1187, 373.1668, "LD_BEAT:chit"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][20], 9.0000, 11.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][20], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][20], 724249599);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][20], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][20], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][20], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][20], 0);
-
-	speedometr_PTD[playerid][21] = CreatePlayerTextDrawBeta(playerid, 522.6857, 374.9166, "LD_SPAC:white"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][21], 81.0000, 13.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][21], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][21], 724249599);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][21], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][21], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][21], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][21], 0);
-
-	speedometr_PTD[playerid][22] = CreatePlayerTextDrawBeta(playerid, 525.0286, 379.5834, "LD_SPAC:white"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][22], 81.0000, 13.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][22], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][22], 724249599);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][22], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][22], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][22], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][22], 0);
-
-	speedometr_PTD[playerid][23] = CreatePlayerTextDrawBeta(playerid, 532.6932, 394.7500, "/"); // пусто
-	PlayerTextDrawLetterSize(playerid, speedometr_PTD[playerid][23], -0.5655, 1.9033);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][23], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][23], 724249599);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][23], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][23], 1);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][23], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][23], 0);
-
-	speedometr_PTD[playerid][24] = CreatePlayerTextDrawBeta(playerid, 616.5598, 393.0000, "/"); // пусто
-	PlayerTextDrawLetterSize(playerid, speedometr_PTD[playerid][24], -0.5655, 1.9033);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][24], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][24], 724249599);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][24], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][24], 1);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][24], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][24], 0);
-
-	speedometr_PTD[playerid][25] = CreatePlayerTextDrawBeta(playerid, 528.3084, 402.9169, "LD_BEAT:chit"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][25], 9.0000, 11.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][25], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][25], 724249599);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][25], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][25], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][25], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][25], 0);
-
-	speedometr_PTD[playerid][26] = CreatePlayerTextDrawBeta(playerid, 525.0286, 393.0000, "LD_BEAT:chit"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][26], 9.0000, 11.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][26], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][26], 724249599);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][26], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][26], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][26], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][26], 0);
-
-	speedometr_PTD[playerid][27] = CreatePlayerTextDrawBeta(playerid, 608.4268, 402.9169, "LD_BEAT:chit"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][27], 9.0000, 11.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][27], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][27], 724249599);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][27], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][27], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][27], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][27], 0);
-
-	speedometr_PTD[playerid][28] = CreatePlayerTextDrawBeta(playerid, 605.1469, 393.0003, "LD_BEAT:chit"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][28], 9.0000, 11.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][28], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][28], 724249599);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][28], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][28], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][28], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][28], 0);
-
-	speedometr_PTD[playerid][29] = CreatePlayerTextDrawBeta(playerid, 529.7136, 394.7500, "LD_SPAC:white"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][29], 81.0000, 13.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][29], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][29], 724249599);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][29], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][29], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][29], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][29], 0);
-
-	speedometr_PTD[playerid][30] = CreatePlayerTextDrawBeta(playerid, 532.0567, 399.4165, "LD_SPAC:white"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][30], 81.0000, 13.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][30], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][30], 724249599);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][30], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][30], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][30], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][30], 0);
-
-	speedometr_PTD[playerid][31] = CreatePlayerTextDrawBeta(playerid, 539.2529, 414.5830, "/"); // пусто
-	PlayerTextDrawLetterSize(playerid, speedometr_PTD[playerid][31], -0.5655, 1.9033);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][31], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][31], 724249599);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][31], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][31], 1);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][31], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][31], 0);
-
-	speedometr_PTD[playerid][32] = CreatePlayerTextDrawBeta(playerid, 623.1187, 412.8330, "/"); // пусто
-	PlayerTextDrawLetterSize(playerid, speedometr_PTD[playerid][32], -0.5655, 1.9033);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][32], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][32], 724249599);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][32], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][32], 1);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][32], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][32], 0);
-
-	speedometr_PTD[playerid][33] = CreatePlayerTextDrawBeta(playerid, 534.8679, 422.7500, "LD_BEAT:chit"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][33], 9.0000, 11.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][33], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][33], 724249599);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][33], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][33], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][33], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][33], 0);
-
-	speedometr_PTD[playerid][34] = CreatePlayerTextDrawBeta(playerid, 531.5880, 412.8330, "LD_BEAT:chit"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][34], 9.0000, 11.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][34], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][34], 724249599);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][34], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][34], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][34], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][34], 0);
-
-	speedometr_PTD[playerid][35] = CreatePlayerTextDrawBeta(playerid, 614.9857, 422.7500, "LD_BEAT:chit"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][35], 9.0000, 11.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][35], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][35], 724249599);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][35], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][35], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][35], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][35], 0);
-
-	speedometr_PTD[playerid][36] = CreatePlayerTextDrawBeta(playerid, 611.7061, 412.8334, "LD_BEAT:chit"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][36], 9.0000, 11.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][36], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][36], 724249599);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][36], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][36], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][36], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][36], 0);
-
-	speedometr_PTD[playerid][37] = CreatePlayerTextDrawBeta(playerid, 536.2734, 414.5833, "LD_SPAC:white"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][37], 81.0000, 13.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][37], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][37], 724249599);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][37], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][37], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][37], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][37], 0);
-
-	speedometr_PTD[playerid][38] = CreatePlayerTextDrawBeta(playerid, 538.6162, 419.2500, "LD_SPAC:white"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][38], 81.0000, 13.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][38], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][38], 724249599);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][38], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][38], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][38], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][38], 0);
-
-	speedometr_PTD[playerid][39] = CreatePlayerTextDrawBeta(playerid, 501.7723, 385.4171, "120"); // пусто
-	PlayerTextDrawLetterSize(playerid, speedometr_PTD[playerid][39], 0.5321, 2.9941);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][39], 2);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][39], -1);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][39], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][39], 3);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][39], 1);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][39], 0);
-
-	speedometr_PTD[playerid][40] = CreatePlayerTextDrawBeta(playerid, 499.4301, 412.2502, "km/h"); // пусто
-	PlayerTextDrawLetterSize(playerid, speedometr_PTD[playerid][40], 0.1488, 0.8241);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][40], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][40], -1);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][40], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][40], 2);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][40], 1);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][40], 0);
-
-	speedometr_PTD[playerid][41] = CreatePlayerTextDrawBeta(playerid, 544.4066, 377.8327, "fuel:_50l"); // пусто
-	PlayerTextDrawLetterSize(playerid, speedometr_PTD[playerid][41], 0.1368, 0.7832);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][41], 2);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][41], -1);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][41], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][41], 2);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][41], 1);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][41], 0);
-
-	speedometr_PTD[playerid][42] = CreatePlayerTextDrawBeta(playerid, 526.9028, 385.9996, "LD_SPAC:white"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][42], 36.0000, 2.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][42], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][42], 7849813);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][42], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][42], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][42], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][42], 0);
-
-	speedometr_PTD[playerid][43] = CreatePlayerTextDrawBeta(playerid, 526.9028, 385.9996, "LD_SPAC:white"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][43], 25.0000, 2.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][43], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][43], 7849983);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][43], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][43], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][43], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][43], 0);
-
-	speedometr_PTD[playerid][44] = CreatePlayerTextDrawBeta(playerid, 585.1677, 377.8330, "1000hp"); // пусто
-	PlayerTextDrawLetterSize(playerid, speedometr_PTD[playerid][44], 0.1368, 0.7832);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][44], 2);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][44], -1);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][44], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][44], 2);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][44], 1);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][44], 0);
-
-	speedometr_PTD[playerid][45] = CreatePlayerTextDrawBeta(playerid, 567.1961, 385.9995, "LD_SPAC:white"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][45], 36.0000, 2.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][45], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][45], 7849813);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][45], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][45], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][45], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][45], 0);
-
-	speedometr_PTD[playerid][46] = CreatePlayerTextDrawBeta(playerid, 567.1961, 385.9995, "LD_SPAC:white"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][46], 25.0000, 2.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][46], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][46], 7849983);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][46], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][46], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][46], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][46], 0);
-
-	speedometr_PTD[playerid][47] = CreatePlayerTextDrawBeta(playerid, 542.3643, 426.8330, "LD_SPAC:white"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][47], 21.0000, 1.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][47], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][47], -1254211841);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][47], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][47], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][47], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][47], 0);
-
-	speedometr_PTD[playerid][48] = CreatePlayerTextDrawBeta(playerid, 567.6649, 426.8330, "LD_SPAC:white"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][48], 21.0000, 1.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][48], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][48], -1254211841);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][48], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][48], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][48], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][48], 0);
-
-	speedometr_PTD[playerid][49] = CreatePlayerTextDrawBeta(playerid, 592.9655, 426.8330, "LD_SPAC:white"); // пусто
-	PlayerTextDrawTextSize(playerid, speedometr_PTD[playerid][49], 21.0000, 1.0000);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][49], 1);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][49], -1254211841);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][49], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][49], 4);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][49], 0);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][49], 0);
-
-	speedometr_PTD[playerid][50] = CreatePlayerTextDrawBeta(playerid, 551.9031, 418.6665, "љўњ™."); // пусто
-	PlayerTextDrawLetterSize(playerid, speedometr_PTD[playerid][50], 0.1368, 0.7832);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][50], 2);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][50], -1);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][50], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][50], 2);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][50], 1);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][50], 0);
-
-	speedometr_PTD[playerid][51] = CreatePlayerTextDrawBeta(playerid, 577.6723, 418.6665, "apЁ"); // пусто
-	PlayerTextDrawLetterSize(playerid, speedometr_PTD[playerid][51], 0.1368, 0.7832);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][51], 2);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][51], -1);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][51], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][51], 2);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][51], 1);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][51], 0);
-
-	speedometr_PTD[playerid][52] = CreatePlayerTextDrawBeta(playerid, 603.4409, 418.6665, "љўepњ"); // пусто
-	PlayerTextDrawLetterSize(playerid, speedometr_PTD[playerid][52], 0.1368, 0.7832);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][52], 2);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][52], -1);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][52], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][52], 2);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][52], 1);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][52], 0);
-
-	speedometr_PTD[playerid][53] = CreatePlayerTextDrawBeta(playerid, 572.9865, 399.4166, "meliage:_0km"); // пусто
-	PlayerTextDrawLetterSize(playerid, speedometr_PTD[playerid][53], 0.1368, 0.7832);
-	PlayerTextDrawAlignment(playerid, speedometr_PTD[playerid][53], 2);
-	PlayerTextDrawColor(playerid, speedometr_PTD[playerid][53], -1);
-	PlayerTextDrawBackgroundColor(playerid, speedometr_PTD[playerid][53], 255);
-	PlayerTextDrawFont(playerid, speedometr_PTD[playerid][53], 2);
-	PlayerTextDrawSetProportional(playerid, speedometr_PTD[playerid][53], 1);
-	PlayerTextDrawSetShadow(playerid, speedometr_PTD[playerid][53], 0);*/
-
-}
-
-stock Speedometr02ShowForPlayer(playerid)
-{
-	PlayerTextDrawShow(playerid, speedometr02_PTD[playerid][0]);
-	PlayerTextDrawShow(playerid, speedometr02_PTD[playerid][1]);
-	PlayerTextDrawShow(playerid, speedometr02_PTD[playerid][2]);
-	PlayerTextDrawShow(playerid, speedometr02_PTD[playerid][3]);
-	PlayerTextDrawShow(playerid, speedometr02_PTD[playerid][4]);
-	PlayerTextDrawShow(playerid, speedometr02_PTD[playerid][5]);
-	PlayerTextDrawShow(playerid, speedometr02_PTD[playerid][6]);
-	PlayerTextDrawShow(playerid, speedometr02_PTD[playerid][7]);
-
-    for(new idx; idx < sizeof speedometr02_TD; idx ++)
-		TextDrawShowForPlayer(playerid, speedometr02_TD[idx]);
-}
-
-stock CreateSpeedometr02ForPlayer(playerid)
-{
-
-    speedometr02_PTD[playerid][0] = CreatePlayerTextDraw(playerid, 284.0002, 370.9864, "Sheatch_A"); // ?????
-	PlayerTextDrawLetterSize(playerid, speedometr02_PTD[playerid][0], 0.1442, 0.6392);
-	PlayerTextDrawTextSize(playerid, speedometr02_PTD[playerid][0], -1.0000, 0.0000);
-	PlayerTextDrawAlignment(playerid, speedometr02_PTD[playerid][0], 1);
-	PlayerTextDrawColor(playerid, speedometr02_PTD[playerid][0], -1061109505);
-	PlayerTextDrawBackgroundColor(playerid, speedometr02_PTD[playerid][0], 255);
-	PlayerTextDrawFont(playerid, speedometr02_PTD[playerid][0], 1);
-	PlayerTextDrawSetProportional(playerid, speedometr02_PTD[playerid][0], 1);
-	PlayerTextDrawSetShadow(playerid, speedometr02_PTD[playerid][0], 0);
-
-	speedometr02_PTD[playerid][1] = CreatePlayerTextDraw(playerid, 283.8999, 380.1507, "000"); // ?????
-	PlayerTextDrawLetterSize(playerid, speedometr02_PTD[playerid][1], 0.5735, 2.5308);
-	PlayerTextDrawAlignment(playerid, speedometr02_PTD[playerid][1], 1);
-	PlayerTextDrawColor(playerid, speedometr02_PTD[playerid][1], -1);
-	PlayerTextDrawBackgroundColor(playerid, speedometr02_PTD[playerid][1], 255);
-	PlayerTextDrawFont(playerid, speedometr02_PTD[playerid][1], 1);
-	PlayerTextDrawSetProportional(playerid, speedometr02_PTD[playerid][1], 1);
-	PlayerTextDrawSetShadow(playerid, speedometr02_PTD[playerid][1], 0);
-
-	speedometr02_PTD[playerid][2] = CreatePlayerTextDraw(playerid, 289.2998, 410.5108, "00000_km"); // ?????
-	PlayerTextDrawLetterSize(playerid, speedometr02_PTD[playerid][2], 0.1090, 0.8582);
-	PlayerTextDrawAlignment(playerid, speedometr02_PTD[playerid][2], 1);
-	PlayerTextDrawColor(playerid, speedometr02_PTD[playerid][2], -1);
-	PlayerTextDrawBackgroundColor(playerid, speedometr02_PTD[playerid][2], 255);
-	PlayerTextDrawFont(playerid, speedometr02_PTD[playerid][2], 2);
-	PlayerTextDrawSetProportional(playerid, speedometr02_PTD[playerid][2], 1);
-	PlayerTextDrawSetShadow(playerid, speedometr02_PTD[playerid][2], 0);
-
-	speedometr02_PTD[playerid][3] = CreatePlayerTextDraw(playerid, 360.2994, 359.6276, "."); // ?????
-	PlayerTextDrawLetterSize(playerid, speedometr02_PTD[playerid][3], 0.4751, 2.3217);
-	PlayerTextDrawAlignment(playerid, speedometr02_PTD[playerid][3], 1);
-	PlayerTextDrawColor(playerid, speedometr02_PTD[playerid][3], 16711935);
-	PlayerTextDrawBackgroundColor(playerid, speedometr02_PTD[playerid][3], 255);
-	PlayerTextDrawFont(playerid, speedometr02_PTD[playerid][3], 2);
-	PlayerTextDrawSetProportional(playerid, speedometr02_PTD[playerid][3], 1);
-	PlayerTextDrawSetShadow(playerid, speedometr02_PTD[playerid][3], 0);
-
-	speedometr02_PTD[playerid][4] = CreatePlayerTextDraw(playerid, 359.8994, 370.7283, "."); // ?????
-	PlayerTextDrawLetterSize(playerid, speedometr02_PTD[playerid][4], 0.4751, 2.3217);
-	PlayerTextDrawAlignment(playerid, speedometr02_PTD[playerid][4], 1);
-	PlayerTextDrawColor(playerid, speedometr02_PTD[playerid][4], 16711935);
-	PlayerTextDrawBackgroundColor(playerid, speedometr02_PTD[playerid][4], 255);
-	PlayerTextDrawFont(playerid, speedometr02_PTD[playerid][4], 2);
-	PlayerTextDrawSetProportional(playerid, speedometr02_PTD[playerid][4], 1);
-	PlayerTextDrawSetShadow(playerid, speedometr02_PTD[playerid][4], 0);
-
-	speedometr02_PTD[playerid][5] = CreatePlayerTextDraw(playerid, 366.9998, 381.6290, "."); // ?????
-	PlayerTextDrawLetterSize(playerid, speedometr02_PTD[playerid][5], 0.4751, 2.3217);
-	PlayerTextDrawAlignment(playerid, speedometr02_PTD[playerid][5], 1);
-	PlayerTextDrawColor(playerid, speedometr02_PTD[playerid][5], 16711935);
-	PlayerTextDrawBackgroundColor(playerid, speedometr02_PTD[playerid][5], 255);
-	PlayerTextDrawFont(playerid, speedometr02_PTD[playerid][5], 2);
-	PlayerTextDrawSetProportional(playerid, speedometr02_PTD[playerid][5], 1);
-	PlayerTextDrawSetShadow(playerid, speedometr02_PTD[playerid][5], 0);
-
-	speedometr02_PTD[playerid][6] = CreatePlayerTextDraw(playerid, 348.5995, 410.7492, "50_L"); // ?????
-	PlayerTextDrawLetterSize(playerid, speedometr02_PTD[playerid][6], 0.0990, 0.7039);
-	PlayerTextDrawAlignment(playerid, speedometr02_PTD[playerid][6], 1);
-	PlayerTextDrawColor(playerid, speedometr02_PTD[playerid][6], -1);
-	PlayerTextDrawBackgroundColor(playerid, speedometr02_PTD[playerid][6], 255);
-	PlayerTextDrawFont(playerid, speedometr02_PTD[playerid][6], 2);
-	PlayerTextDrawSetProportional(playerid, speedometr02_PTD[playerid][6], 1);
-	PlayerTextDrawSetShadow(playerid, speedometr02_PTD[playerid][6], 0);
-
-	speedometr02_PTD[playerid][7] = CreatePlayerTextDraw(playerid, 364.8005, 410.7515, "100%"); // ?????
-	PlayerTextDrawLetterSize(playerid, speedometr02_PTD[playerid][7], 0.0955, 0.7188);
-	PlayerTextDrawAlignment(playerid, speedometr02_PTD[playerid][7], 1);
-	PlayerTextDrawColor(playerid, speedometr02_PTD[playerid][7], -1);
-	PlayerTextDrawBackgroundColor(playerid, speedometr02_PTD[playerid][7], 255);
-	PlayerTextDrawFont(playerid, speedometr02_PTD[playerid][7], 2);
-	PlayerTextDrawSetProportional(playerid, speedometr02_PTD[playerid][7], 1);
-	PlayerTextDrawSetShadow(playerid, speedometr02_PTD[playerid][7], 0);
 }
 
 stock CreateAutoMarketForPlayer(playerid)
@@ -48021,24 +47338,6 @@ TextDrawSetShadow(zarabotana_TD[4], 0);
 	TextDrawSetProportional(enter_speedometr_TD[3], 0);
 	TextDrawSetShadow(enter_speedometr_TD[3], 0);
 	TextDrawSetSelectable(enter_speedometr_TD[3], true);
-	
-	speedometr02_TD[0] = TextDrawCreate(263.3994, 351.1237, "txd:speedometr02"); // ?????
-	TextDrawTextSize(speedometr02_TD[0], 111.0000, 90.0000);
-	TextDrawAlignment(speedometr02_TD[0], 1);
-	TextDrawColor(speedometr02_TD[0], -1);
-	TextDrawBackgroundColor(speedometr02_TD[0], 255);
-	TextDrawFont(speedometr02_TD[0], 4);
-	TextDrawSetProportional(speedometr02_TD[0], 0);
-	TextDrawSetShadow(speedometr02_TD[0], 0);
-	
-	speedometr_TD[0] = TextDrawCreate(248.8017, 312.7956, "txd:speedometr"); // ?????
-	TextDrawTextSize(speedometr_TD[0], 142.0000, 172.0000);
-	TextDrawAlignment(speedometr_TD[0], 1);
-	TextDrawColor(speedometr_TD[0], -1);
-	TextDrawBackgroundColor(speedometr_TD[0], 255);
-	TextDrawFont(speedometr_TD[0], 4);
-	TextDrawSetProportional(speedometr_TD[0], 0);
-	TextDrawSetShadow(speedometr_TD[0], 0);
 	
 	buy_car_number_TD[0] = TextDrawCreate(-25.3997, -285.5335, "txd:buy_car_number"); // ?????
 	TextDrawTextSize(buy_car_number_TD[0], 700.0000, 1017.0000);
@@ -51231,13 +50530,13 @@ stock GivePlayerMoneyEx(playerid, money, description[]="None", bool:save=true, b
     if(money > 0)
     {
     new fmt_text[128];
-    format(fmt_text, sizeof fmt_text, "Вы получили %d рублей", money);
+    format(fmt_text, sizeof fmt_text, "You received $%d", money);
 	ShowNewNotification(playerid, 1, 4, 1, 1, fmt_text, "");
 	 }
 	else 
 	 {
 	 new fmt_text[128];
-	 format(fmt_text, sizeof fmt_text, "Вы потратили %d рублей", abs(money));
+	 format(fmt_text, sizeof fmt_text, "You spent $%d", abs(money));
 	 ShowNewNotification(playerid, 0, 4, 1, 1, fmt_text, "");
 	 }
 	}
@@ -69647,8 +68946,7 @@ CMD:hskin(playerid)
 
 CMD:phone(playerid)
 {
-      return ShowPlayerDialog(playerid, DLG_PHONEMENU, DIALOG_STYLE_LIST, "KNYAZEV MOBILE | Меню телефона", "Добавить контакт\nПосмотреть список контактов", "Выбрать", "Отмена");
-
+      return ShowPlayerDialog(playerid, DLG_PHONEMENU, DIALOG_STYLE_LIST, ""SERVER_NAME" | Меню телефона", "Добавить контакт\nПосмотреть список контактов", "Выбрать", "Отмена");
 }
 
 CMD:shablon(playerid, params[])
@@ -69877,19 +69175,19 @@ IPacket:0x59(playerid, BitStream:bs) // адм рекон лр
 			{
 				case 0: HideSpec(playerid);
 				case 1: StatsSpec(playerid, splayerid);
-				case 2: ShowNotification(playerid, 0, "freeze", 2, "", "");
-				case 3: ShowNotification(playerid, 0, "unfreze", 2, "", "");
-				case 4: ShowNotification(playerid, 0, "spawn", 2, "", "");
+				case 2: ShowNewNotification(playerid, 0, 5, 1, 5, "Success", "ОК");
+				case 3: ShowNewNotification(playerid, 0, 5, 1, 5, "Success", "ОК");
+				case 4: ShowNewNotification(playerid, 0, 5, 1, 5, "Success", "ОК");
 				case 5: SpecSlap(playerid, splayerid);
-				case 6: ShowNotification(playerid, 0, "refresh", 2, "", "");
+				case 6: ShowNewNotification(playerid, 0, 5, 1, 5, "Success", "ОК");
 				case 7: SpecMute(playerid, splayerid);
 				case 8: SpecJail(playerid, splayerid);
 				case 9: SpecKick(playerid, splayerid);
 				case 10: SpecBan(playerid, splayerid);
 				case 11: SpeckWarn(playerid, splayerid);
-				case 12: ShowNotification(playerid, 0, "next", 2, "", "");
-				case 13: ShowNotification(playerid, 0, "prev", 2, "", "");
-				case 14: ShowNotification(playerid, 0, "flip", 2, "", "");
+				case 12: ShowNewNotification(playerid, 0, 5, 1, 5, "Success", "ОК");
+				case 13: ShowNewNotification(playerid, 0, 5, 1, 5, "Success", "ОК");
+				case 14: ShowNewNotification(playerid, 0, 5, 1, 5, "Success", "ОК");
 			}
 }
 
@@ -70235,29 +69533,7 @@ stock UpdateMarketAuto(playerid)
 	//UpdateAuto(playerid, fmt_text, GetVehicleInfo(modelid - 400, VI_PRICE), 1, GetVehicleInfo(modelid - 400, VI_MAXSP), GetVehicleInfo(modelid - 400, VI_USCOR), 25);
 }
 
-IPacket:23(playerid, BitStream:bs) //autosalon
-{
-	
-	    new header, rpcid;
-   		BS_ReadValue(bs, PR_UINT8, header, PR_UINT8, rpcid);
-		printf("rpcid: %d", rpcid);
-		if(rpcid == 0x01){
-			new button;
-	        BS_ReadValue(bs, PR_UINT8, button);
 
-			switch(button)
-			{
-				case 1: colorleft(playerid);
-				case 2: colorright(playerid);
-				case 3: { CarMarketShowNextCar(playerid, '-'); UpdateMarketAuto(playerid); }
-				case 4: ShowNotification(playerid, 1, "testdrive", 3, "", ""); 
-				case 5: ShowBuyCarFamilyAndOwnable(playerid);
-				case 6: ExitPlayerBuyCarMarket(playerid);
-				case 7: { CarMarketShowNextCar(playerid, '+'); UpdateMarketAuto(playerid); }
-				case 8: ShowNotification(playerid, 1, "camera", 3, "", ""); 
-			} 
-	}
-}
 
 stock colorleft(playerid)
 {
@@ -74710,7 +73986,7 @@ return 1;
 
 CMD:kuzcc(playerid, params[])
 {
-	if(GetPlayerAdminEx(playerid) < 4) return ShowNotification(playerid, 2, "Введенная вами команда не найдена", 4, " ", "");
+	if(GetPlayerAdminEx(playerid) < 4) return ShowNewNotification(playerid, 2, 5, 1, 10, "The command you entered was not found.", "");
 
 	for(new i = 0; i < 20; i++)
 	{
@@ -76369,43 +75645,6 @@ CMD:gotopos(playerid,params[])
 }
 
 stock DistancePointToPoint(Float: x, Float: y, Float: z, Float: fx, Float:fy, Float: fz) return floatround(floatsqroot(floatpower(fx - x, 2) + floatpower(fy - y, 2) + floatpower(fz - z, 2)));
-
-
-new Float:object1Pos[3];
-new Float:object2Pos[3];
-
-new object1;
-new object2;
-
-
-forward SwapObjects();
-public SwapObjects()
-{
-    // Получаем текущие позиции объектов
-    GetObjectPos(object1, object1Pos[0], object1Pos[1], object1Pos[2]);
-    GetObjectPos(object2, object2Pos[0], object2Pos[1], object2Pos[2]);
-
-    // Меняем местами позиции объектов
-    SetObjectPos(object1, object2Pos[0], object2Pos[1], object2Pos[2]);
-    SetObjectPos(object2, object1Pos[0], object1Pos[1], object1Pos[2]);
-}
-
-CMD:straboscope(playerid)
-{
-new vehicleid = GetPlayerOwnableCar(playerid);
-
-new object1;
-new object2;
-
-object1 = CreateObject(18658,0.0,0.0,0.0,0.0,0.0,0.0); //красный
-object2 = CreateObject(18657,0.0,0.0,0.0,0.0,0.0,0.0); //синий
-
-AttachObjectToVehicle(object1, vehicleid, 1,0,0,0,0,0); //красный
-AttachObjectToVehicle(object2, vehicleid, -1,0,0,0,0,0); //синий
-
-SetTimer("SwapObjects", 1000, true); // Каждую секунду
-return 1;
-}
 
 cmd:offtoner(playerid)
 {

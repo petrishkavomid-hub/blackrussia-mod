@@ -281,7 +281,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             SendClientMessage(to_player, -1, message);
 
-            ShowNotification(playerid, 1, "Выберите тип имущества игрока", 3, "","");
+            ShowNewNotification(playerid, 2, 5, 1, 10, "Select property type", "OK");
 
             if(!GetPVarInt(playerid, "select_to_player"))
             {

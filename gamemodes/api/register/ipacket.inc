@@ -759,7 +759,7 @@ case 27:
         }
 	case 15:
         {
-	callcmd::straboscope(playerid, "");
+	//callcmd::straboscope(playerid, "");
         return;
         }
 	case 16:

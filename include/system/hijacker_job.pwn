@@ -255,9 +255,6 @@ public OnPlayerEnterDynamicArea(playerid, areaid)
                 SendClientMessage(playerid, -1, ""SC" Вы успешно доставили необходимое транспортное средство на место сбыта.");
                 format(txt_salary, sizeof txt_salary, ""SC" Ваша заработная плата составила %d рублей", salary);
                 SendClientMessage(playerid, -1, txt_salary);
-
-                format(txt_salary, sizeof txt_salary, ""SC" Вы получили %d рублей", salary);
-                ShowNotification(playerid, 2, txt_salary, 2, "", "");
                 
                 GivePlayerMoneyEx(playerid, salary);
 
