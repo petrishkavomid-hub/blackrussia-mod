@@ -8621,7 +8621,7 @@ public OnVehicleDeath(vehicleid, killerid)
 	if(GetVehicleCarMarketID(vehicleid) != -1)
 		rent_cars_data[vehicleid - first_rent_car_id][rent_car_tenant_id] = INVALID_PLAYER_ID;
 
-	if(IsAOwnableCar(vehicleid)) SetVehicleData(vehicleid, V_HEALTH, 300.0);
+	if(IsAOwnableCar(vehicleid)) SetVehicleData(vehicleid, V_HEALTH, 270.0);
 
 	return 1;
 }
@@ -37591,36 +37591,6 @@ public LoadContItemListInfo(region)
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 public: OnPlayersWorldTimeInit(hour, minute)
 {
 	foreach(new playerid : Player)
@@ -37689,194 +37659,139 @@ public: OnLottery()
 
 public: OnPayDay()
 {
-	new fmt_str[164];
-	new level, cur_time;
-	new hour, minute, second;
+    new fmt_str[164];
+    new level, cur_time;
+    new hour, minute, second;
 
-	cur_time = gettime();
-	gettime(hour, minute, second);
+    cur_time = gettime();
+    gettime(hour, minute, second);
 
-	SetWorldTime(hour);
-	
-	//SendClientMessageToAll(0xFFFFFFFF, "{3399FF}--------------------------");
-	SendClientMessageToAll(0xFFFFFFFF, "   ВРЕМЯ ВЫПЛАТЫ");
+    SetWorldTime(hour);
 
-	format(fmt_str, sizeof fmt_str, "{00FF13}| {ffffff}Текущее время: {3399FF}%02d:00", hour);
-	SendClientMessageToAll(0xFFFFFFFF, fmt_str);
+    SendClientMessageToAll(0xFFFFFFFF, "   ВРЕМЯ ВЫПЛАТЫ");
+    format(fmt_str, sizeof fmt_str, "{00FF13}| {ffffff}Текущее время: {3399FF}%02d:00", hour);
+    SendClientMessageToAll(0xFFFFFFFF, fmt_str);
 
-	foreach(new playerid : Player)
-	{
-		if(IsPlayerLogged(playerid))
-		{
-			if(GetPlayerData(playerid, P_ADMIN_STATUS))
-			AddPlayerData(playerid, P_ADMIN_HOUR, +, 1);
+    foreach(new playerid : Player)
+    {
+        if(!IsPlayerLogged(playerid)) continue;
 
-			//SendClientMessage(playerid, 0xFFFFFFFF, "   БАНКОВСКИЙ ЧЕК");
-			SendClientMessage(playerid, 0xFFFFFFFF, "{3399FF}______________________");
-			SendClientMessage(playerid, 0xFFFFFFFF, " ");
+        if(GetPlayerData(playerid, P_ADMIN_STATUS))
+            AddPlayerData(playerid, P_ADMIN_HOUR, +, 1);
 
-			level = GetPlayerLevel(playerid);
-			if(!IsPlayerAFK(playerid) || GetPlayerAFKTime(playerid) < 60)
-			{
-				if(ConvertUnixTime(GetPlayerData(playerid, P_GAME_FOR_HOUR), CONVERT_TIME_TO_MINUTES) >= 20)
-				{
-					if(GetPlayerTeamEx(playerid))
-					{
-						new team_wage;
+        SendClientMessage(playerid, 0xFFFFFFFF, "{3399FF}______________________");
+        SendClientMessage(playerid, 0xFFFFFFFF, " ");
 
-						if(GetPlayerTeamEx(playerid) < TEAM_OPG_ARZAMASKAYA)
+        level = GetPlayerLevel(playerid);
+
+        if(!IsPlayerAFK(playerid) && GetPlayerAFKTime(playerid) < 60)
+        {
+            if(ConvertUnixTime(GetPlayerData(playerid, P_GAME_FOR_HOUR), CONVERT_TIME_TO_MINUTES) >= 20)
+            {
+                if(GetPlayerTeamEx(playerid))
+                {
+                    new team_wage = 0;
+                    if(GetPlayerTeamEx(playerid) < TEAM_OPG_ARZAMASKAYA)
+                    {
+                        new team_id = GetPlayerTeamEx(playerid),
+                            rank = GetPlayerJob(playerid);
+
+                        if(GetPlayerTeamEx(playerid) && GetPlayerTeamEx(playerid) < TEAM_OPG_ARZAMASKAYA)
 						{
-							new team_id = GetPlayerTeamEx(playerid),
-								rank = GetPlayerJob(playerid);
+    						new team_id = GetPlayerTeamEx(playerid),
+    						rank    = GetPlayerJob(playerid);
 
-							team_wage = rank_wages[ team_id - 1 ][ rank - 1 ];
+							team_wage = rank_wages[team_id - 1][rank - 1];
 						}
-						else
-						{
-							new gang_id = GetPlayerTeamEx(playerid) - TEAM_OPG_ARZAMASKAYA;
+                    }
+                    else
+                    {
+                        new gang_id = GetPlayerTeamEx(playerid) - TEAM_OPG_ARZAMASKAYA;
+                        team_wage = GetGangZonesCount(gang_id + 1) * 70 + 1000;
+                    }
 
-							team_wage = GetGangZonesCount(gang_id + 1) * 70 + 1000;
-						}
+                    AddPlayerData(playerid, P_WAGE, +, team_wage);
+                }
 
-						AddPlayerData(playerid, P_WAGE, +, team_wage);
-					}
-					//else SendClientMessage(playerid, 0xFFFFFFFF, "Зарплата: {00CC00}0 руб");
+                AddPlayerData(playerid, P_BANK, +, GetPlayerData(playerid, P_WAGE));
+                BankLog(playerid, GetPlayerData(playerid, P_WAGE), "Зарплата");
 
-					AddPlayerData(playerid, P_BANK, +, GetPlayerData(playerid, P_WAGE));
+                format(fmt_str, sizeof fmt_str, "Зарплата: {66CC00}%d руб", GetPlayerData(playerid, P_WAGE));
+                SendClientMessage(playerid, 0xFFFFFFFF, fmt_str);
 
-					BankLog(playerid, GetPlayerData(playerid, P_WAGE), "Зарплата");
+                format(fmt_str, sizeof fmt_str, "Текущий баланс счета: {%s}%d руб", GetPlayerBankMoney(playerid) > 0 ? ("00CC00") : ("FF3300"), GetPlayerBankMoney(playerid));
+                SendClientMessage(playerid, 0xFFFFFFFF, fmt_str);
 
-					format(fmt_str, sizeof fmt_str, "Зарплата: {66CC00}%d руб", GetPlayerData(playerid, P_WAGE));
-					SendClientMessage(playerid, 0xFFFFFFFF, fmt_str);
+                SetPlayerData(playerid, P_WAGE, 0);
+                AddPlayerData(playerid, P_EXP, +, g_doubling[DOUBLING_EXP] ? 2 : 1);
+                AddPlayerData(playerid, P_TOTALHOUR, +, 1);
+                AddPlayerData(playerid, P_TOP_3, +, 1);
+                UpdatePlayerDatabaseInt(playerid, "TOP_PayDay", GetPlayerData(playerid, P_TOP_3));
 
-					format(fmt_str, sizeof fmt_str, "Текущий баланс счета: {%s}%d руб", GetPlayerBankMoney(playerid) > 0 ? ("00CC00") : ("FF3300"), GetPlayerBankMoney(playerid));
-					SendClientMessage(playerid, 0xFFFFFFFF, fmt_str);
+                if(GetPlayerExp(playerid) > GetExpToNextLevel(playerid))
+                {
+                    SetPlayerData(playerid, P_EXP, 0);
+                    AddPlayerData(playerid, P_LEVEL, +, 1);
+                    SetPlayerLevelInit(playerid);
+                }
 
-					SetPlayerData(playerid, P_WAGE, 0);
-					AddPlayerData(playerid, P_EXP, +, g_doubling[DOUBLING_EXP] ? 2 : 1);
-					AddPlayerData(playerid, P_TOTALHOUR, +, 1);
-					
-					AddPlayerData(playerid, P_TOP_3, +, 1);
-					UpdatePlayerDatabaseInt(playerid, "TOP_PayDay", GetPlayerData(playerid, P_TOP_3));
+                if(GetPlayerLevel(playerid) > level)
+                {
+                    SendClientMessage(playerid, 0x3399FFFF, "Поздравляем! Ваш уровень повышен");
+                    switch(GetPlayerLevel(playerid))
+                    {
+                        case 2:
+                        {
+                            SendClientMessage(playerid, 0x66CC00FF, "Вы начали второй год своей жизни в нашей стране");
+                            SendClientMessage(playerid, 0x66CC00FF, "Доступна новая работа водителя автобуса");
+                            break;
+                        }
+                        case 5:
+                        {
+                            CallLocalFunction("OnGiveReferBonus", "i", GetPlayerData(playerid, P_REFER));
+                            break;
+                        }
+                    }
+                }
+            }
+            else
+                SendClientMessage(playerid, 0xFFBB00FF, "Для получения зарплаты необходимо находиться в игре минимум 20 минут");
+        }
+        else
+            SendClientMessage(playerid, 0xFFBB00FF, "Вы не должны находиться на паузе для получения зарплаты");
 
-					//if(!IsPlayerAfk(i))
-					//{
-					if(GetPlayerExp(playerid) > GetExpToNextLevel(playerid))
-					{
-						SetPlayerData(playerid, P_EXP, 0);
-						AddPlayerData(playerid, P_LEVEL, +, 1);
+        SendClientMessage(playerid, 0xFFFFFFFF, "{3399FF}______________________");
 
-						SetPlayerLevelInit(playerid);
-					}
-					//}
-				}
-				else SendClientMessage(playerid, 0xFFBB00FF, "Для получения зарплаты необходимо находиться в игре минимум 20 минут");
-			}
-			else SendClientMessage(playerid, 0xFFBB00FF, "Вы не должны находиться на паузе для получения зарплаты");
+        cont1 +=5;
+        cont3 +=5;
+        AddPlayerData(playerid, P_DONATE_MONEY, +, 5);
+        UpdatePlayerDatabaseInt(playerid, "donate_current", GetPlayerDonateMoney(playerid));
+        UpdatePlayerDatabaseInt(playerid, "donate_total", GetPlayerTotalDonate(playerid));
+        SavePlayerAccount(playerid);
 
-			SendClientMessage(playerid, 0xFFFFFFFF, "{3399FF}______________________");
-			
-			//SendClientMessage(playerid, 0xFFFFFFFF, ""SC"+5 донат монет");
-			//SendClientMessage(playerid, 0xFFFFFFFF, "{ff6a00}[Контейнера] {FFFFFF}В порт было доставлено 10 контейнеров");
-			cont1 +=5;
-			cont3 +=5;
-			AddPlayerData(playerid, P_DONATE_MONEY, +, 5);
-			UpdatePlayerDatabaseInt(playerid, "donate_current", GetPlayerDonateMoney(playerid));
-			UpdatePlayerDatabaseInt(playerid, "donate_total", GetPlayerTotalDonate(playerid));
-			SavePlayerAccount(playerid);
-			if(GetPlayerData(playerid, P_TOTALHOUR) == 10)
-			{
-				AddPlayerData(playerid, P_CAR_SLOTS, +, 1);
-				SendClientMessage(playerid, 0x3399FFFF, "Поздравляем! Вы получили дополнительный слот автомобиля");
-				UpdatePlayerDatabaseInt(playerid, "car_slots", GetPlayerData(playerid, P_CAR_SLOTS));
-			}
-			if(GetPlayerLevel(playerid) > level)
-			{
-				SendClientMessage(playerid, 0x3399FFFF, "Поздравляем! Ваш уровень повышен");
-				switch(GetPlayerLevel(playerid))
-				{
-					case 2:
-					{
-						SendClientMessage(playerid, 0x66CC00FF, "Вы начали второй год своей жизни в нашей стране");
-						SendClientMessage(playerid, 0x66CC00FF, "Доступна новая работа водителя автобуса");
-					}
-					case 5:
-					{
-						CallLocalFunction("OnGiveReferBonus", "i", GetPlayerData(playerid, P_REFER));
-					}
-				}
-			}
-			format(fmt_str, sizeof fmt_str, "UPDATE accounts SET level=%d,exp=%d,bank=%d,wage=0,last_login=%d,game_for_hour=0,get_adm_hour=%d,totalhour = %d WHERE id=%d LIMIT 1", GetPlayerLevel(playerid), GetPlayerExp(playerid), GetPlayerBankMoney(playerid), cur_time, GetPlayerData(playerid, P_ADMIN_HOUR), GetPlayerData(playerid, P_TOTALHOUR), GetPlayerAccountID(playerid));
-			mysql_query(mysql, fmt_str, false);
+        if(GetPlayerData(playerid, P_TOTALHOUR) == 10)
+        {
+            AddPlayerData(playerid, P_CAR_SLOTS, +, 1);
+            SendClientMessage(playerid, 0x3399FFFF, "Поздравляем! Вы получили дополнительный слот автомобиля");
+            UpdatePlayerDatabaseInt(playerid, "car_slots", GetPlayerData(playerid, P_CAR_SLOTS));
+        }
 
-			if(mysql_errno() != 0)
-				SendClientMessage(playerid, 0xFF6600FF, "Ошибка сохранения аккаунта {FF0000}(equ-code 100)");
+        SetPlayerData(playerid, P_GAME_FOR_HOUR, 0);
+    }
 
-			new rows,
-				Cache: result;
-
-			mysql_format(mysql, fmt_str, sizeof fmt_str, "SELECT id, paydays, code FROM promocode_activations WHERE uid=%d AND paydays > 0", GetPlayerAccountID(playerid));
-			result = mysql_query(mysql, fmt_str, true);
-
-			rows = cache_num_rows();
-
-			if(rows)
-			{
-				for(new idx; idx < rows; idx ++)
-				{
-					new id = cache_get_row_int(idx, 0),
-						paydays = cache_get_row_int(idx, 1),
-						code[32];
-
-					cache_get_row(idx, 2, code);
-
-					mysql_format(mysql, fmt_str, sizeof fmt_str, "UPDATE promocode_activations SET paydays='%d' WHERE id='%d'", paydays - 1, id);
-					mysql_query(mysql, fmt_str, false);
-
-					if(paydays == 1)
-					{
-						new Cache: p_cache;
-
-						mysql_format(mysql, fmt_str, sizeof fmt_str, "SELECT type, amount FROM promocode WHERE code='%s'", code);
-						p_cache = mysql_query(mysql, fmt_str, true);
-
-						new type = cache_get_row_int(0, 0),
-							amount = cache_get_row_int(0, 1);
-
-						cache_delete(p_cache);
-
-						AddPlayerData(playerid, promo_info[type][P_DATA], +, amount);
-						UpdatePlayerDatabaseInt(playerid, promo_info[type][P_SQL_NAME], GetPlayerData(playerid, promo_info[type][P_DATA]));
-
-						SendClientMessage(playerid, -1, "");
-
-						format(fmt_str, sizeof fmt_str, "Получен приз за промокод \"%s\"", code);
-						SendClientMessage(playerid, 0x66CC33FF, fmt_str);
-					}
-				}
-			}
-
-			cache_delete(result);
-		}
-		SetPlayerData(playerid, P_GAME_FOR_HOUR, 0);
-	}
-
-	//SellDebtorsProperty();
-
-	printf("hour live %d", hour);
-
-	#if defined RAND_WEATHER
-	SetTimer("SetRandomWeather", (random(60) + 60) * 1000, false);
-	#endif
-
-	CallLocalFunction("UpdateRealtorHomeInfo", "");
-	CallLocalFunction("UpdateRealtorBizInfo", "");
-
-	g_last_pay_day_time = cur_time;
-	SellDebtorsHome();
-	SellDebtorsFuel();
+    g_last_pay_day_time = cur_time;
+    SellDebtorsHome();
+    SellDebtorsFuel();
     SellDebtorsBusiness();
-	return 1;
+
+    #if defined RAND_WEATHER
+    SetTimer("SetRandomWeather", (random(60) + 60) * 1000, false);
+    #endif
+
+    CallLocalFunction("UpdateRealtorHomeInfo", "");
+    CallLocalFunction("UpdateRealtorBizInfo", "");
+
+    return 1;
 }
 
 public: OnPlayerTimer(playerid)
