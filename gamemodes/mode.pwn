@@ -9946,8 +9946,6 @@ public: ShowBuyCarInfo(playerid, vehicleid)
 {
 	new text[275];
 
-	//static const vehicle_class_name[][] = {"Мото-вело", "Эконом", "Средний", "Премиум"};
-
 	new modelid = GetVehicleModel(vehicleid) - 400;
 	format
 	(
@@ -9960,7 +9958,6 @@ public: ShowBuyCarInfo(playerid, vehicleid)
 		{FFFFFF}Для покупки этой модели нажмите \"Купить\"\n\
 		Чтобы взять авто в аренду используйте /rentcar",
 		"Неопределённый",
-		//vehicle_class_name[ GetVehicleInfo(modelid, VI_TYPE) ],
 		GetVehicleInfo(modelid, VI_NAME),
 		modelid + 400,
 		GetVehicleInfo(modelid, VI_PRICE) / 100,
@@ -9981,9 +9978,6 @@ stock ExitPlayerBuyCarMarket(playerid)
 	new in_biz = GetPlayerInBiz(playerid);
 	if (in_biz == -1) return 1;
 
-	//BuyCarTDsHideForPlayer(playerid);
-	//HidePlayerSelectPanel(playerid);
-
 	TogglePlayerControllable(playerid, true);
 
 
@@ -10001,9 +9995,6 @@ stock ExitPlayerBuyCarMarket(playerid)
 	
 	HideAutosalonTextDraws(playerid);
 	ShowHud(playerid);
-	//HideAuto(playerid);
-
-//	SetPlayerPosEx(playerid, 1145.5162, 221.0673, 995.1235, 34.2197, 1, biz_id + 6000);
 
 	return 1;
 }
@@ -10030,8 +10021,6 @@ stock CarMarketShowNextCar(playerid, next = '+')
 	}
 
 	new select_car = buy_car_select_car[playerid];
-//	new color_1 = buy_car_select_color[playerid][0];
-	//new color_2 = buy_car_select_color[playerid][1];
 	new color1 = GetPlayerData(playerid, P_AUTOSALON_COLOR1);
 	new color2 = GetPlayerData(playerid, P_AUTOSALON_COLOR2);
 
@@ -10069,7 +10058,7 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 	{
 		if(pINFO[playerid][pOnKlado] == false)
 		{
-			new strkbass[875]; //с запасом можн
+			new strkbass[875];
 		    format(strkbass, sizeof strkbass,
 			"Кладоискатель — это одна из самых интереснейших и увлекательнейших работ сервера,\n"\
 			"которая предоставляет возможность всем игрокам проявить множество внутренних\n"\
@@ -10252,7 +10241,7 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 	}
 
 
-    if(pickupid == carinko)// КАЛКОРИТО ЛОШАРИТО
+    if(pickupid == carinko)
 	{
 		if(GetPlayerJob(playerid) != JOB_INK) return 0;
 		if(!GetPVarInt(playerid, "Ink")) return SendClientMessage(playerid, -1, "{ff2400}| {ffffff} Вы не на службе, начните рабочий день в банке");
@@ -10269,11 +10258,6 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 	if(GetPlayerData(playerid, P_PICKUP_TIME) < gettime())
 	{
 		g_player[playerid][P_PICKUP_TIME] = gettime()+3;
-		/*if(action_type != PICKUP_ACTION_TYPE_TELEPORT && GetPlayerData(playerid, P_LAST_PICKUP) != -1)
-		{
-			return 0;
-		}
-	*/
 		if(IsPlayerInRangeOfPoint(playerid, 5.0, GetPickupInfo(pickupid, P_POS_X), GetPickupInfo(pickupid, P_POS_Y), GetPickupInfo(pickupid, P_POS_Z)))
 		{
 			SetPlayerData(playerid, P_LAST_PICKUP, pickupid);
@@ -10766,15 +10750,6 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 							if(oc_id == INVALID_VEHICLE_ID)
 							{
 								SetPlayerListitemValue(playerid, 0, action_id);
-								/*Dialog
-								(
-									playerid, DIALOG_BIZ_CAR_MARKET, DIALOG_STYLE_MSGBOX,
-									"{FFCC00}Покупка транспорта",
-									"{FFFFFF}На территории авторынка могут находиться не все модели транспорта, которые\n\
-									можно арендовать (некоторые отсутствуют из-за того, что их взяли на прокат)\n\
-									Нажмите кнопку \"Далее\" чтобы посмотреть весь доступный для покупки транспорт",
-									"Далее", "Отмена"
-								);*/
 								if((GetPlayerOwnableCars(playerid) + 1) > GetPlayerCarSlots(playerid))
 								return SendClientMessage(playerid, 0x3399FFFF, ""USC"Все слоты для транспорта заняты. Вы можете увеличить их: {FFFF00}/donate");
 								
@@ -10955,7 +10930,7 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 											AddBusinessData(businessid, B_BALANCE, +, price);
 										}
 										SetPlayerHealthEx(playerid, 99.0);
-										SetPVarInt(playerid, "biz_health_use", time + 300); // 300 сек (5 минут)
+										SetPVarInt(playerid, "biz_health_use", time + 300);
 
 										mysql_format(mysql, query, sizeof query, "INSERT INTO business_profit (bid,uid,uip,time,money,view) VALUES (%d,%d,'%e',%d,%d,%d)", GetBusinessData(businessid, B_SQL_ID), GetPlayerAccountID(playerid), GetPlayerIpEx(playerid), time, price, IsBusinessOwned(businessid));
 										mysql_query(mysql, query, false);
@@ -10966,7 +10941,6 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 							}
 							else SendClientMessage(playerid, 0x999999FF, "Недавно Вы уже пользовались услугами медпункта");
 
-							// SetPlayerHealthEx(playerid, 95.0);
 						}
 					}
 				}
@@ -11009,7 +10983,7 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 						if(IsPlayerInRangeOfPoint(playerid, 4.0, GetHouseTypeInfo(type, HT_HEALTH_POS_X), GetHouseTypeInfo(type, HT_HEALTH_POS_Y), GetHouseTypeInfo(type, HT_HEALTH_POS_Z)))
 						{
 							SetPlayerHealthEx(playerid, 100.0);
-							GameTextForPlayer(playerid, "~b~~h~100 hp", 3000, 1);
+							//GameTextForPlayer(playerid, "~b~~h~100 hp", 3000, 1);
 						}
 					}
 				}
@@ -11045,16 +11019,6 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 				}
 				case PICKUP_ACTION_TYPE_BIZ_CAR_MARK:
 				{
-
-					/*Dialog
-					(
-						playerid, DIALOG_BIZ_CAR_MARKET, DIALOG_STYLE_MSGBOX,
-						"{FFCC00}Покупка транспорта",
-						"{FFFFFF}На территории авторынка могут находиться не все модели транспорта, которые\n\
-						можно приобрести (некоторые отсутствуют из-за того, что их взяли на прокат)\n\
-						Нажмите кнопку \"Далее\" чтобы посмотреть весь доступный для покупки транспорт",
-						"Далее", "Отмена"
-					);*/
 					
 					if((GetPlayerOwnableCars(playerid) + 1) > GetPlayerCarSlots(playerid))
 					return SendClientMessage(playerid, 0x3399FFFF, ""USC"Все слоты для транспорта заняты. Вы можете увеличить их: {FFFF00}/donate");
@@ -11082,22 +11046,13 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 					SetVehicleVirtualWorld(GetPlayerData(playerid, P_BUY_CAR), playerid + 1);
 					LinkVehicleToInterior(GetPlayerData(playerid, P_BUY_CAR), 1);
 
-					//1145.561035,234.304000,995.266784 | LookAt: 1147.853393,229.894149,995.812988
-
 					SetPlayerCameraPos(playerid, 1145.561035, 234.304000, 995.266784);
 					SetPlayerCameraLookAt(playerid, 1147.853393, 229.894149, 995.812988);
-
-					//ShowPlayerSelectPanel(playerid, SELECT_PANEL_TYPE_CAR_MARKET);
-					//BuyCarTDsShowForPlayer(playerid);
 					CallLocalFunction("BuyCarPTDUpdate", "i", playerid);
 
-					//CreateAutosalonTextDraws(playerid);
 					HideHud(playerid);
-					//ShowAuto(playerid, 1);
 
 					UpdateMarketAuto(playerid);
-
-					//SelectTextDraw(playerid, 0x00FF00FF);
 
 					return 1;
 				}
@@ -11490,89 +11445,11 @@ public OnPlayerSelectedMenuRow(playerid, row)
 			}
 		}
 	}
-
-	/*
-	if(GetPlayerMenu(playerid) == reg_select_skin_menu)
-    {
-		if(!IsPlayerLogged(playerid))
-		{
-			if(GetPlayerData(playerid, P_ACCOUNT_STATE) == ACCOUNT_STATE_REG_SKIN)
-			{
-				new sex = GetPlayerSex(playerid);
-				new select_skin = GetPlayerSelectSkin(playerid);
-
-				switch(row)
-				{
-					case 0:
-					{
-						if(++select_skin >= sizeof reg_skin_data[] || !reg_skin_data[sex][select_skin])
-						{
-							select_skin = 0;
-						}
-					}
-					case 1:
-					{
-						if(--select_skin < 0)
-						{
-							select_skin = sizeof(reg_skin_data[])-1;
-
-							if(!sex)
-								select_skin -= 2;
-						}
-					}
-					case 2:
-					{
-						SetPlayerData(playerid, P_SKIN, reg_skin_data[sex][select_skin]);
-
-						new query[90];
-						format(query, sizeof query, "UPDATE accounts SET skin=%d,last_login=%d WHERE id=%d LIMIT 1", GetPlayerSkinEx(playerid), gettime(), GetPlayerAccountID(playerid));
-						mysql_query(mysql, query, false);
-
-						if(!mysql_errno())
-						{
-							SetPlayerData(playerid, P_MONEY, 500);
-							SetPlayerData(playerid, P_SELECT_SKIN, -1);
-
-							HideMenuForPlayer(reg_select_skin_menu, playerid);
-
-							SetPlayerSpawnInit(playerid);
-							SpawnPlayer(playerid);
-
-							RemovePlayerAttachedObject(playerid, A_OBJECT_SLOT_FOREARM);
-							SetPlayerInit(playerid);
-
-							SendClientMessage(playerid, 0xFFFF00FF, "Рекомендуем прочитать раздел {FF3300}Помощь по игре.{FFFF00} Он находится слева от Вас");
-							SendClientMessage(playerid, 0xFFFF00FF, "В нем Вы найдете всю интересующую Вас информацию. Удачи и приятной игры!");
-
-							return 1;
-						}
-						else SendClientMessage(playerid, 0xFF6600FF, "Ошибка сохранения, повторите попытку {FF0000}(equ-code 01)");
-					}
-				}
-
-				SetPlayerSelectSkin(playerid, select_skin, reg_skin_data[sex][select_skin]);
-				ShowMenuForPlayer(reg_select_skin_menu, playerid);
-			}
-		}
-    }
-	*/
 	return 1;
 }
 
 public OnPlayerExitedMenu(playerid)
 {
-	/*
-	if(GetPlayerMenu(playerid) == reg_select_skin_menu)
-	{
-		if(!IsPlayerLogged(playerid))
-		{
-			if(GetPlayerData(playerid, P_ACCOUNT_STATE) == ACCOUNT_STATE_REG_SKIN)
-			{
-				ShowMenuForPlayer(reg_select_skin_menu, playerid);
-			}
-		}
-	}
-	*/
 	if(GetPlayerMenu(playerid) == admin_spec_menu)
 	{
 		if(GetPlayerSpectateData(playerid, S_PLAYER) != -1)
@@ -11623,35 +11500,10 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 	if(PRESSED(KEY_YES))
 		callcmd::yes(playerid, "");
 
-	/*if(newkeys & KEY_SPRINT && newkeys & KEY_JUMP)
-	{
-		if(!IsPlayerInAnyVehicle(playerid))
-		{
-			if(times[playerid] == true)
-				{
-					SetTimerEx("AntiBH",1000,false,"i",playerid);
-			}
-		}
-	}*/
-
 	if(IsPlayerInAnyVehicle(playerid))
 	{
 		if(GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
 		{
-			/*
-			new pedal_type = PEDAL_TYPE_NONE;
-
-			if(PRESSED(KEY_SPRINT) && !PRESSED(KEY_JUMP))
-				pedal_type = PEDAL_TYPE_GAS;
-
-			else if(PRESSED(KEY_JUMP) && !PRESSED(KEY_SPRINT))
-				pedal_type = PEDAL_TYPE_BRAKE;
-
-			else if(RELEASED(KEY_SPRINT) || RELEASED(KEY_JUMP))
-				pedal_type = PEDAL_TYPE_NONE;
-
-			player_press_pedal[playerid] = pedal_type;
-			*/
 
 			if(GetPlayerSettingData(playerid, S_VEH_CONTROL) == SETTING_TYPE_ON)
 			{
@@ -11868,38 +11720,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 				}
 			}
 		}
-/*		if(PRESSED(KEY_SPRINT))
-		{
-			if(IsPlayerUseAnim(playerid))
-			{
-				ClearPlayerUseAnim(playerid);
-			}
 
-			if(GetPlayerData(playerid, P_REALTOR_TYPE) != REALTOR_TYPE_NONE)
-			{
-				new businessid = GetPlayerInBiz(playerid);
-				if(businessid != -1)
-				{
-					new type = GetBusinessData(businessid, B_INTERIOR);
-					new interior = GetBusinessInteriorInfo(type, BT_ENTER_INTERIOR);
-
-					//HidePlayerWaitPanel(playerid);
-					TogglePlayerSpectating(playerid, false);
-
-					if(GetPlayerData(playerid, P_REALTOR_TYPE) == REALTOR_TYPE_BIZ)
-					{
-						PlayerTeleportInit(playerid, 331.0103, 662.5683, 49.7290, 67.7277);
-						SetPlayerPosEx(playerid, 331.0103, 662.5683, 49.7290, 67.7277, interior, businessid + 255, false);
-					}
-					else
-					{
-						PlayerTeleportInit(playerid, 160.7020, 745.5962, 25.8272, 159.1750);
-						SetPlayerPosEx(playerid, 160.7020, 745.5962, 25.8272, 159.1750, interior, businessid + 255, false);
-					}
-				}
-				SetPlayerData(playerid, P_REALTOR_TYPE, REALTOR_TYPE_NONE);
-			}
-		}*/
 		if(PRESSED(KEY_WALK))
 		{
 			if(GetPlayerInHouse(playerid) != -1)
@@ -11930,19 +11751,6 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 			{
   				ShowPlayerQuestMenu(playerid);
 			}
-			/*if(IsPlayerInRangeOfPoint(playerid, 2.0, 1886.5671,2032.1482,17.3037))
-			{
-				Dialog
-				(
-					playerid, DIALOG_QUEST_23, DIALOG_STYLE_LIST,
-					"{FFCD00}Квестовый персонаж",
-					"- Историческая викторина {ce325b}[Квест]\n"\
-					"- Помощь в празднике {ce325b}[Квест]\n"\
-					"- Срочная помощь {ce325b}[Сюжетная линия]",
-					"Выбрать", "Закрыть"
-		 		);
-				return 1;
-			}*/
 
 			if(IsPlayerInRangeOfPoint(playerid, 3.0, 609.434875,1729.022583,12.078809))
 			{
@@ -12014,10 +11822,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 				}
 			}
 
-/*			if(GetPlayerNearestATM(playerid) != -1)
-			{
-				ShowPlayerATMDialog(playerid);
-			}*/
+
 			if(GetPlayerInHouse(playerid) != -1)
 			{
 				new houseid = GetPlayerInHouse(playerid);
@@ -12026,21 +11831,6 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 					ExitPlayerFromHouse(playerid, 1.1);
 				}
 			}
-
-	/*		if(GetPlayerData(playerid, P_LAST_PICKUP) != -1)
-			{
-				new pickupid = GetPlayerData(playerid, P_LAST_PICKUP);
-				new action_id = GetPickupInfo(pickupid, P_ACTION_ID);
-
-				if(IsPlayerInRangeOfPoint(playerid, 1.7, GetPickupInfo(pickupid, P_POS_X), GetPickupInfo(pickupid, P_POS_Y), GetPickupInfo(pickupid, P_POS_Z)))
-				{
-					switch(GetPickupInfo(pickupid, P_ACTION_TYPE))
-					{
-
-					}
-				}
-			}
-		*/
 
 		}
 		if(PRESSED(KEY_HANDBRAKE | KEY_WALK))
@@ -12142,18 +11932,6 @@ if(pINFO[playerid][pOnKlado] == true)
 	format(string2, sizeof(string2), "%d/1000",Iter_Count(Player));
 	PlayerTextDrawSetString(playerid, logo_PTD[playerid][0], string);
 	PlayerTextDrawSetString(playerid, logo_PTD[playerid][1], string2);
-	
-	/*if(IsPlayerInRangeOfPoint(playerid, 3.0, 609.434875,1729.022583,12.078809))
-	{
-	    vz(playerid);
-	    
-	}
-	
-	if(IsPlayerInRangeOfPoint(playerid, 3.0, 617.468688,1729.151977,12.078809))
-	{
-	    vz(playerid);
-
-	}*/
 
 	if(IsPlayerDriver(playerid))
 	{
@@ -12174,26 +11952,9 @@ if(pINFO[playerid][pOnKlado] == true)
 		player_press_pedal[playerid] = pedal_type;
 	}
 
-	/*
-	new current_weapon = GetPlayerWeapon(playerid);
-
-	if(current_weapon != GetPVarInt(playerid, "current_weapon"))
-	{
-		OnPlayerChangeWeapon(playerid, current_weapon);
-
-		SetPVarInt(playerid, "current_weapon", current_weapon);
-	}
-	*/
 	if(GetPlayerTempJobCheckAnim(playerid))
 	{
 		new anim_index = GetPlayerAnimationIndex(playerid);
-
-		/*
-			new fmt_str[32];
-
-			format(fmt_str, sizeof fmt_str, "index: %d", anim_index);
-			SendClientMessage(playerid, 0xCECECEFF, fmt_str);
-		*/
 
 		switch(GetPlayerTempJob(playerid))
 		{
@@ -12267,19 +12028,6 @@ if(pINFO[playerid][pOnKlado] == true)
 			}
 		}
 	}
-	/*
-	if(GetPlayerTempJob(playerid) == TEMP_JOB_MINER)
-	{
-		if(GetPlayerTempJobState(playerid) == TEMP_JOB_STATE_MINER_UNLOAD)
-		{
-			new anim_idx = GetPlayerAnimationIndex(playerid);
-
-			if(!(anim_idx == 616 || anim_idx == 1189 || anim_idx == 1224))
-				SetPlayerTempJobState(playerid, TEMP_JOB_STATE_MINER_DROP_LOAD);
-		}
-	}
-	*/
-
 	if(GetPVarInt(playerid, "test") == 1)
 	{
 		new fmt_str[64];
@@ -14562,36 +14310,7 @@ if(dialogid == 19986)
 	                    }
 	                }
 	            }
-	        } //Закрывная
-
-	         /*case 17124:
-	        {
-	            new vehicleid = GetPlayerOwnableCar(playerid);
-
-	            if(vehicleid == INVALID_VEHICLE_ID)
-	            {
-	                return -1;
-	            }
-
-	            if(response)
-	            {
-	                switch(listitem)
-	                {
-	                case 0:
-	                    {
-	//                        SetVehicleShadowParams(vehicleid, 120, 120, 200, 0, 0, "mylogo");
-	                    }
-	                case 1:
-	                    {
-	  //                      SetVehicleShadowParams(vehicleid, 120, 120, 0, 200, 0, "mylogo");
-	                    }
-	                case 2:
-	                    {
-	    //                    SetVehicleShadowParams(vehicleid, 120, 120, 0, 0, 200, "mylogo");
-	                    }
-	                }
-	            }
-	        } //Закрывная*/
+	        }
 
 	    case 450:
 	        {
@@ -14622,10 +14341,6 @@ if(dialogid == 19986)
 	                    {
 							Dialog(playerid, 17171, DIALOG_STYLE_LIST, !""SERVER"Установка дисков", !"1. 1\t{ffff00}\t2000{ffffff} P\n2. 2\t{ffff00}\t2000{ffffff} P\n3. 3\t{ffff00}\t2000{ffffff} P", !"Установить", !"Назад");
 	                    }
-	               /* case 4:
-	                    {
-							pc_cmd_strob(playerid);
-	                    }*/
 	                case 4:
 	                    {
 							SetVehicleWheelSize(vehicleid, 0.8);
@@ -14635,24 +14350,6 @@ if(dialogid == 19986)
 	                    {
 							Dialog(playerid, 17172, DIALOG_STYLE_LIST, !""SERVER"Установка лаунч-контроля", !"1. Установить\t{ffff00}\t20000{ffffff} P\n2. Удалить\t{ffff00}\t1000{ffffff} P", !"Далее", !"Назад");
 	                    }
-	                /*case 6:
-	                    {
-							SetVehicleWheelAngle(vehicleid, 1, 20.2);
-							SetVehicleWheelAngle(vehicleid, 0, 20.2);
-	                    }
-	                case 7:
-	                    {
-	                        SPD(playerid, 17124, DIALOG_STYLE_LIST, !""SERVER"Установка неона", !"1. Красный\n2. Зеленый\n3. Синий", !"Установить", !"Назад");
-	                    }
-	                    case 8:
-	                    {
-							//SetVehicleWheelSize(vehicleid, 0.8);
-							SetVehicleWheelOffsetX(vehicleid, 0, -8);
-							SetVehicleWheelOffsetX(vehicleid, 1, -8);
-							//SetVehicleMaxSpeed(vehicleid, 800.0);
-							//SetVehicleShadowParams(vehicleid, 120, 120, 200, 0, 0, "mylogo");
-	                    }*/
-					  //++
 	                }
 	/*
 
@@ -14720,16 +14417,6 @@ if(dialogid == 19986)
 			 		case 0:
 			 		{
 			   			new fmt_text[600];
-	                    /*
-  		   			    for(new idx; idx < g_report_created; idx ++)
-			   			{
-			   				if(GetReportData(idx, REP_CREATOR) != playerid) continue;
-
-			   				SendClientMessage(playerid, 0xFFFFFFFF, ""SC"Ваша жалоба была отправлена администрации сервера, ожидайте ответа.");
-
-
-			   				return 1;
-			   			}*/
 	
    		   			    Dialog(playerid, DIALOG_REPORT_CLAIM, DIALOG_STYLE_INPUT, "{FF6347}"SERVER_NAME" {ffffff}| Жалобa", "Для того, чтобы отправить свою жалобу администрации\nсервера - просто введите ее в диалоговое поле ниже.\n\nПросьба корректно формулировать и излагать свои мысли,\nчтобы администрация смогла полностью понять суть\nпроблнмы и максимально быстро среагировать. Не\nзабывайте о правилах этики, а также првилах сервера.", "Готово", "Назад");
 			   			return 1;
@@ -14737,19 +14424,6 @@ if(dialogid == 19986)
 					case 1:
 					{
 			    		new fmt_text[600];
-	                    /*
-  		   			    for(new idx; idx < g_ask_created; idx ++)
-			   			{
-			   				if(GetAskData(idx, ASK_CREATOR) != playerid) continue;
-
-			   				SendClientMessage(playerid, 0xFFFFFFFF, ""SC"Вы отправили свой вопрос для агентов поддержки сервера, ожидайте ответа.");
-
-
-			   				return 1;
-			   			}*/
-	                    
-						
-						
    		   			    Dialog(playerid, DIALOG_ASK_CLAIM, DIALOG_STYLE_INPUT, "{FF6347}"SERVER_NAME" {ffffff}| Вопрос", "Для того, чтобы отправить свой вопрос помощникам сервера - просто\nвведите его в диалоговое поле ниже.\n\nПожалуйста, убедительная просьба, прежде чем отправить свой\nвопрос - постарайтесь четко и понятно его сформулировать. Не\nзабывайте о правилах этики, а также правилах сервера.", "Готово", "Назад");
 			   			return 1;
 					}
@@ -14987,23 +14661,12 @@ if(dialogid == 19986)
 
 		}
   	}
-
-	/*for (new i; i < inputtext[i]; i++) {
-		if (inputtext[i] == '%')
-			inputtext[i] = '#';
-		else if (inputtext[i] == '{' && inputtext[i + 7] == '}')
-			strdel(inputtext, i, i + 8);
-	}*/
-
 	CheckPlayerFlood(playerid, true, MAX_FLOOD_RATE, 500, FLOOD_RATE_KICK);
 
 	new last_dialog = GetPlayerData(playerid, P_LAST_DIALOG);
 	SetPlayerData(playerid, P_LAST_DIALOG, INVALID_DIALOG_ID);
 	
 	new list_id = listitem + 1;
-	
-	//new list_id;
-
 	if(last_dialog == dialogid)
 	{
 		switch(dialogid)
@@ -15905,50 +15568,7 @@ new id = SetLeader[playerid];
 							}
 							else reg_step --;
 						}
-					/*	case REGISTER_STATE_EMAIL: 		// ввод емайла
-						{
-							if(str_len)
-							{
-								if(!IsValidMail(inputtext, str_len))
-								{
-									Dialog
-									(
-										playerid, DIALOG_REGISTER, DIALOG_STYLE_MSGBOX,
-										"{FF9900}Ошибка",
-										"{FFFFFF}Адрес электронной почты введен неверно",
-										"Повтор", ""
-									);
-									return PlayerPlaySound(playerid, 1053, 0.0, 0.0, 0.0);
-								}
-								new query[128];
-								new Cache: result, is_email_exist;
-
-								mysql_format(mysql, query, sizeof query, "SELECT email FROM accounts WHERE email='%e' LIMIT 1", inputtext);
-								result = mysql_query(mysql, query);
-
-								is_email_exist = cache_num_rows();
-								cache_delete(result);
-
-								if(is_email_exist)
-								{
-									Dialog
-									(
-										playerid, DIALOG_REGISTER, DIALOG_STYLE_MSGBOX,
-										"{FF9900}Ошибка",
-										"{FFFFFF}Этот адрес электронной почты уже привязан к другому аккаунту",
-										"Повтор", ""
-									);
-									return PlayerPlaySound(playerid, 1053, 0.0, 0.0, 0.0);
-								}
-								else
-								{
-									format(g_player[playerid][P_EMAIL], 61, "%s", inputtext);
-								}
-							}
-							else reg_step --;
-						}
-						*/
-						case REGISTER_STATE_REFER: 		// ввод ника пригласившего игрока
+						case REGISTER_STATE_REFER:
 						{
 							if(response)
 							{
@@ -16775,21 +16395,6 @@ new id = SetLeader[playerid];
 						}
 						case 8:
 						{
-						/*	if(GetPlayerData(playerid, P_CONFIRM_EMAIL))
-								return SendClientMessage(playerid, 0xFFFFFFFF, "Ваш Email-адрес уже подтвержден");
-
-							Dialog
-							(
-								playerid, DIALOG_SECURITY_SETTING_EMAIL, DIALOG_STYLE_MSGBOX,
-								"{6699FF}Подтверждение Email",
-								"{FFFFFF}При регистрации на сервере на Вашу почту мы выслали ссылку для\n"\
-								"подтверждения Email. Она действительна в течение 14 дней.\n"\
-								"Пожалуйста, проверьте почту и подтвердите ее.\n\n"\
-								"В случае, если вы не получили наше письмо, нажмите кнопку \"Повтор\".\n"\
-								"Мы отправим Вам новую ссылку.",
-								"Закрыть", "Повтор"
-							);
-							*/
 							SendClientMessage(playerid, -1, "Отключено!");
 						}
 						default:
@@ -23351,9 +22956,6 @@ new id = SetLeader[playerid];
 					);
 					SendMessageToAdmins(stringer1,0xFfa500AA);
 
-		            /*if(PlayerInfo[playerid][pAdmin]) PlayerInfo[playerid][pRepAdm]--;
-		            else PlayerInfo[playerid][pHotvet]--;*/
-
 					cache_delete(result);
 					return true;
 				}
@@ -23376,9 +22978,6 @@ new id = SetLeader[playerid];
 					GetPlayerNameEx(playerid), playerid, GetPlayerData(targetid,P_NAME), targetid, inputtext
 				);
 				SendMessageToAdmins(stringer1,0xFfa500AA);
-
-	            /*if(PlayerInfo[playerid][pAdmin]) PlayerInfo[playerid][pRepAdm]++;
-	            else PlayerInfo[playerid][pHotvet] ++;*/
 
 				cache_delete(result);
 
@@ -23817,49 +23416,6 @@ new id = SetLeader[playerid];
 		        callcmd::uninviteoff(playerid,inputtext);
 		        return 1;
 		    }
-		    /*case 3000:
-			{
-				new id = DuelOffer[playerid];
-
-				if(!response)
-				{
-					SendClientMessage(id, -1, "Игрок отказался от дуэля!");
-					SendClientMessage(playerid, -1, "Вы успешно отказались от дуэля!");
-					DuelOffer[playerid] = -1;
-					DuelOffer[id] = -1;
-					DuelCash[id] = 0;
-					DuelCash[playerid] = 0;
-
-					return true;
-				}
-				if(!ProxDetectorS(10, playerid, id))
-				{
-					DuelOffer[playerid] = -1;
-					DuelOffer[id] = -1;
-					DuelCash[id] = 0;
-					DuelCash[playerid] = 0;
-					SendClientMessage(playerid, -1, "Вы далеко друг от друга!");
-
-					return true;
-				}
-				if(GetPlayerMoney(playerid) < DuelCash[playerid] || GetPlayerMoney(id) < DuelCash[playerid])
-				{
-					SendClientMessage(playerid, -1, "У Вас или у Вашего соперника не достаточно денег!");
-					SendClientMessage(id, -1, "У Вас или у Вашего соперника не достаточно денег!");
-					DuelOffer[playerid] = -1;
-					DuelOffer[id] = -1;
-					DuelCash[id] = 0;
-					DuelCash[playerid] = 0;
-
-					return true;
-				}
-				SendClientMessage(playerid, -1, "Вы приняли дуэль! Дуэль начнется через 10 секунд.");
-				SendClientMessage(id, -1, "Игрок принял дуэль! Дуэль начнется через 10 секунд.");
-				DuelTimer[playerid] = SetTimerEx("DuelOn", 1000, true, "ii", playerid, id);
-				SetPVarInt(playerid, "antifloodduel", gettime()+60);
-				TogglePlayerControllable(playerid, 0);
-				TogglePlayerControllable(id, 0);
-			}*/
 			case DIALOG_ACTION_F_PROGRESS:
 			{
 			    new fmt_str[300];
@@ -24092,22 +23648,8 @@ new id = SetLeader[playerid];
 					
 				}
 			}
-			/*case DIALOG_QUEST_OPEN:
-			{
-			    if(!response) return 1;
-
-			    switch(list_id-1)
-				{
-					case 0: ShowPlayerQuestMenu(playerid);
-					case 1: ShowPlayerQuestMenuFrac(playerid);
-
-				}
-			}*/
 			case DIALOG_YTPROMO_ACTIVATE:
 			{
-			    /*if(GetPlayerLevel(playerid) < 12)
-					return SendClientMessage(playerid, 0xCECECEFF, "Активировать ютуберский промокод можно с 12 игрового уровня (/menu > статистика)");*/
-
 				if(response)
 				{
 					if(!strlen(inputtext))
@@ -24389,11 +23931,6 @@ new id = SetLeader[playerid];
 			}
 		    case DIALOG_BOOMBOX:
 		    {
-		    	/*if(!response)
-		     	{
-		            SendClientMessage(playerid, COLOR_WHITE, " You cancel the Radio Station");
-		        	return 1;
-		        }*/
 				switch(listitem)
 		  		{
 		  		    case 0:
@@ -24510,10 +24047,6 @@ new id = SetLeader[playerid];
 			}
 			case DIALOG_BOOMBOX0://RAP
 			{
-			    /*if(!response)
-			    {
-		     		Dialog(playerid,DIALOG_BOOMBOX,DIALOG_STYLE_LIST,"Radio List","Jazz\nPop\nRap\nR&B and Urban\nRock\nCountry\nEnter URL\nTurn Off Boombox","Select", "Cancel");
-				}*/
 				if(response)
 		        {
 		            if(listitem == 0)
@@ -24605,10 +24138,6 @@ new id = SetLeader[playerid];
 			}
 			case DIALOG_BOOMBOX1:
 			{
-			    /*if(!response)
-			    {
-		     		Dialog(playerid,DIALOG_BOOMBOX,DIALOG_STYLE_LIST,"Radio List","Jazz\nPop\nRap\nR&B and Urban\nRock\nCountry\nEnter URL\nTurn Off Boombox","Select", "Cancel");
-				}*/
 				if(response)
 		        {
 		            if(listitem == 0)
@@ -24756,10 +24285,6 @@ new id = SetLeader[playerid];
 			}
 			case DIALOG_BOOMBOX2:
 			{
-			    /*if(!response)
-			    {
-		            Dialog(playerid,DIALOG_BOOMBOX,DIALOG_STYLE_LIST,"Radio List","Jazz\nPop\nRap\nR&B and Urban\nRock\nCountry\nEnter URL\nTurn Off Boombox","Select", "Cancel");
-				}*/
 				if(response)
 		        {
 		            if(listitem == 0)
@@ -24907,10 +24432,6 @@ new id = SetLeader[playerid];
 			}
 			case DIALOG_BOOMBOX3://RAP
 			{
-			    /*if(!response)
-			    {
-		     		Dialog(playerid,DIALOG_BOOMBOX,DIALOG_STYLE_LIST,"Radio List","Jazz\nPop\nRap\nR&B and Urban\nRock\nCountry\nEnter URL\nTurn Off Boombox","Select", "Cancel");
-				}*/
 				if(response)
 		        {
 		            if(listitem == 0)
@@ -27054,9 +26575,6 @@ new id = SetLeader[playerid];
 							}
 							case 5: // Перевести на другой счет
 							{
-								/*if(!PlayerTotalOnline(playerid, 24))
-									return SendClientMessage(playerid, 0x999999FF, "Для перевода денег необходимо отыграть 24 часа");*/
-
 								if(GetPlayerLevel(playerid) >= 2)
 								{
 									Dialog
@@ -27553,11 +27071,6 @@ new id = SetLeader[playerid];
 						"2. Курьер\t\t{0099FF}2 уровень\n"\
 						"3. Автомеханик\t{0099FF}4 уровень\n"\
 						"4. Инкассатор\t{0099FF}10 уровень",
-
-						/*
-						"5. Уличный торговец\t\t\t{0099FF}6 лвл\n"\
-						"6. Сотрудник МЧС\t\t\t{0099FF}7 лвл",
-						*/
 						"Выбрать", "Отмена"
 					);
 				}
@@ -27605,15 +27118,6 @@ new id = SetLeader[playerid];
 							SendClientMessage(playerid, 0xFFFFFFFF, ""SC"Используйте {FFFF00}/gps - По работе {FFFFFF}чтобы начать работу");
 							SendClientMessage(playerid, 0xFFFFFFFF, ""SC"Дополнительные инструкции и указания Вы будете получать в процессе работы");
 						}
-						/*case JOB_TRUCKER:
-						{
-							if(GetPlayerLevel(playerid) < 4)
-								return SendClientMessage(playerid, 0xCECECEFF, "Чтобы устроиться на работу дальнобойщика необходим 4 уровень");
-
-							SendClientMessage(playerid, 0xFFFF00FF, "Поздравляем! Вы устроились на работу дальнобойщика");
-							SendClientMessage(playerid, 0xFFFFFFFF, "Используйте {FF9900}/gps {FFFFFF}чтобы найти стоянки транспорта для развозчиков");
-							SendClientMessage(playerid, 0xFFFFFFFF, "Дополнительные инструкции и указания Вы будете получать в процессе работы");
-						}*/
 						default:
 							return 1;
 					}
@@ -29092,13 +28596,6 @@ new id = SetLeader[playerid];
 								SendClientMessage(playerid, 0xCECECEFF, fmt_str);
 							}
 						}
-						/*}
-						else
-						{
-							SendClientMessage(playerid, 0xCECECEFF, "Перед тем как оформить заказ, установите стоимость продукта");
-							return ShowPlayerBusinessDialog(playerid, BIZ_OPERATION_PROD_PRICE);
-						}
-						ShowPlayerBusinessDialog(playerid, BIZ_OPERATION_PROD_ORDER);*/
 					}
 					else ShowPlayerBusinessDialog(playerid, BIZ_OPERATION_PARAMS);
 				}
@@ -30823,34 +30320,6 @@ new id = SetLeader[playerid];
         }
     }
 }
-			/*case DIALOG_ENTRANCE_LIFT:
-			{
-				if(response)
-				{
-					new entranceid = GetPlayerInEntrance(playerid);
-					if(entranceid != -1)
-					{
-						new floor = GetPlayerInEntranceFloor(playerid);
-						if(floor != -1)
-						{
-							if(0 <= listitem <= MAX_ENTRANCE_FLOORS-1)
-							{
-								new to_floor = GetPlayerListitemValue(playerid, listitem);
-								if(!to_floor)
-								{
-									SetPlayerPosEx(playerid, 560.7483,23.6653,1049.2731, -180.0, 1, entranceid + 2500);
-								}
-								else SetPlayerPosEx(playerid, 560.7483,23.6653,1049.2731, -180.0, 1, (entranceid * 100) + to_floor);
-
-								SetPlayerInEntranceFloor(playerid, to_floor);
-							}
-						}
-					}
-				}
-			}
-			*/
-			// -----------------------------------------------------------------
-			// -----------------------------------------------------------------
 			case DIALOG_OWNABLE_CAR:
 			{
 				if(response)
