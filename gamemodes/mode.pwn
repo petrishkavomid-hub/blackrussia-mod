@@ -1497,158 +1497,158 @@ enum
 	CMD_NUM,
 };
 // ------------------------------------------
-enum E_PLAYER_STRUCT // PLAYER STRUCTURE
+enum E_PLAYER_STRUCT // ESTRUCTURA DEL JUGADOR
 {
-	P_ACCOUNT_ID, 	// ид аккаунта
-	P_REFER,		// рефер
-	P_SEX,			// пол игрока
-	P_SALT[11],		// Соль
-	P_PASSWORD[65], // пароль игрока
-	P_EMAIL[60 + 1],// емайл игрока
-	bool: P_CONFIRM_EMAIL,// подтвержден ли емайл
-	P_SKIN,			// скин игрока
-	P_MONEY,		// деньги игрока
-	P_BANK,			// деньги в банке
-	P_ADMIN,		// уровень админки
-	P_DRIVING_LIC,	// лицензия на управление авто
-	P_WEAPON_LIC,	// лицензия на оружие
-	P_REG_TIME,		// время регистрации
-	P_REG_IP[16],	// ип при регистрации
-	P_LAST_IP[16],	// ип при последнем входе
-	P_LEVEL,		// уровень игрока
-	P_EXP,			// очки опыта игрока
-	P_SUSPECT,		// уровень розыска
-	P_PHONE,		// номер телефона
-	P_PHONE_BALANCE,// на счету телефона
-	P_PHONE_COLOR,	// цвет телефона
-	P_LAW_ABIDING,	// законопослушность
-	P_IMPROVEMENTS, // улучшения
-	P_DRUGS,		// наркотики
-	P_AMMO,			// патроны
-	P_METALL,		// Материалы
-	P_WIFE,			// жена
-	P_TEAM,			// организация
-	P_OSKIN,		// скин организации
-	P_SUBDIVISON,	// подразделение
-	P_WAGE,			// зарплата
-	P_JOB,			// работа / должность(ранг)
-	P_HOUSE_TYPE,	// тип жилья (дом/отель/в гостях)
-	P_HOUSE_ROOM,	// комната в доме
-	P_HOUSE,		// дом
-	P_BUSINESS,		// бизнес
-	P_FUEL_ST,	 	// заправка
-	P_SETTING_PHONE[13],// реальный телефон игрока
-	P_SETTING_PIN[5], 	// пин код
-	P_REQUEST_PHONE,	// запрос телефона при авторизации
-	P_REQUEST_PIN,		// запрос пин кода при авторизации
+	P_ACCOUNT_ID, 	// ID de la cuenta
+	P_REFER,		// referido (referencia)
+	P_SEX,			// sexo del jugador
+	P_SALT[11],		// Sal
+	P_PASSWORD[65], // contraseсa del jugador
+	P_EMAIL[60 + 1],// correo electrуnico del jugador
+	bool: P_CONFIRM_EMAIL, // їel correo electrуnico estб confirmado?
+	P_SKIN,			// skin del jugador
+	P_MONEY,		// dinero del jugador
+	P_BANK,			// dinero en el banco
+	P_ADMIN,		// nivel de administrador
+	P_DRIVING_LIC,	// licencia para conducir vehнculos
+	P_WEAPON_LIC,	// licencia para portar armas
+	P_REG_TIME,		// hora de registro
+	P_REG_IP[16],	// IP al momento del registro
+	P_LAST_IP[16],	// IP del ъltimo inicio de sesiуn
+	P_LEVEL,		// nivel del jugador
+	P_EXP,			// puntos de experiencia del jugador
+	P_SUSPECT,		// nivel de bъsqueda (mбs conocido como "wanted level")
+	P_PHONE,		// nъmero de telйfono
+	P_PHONE_BALANCE,// saldo del telйfono
+	P_PHONE_COLOR,	// color del telйfono
+	P_LAW_ABIDING,	// nivel de cumplimiento de la ley (conducta legal)
+	P_IMPROVEMENTS, // mejoras (habilidades, atributos, etc.)
+	P_DRUGS,		// drogas
+	P_AMMO,			// municiуn
+	P_METALL,		// materiales
+	P_WIFE,			// esposa
+	P_TEAM,			// organizaciуn (equipo/gang)
+	P_OSKIN,		// skin de la organizaciуn
+	P_SUBDIVISON,	// subdivisiуn (departamento dentro de la org)
+	P_WAGE,			// salario
+	P_JOB,			// trabajo / cargo (rango)
+	P_HOUSE_TYPE,	// tipo de vivienda (casa / hotel / de visita)
+	P_HOUSE_ROOM,	// habitaciуn en la casa
+	P_HOUSE,		// casa
+	P_BUSINESS,		// negocio
+	P_FUEL_ST,	 	// estaciуn de combustible
+	P_SETTING_PHONE[13], // nъmero de telйfono real del jugador
+	P_SETTING_PIN[5],    // cуdigo PIN
+	P_REQUEST_PHONE,	 // solicitar telйfono al iniciar sesiуn
+	P_REQUEST_PIN,		 // solicitar cуdigo PIN al iniciar sesiуn
 	// -------------------------
-	P_LAST_LOGIN_TIME,	// время последнего входа\выхода
+	P_LAST_LOGIN_TIME,	 // hora del ъltimo inicio/cierre de sesiуn
 	// -------------------------
-	P_GAME_FOR_HOUR,	// время игры за час
-	P_GAME_FOR_DAY,		// время игры за день
-	P_GAME_FOR_DAY_PREV,// время игры за вчерашний день
+	P_GAME_FOR_HOUR,	 // tiempo jugado en la ъltima hora
+	P_GAME_FOR_DAY,		 // tiempo jugado en el dнa
+	P_GAME_FOR_DAY_PREV, // tiempo jugado el dнa anterior
 	// -------------------------
-	P_COLOR,		// цвет игрока
-	P_SELECT_SKIN, 	// выбраный скин
-	P_CHAT_TYPE,	// тип чата
-	P_AFK_TIME,		// время афк
-	P_LAST_VEHICLE,	// ид последнего авто в котором сидел
-	P_LAST_DIALOG,	// ид последнего диалога
-	P_USE_ANIM_TYPE,// тип анимки который использует
-	P_PASS_ATTEMPS, // кол-во попыток на авторизацию
-	P_TARGET_ID,	// нацелен на игрока
-	Float: P_HEALTH,// хп игрока
+	P_COLOR,		 // color del jugador
+	P_SELECT_SKIN, 	 // skin seleccionado
+	P_CHAT_TYPE,	 // tipo de chat
+	P_AFK_TIME,		 // tiempo en modo AFK (ausente)
+	P_LAST_VEHICLE,	 // ID del ъltimo vehнculo en el que estuvo
+	P_LAST_DIALOG,	 // ID del ъltimo diбlogo mostrado
+	P_USE_ANIM_TYPE, // tipo de animaciуn que estб usando
+	P_PASS_ATTEMPS,  // nъmero de intentos de inicio de sesiуn
+	P_TARGET_ID,	 // estб apuntando a un jugador
+	Float: P_HEALTH, // vida del jugador (HP)
 	// -------------------------
-	P_TEMP_JOB,				// временная работа
-	P_TEMP_JOB_STATE,		// действие что надо делать
-	P_TEMP_JOB_CHECK,		// проверка анимки
+	P_TEMP_JOB,				// trabajo temporal
+	P_TEMP_JOB_STATE,		// acciуn que debe realizar
+	P_TEMP_JOB_CHECK,		// verificaciуn de animaciуn
 	// -------------------------
-	P_JOB_SERVICE_NAME[17],	// название службы
-	P_JOB_TARIFF,			// тариф
-	P_JOB_WAGE,				// Зарплата
-	P_JOB_LOAD_ITEMS,		// загружено/перенесено (груза/руды)
-	P_JOB_CAR,				// рабочий транспорт
-	P_END_JOB_TIMER,		// таймер окончания работы
-	P_FACTORY_USE_DESK,		// Какой стол использует на заводе
-	P_BUS_ROUTE, 			// маршрут автобуса
-	P_BUS_ROUTE_STEP,		// шаг маршрута
-	P_MECHANIC_FILL_PAY,	// заправлено на N руб
-	P_MECHANIC_REPAIR_PAY,	// отремонтировано на N руб
-	bool: P_IN_JOB,			// на работе ли
+	P_JOB_SERVICE_NAME[17],	// nombre del servicio
+	P_JOB_TARIFF,			// tarifa
+	P_JOB_WAGE,				// salario
+	P_JOB_LOAD_ITEMS,		// cantidad cargada/transportada (de carga/mineral)
+	P_JOB_CAR,				// vehнculo de trabajo
+	P_END_JOB_TIMER,		// temporizador de finalizaciуn del trabajo
+	P_FACTORY_USE_DESK,		// quй mesa estб usando en la fбbrica
+	P_BUS_ROUTE, 			// ruta del autobъs
+	P_BUS_ROUTE_STEP,		// paso actual en la ruta
+	P_MECHANIC_FILL_PAY,	// cantidad de dinero por llenado de combustible
+	P_MECHANIC_REPAIR_PAY,	// cantidad de dinero por reparaciуn
+	bool: P_IN_JOB,			// їestб trabajando?
 	// -------------------------
-	bool: P_LOGGED,				// статус авторизации
-	bool: P_USE_ANIM,			// использует ли анимку (/anim)
-	bool: P_BLOCK_LEAVE_AREA, 	// заблокировать вызов OnPlayerLeaveDynamicArea
-	bool: P_ANIMS_INIT,			// прогружены ли анимки при спавне
-	bool: P_ANIM_LIST_INIT,		// прогружен ли анимлист
-	bool: P_SNACK,				// есть ли у игрока закуска
-	Text3D: P_ADVISOR_LABEL,	// бейджик советника
-	Text3D: P_ADMIN_LABEL,	// АДМИН ПРЕФИКС
-	Text3D: P_FAMILY_LABEL, // семья префикс
-	bool: P_ADVISOR_BLOCK_CHAT,	// отключение чата организации
+	bool: P_LOGGED,				// estado de autorizaciуn (logueado o no)
+	bool: P_USE_ANIM,			// їestб usando una animaciуn (/anim)?
+	bool: P_BLOCK_LEAVE_AREA, 	// bloquear la llamada a OnPlayerLeaveDynamicArea
+	bool: P_ANIMS_INIT,			// їse cargaron las animaciones al hacer spawn?
+	bool: P_ANIM_LIST_INIT,		// їse cargу la lista de animaciones?
+	bool: P_SNACK,				// їel jugador tiene un snack (bocadillo)?
+	Text3D: P_ADVISOR_LABEL,	// etiqueta 3D de asesor (rango)
+	Text3D: P_ADMIN_LABEL,		// etiqueta 3D de administrador (prefijo)
+	Text3D: P_FAMILY_LABEL, 	// etiqueta 3D de familia (prefijo)
+	bool: P_ADVISOR_BLOCK_CHAT,	// desactivar el chat de la organizaciуn
 	// -------------------------
-	P_AUTH_TIME,		// время на авторизаци
-	P_IN_BUSINESS,		// в какой бизнес вошел
-	P_IN_HOUSE,			// в какой дом вошел
-	P_IN_ENTRANCE,		// в каком подъезде
-	P_IN_ENTRANCE_FLOOR,// на каком этаже в подъезде
-	P_LAST_PICKUP,		// ид пикапа на которым стоял последний раз
-	P_MED_CHEST,		// аптечка
-	P_MASK,				// маска
-	P_LOTTERY,			// лотерейный билет
-	P_DRINK_STEP,		// кол-во использование напитка
-	P_REALTOR_TYPE,		// риелторка
-	P_USE_SELECT_PANEL,	// использует ли панель выбора
-	P_OWNABLE_CAR,		// ид личного ТС
-	P_USE_TRUNK,		// ид авто используемого багажника
+	P_AUTH_TIME,		// tiempo dedicado a la autorizaciуn
+	P_IN_BUSINESS,		// en quй negocio entrу
+	P_IN_HOUSE,			// en quй casa entrу
+	P_IN_ENTRANCE,		// en quй entrada (portal) estб
+	P_IN_ENTRANCE_FLOOR,// en quй piso del portal estб
+	P_LAST_PICKUP,		// ID del ъltimo pickup en el que estuvo
+	P_MED_CHEST,		// botiquнn / kit mйdico
+	P_MASK,				// mбscara
+	P_LOTTERY,			// boleto de loterнa
+	P_DRINK_STEP,		// cantidad de usos del trago (bebida)
+	P_REALTOR_TYPE,		// tipo de agente inmobiliario
+	P_USE_SELECT_PANEL,	// їestб usando el panel de selecciуn?
+	P_OWNABLE_CAR,		// ID del vehнculo personal
+	P_USE_TRUNK,		// ID del vehнculo cuyo maletero estб usando
 	// -------------------------
-	P_IP[16], 			// ип игрока
-	P_NAME[20 + 1], 	// имя игрока
-	P_WIFE_NAME[21],	// имя жены
+	P_IP[16], 			// IP del jugador
+	P_NAME[20 + 1], 	// nombre del jugador
+	P_WIFE_NAME[21],	// nombre de la esposa
 	// -------------------------
-	P_ACCOUNT_STATE, 		// статус аккаунта (авторизаци/регистрация)
-	P_ACCOUNT_STEP_STATE, 	// шаг (регистрации/авторизации)
+	P_ACCOUNT_STATE, 		// estado de la cuenta (autenticaciуn/registro)
+	P_ACCOUNT_STEP_STATE, 	// paso actual (registro/autenticaciуn)
 	// -------------------------
-	P_WARN,             // варны
-	P_WARN_TIME,        // время варнов
-	P_MUTE,             // время мута
+	P_WARN,             // advertencias (warns)
+	P_WARN_TIME,        // tiempo de las advertencias
+	P_MUTE,             // tiempo de silencio (mute)
 	// -------------------------
-	P_POWER,			// сила
-	P_SKILL_COLT,     	// скилл кольт
-	P_SKILL_SDPISTOL,   // скилл пистолет с глушителем
-	P_SKILL_DEAGLE,     // скилл дигл
-	P_SKILL_SHOTGUN,    // скилл дробовик
-	P_SKILL_MP5,        // скилл мп5
-	P_SKILL_AK47,	    // скилл ак47
-	P_SKILL_M4,         // скилл м4
-	P_SKILL_SNIPER_RIFLE,	// скилл снайперская винтовка
-	P_SKILL_SAWNOFF,    // скилл обрез
-	P_SKILL_COMBAT_SG,  // скилл тактический дробовик
- 	P_SKILL_MICRO_UZI,  // скилл микро-узи
+		P_POWER,			// fuerza
+	P_SKILL_COLT,     	// habilidad con colt
+	P_SKILL_SDPISTOL,   // habilidad con pistola con silenciador
+	P_SKILL_DEAGLE,     // habilidad con deserteagle
+	P_SKILL_SHOTGUN,    // habilidad con escopeta
+	P_SKILL_MP5,        // habilidad con mp5
+	P_SKILL_AK47,	    // habilidad con ak47
+	P_SKILL_M4,         // habilidad con m4
+	P_SKILL_SNIPER_RIFLE,	// habilidad con rifle de francotirador
+	P_SKILL_SAWNOFF,    // habilidad con escopeta recortada (rebajada)
+	P_SKILL_COMBAT_SG,  // habilidad con escopeta de combate
+ 	P_SKILL_MICRO_UZI,  // habilidad con micro-uzi
  	// -------------------------
- 	P_SPAWN,            // место спавна
+ 	P_SPAWN,            // lugar de reapariciуn (spawn)
  	// -------------------------
- 	P_DONATE_RUB,	// Текущий баланс донат-рублей
-	P_DONATE_MONEY,	// текущий баланс донат-очков
-	P_DONATE_TOTAL,		// всего приобретено донат-очков
+ 	P_DONATE_RUB,		// saldo actual de rublos de donaciуn
+	P_DONATE_MONEY,		// saldo actual de puntos de donaciуn
+	P_DONATE_TOTAL,		// total de puntos de donaciуn adquiridos
 	// -------------------------
-	bool: P_HOSPITAL,	// лежит ли в больнице
-	P_OCCUPIED_BED,		// номер койки
+	bool: P_HOSPITAL,	// їestб ingresado en el hospital?
+	P_OCCUPIED_BED,		// nъmero de cama ocupada
 	// -------------------------
-	bool: P_WEAPON_RELOADING,	// перезаряжает ли оружие
-	P_RELOADINGS_COUNT[11],		// количество перезарядок для каждого оружия
-	bool: P_CUFFED,		// наручники на игроке
+	bool: P_WEAPON_RELOADING,	// їestб recargando el arma?
+	P_RELOADINGS_COUNT[11],		// cantidad de recargas para cada arma
+	bool: P_CUFFED,		// їtiene esposas puestas?
 	// -------------------------
-	P_BUY_CAR,			// покупает ли авто
-	P_RENT_CAR,			// арендованная машина
-	P_ALLOWED_CAR,		// доверенная машина
-	P_CAR_SLOTS,		// количество слотов для авто
+	P_BUY_CAR,			// їestб comprando un vehнculo?
+	P_RENT_CAR,			// vehнculo alquilado
+	P_ALLOWED_CAR,		// vehнculo permitido (coche confiable)
+	P_CAR_SLOTS,		// cantidad de espacios (slots) para vehнculos
 	// -------------------------
-	P_JAIL,				// время заключения
+	P_JAIL,				// tiempo de encarcelamiento
 	// -------------------------
-	P_PREMIUM,			// уровень премиум аккаунта
-	P_PREMIUM_DATE,
-	P_PREMIUM_CHAT,
+	P_PREMIUM,			// nivel de cuenta premium
+	P_PREMIUM_DATE,		// fecha de expiraciуn del premium
+	P_PREMIUM_CHAT,		// estado del chat premium (activado/desactivado)
 	// -------------------------
 	P_ORDER,			// выполняет ли заказ
 	// -------------------------
@@ -2657,23 +2657,23 @@ new family_colors[17] =
 
 new family_colors_name[][32] =
 {
-	{"Белый"},
-	{"Багровый"},
-	{"Красный"},
-	{"Темно-красный"},
-	{"Светло-розовый"},
-	{"Цвет кожи"},
-	{"Желтый"},
-	{"Золотой"},
-	{"Фиолетовый"},
-	{"Темно-фиолетовый"},
-	{"Серый"},
-	{"Серебристый"},
-	{"Лайм"},
-	{"Зеленый"},
-	{"Лесной"},
-	{"Синий"},
-	{"Цвет неба"}
+	{"Blanco"},
+	{"Marrуn oscuro (terroso)"},
+	{"Rojo"},
+	{"Rojo oscuro"},
+	{"Rosa claro"},
+	{"Color piel (beige)"},
+	{"Amarillo"},
+	{"Dorado"},
+	{"Violeta"},
+	{"Violeta oscuro"},
+	{"Gris"},
+	{"Plateado"},
+	{"Lima (verde limуn)"},
+	{"Verde"},
+	{"Verde bosque"},
+	{"Azul"},
+	{"Azul cielo"}
 };
 
 // ------------------------------------------
@@ -2765,19 +2765,19 @@ enum E_GREEN_ZONES_STRUCT
 new
 	g_green_zones[MAX_GREEN_ZONES][E_GREEN_ZONES_STRUCT] =
 {
-	{2907.5503,1513.4010,1551.9464, 50.00, "Отделение Полиции", -1, false},
-	{1854.6537,2043.9581,15.8865, 50.00, "Банк", -1, true},
-	{406.4704,1940.9047,8.1792, 50.00, "Банк", -1, false}, //банк арзамас
-	{2490.1707,-735.2915,12.1878, 99.00, "Автосалон премиум класса", -1, false},
-	{1410.7759,460.1069,13.1630, 99.00, "Автосалон среднего класса", -1, false},
-	{1761.8707,2279.4844,15.8625, 70.00, "Автосалон эконом класса'", -1, true},
-	{-2239.9749,268.9089,24.5391, 70.00, "Мото-вело рынок", -1, false},
-	{-113.0476,981.1268,12.0230, 50.00, "Гостинница Диана", -1, false},
-	{1926.6003,2232.8459,15.7236, 35.00, "Автошкола", -1, false},
-	{498.0786,1499.4578,1501.0000, 80.00, "Военкомат", -1, false}, //внутри
-	{1916.9771,2312.2861,15.6606, 20.00, "Военкомат", -1, false}, //наружа
-	{-126.2508,620.1169,12.0158, 70.00, "Правительство", -1, false},
-	{978.1717,-5.9652,1380.9962, 99.00, "Правительство", -1, false} //внутри
+	{2907.5503, 1513.4010, 1551.9464, 50.00, "Departamento de Policнa", -1, false},
+	{1854.6537, 2043.9581, 15.8865, 50.00, "Banco", -1, true},
+	{406.4704, 1940.9047, 8.1792, 50.00, "Banco", -1, false}, // banco de Arzamas
+	{2490.1707, -735.2915, 12.1878, 99.00, "Concesionario de lujo", -1, false},
+	{1410.7759, 460.1069, 13.1630, 99.00, "Concesionario de clase media", -1, false},
+	{1761.8707, 2279.4844, 15.8625, 70.00, "Concesionario econуmico", -1, true},
+	{-2239.9749, 268.9089, 24.5391, 70.00, "Mercado de motos y bicicletas", -1, false},
+	{-113.0476, 981.1268, 12.0230, 50.00, "Hotel Diana", -1, false},
+	{1926.6003, 2232.8459, 15.7236, 35.00, "Escuela de conducciуn", -1, false},
+	{498.0786, 1499.4578, 1501.0000, 80.00, "reclutamiento militar", -1, false}, // interior
+	{1916.9771, 2312.2861, 15.6606, 20.00, "reclutamiento militar", -1, false}, // exterior
+	{-126.2508, 620.1169, 12.0158, 70.00, "Gobierno", -1, false},
+	{978.1717, -5.9652, 1380.9962, 99.00, "Gobierno", -1, false} // interior
 };
 
 //RP TEST
@@ -2790,14 +2790,14 @@ enum tRPinfo
 };
 
 new RPtest[8][tRPinfo] = {
-    {"Что обозначает термин RolePlay ? ","(1) Убийство без причины\n(2) Ролевая Игра\n(3) Использование реальной информации в игровой чат",2},
-    {"Что обозначает термин MetaGaming ? ","(1) Убийство с Т/С\n(2) Воображение из себя супер героя\n(3) Убийство своих членов организации\n(4) Использование реальной информации в игровой чат",4},
-    {"Что обозначает термин SpawnKill ? ","(1) Убийство на месте появления (Spawn)\n(2) Убийство с Т/С\n(3) Гуд мод - т.е. бессмертие.\n(4) Уголовный Кодекс",1},
-    {"Что обозначает термин RepeatKill ? ","(1) Намеренное, повторное возвращение на место смерти.\n(2) NonRP бег с прыжками ( shift+space )\n(3) Академический Кодекс\n(4) Убийство без причины.",1},
-    {"Что обозначает термин DeathMatch ? ","(1) Убийство с Транспортного средства\n(2) Убийство своих членов организации\n(3) Убийство без причины",3},
-    {"Что обозначает термин DriveBy ? ","(1) Убийство своих членов организации\n(2) Убийство с Транспортного средства\n(3) Убийство без причины",2},
-    {"Что обозначает термин PowerGaming ? ","(1) NonRP бег с прыжками ( shift+space )\n(2) Академический Кодекс\n(3) Использование реальной информации и игровой чат\n(4) Изображение из себя супер героя",4},
-    {"Чего НЕ стоит делать на посту администратора? ","(1) Отвечать на вопросы\n(2) Проводить МП\n(3) Участвовать в РП процессе\n(4) Помогать игрокам",3}
+    {"їQuй significa el tйrmino RolePlay? ", "(1) Asesinato sin motivo\n(2) Juego de Rol\n(3) Uso de informaciуn real en el chat del juego", 2},
+    {"їQuй significa el tйrmino MetaGaming? ", "(1) Asesinato con V/C\n(2) Imaginarse como superhйroe\n(3) Asesinar a los miembros de tu organizaciуn\n(4) Uso de informaciуn real en el chat del juego", 4},
+    {"їQuй significa el tйrmino SpawnKill? ", "(1) Asesinato en el lugar de apariciуn (Spawn)\n(2) Asesinato con V/C\n(3) Buen mod - es decir, inmortalidad.\n(4) Cуdigo Penal", 1},
+    {"їQuй significa el tйrmino RepeatKill? ", "(1) Regreso intencional y repetido al lugar de muerte.\n(2) Correr fuera de rol con saltos (shift+space)\n(3) Cуdigo Acadйmico\n(4) Asesinato sin motivo.", 1},
+    {"їQuй significa el tйrmino DeathMatch? ", "(1) Asesinato desde un vehнculo\n(2) Asesinar a los miembros de tu organizaciуn\n(3) Asesinato sin motivo", 3},
+    {"їQuй significa el tйrmino DriveBy? ", "(1) Asesinar a los miembros de tu organizaciуn\n(2) Asesinato desde un vehнculo\n(3) Asesinato sin motivo", 2},
+    {"їQuй significa el tйrmino PowerGaming? ", "(1) Correr fuera de rol con saltos (shift+space)\n(2) Cуdigo Acadйmico\n(3) Uso de informaciуn real en el chat del juego\n(4) Imaginarse como superhйroe", 4},
+    {"їQuй NO debes hacer en el puesto de administrador? ", "(1) Responder preguntas\n(2) Realizar MP\n(3) Participar en el proceso de RP\n(4) Ayudar a los jugadores", 3}
 };
 
 #define COLOR_LIGHTBLUE 0x00C3FFFF
@@ -2824,12 +2824,12 @@ enum E_BUY_CMD_STRUCT
 new
 	g_admin_cmd_buy[CMD_NUM][E_BUY_CMD_STRUCT] =
 {
-	{"/setleader", "Данная команда даёт вам возможность выдавать права лидера", 800},
-	{"/setadmin",  "Данная команда даёт вам возможность выдавать права администратора", 1500},
-	{"/veh",       "Данная команда даёт вам возможность создать транспорт в любом месте", 500},
-	{"/awarn",     "Данная команда даёт вам возможность выдавать админ варн", 800},
-	{"/unawarn",   "Данная команда даёт вам возможность снимать админ варн", 750},
-	{"/banip",     "Данная команда даёт вам возможность блокировать IP Адреса", 400}
+	{"/setleader", "Este comando te permite otorgar permisos de lнder", 800},
+	{"/setadmin",  "Este comando te permite otorgar permisos de administrador", 1500},
+	{"/veh",       "Este comando te permite crear un vehнculo en cualquier lugar", 500},
+	{"/awarn",     "Este comando te permite emitir advertencias de administrador", 800},
+	{"/unawarn",   "Este comando te permite eliminar advertencias de administrador", 750},
+	{"/banip",     "Este comando te permite bloquear direcciones IP", 400}
 };
 // ------------------------------------------
 enum E_BUS_ROUTE_STRUCT
@@ -4373,72 +4373,71 @@ new g_house_renters_count[MAX_HOUSES];
 new g_house_type[7][E_HOUSE_TYPE_STRUCT] =
 {
 	{
-		"Деревенский", 						// название / тип
-		2491.4910,1003.5193,1499.5813, 268.0, 	// после входа
-		2497.2397,996.9626,1499.5886, 			// аптечка
-		236.5589, -138.6849, 998.5800,			// шкаф
-		1,										// интерьер
-		1										// комнат
+		"Rъstica", 								// ???????? / ???
+		2491.4910, 1003.5193, 1499.5813, 268.0, 	// ????? ?????
+		2497.2397, 996.9626, 1499.5886, 			// ???????
+		236.5589, -138.6849, 998.5800,			// ????
+		1,										// ????????
+		1										// ??????
 	},
 	{
-		"Эконом", 						// название / тип
-		2903.2188,1498.0972,2001.0000, 268.0, 	// после входа
-		2904.4951,1508.7185,2001.0000, 			// аптечка
-		236.5589, -138.6849, 998.5800,			// шкаф
-		1,										// интерьер
-		2										// комнат
+		"Econуmica", 								// ???????? / ???
+		2903.2188, 1498.0972, 2001.0000, 268.0, 	// ????? ?????
+		2904.4951, 1508.7185, 2001.0000, 			// ???????
+		236.5589, -138.6849, 998.5800,			// ????
+		1,										// ????????
+		2										// ??????
 	},
 	{
-		"Средний №1", 						// название / тип
-		667.4174,29.3543,1024.1985, 268.0, 	// после входа
-		658.1136,31.6934,1024.1875, 			// аптечка
-		236.5589, -138.6849, 998.5800,			// шкаф
-		1,										// интерьер
-		3										// комнат
+		"Media №1", 								// ???????? / ???
+		667.4174, 29.3543, 1024.1985, 268.0, 	// ????? ?????
+		658.1136, 31.6934, 1024.1875, 			// ???????
+		236.5589, -138.6849, 998.5800,			// ????
+		1,										// ????????
+		3										// ??????
 	},
 	{
-		"Средний №2", 						// название / тип
-		994.7635,2021.9585,1561.0112, 268.0, 	// после входа
-		991.6368,2010.1846,1561.0034, 			// аптечка
-		236.5589, -138.6849, 998.5800,			// шкаф
-		1,										// интерьер
-		4										// комнат
+		"Media №2", 								// ???????? / ???
+		994.7635, 2021.9585, 1561.0112, 268.0, 	// ????? ?????
+		991.6368, 2010.1846, 1561.0034, 			// ???????
+		236.5589, -138.6849, 998.5800,			// ????
+		1,										// ????????
+		4										// ??????
 	},
 	{
-		"Высокий",						// название / тип
-		-2.3367,483.5531,1381.0022, 270.0,	// после входа
-		7.3987,503.3117,1381.0022, 			// аптечка
-		647.6192, -9.4187, 1001.4048,			// шкаф
-		1,										// интерьер
-		5										// комнат
+		"Alta", 									// ???????? / ???
+		-2.3367, 483.5531, 1381.0022, 270.0,	// ????? ?????
+		7.3987, 503.3117, 1381.0022, 			// ???????
+		647.6192, -9.4187, 1001.4048,			// ????
+		1,										// ????????
+		5										// ??????
 	},
 	{
-		"Наивысший",						// название / тип
-		10.3718,2494.1458,1540.9941, 0.0,	// после входа
-		13.1270,2508.1614,1541.0020, 			// аптечка
-		572.0909, 3.8222, 1001.4543,			// шкаф
-		1,										// интерьер
-		6										// комнат
+		"Prestigiosa", 								// ???????? / ???
+		10.3718, 2494.1458, 1540.9941, 0.0,	// ????? ?????
+		13.1270, 2508.1614, 1541.0020, 			// ???????
+		572.0909, 3.8222, 1001.4543,			// ????
+		1,										// ????????
+		6										// ??????
 	},
 	{
-		"Элитный",						// название / тип
-		-0.0597,1493.6105,1380.9976, 0.0,	// после входа
-		19.6689,1516.1731,1380.9976, 			// аптечка
-		572.0909, 3.8222, 1001.4543,			// шкаф
-		1,										// интерьер
-		7										// комнат
+		"Йlite", 									// ???????? / ???
+		-0.0597, 1493.6105, 1380.9976, 0.0,	// ????? ?????
+		19.6689, 1516.1731, 1380.9976, 			// ???????
+		572.0909, 3.8222, 1001.4543,			// ????
+		1,										// ????????
+		7										// ??????
 	}
 };
-
 new const
 	g_house_improvements[6][E_IMPROVEMENTS_STRUCT] =
 {
-	{"Автоматические двери", 	8_000, 	0},
-	{"Домашняя аптечка", 		14_500, 0},
-	{"Совместное проживание",	20_000, 0},
-	{"Оформление субсидии",		55_000, 0},
-	{"Шкаф для вещей",			60_000, 0},
-	{"Гаражное помещение",		160_000, 0}
+	{"Puertas automбticas", 		8_000, 	0},
+	{"Botiquнn casero", 			14_500, 0},
+	{"Vivienda compartida",		20_000, 0},
+	{"Trбmite de subsidio",		55_000, 0},
+	{"Armario para objetos",		60_000, 0},
+	{"Garaje privado",			160_000, 0}
 };
 
 // ------------------------------------------
@@ -4448,12 +4447,12 @@ new g_business_loaded;
 new const
 	g_business_improvements[6][E_IMPROVEMENTS_STRUCT] =
 {
-	{"Дополнительные продукты", 			15_000,		0},
-	{"Медицинское обслуживание", 			30_000,		0},
-	{"Пониженное налогообложение",			80_000,		0},
-	{"Звуковые эффекты при входе",			150_000,	0},
-	{"Дополн. склад для продуктов",			300_000,	0},
-	{"Рекламная кампания",					450_000,	0}
+	{"Productos adicionales", 			15_000,		0},
+	{"Servicio mйdico", 					30_000,		0},
+	{"Impuestos reducidos",				80_000,		0},
+	{"Efectos de sonido al entrar",		150_000,	0},
+	{"Almacйn de productos",	300_000,	0},
+	{"Campaсa publicitaria",				450_000,	0}
 };
 
 enum // иды интерьеров
@@ -4472,116 +4471,115 @@ enum // иды интерьеров
 new const
 	g_business_interiors[11][E_BUSINESS_INTERIOR_STRUCT] =
 {
-	{ // магазин 27/7
-		"Магазин 27/7",
-		1540.5625,426.9298,1001.0156, 		// позиции пикапа (выход)
-		1542.8002,427.5040,1001.0156, 360.0,// позиции входа
-		1, 									// интерьер
-		1541.4470,430.3529,1001.0156, 		// позиции аптечки
-		1543.0145,424.1506,1001.0156, 		// позиции покупки
-		0.0, 0.0, 0.0,						// позиции 3д текста
-		-1									// чекпоинт\пикап
+	{ // ??????? 27/7
+		"Tienda 24/7",
+		1540.5625, 426.9298, 1001.0156, 		// ??????? ?????? (?????)
+		1542.8002, 427.5040, 1001.0156, 360.0, // ??????? ?????
+		1, 									// ????????
+		1541.4470, 430.3529, 1001.0156, 		// ??????? ???????
+		1543.0145, 424.1506, 1001.0156, 		// ??????? ???????
+		0.0, 0.0, 0.0,						// ??????? 3? ??????
+		-1									// ????????\?????
 	},
-	{ // 
-		"Клуб (Алхамбра)",
-		493.3602, -24.8439, 1000.6797, 		// позиции пикапа (выход)
-		493.3910, -22.7228, 1000.6797, 0.0, // позиции входа
-		17, 								// интерьер
-		503.6340, -11.6332, 1000.6797, 		// позиции аптечки
-		499.970, -20.697, 1000.680, 		// позиции покупки НЕТУ ИНТЫ
-		498.365, -24.535, 1002.696, 		// позиции 3д текста
-		-1									// чекпоинт\пикап
+	{ //
+		"Club (Alhambra)",
+		493.3602, -24.8439, 1000.6797, 		// ??????? ?????? (?????)
+		493.3910, -22.7228, 1000.6797, 0.0, // ??????? ?????
+		17, 								// ????????
+		503.6340, -11.6332, 1000.6797, 		// ??????? ???????
+		499.970, -20.697, 1000.680, 		// ??????? ??????? ???? ????
+		498.365, -24.535, 1002.696, 		// ??????? 3? ??????
+		-1									// ????????\?????
 	},
-	{ // 
-		"Управление статистики",
-		-364.2391, 2740.8413, 2502.1704,	// позиции пикапа (выход)
-		-365.4391, 2740.8413, 2502.1704, 90.0,	// позиции входа
-		0,									// интерьер
-		-366.2918, 2736.5081, 2502.1704,	// позиции аптечки	НЕТУ ИНТЫ
-		-371.4008, 2739.6472, 2502.1704,	// позиции покупки
-		-370.0462, 2738.7839, 2503.8501,	// позиции 3д текста
-		-1									// чекпоинт\пикап
+	{ //
+		"Oficina de Estadнsticas",
+		-364.2391, 2740.8413, 2502.1704,	// ??????? ?????? (?????)
+		-365.4391, 2740.8413, 2502.1704, 90.0,	// ??????? ?????
+		0,									// ????????
+		-366.2918, 2736.5081, 2502.1704,	// ??????? ??????? ???? ????
+		-371.4008, 2739.6472, 2502.1704,	// ??????? ???????
+		-370.0462, 2738.7839, 2503.8501,	// ??????? 3? ??????
+		-1									// ????????\?????
 	},
-	{ // 
-		"Риелторское агенство",
-		162.4737, 742.7685, 25.8272,		// позиции пикапа (выход)
-		163.3701, 745.0021, 25.8272, 339.92,// позиции входа
-		0,									// интерьер
-		161.4340, 748.0493, 25.8272,		// позиции аптечки	НЕТУ ИНТЫ
-		160.5056, 744.9833, 25.8272,		// позиции покупки
-		154.5396, 748.7235, 26.9926,		// позиции 3д текста
+	{ //
+		"Agencia Inmobiliaria",
+		162.4737, 742.7685, 25.8272,		// ??????? ?????? (?????)
+		163.3701, 745.0021, 25.8272, 339.92,// ??????? ?????
+		0,									// ????????
+		161.4340, 748.0493, 25.8272,		// ??????? ??????? ???? ????
+		160.5056, 744.9833, 25.8272,		// ??????? ???????
+		154.5396, 748.7235, 26.9926,		// ??????? 3? ??????
 		-1
 	},
-	{ // магазин одежды
-		"Магазин одежды",
-		0.0, 0.0, 0.0,		// позиции пикапа (выход)
-		0.0, 0.0, 0.0, 0.0, // позиции входа
-		1,									// интерьер НЕТУ ИНТЫ
-		0.0, 0.0, 0.0,		// позиции аптечки
-		0.0, 0.0, 0.0,		// позиции покупки
-		0.0, 0.0, 0.0,						// позиции 3д текста
+	{ // ??????? ??????
+		"Tienda de Ropa",
+		0.0, 0.0, 0.0,		// ??????? ?????? (?????)
+		0.0, 0.0, 0.0, 0.0, // ??????? ?????
+		1,					// ???????? ???? ????
+		0.0, 0.0, 0.0,		// ??????? ???????
+		0.0, 0.0, 0.0,		// ??????? ???????
+		0.0, 0.0, 0.0,		// ??????? 3? ??????
 		-1
 	},
-	{ // отель
-		"Отель",
-		725.0262, 592.7350, 1002.9598,		// позиции пикапа (выход)
-		725.0227, 594.9494,1002.9598, 360.0,// позиции входа
-		1,									// интерьер
-		718.5051, 593.9505, 1002.9598,		// позиции аптечки НЕТУ ИНТЫ
-		724.8739, 602.2747, 1002.9598,		// позиции покупки
-		0.0, 0.0, 0.0,						// позиции 3д текста
+	{ // ?????
+		"Hotel",
+		725.0262, 592.7350, 1002.9598,		// ??????? ?????? (?????)
+		725.0227, 594.9494, 1002.9598, 360.0,// ??????? ?????
+		1,									// ????????
+		718.5051, 593.9505, 1002.9598,		// ??????? ??????? ???? ????
+		724.8739, 602.2747, 1002.9598,		// ??????? ???????
+		0.0, 0.0, 0.0,						// ??????? 3? ??????
 		-1
 	},
-	{ // авторынок
-		"Авторынок",
-		0.0, 0.0, 0.0,		// позиции пикапа (выход)
-		0.0, 0.0, 0.0, 0.0, // позиции входа
-		1,									// интерьер НЕТУ ИНТЫ
-		0.0, 0.0, 0.0,		// позиции аптечки
-		0.0, 0.0, 0.0,		// позиции покупки
-		0.0, 0.0, 0.0,						// позиции 3д текста
+	{ // ?????????
+		"Mercado de Autos",
+		0.0, 0.0, 0.0,		// ??????? ?????? (?????)
+		0.0, 0.0, 0.0, 0.0, // ??????? ?????
+		1,					// ???????? ???? ????
+		0.0, 0.0, 0.0,		// ??????? ???????
+		0.0, 0.0, 0.0,		// ??????? ???????
+		0.0, 0.0, 0.0,		// ??????? 3? ??????
 		-1
 	},
-	{ // казино
-		"Казино",
-		2498.7358,2511.5403,2501.0313,		// позиции пикапа (выход)
-		2498.9124,2509.1658,2501.0313, 270.0, // позиции входа
-		1,									// интерьер
-		2505.2590,2505.6582,2501.0325,		// позиции аптечки
-		2490.3923,2497.1082,2501.0313,		// позиции покупки
-		164.3450, -235.3091, 1003.5235, 	// позиции 3д текста
+	{ // ??????
+		"Casino",
+		2498.7358, 2511.5403, 2501.0313,		// ??????? ?????? (?????)
+		2498.9124, 2509.1658, 2501.0313, 270.0, // ??????? ?????
+		1,									// ????????
+		2505.2590, 2505.6582, 2501.0325,		// ??????? ???????
+		2490.3923, 2497.1082, 2501.0313,		// ??????? ???????
+		164.3450, -235.3091, 1003.5235, 	// ??????? 3? ??????
 		-1
 	},
-	{ // сотовый салон
-		"Сотовый салон",
-		1540.5625,426.9298,1001.0156, 		// позиции пикапа (выход)
-		1542.8002,427.5040,1001.0156, 360.0,// позиции входа
-		1, 									// интерьер
-		1541.4470,430.3529,1001.0156, 		// позиции аптечки
-		1543.0145,424.1506,1001.0156, 		// позиции покупки
-		0.0, 0.0, 0.0,						// позиции 3д текста
+	{ // ??????? ?????
+		"Tienda de Celulares",
+		1540.5625, 426.9298, 1001.0156, 		// ??????? ?????? (?????)
+		1542.8002, 427.5040, 1001.0156, 360.0,// ??????? ?????
+		1, 									// ????????
+		1541.4470, 430.3529, 1001.0156, 		// ??????? ???????
+		1543.0145, 424.1506, 1001.0156, 		// ??????? ???????
+		0.0, 0.0, 0.0,						// ??????? 3? ??????
 		-1
 	},
-	{ // тюнинг салон
-		"Тюнинг салон",
-		2497.3086,1514.3608,1498.1797, 	// позиции пикапа (выход)
-		2497.4919,1512.3165,1498.1797, 180.9736, // позиции входа
-		1, 									// интерьер НЕТУ ИНТЫ
-		2485.3884,1484.8821,1498.1797, 	// позиции аптечки
-		2480.1868,1488.0485,1498.1797, 	// позиции покупки
-		2480.1868,1488.0485,1498.1797,		// позиции 3д текста
+	{ // ?????? ?????
+		"Taller de Modificaciones",
+		2497.3086, 1514.3608, 1498.1797, 	// ??????? ?????? (?????)
+		2497.4919, 1512.3165, 1498.1797, 180.9736, // ??????? ?????
+		1, 									// ???????? ???? ????
+		2485.3884, 1484.8821, 1498.1797, 	// ??????? ???????
+		2480.1868, 1488.0485, 1498.1797, 	// ??????? ???????
+		2480.1868, 1488.0485, 1498.1797,		// ??????? 3? ??????
 		-1
-		//
 	},
-    { // магазин оружия
-		"Магазин оружия",
-		2894.7336,2900.0076,1501.0000, 		// позиции пикапа (выход)
-		2896.4705,2900.3047,1501.0000, 360.0,// позиции входа
-		1, 									// интерьер
-		2896.0269,2902.1741,1501.0000, 		// позиции аптечки
-		2904.6665,2900.7778,1501.0000, 		// позиции покупки
-		2904.6665,2900.7778,1501.0000,						// позиции 3д текста
-		-1									// чекпоинт\пикап
+    { // ??????? ??????
+		"Tienda de Armas",
+		2894.7336, 2900.0076, 1501.0000, 		// ??????? ?????? (?????)
+		2896.4705, 2900.3047, 1501.0000, 360.0,// ??????? ?????
+		1, 									// ????????
+		2896.0269, 2902.1741, 1501.0000, 		// ??????? ???????
+		2904.6665, 2900.7778, 1501.0000, 		// ??????? ???????
+		2904.6665, 2900.7778, 1501.0000,		// ??????? 3? ??????
+		-1									// ????????\?????
 	}
 };
 // Управление статистики
@@ -4742,10 +4740,10 @@ new g_fuel_station_loaded;
 new const
 	g_fuel_station_improvements[4][E_IMPROVEMENTS_STRUCT] =
 {
-	{"Емкость хранилища топлива I", 	9_500, 	0},
-	{"Емкость хранилища топлива II", 	24_000, 0},
-	{"Емкость хранилища топлива III",	58_000, 0},
-	{"Отмена акцизного сбора", 			74_000, 0}
+	{"Capacidad de combustible I", 	9_500, 	0},
+	{"Capacidad de combustible II", 	24_000, 0},
+	{"Capacidad de combustible III",	58_000, 0},
+	{"Impuesto especial", 				74_000, 0}
 };
 
 // ------------------------------------------
@@ -4806,11 +4804,11 @@ enum E_ARMORY_STRUCT
 
 new g_armory[5][E_ARMORY_STRUCT] =
 {
-	{"Воинская часть", ARMORY_TYPE_ARMOR, 1227.9379, -382.9861, 4.0076},
-	{"Охрана правительства", ARMORY_TYPE_SECURITY, 1564.6099, -764.9561, 1114.7100},
-	{"ГИБДД", ARMORY_TYPE_POLICE, 875.7951, 2096.1982, 2721.8101},
-	{"УМВД", ARMORY_TYPE_POLICE, 1926.6577, 2196.3027, 2069.4800},
-	{"ФСБ", ARMORY_TYPE_POLICE, 204.1425, -447.3391, 1006.4179}
+	{"Unidad Militar", ARMORY_TYPE_ARMOR, 1227.9379, -382.9861, 4.0076},
+	{"Gubernamental", ARMORY_TYPE_SECURITY, 1564.6099, -764.9561, 1114.7100},
+	{"Policнa de Trбnsito", ARMORY_TYPE_POLICE, 875.7951, 2096.1982, 2721.8101},
+	{"Seguridad Urbana", ARMORY_TYPE_POLICE, 1926.6577, 2196.3027, 2069.4800},
+	{"Federal Seguridad", ARMORY_TYPE_POLICE, 204.1425, -447.3391, 1006.4179}
 };
 
 // ------------------------------------------
@@ -4958,206 +4956,190 @@ new const
 new help_info[14][E_HELP_INFO_STRUCT] =
 {
 	{
-		"О проекте",
-		""SERVER_NAME" - Мы одно из самых лучший копий BR\n"\
-		"В настоящее время мы имеем много преимуществ вплоть до внутриигровых механик\n"\
-		"В данное время у нас 1 активный сервер с большим потоком онлайна\n"\
-		"Мы постарались объединить лучшие элементы ролевой игры SA-MP с\n"\
-		"новыми идеями и возможностями. Вы сможете выбрать любимую\n"\
-		"работу, или даже открыть свой собственный бизнес, зарабатывая\n"\
-		"неплохие деньги. Может Вам захочется вступить в одну из организаций\n"\
-		"и начать карьерный рост. Или же можно просто приятно провести\n"\
-		"время, приняв участие в гонках, или вступит в семью.\n\n"\
-		"Мы уверены, что "SERVER_NAME" поможет Вам приятно провести пару\n"\
-		"свободных часов за онлайн-игрой!"
+		"Sobre el proyecto",
+		""SERVER_NAME" - Somos una de las mejores servidores de ROl\n"\
+		"Actualmente contamos con muchas ventajas, incluyendo mecбnicas internas ъnicas\n"\
+		"En este momento tenemos 1 servidor activo con un gran flujo de jugadores en lнnea\n"\
+		"Nos esforzamos por combinar los mejores elementos del juego de rol en SA-MP con\n"\
+		"nuevas ideas y posibilidades. Podrбs elegir el trabajo que mбs te guste,\n"\
+		"o incluso abrir tu propio negocio y ganar buen dinero. Quizбs\n"\
+		"quieras unirte a alguna organizaciуn y comenzar tu ascenso profesional.\n"\
+		"O simplemente puedes pasar un rato agradable participando en carreras\n"\
+		"o uniйndote a una familia.\n\n"\
+		"Estamos seguros de que "SERVER_NAME" te ayudarб a disfrutar\n"\
+		"unas cuantas horas libres jugando en lнnea!"
 	},
 	{
-		"Безопасность",
-		"Ваш аккаунт - это ваша собственность. Никому не давайте свой пароль,\n"\
-		"иначе Вы рискуете утратить все свои достижения. Не скачивайте\n"\
-		"дополнительные программы - моды, читы, трейнеры. Все они\n"\
-		"создаются злоумышленниками только с одной целью - заполучить\n"\
-		"доступ к Вашему аккаунту.\n\n"\
-		"Игроки "SERVER_NAME" RolePlay могут использовать расширенные настройки\n"\
-		"безопасности,  которые практически исключает возможность взлома.\n"\
-		"Подробнее: команда {66CCFF}/menu > Настройки безопасности."
+		"Seguridad",
+		"Tu cuenta es tu propiedad. Nunca des tu contraseсa a nadie,\n"\
+		"de lo contrario arriesgas perder todos tus logros. No descargues\n"\
+		"programas adicionales: mods, cheats, trainers. Todos ellos\n"\
+		"son creados por personas malintencionadas con un ъnico propуsito: obtener\n"\
+		"acceso a tu cuenta.\n\n"\
+		"Los jugadores de "SERVER_NAME" RolePlay pueden utilizar configuraciones\n"\
+		"de seguridad avanzadas, que prбcticamente eliminan la posibilidad de hackeo.\n"\
+		"Mбs informaciуn: comando {66CCFF}/menu > Ajustes de seguridad."
 	},
 	{
-		"Основы игры",
-		"Играя на сервере, Вы получаете очки опыта. При накоплении их\n"\
-		"определенного количества происходит переход на следующий уровень.\n"\
-		"С каждым новым уровнем открываются новые возможности и\n"\
-		"становятся доступны более интересные функции.\n\n"\
-		"Для просмотра статистики воспользуйтесь командой /menu. В игровом\n"\
-		"процессе постоянно нужно будет пользоваться подобными командами.\n"\
-		"Они вводятся в игровой чат (F6) через косую черту, например /anim\n"\
-		"/help и т. п. Введите /menu, далее выберите пункт \"Список команд\". Там\n"\
-		"расположен полный перечень команд, а также кнопка \"Описание команд\"\n"\
-		"для пояснения каждой из них."
+		"Fundamentos del juego",
+		"Al jugar en el servidor, obtienes puntos de experiencia. Al acumular\n"\
+		"una cantidad determinada, subes al siguiente nivel. Con cada nivel nuevo,\n"\
+		"se desbloquean nuevas posibilidades y funciones mбs interesantes.\n\n"\
+		"Para ver tu estadнstica, usa el comando /menu. Durante el juego,\n"\
+		"constantemente necesitarбs usar comandos como este. Se ingresan\n"\
+		"en el chat (F6) con una barra diagonal, por ejemplo: /anim, /help, etc.\n"\
+		"Escribe /menu y selecciona \"Lista de comandos\". Allн encontrarбs\n"\
+		"una lista completa de comandos, asн como un botуn \"Descripciуn de comandos\"\n"\
+		"para explicar cada uno de ellos."
 	},
 	{
 		"RolePlay",
-		"RolePlay - это такой вид игры, в котором у каждого есть своя роль. Будь\n"\
-		"то таксист, водитель автобуса или шахтер, полицейский или мафиози,\n"\
-		"член банды или военный. Каждый игрок определяет, кем он хочет быть.\n\n"\
-		"RolePlay (RP) режим подразумевает знание некоторых правил и\n"\
-		"понятий, несоблюдение которых влечет за собой наказания. С этой\n"\
-		"информацией можно ознакомиться на нашем форуме, там же можно\n"\
-		"задать все интересующие Вас вопросы по игровому процессу."
+		"RolePlay es un tipo de juego en el que cada uno tiene su propio papel.\n"\
+		"Ya sea taxista, conductor de autobъs, minero, policнa, mafioso,\n"\
+		"miembro de una banda o soldado. Cada jugador decide quiйn quiere ser.\n\n"\
+		"El modo RolePlay (RP) implica conocer ciertas reglas y conceptos.\n"\
+		"No seguirlas conlleva sanciones. Puedes informarte sobre esto\n"\
+		"en nuestro foro, donde tambiйn puedes hacer preguntas sobre el juego."
 	},
 	{
-		"Первые шаги",
-		"Первым делом необходимо заработать деньги. В государстве есть\n"\
-		"предприятия, куда Вы сможете устроиться на первое время. Это шахта,\n"\
-		"завод и городской склад. Работая там, Вы не только получите прибыль,\n"\
-		"но и поддержите экономическую цепочку государства. А еще Вы\n"\
-		"найдете новых друзей и получите немало удовольствия.\n\n"\
-		"Все эти места можно найти, используя команду /gps. Добраться до\n"\
-		"нужного объекта Вам поможет автобусный  транспорт. Прямо с ЖД\n"\
-		"вокзала ходит автобус до шахты, а  до склада может подбросить любой\n"\
-		"городской маршрут. Чтобы узнать подробнее о автобусных схемах,\n"\
-		"введите команду /bushelp.\n\n"\
-		"После того, как Вы заработаете деньги, отправляйтесь в автошколу и\n"\
-		"сдавайте экзамен на права. Они позволят купить или арендовать\n"\
-		"автомобиль, устроиться на более высокооплачиваемую и интересную\n"\
-		"работу. Сдача на права стоит 600 рублей, перед поездкой в автошколу\n"\
-		"убедитесь, что имеете такую сумму."
+		"Primeros pasos",
+		"Lo primero que necesitas es ganar dinero. En el paнs existen\n"\
+		"empresas donde puedes trabajar temporalmente: la mina,\n"\
+		"la fбbrica y el almacйn de la ciudad. Trabajando allн, no solo\n"\
+		"obtendrбs ganancias, sino que tambiйn apoyarбs la cadena econуmica\n"\
+		"del paнs. Ademбs, harбs nuevos amigos y disfrutarбs mucho.\n\n"\
+		"Puedes encontrar estos lugares con el comando /gps. Para llegar,\n"\
+		"puedes usar el transporte pъblico. Desde la estaciуn de tren sale\n"\
+		"un autobъs directo a la mina, y al almacйn puedes llegar con cualquier\n"\
+		"ruta urbana. Para mбs informaciуn sobre rutas de autobuses,\n"\
+		"usa el comando /bushelp.\n\n"\
+		"Una vez que hayas ganado dinero, ve a la autoescuela y aprueba\n"\
+		"el examen para obtener tu licencia. Esto te permitirб comprar o alquilar\n"\
+		"un coche, y acceder a trabajos mejor pagados y mбs interesantes.\n"\
+		"El examen cuesta 600 rublos. Asegъrate de tener esa cantidad antes\n"\
+		"de ir a la autoescuela."
 	},
 	{
-		"Общение",
-		"Во время игры вам постоянно придется взаимодействовать с людьми. Существует 2\n"\
-		"вида чатов:\n\n"\
-		"\t1. IC (In Character) - общение внутри игры и только для внутренних игровых\n"\
-		"\tситуаций. Чат вызывается клавишей F6.\n"\
-		"\t2. OOC (Out Of Character) - все, что касается реального, не игрового мира.\n"\
-		"\tНажмите F6, далее введите команду /n и свое сообщение. Оно выделится в\n"\
-		"\tдвойные скобки.\n\n"\
-		"Помимо этого, существуют много других способов общения. Вы можете звонить по\n"\
-		"телефону или отправлять SMS сообщения. Вступив в организацию, появится\n"\
-		"возможность связываться с сотрудниками по рации, а также масса других\n"\
-		"интересных функций.\n\n"\
-		"Информацию о командах общения можете узнать в соответствующем разделе меню:\n"\
-		"{66CCFF}/menu > Список команд"
+		"Comunicaciуn",
+		"Durante el juego, interactuarбs constantemente con otros jugadores.\n"\
+		"Existen 2 tipos de chat:\n\n"\
+		"\t1. IC (In Character) - comunicaciуn dentro del juego, solo para\n"\
+		"\tsituaciones ficticias. Se activa con la tecla F6.\n"\
+		"\t2. OOC (Out Of Character) - todo lo relacionado con el mundo real,\n"\
+		"\tno ficticio. Presiona F6, escribe /n y tu mensaje. Aparecerб\n"\
+		"\tentre dobles parйntesis.\n\n"\
+		"Ademбs, hay otras formas de comunicaciуn: puedes hacer llamadas\n"\
+		"o enviar mensajes SMS. Al unirte a una organizaciуn, tendrбs acceso\n"\
+		"a radios para comunicarte con compaсeros, y muchas otras funciones.\n\n"\
+		"Informaciуn sobre comandos de comunicaciуn disponible en:\n"\
+		"{66CCFF}/menu > Lista de comandos"
 	},
 	{
-		"Транспорт",
-		"Транспортная система - одна из важнейших в стране. С ее помощью возможна\n"\
-		"стабильная работа большинства предприятий и организаций.\n\n"\
-		"Основной вид транспорта - это автобус. Маршруты проложены по всему\n"\
-		"государству и связывают все населенные пункты и предприятия.\n"\
-		"Такси - наиболее удобный вид транспорта. Вы сможете добраться до любого места,\n"\
-		"однако такая поездка будет стоить значительно дороже, чем на автобусе.\n"\
-		"Поезд - быстрый и недорогой вид транспорта. Вы за несколько минут сможете\n"\
-		"добраться до любой станции, но составы курсируют не так часто.\n\n"\
-		"Государственной транспортной компании всегда требуются новые работники. О\n"\
-		"вакансиях и требованиях можно узнать в ближайшей мэрии (/gps)."
+		"Transporte",
+		"El sistema de transporte es uno de los mбs importantes en el paнs.\n"\
+		"Gracias a йl, la mayorнa de empresas y organizaciones funcionan establemente.\n\n"\
+		"El transporte principal es el autobъs. Las rutas cubren todo el paнs\n"\
+		"y conectan todas las ciudades y empresas. El taxi es la opciуn mбs cуmoda:\n"\
+		"puedes ir a cualquier lugar, aunque es mucho mбs caro que el autobъs.\n"\
+		"El tren es rбpido y econуmico. En pocos minutos llegarбs a cualquier estaciуn,\n"\
+		"pero los trenes no pasan con mucha frecuencia.\n\n"\
+		"La compaснa estatal de transporte siempre necesita nuevos empleados.\n"\
+		"Consulta vacantes y requisitos en la alcaldнa mбs cercana (/gps)."
 	},
 	{
-		"Государственная система",
-		"Вся игровая жизнь проходит под контролем правительства -\n"\
-		"основной организации в государстве. В ее состав входят мэрии трех\n"\
-		"городов и администрация Президента. Раз в месяц проходят\n"\
-		"выборы, где каждый имеет право голоса. А перед этим проводится не\n"\
-		"менее интересная избирательная кампания, где кандидаты на пост\n"\
-		"Президента устраивают дебаты, концерты и митинги, завоевывая\n"\
-		"своих новых избирателей…\n\n"\
-		"Государственную систему и ее значение не опишешь несколькими\n"\
-		"предложениями. Политическая жизнь необычайно насыщенная, и Вы\n"\
-		"сами убедитесь в этом с первых дней жизни у нас!"
+		"Sistema gubernamental",
+		"La vida del juego estб bajo el control del gobierno: la organizaciуn\n"\
+		"principal del paнs. Incluye las alcaldнas de tres ciudades y la administraciуn\n"\
+		"del Presidente. Cada mes se realizan elecciones, donde todos tienen derecho\n"\
+		"a voto. Antes de ellas, se lleva a cabo una campaсa electoral muy interesante:\n"\
+		"los candidatos a presidente organizan debates, conciertos y mнtines\n"\
+		"para ganar nuevos votantes...\n\n"\
+		"El sistema estatal y su importancia no se pueden describir en pocas frases.\n"\
+		"La vida polнtica es extremadamente intensa, Ўy tъ mismo lo comprobarбs\n"\
+		"desde tus primeros dнas aquн!"
 	},
 	{
-		"Жилье",
-		"По всему государству расположены жилые дома, которые можно купить.\n"\
-		"Каждый дом имеет свою стоимость, которую определяют множество\n"\
-		"факторов. Можно купить вагончик за небольшие деньги, или отдать\n"\
-		"миллионы за роскошный особняк в элитном районе.\n\n"\
-		"Если у Вас есть дом, то вы сможете приобрести машину, или купить\n"\
-		"дополнительные улучшения, такие как шкаф для хранения вещей или\n"\
-		"автоматические двери. И это только некоторые возможности жилья.\n\n"\
-		"В зависимости от престижности дома, с Вас будет взиматься ежедневная\n"\
-		"квартплата. Если долгое время на счету будет сохраняться отрицательный\n"\
-		"баланс, есть вероятность, что работники мэрии выселят Вас."
+		"Vivienda",
+		"Hay casas habitables por todo el paнs que puedes comprar.\n"\
+		"Cada casa tiene un precio determinado por mъltiples factores.\n"\
+		"Puedes comprar una caravana por poco dinero o gastar millones\n"\
+		"en una mansiуn de lujo en una zona exclusiva.\n\n"\
+		"Si tienes una casa, podrбs comprar un coche o mejoras adicionales,\n"\
+		"como un armario para objetos o puertas automбticas. Y eso es solo\n"\
+		"parte de lo que ofrece la vivienda.\n\n"\
+		"Dependiendo del prestigio de tu casa, se te cobrarб una renta diaria.\n"\
+		"Si tu saldo permanece negativo durante mucho tiempo, existe el riesgo\n"\
+		"de que los empleados de la alcaldнa te desalojen."
 	},
 	{
-		"Бизнес и АЗС",
-		"Вы можете открыть собственный бизнес, и зарабатывать неплохие\n"\
-		"деньги. Это может быть небольшая пекарня, магазин одежды или\n"\
-		"развлекательный центр, столовая, парикмахерская, либо обычная\n"\
-		"продуктовая лавка. Или вы захотите стать совладельцем крупной сети\n"\
-		"супермаркетов, ресторанов или театров. В нашей стране существует\n"\
-		"огромное количество разнообразных предприятий.\n\n"\
-		"Имея бизнес, перед Вами откроются большие возможности для\n"\
-		"привлечения новых клиентов, что будет постоянно повышать Ваши\n"\
-		"доходы. Вы сможете регулировать цены, улучшать различные\n"\
-		"характеристики своего предприятия, одновременно проводя борьбу с\n"\
-		"конкурентами.\n\n"\
-		"АЗС (автозаправочные станции) - особый тип бизнеса, доходы от\n"\
-		"которого значительно выше, чем от обычных предприятий. Для\n"\
-		"нормальной работы АЗС нужно постоянно заключать контракты со\n"\
-		"службой доставки топлива. Бизнесмен может владеть обычным\n"\
-		"предприятием и АЗС одновременно."
+		"Negocios y gasolineras",
+		"Puedes abrir tu propio negocio y ganar buen dinero. Puede ser\n"\
+		"una pequeсa panaderнa, una tienda de ropa, un centro recreativo,\n"\
+		"un comedor, una peluquerнa o una tienda de productos bбsicos.\n"\
+		"O quizбs quieras convertirte en dueсo de una cadena de supermercados,\n"\
+		"restaurantes o cines. En nuestro paнs hay una gran variedad\n"\
+		"de empresas disponibles.\n\n"\
+		"Al tener un negocio, se te abrirбn grandes oportunidades para\n"\
+		"atraer clientes, lo que aumentarб tus ingresos. Podrбs ajustar precios,\n"\
+		"mejorar caracterнsticas de tu negocio y competir con otros.\n\n"\
+		"Las gasolineras (AZS) son un tipo especial de negocio, con ingresos\n"\
+		"mucho mбs altos que los negocios comunes. Para funcionar bien,\n"\
+		"debes firmar contratos regularmente con el servicio de entrega de combustible.\n"\
+		"Un empresario puede tener un negocio normal y una gasolinera al mismo tiempo."
 	},
 	{
-		"Банки, хранение средств",
-		"Каждый игрок получает свой счет в банке. На него перечисляется\n"\
-		"зарплата и прочие доходы. Этот счет называется основным, и доступен в\n"\
-		"любом банкомате.\n\n"\
-		"Помимо этого, Вы можете воспользоваться услугами профессиональных\n"\
-		"банков, найти которые поможет GPS. Там можно открыть до 8\n"\
-		"дополнительных счетов. Каждый из них имеет свой номер, который\n"\
-		"выдается банком при создании счета. Зная его, любой игрок может\n"\
-		"перечислить вам деньги, даже если вы оффлайн. Например, можно\n"\
-		"создать счет с названием \"Благотворительность\", написать об открытии\n"\
-		"благотворительной организации через СМИ, сообщить номер счета, и\n"\
-		"любой сможет перечислить на него деньги в отделении банка или через\n"\
-		"банкомат.\n\n"\
-		"Дополнительные счета можно настраивать, устанавливать защиту\n"\
-		"PIN-кодом, изменять названия а также просматривать подробную\n"\
-		"историю операций."
+		"Bancos y almacenamiento de dinero",
+		"Cada jugador recibe una cuenta bancaria. Tu salario y otros ingresos\n"\
+		"se depositan allн. Esta cuenta se llama principal y estб disponible\n"\
+		"en cualquier cajero automбtico.\n\n"\
+		"Ademбs, puedes usar servicios de bancos profesionales (localizables con GPS).\n"\
+		"Allн puedes abrir hasta 8 cuentas adicionales. Cada una tiene un nъmero\n"\
+		"asignado por el banco al crearla. Conociendo ese nъmero, cualquier jugador\n"\
+		"puede enviarte dinero, incluso si estбs desconectado. Por ejemplo,\n"\
+		"puedes crear una cuenta llamada \"Beneficencia\", anunciar la creaciуn\n"\
+		"de una organizaciуn benйfica por los medios, dar el nъmero de cuenta,\n"\
+		"y cualquiera podrб donar dinero desde un banco o cajero.\n\n"\
+		"Las cuentas adicionales se pueden proteger con PIN, cambiar su nombre\n"\
+		"y ver el historial detallado de transacciones."
 	},
 	{
-		"Организации",
-		"В нашей стране работает большое количество организаций. Они могут\n"\
-		"быть как официальными (правительство, МВД, мин. Обороны, мин.\n"\
-		"Здравоохранения, ТВ и радио), так и неофициальными (банды и мафии).\n\n"\
-		"При достижении определенного уровня, Вы можете вступить в любую из\n"\
-		"организаций. Руководство некоторых может выдвигать и дополнительные\n"\
-		"требования для вступления. Например, если Вы хотите попасть в банду,\n"\
-		"то Вам придется продемонстрировать свое умение владеть оружием. А\n"\
-		"если Вы видите себя в роли редактора объявлений, то нужно красиво и\n"\
-		"грамотно писать. О дополнительных требованиях сообщит руководство\n"\
-		"организации во время набора сотрудников.\n\n"\
-		"После вступления, Вам будет доступно продвижение по карьерной\n"\
-		"лестнице, постепенно откроются новые возможности. С каждым повышением\n"\
-		"будет увеличиваться Ваша зарплата и статус в обществе. Вы найдете\n"\
-		"новых друзей, а со временем сможете занять одну из руководящих\n"\
-		"должностей. Жизнь в организации необычайно интересная и разнообразная!"
+		"Organizaciones",
+		"En nuestro paнs hay muchas organizaciones. Pueden ser oficiales\n"\
+		"(gobierno, Ministerio del Interior, Ministerio de Defensa, Salud,\n"\
+		"TV y radio) o no oficiales (bandas y mafias).\n\n"\
+		"Al alcanzar cierto nivel, puedes unirte a cualquiera de ellas.\n"\
+		"Algunas organizaciones tienen requisitos adicionales. Por ejemplo,\n"\
+		"para entrar en una banda, debes demostrar habilidad con armas.\n"\
+		"Si quieres ser editor de anuncios, debes escribir bien y correctamente.\n"\
+		"El liderazgo de cada organizaciуn informarб sobre requisitos durante\n"\
+		"las convocatorias de personal.\n\n"\
+		"Una vez dentro, tendrбs acceso a ascensos y nuevas posibilidades.\n"\
+		"Con cada promociуn, aumentarб tu salario y tu estatus social.\n"\
+		"Harбs nuevos amigos y, con el tiempo, podrбs ocupar un cargo directivo.\n"\
+		"ЎLa vida en una organizaciуn es muy interesante y variada!"
 	},
 	{
-		"Работы",
-		"В мэрии вашего города работает отдел занятости, где Вы можете\n"\
-		"устроиться на любую работу. Следует обратить внимание, что некоторые\n"\
-		"работы доступны при достижении определенного уровня. Вы не можете\n"\
-		"одновременно быть оформленным на работу в мэрии и состоять в\n"\
-		"организации.\n\n"\
-		"Помимо основных работ существуют и дополнительные. К ним относятся\n"\
-		"работы на шахте, заводе и складе. Такие работы можно совмещать с\n"\
-		"основными и зарабатывать больше денег. Используйте команду /gps для\n"\
-		"того, чтобы найти места расположения различных работ. На месте вы\n"\
-		"получите подробные инструкции, как и что следует делать."
+		"Trabajos",
+		"En la alcaldнa de tu ciudad hay un departamento de empleo donde\n"\
+		"puedes conseguir trabajo. Ten en cuenta que algunos empleos requieren\n"\
+		"un nivel mнnimo. No puedes estar empleado en la alcaldнa y pertenecer\n"\
+		"a una organizaciуn al mismo tiempo.\n\n"\
+		"Ademбs de los trabajos principales, hay trabajos secundarios:\n"\
+		"mina, fбbrica y almacйn. Puedes combinarlos con tu trabajo principal\n"\
+		"para ganar mбs dinero. Usa /gps para encontrar su ubicaciуn.\n"\
+		"Allн recibirбs instrucciones detalladas sobre quй hacer."
 	},
 	{
-		"Развлечения",
-		"Если у вас появилось свободное время и желание, то рекомендуем вам\n"\
-		"посетить одно из развлекательных мероприятий. Каждые 3 часа\n"\
-		"проводятся гонки, поучаствовать в которых может любой желающий.\n"\
-		"Сейчас команда разработчиков проекта готовит и другие, не менее\n"\
-		"интересные развлечения!\n\n"\
-		"Помимо событий по расписанию, администраторы сервера очень часто\n"\
-		"проводят разного рода мероприятия, участвовать в которых не только\n"\
-		"интересно, но и выгодно - победители получают ценные подарки.\n\n"\
-		"О проведении того или иного развлекательного мероприятия вы узнаете\n"\
-		"заранее из информационных сообщений в общем чате."
+		"Entretenimiento",
+		"Si tienes tiempo libre y ganas de divertirte, te recomendamos\n"\
+		"participar en eventos recreativos. Cada 3 horas se realizan carreras\n"\
+		"a las que puede unirse cualquier jugador. Ademбs, el equipo de desarrollo\n"\
+		"estб preparando otras actividades igual de interesantes.\n\n"\
+		"Ademбs de eventos programados, los administradores realizan\n"\
+		"frecuentemente actividades especiales. Participar no solo es divertido,\n"\
+		"sino tambiйn rentable: los ganadores reciben premios valiosos.\n\n"\
+		"Te enterarбs de estos eventos con anticipaciуn a travйs de anuncios\n"\
+		"en el chat general."
 	}
 };
 new help_info_items[35 * (sizeof help_info) + 1];
@@ -5210,80 +5192,80 @@ new
 // ------------------------------------------
 new anim_list[74][E_ANIM_LIST_STRUCT] =
 {
-	{"Танец 1",                         "",					"",						0.0, false, 0, 0, 0, 0},
-	{"Танец 2",                         "",					"",						0.0, false, 0, 0, 0, 0},
-	{"Танец 3",                         "",					"",						0.0, false, 0, 0, 0, 0},
-	{"Танец 4", 						"",					"",						0.0, false, 0, 0, 0, 0},
-	{"Танец 5",							"DANCING",			"DAN_Left_A",			4.0, true,  0, 0, 0, 0},
-	{"Танец 6",							"DANCING",			"dnce_M_a",				4.0, true,  0, 0, 0, 0},
-	{"Махать рукой",					"ON_LOOKERS",		"wave_loop",			4.0, true,  0, 0, 0, 0},
-	{"Лечь на землю",					"BEACH",			"bather",				4.0, true,  0, 0, 0, 0},
-	{"Походка пьяного",					"PED",				"WALK_DRUNK",			4.0, true,  1, 1, 1, 0},
-	{"Кувыркаться",						"ped",				"Crouch_Roll_L",		4.0, true,  1, 1, 1, 1},
-	{"Попрощаться",						"ped",				"endchat_03",			4.0, true,  1, 1, 1, 0},
-	{"Читать рэп",						"benchpress",		"gym_bp_celebrate",		4.0, true,  0, 1, 1, 0},
-	{"Укрыться",						"ped",				"cower", 				3.0, true,  0, 0, 0, 0},
-	{"Подложить бомбу",					"BOMBER",			"BOM_Plant",			4.0, false, 0, 0, 0, 0},
-	{"Надеть маску",					"SHOP",				"ROB_Shifty",			4.0, false, 0, 0, 0, 0},
-	{"Вытянуть руку перед собой",		"SHOP",				"ROB_Loop_Threat",		4.0, true,  0, 0, 0, 0},
-	{"Сложить руки вместе",				"COP_AMBIENT",		"Coplook_loop",			4.0, true,  0, 1, 1, 0},
-	{"Съел что-то не то...",			"FOOD",				"EAT_Vomit_P", 			3.0, false, 0, 0, 0, 0},
-	{"Перекусить",						"FOOD",				"EAT_Burger", 			3.0, false, 0, 0, 0, 0},
-	{"Шлепнуть кому-то по заднице",		"SWEET",			"sweet_ass_slap",		4.0, false, 0, 0, 0, 0},
-	{"Предложить наркотики",			"DEALER",			"DEALER_DEAL",			4.0, false, 0, 0, 0, 0},
-	{"Эффект электрошокера",			"CRACK",			"crckdeth2",			4.0, true,  0, 0, 0, 0},
-	{"Мужское курение",					"SMOKING",			"M_smklean_loop",		4.0, true,  0, 0, 0, 0},
-	{"Женское курение",					"SMOKING",			"F_smklean_loop",		4.0, true,  0, 0, 0, 0},
-	{"Присесть",						"BEACH",			"ParkSit_M_loop",		4.0, true,  0, 0, 0, 0},
-	{"Восточное единоборство",			"PARK",				"Tai_Chi_Loop",			4.0, true,  0, 0, 0, 0},
-	{"Выпить напиток",					"BAR",				"dnk_stndF_loop",		4.0, true,  0, 0, 0, 0},
-	{"Расслаблено сесть",				"BLOWJOBZ",			"BJ_COUCH_LOOP_P",		4.0, true,  0, 0, 0, 0},
-	{"Поза вратаря",					"BSKTBALL",			"BBALL_def_loop",		4.0, true,  0, 0, 0, 0},
+	{"Baile 1",                         "",					"",						0.0, false, 0, 0, 0, 0},
+	{"Baile 2",                         "",					"",						0.0, false, 0, 0, 0, 0},
+	{"Baile 3",                         "",					"",						0.0, false, 0, 0, 0, 0},
+	{"Baile 4", 						"",					"",						0.0, false, 0, 0, 0, 0},
+	{"Baile 5",							"DANCING",			"DAN_Left_A",			4.0, true,  0, 0, 0, 0},
+	{"Baile 6",							"DANCING",			"dnce_M_a",				4.0, true,  0, 0, 0, 0},
+	{"Agitar la mano",					"ON_LOOKERS",		"wave_loop",			4.0, true,  0, 0, 0, 0},
+	{"Recostarse en el suelo",			"BEACH",			"bather",				4.0, true,  0, 0, 0, 0},
+	{"Caminar borracho",					"PED",				"WALK_DRUNK",			4.0, true,  1, 1, 1, 0},
+	{"Rodar por el suelo",				"ped",				"Crouch_Roll_L",		4.0, true,  1, 1, 1, 1},
+	{"Despedirse",						"ped",				"endchat_03",			4.0, true,  1, 1, 1, 0},
+	{"Rapear",							"benchpress",		"gym_bp_celebrate",		4.0, true,  0, 1, 1, 0},
+	{"Agacharse",						"ped",				"cower", 				3.0, true,  0, 0, 0, 0},
+	{"Colocar una bomba",				"BOMBER",			"BOM_Plant",			4.0, false, 0, 0, 0, 0},
+	{"Ponerse una mбscara",				"SHOP",				"ROB_Shifty",			4.0, false, 0, 0, 0, 0},
+	{"Extender la mano hacia adelante",	"SHOP",				"ROB_Loop_Threat",		4.0, true,  0, 0, 0, 0},
+	{"Cruzar las manos",				"COP_AMBIENT",		"Coplook_loop",			4.0, true,  0, 1, 1, 0},
+	{"Comiу algo malo...",				"FOOD",				"EAT_Vomit_P", 			3.0, false, 0, 0, 0, 0},
+	{"Merendar",							"FOOD",				"EAT_Burger", 			3.0, false, 0, 0, 0, 0},
+	{"Dar una nalgada",					"SWEET",			"sweet_ass_slap",		4.0, false, 0, 0, 0, 0},
+	{"Ofrecer drogas",					"DEALER",			"DEALER_DEAL",			4.0, false, 0, 0, 0, 0},
+	{"Efecto de electroshock",			"CRACK",			"crckdeth2",			4.0, true,  0, 0, 0, 0},
+	{"Fumar (hombre)",					"SMOKING",			"M_smklean_loop",		4.0, true,  0, 0, 0, 0},
+	{"Fumar (mujer)",					"SMOKING",			"F_smklean_loop",		4.0, true,  0, 0, 0, 0},
+	{"Sentarse en el suelo",			"BEACH",			"ParkSit_M_loop",		4.0, true,  0, 0, 0, 0},
+	{"Artes marciales orientales",		"PARK",				"Tai_Chi_Loop",			4.0, true,  0, 0, 0, 0},
+	{"Beber una bebida",				"BAR",				"dnk_stndF_loop",		4.0, true,  0, 0, 0, 0},
+	{"Sentarse relajadamente",			"BLOWJOBZ",			"BJ_COUCH_LOOP_P",		4.0, true,  0, 0, 0, 0},
+	{"Postura de portero",				"BSKTBALL",			"BBALL_def_loop",		4.0, true,  0, 0, 0, 0},
 	{"Facepalm",						"MISC",				"plyr_shkhead",			4.0, false, 0, 0, 0, 0},
-	{"Элемент восточного танца",		"BSKTBALL",			"BBALL_idle",			4.0, true,  0, 0, 0, 0},
-	{"Позвать кого-то",					"CAMERA",			"camstnd_cmon",			4.0, true,  0, 0, 0, 0},
-	{"Руки вверх!",						"PED",				"HANDSUP",				4.0, 2, 1, 0, 1, 0},
-	{"Спать на боку",					"CRACK",			"crckidle2",			4.0, true,  0, 0, 0, 0},
-	{"Спать на спине",					"CRACK",			"crckidle4",			4.0, true,  0, 0, 0, 0},
-	{"Смотреть по сторонам",			"DEALER",			"DEALER_IDLE",			4.0, true,  0, 0, 0, 0},
-	{"Облокотиться на бок",				"GANGS",			"leanIDLE",				4.0, true,  0, 0, 0, 0},
-	{"Толкнуть боком",					"GANGS",			"shake_carSH",			4.0, false, 0, 0, 0, 0},
-	{"Раздумье",						"GANGS",			"smkcig_prtl",			4.0, false, 0, 0, 0, 0},
-	{"Лечь, оперевшись на ладонь",		"BEACH",			"ParkSit_W_loop",		4.0, true,  0, 0, 0, 0},
-	{"Сесть на стул",					"INT_HOUSE",		"LOU_Loop",				4.0, true,  0, 0, 0, 0},
-	{"Сидеть уставшим за компьютером",	"INT_OFFICE",		"OFF_Sit_Bored_Loop",	4.0, true,  0, 0, 0, 0},
-	{"Сидеть за столом",				"INT_OFFICE",		"OFF_Sit_Idle_Loop",	4.0, true,  0, 0, 0, 0},
-	{"Сидеть и печатать",				"INT_OFFICE",		"OFF_Sit_Type_Loop",	4.0, true,  0, 0, 0, 0},
-	{"Взять что-то и рассмотреть",		"INT_SHOP",			"shop_shelf",			4.0, false, 0, 0, 0, 0},
-	{"Сесть, закинув ногу на ногу",		"JST_BUISNESS",		"girl_02",				4.0, true,  0, 0, 0, 0},
-	{"Отказаться от чего-либо",			"KISSING",			"GF_StreetArgue_02",	4.0, false, 0, 0, 0, 0},
-	{"Поцелуй 1",						"KISSING",			"Grlfrd_Kiss_01",		4.0, false, 0, 0, 0, 0},
-	{"Поцелуй 2",						"KISSING",			"Grlfrd_Kiss_02",		4.0, false, 0, 0, 0, 0},
-	{"Поцелуй 3",						"KISSING",			"Grlfrd_Kiss_03",		4.0, false, 0, 0, 0, 0},
-	{"Размахивать руками на месте",		"LOWRIDER",			"RAP_B_Loop",			4.0, true,  0, 0, 0, 0},
-	{"Искуственное дыхание",			"MEDIC",			"CPR",					4.0, false, 0, 0, 0, 0},
-	{"Пощечины для лежачего",			"MISC",				"bitchslap",			4.0, true,  0, 0, 0, 0},
-	{"Подглядывать через что-то",		"MISC",				"bng_wndw",				4.0, false, 0, 0, 0, 0},
-	{"Движения тореодора",				"MISC",				"KAT_Throw_K",			4.0, false, 0, 0, 0, 0},
-	{"Сесть на стул (2)",				"MISC",				"SEAT_LR",				4.0, true,  0, 0, 0, 0},
-	{"Сесть на стул (3)",				"ped",				"SEAT_idle",			4.0, true,  0, 0, 0, 0},
-	{"Смотреть наверх",					"ON_LOOKERS",		"lkup_loop",			4.0, true,  0, 0, 0, 0},
-	{"Указать рукой наверх",			"ON_LOOKERS",		"Pointup_loop",			4.0, true,  0, 0, 0, 0},
-	{"Быть в страхе",					"ON_LOOKERS",		"panic_loop",			4.0, true,  0, 0, 0, 0},
-	{"Призывать к чему-либо",			"ON_LOOKERS",		"shout_02",				4.0, true,  0, 0, 0, 0},
-	{"Сходить по-маленькому",			"PAULNMAC",			"Piss_loop",			4.0, true,  0, 0, 0, 0},
-	{"Гангстерский жест",				"GHANDS",			"gsign1LH", 			3.0, true,  0, 0, 0, 0},
-	{"Голосовать на остановке",			"ped",				"IDLE_taxi", 			3.0, true,  0, 0, 0, 0},
-	{"Удар ногой",						"POLICE",			"Door_Kick",			4.0, false, 0, 0, 0, 0},
-	{"Стучаться в дверь",				"POLICE",			"CopTraf_Stop",			4.0, true,  0, 0, 0, 0},
-	{"Устроить бунт",					"RIOT",				"RIOT_ANGRY_B",			4.0, true,  0, 0, 0, 0},
-	{"Пританцовывать",					"RAPPING",			"RAP_C_Loop",			4.0, true,  0, 0, 0, 0},
-	{"Лечь на землю (2)",				"SWAT",				"gnstwall_injurd",		4.0, true,  0, 0, 0, 0},
-	{"Плохое самочувствие",				"SWEET",			"Sweet_injuredloop",	4.0, true,  0, 0, 0, 0},
-	{"Приветствие 1",					"RIOT",				"RIOT_ANGRY",			4.0, false, 0, 0, 0, 0},
-	{"Приветствие 2",					"GHANDS",			"gsign2",				4.0, false, 0, 0, 0, 0},
-	{"Приветствие 3",					"GHANDS",			"gsign5",				4.0, false, 0, 0, 0, 0},
-	{"Приветствие 4",					"GHANDS",			"gsign4",				4.0, false, 0, 0, 0, 0}
+	{"Movimiento de danza oriental",		"BSKTBALL",			"BBALL_idle",			4.0, true,  0, 0, 0, 0},
+	{"Llamar a alguien",					"CAMERA",			"camstnd_cmon",			4.0, true,  0, 0, 0, 0},
+	{"ЎManos arriba!",					"PED",				"HANDSUP",				4.0, 2, 1, 0, 1, 0},
+	{"Dormir de lado",					"CRACK",			"crckidle2",			4.0, true,  0, 0, 0, 0},
+	{"Dormir boca arriba",				"CRACK",			"crckidle4",			4.0, true,  0, 0, 0, 0},
+	{"Mirar alrededor",					"DEALER",			"DEALER_IDLE",			4.0, true,  0, 0, 0, 0},
+	{"Apoyarse de lado",				"GANGS",			"leanIDLE",				4.0, true,  0, 0, 0, 0},
+	{"Empujar con el hombro",			"GANGS",			"shake_carSH",			4.0, false, 0, 0, 0, 0},
+	{"Pensativo",						"GANGS",			"smkcig_prtl",			4.0, false, 0, 0, 0, 0},
+	{"Recostarse apoyado en la mano",	"BEACH",			"ParkSit_W_loop",		4.0, true,  0, 0, 0, 0},
+	{"Sentarse en una silla",			"INT_HOUSE",		"LOU_Loop",				4.0, true,  0, 0, 0, 0},
+	{"Sentado cansado frente al PC",		"INT_OFFICE",		"OFF_Sit_Bored_Loop",	4.0, true,  0, 0, 0, 0},
+	{"Sentarse a la mesa",				"INT_OFFICE",		"OFF_Sit_Idle_Loop",	4.0, true,  0, 0, 0, 0},
+	{"Sentarse y teclear",				"INT_OFFICE",		"OFF_Sit_Type_Loop",	4.0, true,  0, 0, 0, 0},
+	{"Coger algo y examinarlo",			"INT_SHOP",			"shop_shelf",			4.0, false, 0, 0, 0, 0},
+	{"Sentarse con pierna cruzada",		"JST_BUISNESS",		"girl_02",				4.0, true,  0, 0, 0, 0},
+	{"Negarse a algo",					"KISSING",			"GF_StreetArgue_02",	4.0, false, 0, 0, 0, 0},
+	{"Besarse 1",						"KISSING",			"Grlfrd_Kiss_01",		4.0, false, 0, 0, 0, 0},
+	{"Besarse 2",						"KISSING",			"Grlfrd_Kiss_02",		4.0, false, 0, 0, 0, 0},
+	{"Besarse 3",						"KISSING",			"Grlfrd_Kiss_03",		4.0, false, 0, 0, 0, 0},
+	{"Mover brazos en el sitio",		"LOWRIDER",			"RAP_B_Loop",			4.0, true,  0, 0, 0, 0},
+	{"Respiraciуn artificial",			"MEDIC",			"CPR",					4.0, false, 0, 0, 0, 0},
+	{"Abofetear a alguien en el suelo",	"MISC",				"bitchslap",			4.0, true,  0, 0, 0, 0},
+	{"Espiar por algo",					"MISC",				"bng_wndw",				4.0, false, 0, 0, 0, 0},
+	{"Movimientos de torero",			"MISC",				"KAT_Throw_K",			4.0, false, 0, 0, 0, 0},
+	{"Sentarse en silla (2)",			"MISC",				"SEAT_LR",				4.0, true,  0, 0, 0, 0},
+	{"Sentarse en silla (3)",			"ped",				"SEAT_idle",			4.0, true,  0, 0, 0, 0},
+	{"Mirar hacia arriba",				"ON_LOOKERS",		"lkup_loop",			4.0, true,  0, 0, 0, 0},
+	{"Seсalar hacia arriba",			"ON_LOOKERS",		"Pointup_loop",			4.0, true,  0, 0, 0, 0},
+	{"Mostrar miedo",					"ON_LOOKERS",		"panic_loop",			4.0, true,  0, 0, 0, 0},
+	{"Incitar a algo",					"ON_LOOKERS",		"shout_02",				4.0, true,  0, 0, 0, 0},
+	{"Orinar",							"PAULNMAC",			"Piss_loop",			4.0, true,  0, 0, 0, 0},
+	{"Gesto de pandillero",				"GHANDS",			"gsign1LH", 			3.0, true,  0, 0, 0, 0},
+	{"Hacer autostop",					"ped",				"IDLE_taxi", 			3.0, true,  0, 0, 0, 0},
+	{"Patada fuerte",					"POLICE",			"Door_Kick",			4.0, false, 0, 0, 0, 0},
+	{"Golpear a la puerta",				"POLICE",			"CopTraf_Stop",			4.0, true,  0, 0, 0, 0},
+	{"Provocar disturbios",				"RIOT",				"RIOT_ANGRY_B",			4.0, true,  0, 0, 0, 0},
+	{"Bailar suavemente",				"RAPPING",			"RAP_C_Loop",			4.0, true,  0, 0, 0, 0},
+	{"Recostarse en el suelo (2)",		"SWAT",				"gnstwall_injurd",		4.0, true,  0, 0, 0, 0},
+	{"Malestar fнsico",					"SWEET",			"Sweet_injuredloop",	4.0, true,  0, 0, 0, 0},
+	{"Saludo 1",						"RIOT",				"RIOT_ANGRY",			4.0, false, 0, 0, 0, 0},
+	{"Saludo 2",						"GHANDS",			"gsign2",				4.0, false, 0, 0, 0, 0},
+	{"Saludo 3",						"GHANDS",			"gsign5",				4.0, false, 0, 0, 0, 0},
+	{"Saludo 4",						"GHANDS",			"gsign4",				4.0, false, 0, 0, 0, 0}
 };
 new anim_list_items[34 * (sizeof(anim_list)+1) + 1];
 new
@@ -5380,62 +5362,62 @@ stock PlayerText:CreatePlayerTextDrawBeta(playerid, Float:x, Float:y, text[])
 }
 new g_teleport[38][E_TELEPORT_STRUCT] =
 {
-	{"Завод\n{33CC00}Производственный цех", -1060.9310, 2208.5684, 38.0988, 0, 18.2589,-7.7952,1380.9985, 90.0, 1, 1, T_ACTION_TYPE_BLOCK_LEAVE_AREA},
+	{"Fбbrica\n{33CC00}Taller industrial", -1060.9310, 2208.5684, 38.0988, 0, 18.2589,-7.7952,1380.9985, 90.0, 1, 1, T_ACTION_TYPE_BLOCK_LEAVE_AREA},
 	{"", 21.0981,-7.3687,1380.9985, 1, -1060.7987,2203.4385,38.0989, 180.0, 0, 0},
 	// -------------------------------------------------------------------------------
-	{"Военкомат", 1919.4528,2304.0503,15.5746, 0, 498.0520,1492.1211,1501.0000, 358.9150, 1, 1},
-	{"Выход", 498.1315,1490.2589,1501.0000, 1, 1916.7314,2302.4727,15.5746,120.4222, 0, 0},
+	{"Reclutamiento militar", 1919.4528,2304.0503,15.5746, 0, 498.0520,1492.1211,1501.0000, 358.9150, 1, 1},
+	{"Salida", 498.1315,1490.2589,1501.0000, 1, 1916.7314,2302.4727,15.5746,120.4222, 0, 0},
 	//====================================
-	{"Радио-центр", -317.8738,816.2292,13.0515, 0, 1999.8596,-0.0805,1381.0035,88.6506, 1, 1},
-	{"Выход", 2002.2726,0.2222,1381.0035, 1, -317.6269,819.8456,13.0515,10.0754, 0, 0},
+	{"Centro de radio", -317.8738,816.2292,13.0515, 0, 1999.8596,-0.0805,1381.0035,88.6506, 1, 1},
+	{"Salida", 2002.2726,0.2222,1381.0035, 1, -317.6269,819.8456,13.0515,10.0754, 0, 0},
 	//====================================
-	{"Автошкола", -2561.979980,40.261657,27.879764, 0, -604.007202,-308.104492,798.981994, 1, 1},
-	{"Выход", -605.495056,-308.625366,798.981994,87, 1, -2561.733398,37.204780,27.866283,180.017257, 0, 0},
+	{"Autoescuela", -2561.979980,40.261657,27.879764, 0, -604.007202,-308.104492,798.981994, 1, 1},
+	{"Salida", -605.495056,-308.625366,798.981994,87, 1, -2561.733398,37.204780,27.866283,180.017257, 0, 0},
 	//-------------------------------------
-	{"Правительство области", -141.548187, 616.472656, 12.396825, 0, -896.890319,-1561.613769,1398.778808, 0,1},
-	{"Выход", -894.320007,-1558.577636,1398.778808, 1, -141.875701,614.843200,12.396825, 0, 0},
+	{"Gobierno regional", -141.548187, 616.472656, 12.396825, 0, -896.890319,-1561.613769,1398.778808, 0,1},
+	{"Salida", -894.320007,-1558.577636,1398.778808, 1, -141.875701,614.843200,12.396825, 0, 0},
  	// -------------------------------------------------------------------------------
-	{"Городская больница", -287.528564,569.952270,12.807999, 0, 1501.540039,2488.010986,2501.000000, 90.0, 1, 1},
-	{"Выход", 1501.575195,2487.307617,2501.000000, 1, -286.179077,575.602844,12.465734, 0, 0},
+	{"Hospital de la ciudad", -287.528564,569.952270,12.807999, 0, 1501.540039,2488.010986,2501.000000, 90.0, 1, 1},
+	{"Salida", 1501.575195,2487.307617,2501.000000, 1, -286.179077,575.602844,12.465734, 0, 0},
 	// -------------------------------------------------------------------------------
-	{"Банк", 395.446350,762.707275,12.630935, 0, 2913.4043,2484.8474,1051.0000,84.5306, 1, 5}, // вход в Центральный Банк Арзамаса
-	{"Выход", 2915.3127,2485.0847,1051.0000, 5, 394.693603,760.181091,12.624366,126.185203, 0, 0}, // выход из Центральный Банк Арзамаса
+	{"Banco", 395.446350,762.707275,12.630935, 0, 2913.4043,2484.8474,1051.0000,84.5306, 1, 5}, // entrada al Banco Central de Arzamas
+	{"Salida", 2915.3127,2485.0847,1051.0000, 5, 394.693603,760.181091,12.624366,126.185203, 0, 0}, // salida del Banco Central de Arzamas
 	//
-	{"Банк", 18534534451.496094535343,2037.295435346630,16.5183454354316, 0, 2890.008355435545300,2483.790283,66464.760, 1, 1}, // вход в банк батырево
-	{"Выход", 2887.036621,2481.411376,1051.004760, 100, 1852.051269,2039.586425,16.511747, 0, 0}, // выход из банка батырево
+	{"Banco", 18534534451.496094535343,2037.295435346630,16.5183454354316, 0, 2890.008355435545300,2483.790283,66464.760, 1, 1}, // entrada al banco de Batyreyevo
+	{"Salida", 2887.036621,2481.411376,1051.004760, 100, 1852.051269,2039.586425,16.511747, 0, 0}, // salida del banco de Batyreyevo
 	// -------------------------------------------------------------------------------
-	{"Шахта", 2381.711181,1721.583251,-2.212459, 0, 547.6224,500.7729,998.7578, 180.6500, 1, 0, T_ACTION_TYPE_BLOCK_LEAVE_AREA}, // вход в шахту
-	{"", 547.4839,502.4532,998.7578, 0, 2380.629394,1724.260742,-2.177667, 0, 0}, // выход из шахты
+	{"Mina", 2381.711181,1721.583251,-2.212459, 0, 547.6224,500.7729,998.7578, 180.6500, 1, 0, T_ACTION_TYPE_BLOCK_LEAVE_AREA}, // entrada a la mina
+	{"", 547.4839,502.4532,998.7578, 0, 2380.629394,1724.260742,-2.177667, 0, 0}, // salida de la mina
 	// -------------------------------------------------------------------------------
-	{"Здание\nГИБДД", 1907.3573,-2229.1538,12.1824, 0, 2893.8088,1484.0917,1551.9464, 90.0, 1, 1}, // вход ГИБДД
-	{"Выход", 2893.9187,1481.6239,1551.9464, 1, 1907.8326,-2231.9600,11.5150, 75.8276, 0, 0}, // выход ГИБДД
+	{"Edificio\nGIBDD", 1907.3573,-2229.1538,12.1824, 0, 2893.8088,1484.0917,1551.9464, 90.0, 1, 1}, // entrada GIBDD
+	{"Salida", 2893.9187,1481.6239,1551.9464, 1, 1907.8326,-2231.9600,11.5150, 75.8276, 0, 0}, // salida GIBDD
 	// -------------------------------------------------------------------------------
-	{"Здание\nУМВД", 2576.0847,-2416.1118,22.4946, 0, 2893.8088,1484.0917,1551.9464, 90.0, 1, 2}, // вход УМВД
-	{"", 2893.9187,1481.6239,1551.9464, 2, 2579.0364,-2415.8279,21.9922,266.6365, 0, 0, T_ACTION_TYPE_LEAVE_PPS}, // выход УМВД
+	{"Edificio\nUMVD", 2576.0847,-2416.1118,22.4946, 0, 2893.8088,1484.0917,1551.9464, 90.0, 1, 2}, // entrada UMVD
+	{"", 2893.9187,1481.6239,1551.9464, 2, 2579.0364,-2415.8279,21.9922,266.6365, 0, 0, T_ACTION_TYPE_LEAVE_PPS}, // salida UMVD
 	// -------------------------------------------------------------------------------
-	{"Федеральная\nСлужба Безопасности", -2400.231201,-394.382232,30.582729, 0, 2891.885009,1988.608154,2050.988525, 1, 1},
-	{"Выход", 2893.882568,1987.181396,2050.988525, 1, -2400.234619,-391.962707,30.582712, 0, 0},
+	{"Servicio Federal de Seguridad", -2400.231201,-394.382232,30.582729, 0, 2891.885009,1988.608154,2050.988525, 1, 1},
+	{"Salida", 2893.882568,1987.181396,2050.988525, 1, -2400.234619,-391.962707,30.582712, 0, 0},
 	// -------------------------------------------------------------------------------
-	{"Арзамасское ОПГ", 435.323699,1046.812500,12.002637, 0, -2.445545,486.663726,1381.002197, 90.0, 1, 1}, // вход ОПГ АРЗ
-	{"Выход", -2.405641,483.553100,1381.002197, 1, 439.759002,1046.600097,12.002637, 75.8276, 0, 0}, // выход ОПГ АРЗ
+	{"Clan Arzamas OPJ", 435.323699,1046.812500,12.002637, 0, -2.445545,486.663726,1381.002197, 90.0, 1, 1}, // entrada OPJ Arzamas
+	{"Salida", -2.405641,483.553100,1381.002197, 1, 439.759002,1046.600097,12.002637, 75.8276, 0, 0}, // salida OPJ Arzamas
 	//--------------------------------------------------------------------------------
-	{"Батыревское ОПГ", 1937.373046,2160.891357,15.659812, 0, -2.445545,486.663726,1381.002197, 90.0, 1, 2}, // вход ОПГ БАТ
-	{"Выход", -2.405641,483.553100,1381.002197, 2, 1942.156372,2161.284179,15.705187,270.503204, 0, 0}, // выход ОПГ БАТ
+	{"Clan Batyreyevo OPJ", 1937.373046,2160.891357,15.659812, 0, -2.445545,486.663726,1381.002197, 90.0, 1, 2}, // entrada OPJ Batyreyevo
+	{"Salida", -2.405641,483.553100,1381.002197, 2, 1942.156372,2161.284179,15.705187,270.503204, 0, 0}, // salida OPJ Batyreyevo
 	//--------------------------------------------------------------------------------
-	{"Лыткаринское ОПГ", -2396.364501,58.339324,27.178485, 0, -2.445545,486.663726,1381.002197, 90.0, 1, 3}, // вход ОПГ ЛЫТ
-	{"Выход", -2.405641,483.553100,1381.002197, 3, -2398.436523,58.439659,26.529575, 0, 0}, // выход ОПГ ЛЫТ
+	{"Clan Lytkarino OPJ", -2396.364501,58.339324,27.178485, 0, -2.445545,486.663726,1381.002197, 90.0, 1, 3}, // entrada OPJ Lytkarino
+	{"Salida", -2.405641,483.553100,1381.002197, 3, -2398.436523,58.439659,26.529575, 0, 0}, // salida OPJ Lytkarino
 	// -------------------------------------------------------------------------------
-	{"Воинская часть", 1666.571533,1782.552612,16.400112, 0, 2924.4121,1516.5619,1051.0070,86.7233, 1, 1}, // армия вход
-	{"Выход", 2926.5344,1516.7698,1051.0070, 1, 1666.857005,1774.437988,16.252780,173.657318, 0, 0},  // армия
+	{"Unidad militar", 1666.571533,1782.552612,16.400112, 0, 2924.4121,1516.5619,1051.0070,86.7233, 1, 1}, // entrada al ejйrcito
+	{"Salida", 2926.5344,1516.7698,1051.0070, 1, 1666.857005,1774.437988,16.252780,173.657318, 0, 0},  // salida del ejйrcito
 	// -------------------------------------------------------------------------------
-	{"Транспортная компания", 2327.687744,2009.634887,16.620204, 0, -0.150279,2501.513916,2011.005126,3.527976, 1, 0}, // ВХОД ТК
-	{"Выход", -0.290898,2500.24484,2011.005126, 0, 2328.029795,2012.408081,16.121875,359.530181, 0, 0}, // ВЫХОД ТК
+	{"Compaснa de transporte", 2327.687744,2009.634887,16.620204, 0, -0.150279,2501.513916,2011.005126,3.527976, 1, 0}, // entrada a TC
+	{"Salida", -0.290898,2500.24484,2011.005126, 0, 2328.029795,2012.408081,16.121875,359.530181, 0, 0}, // salida de TC
     // -------------------------------------------------------------------------------
-    {"Грузчик", 2562.985595,-2063.290039,21.968742, 0, 692.352355,-5.608996,1392.100219,104.434371, 180.6500, 1, 1, T_ACTION_TYPE_BLOCK_LEAVE_AREA}, // вход грузчик
-	{"Выход", 695.123962,-5.009582,1392.100219, 1, 2563.032470,-2066.719482,21.960937,184.743835, 0, 0}, // выход грузчик
+    {"Cargador", 2562.985595,-2063.290039,21.968742, 0, 692.352355,-5.608996,1392.100219,104.434371, 180.6500, 1, 1, T_ACTION_TYPE_BLOCK_LEAVE_AREA}, // entrada cargador
+	{"Salida", 695.123962,-5.009582,1392.100219, 1, 2563.032470,-2066.719482,21.960937,184.743835, 0, 0}, // salida cargador
 	// -------------------------------------------------------------------------------
-    {"Авторынок", 1980.963134,-545.953125,12.500099, 0, 441.133026,982.921875,1001.000000,272.154479, 1, 101}, // вход авторынок
-	{"Выход", 437.271942,982.627380,1001.000000, 101, 1981.171997,-551.695007,11.974724,169.465560, 0, 0} // выход авторынок
+    {"Mercado de autos", 1980.963134,-545.953125,12.500099, 0, 441.133026,982.921875,1001.000000,272.154479, 1, 101}, // entrada mercado de autos
+	{"Salida", 437.271942,982.627380,1001.000000, 101, 1981.171997,-551.695007,11.974724,169.465560, 0, 0} // salida mercado de autos
     // -------------------------------------------------------------------------------
 };
 //new g_teleport_object[MAX_PLAYERS][2];
@@ -5453,102 +5435,101 @@ enum
 new
 	g_teleport_list[][E_TELEPORT_LIST] =
 {
-	{"Отель",					-119.0193, 969.3237, 12.1494},
-	{"Отель 2",					-548.8768, -1448.1810, 41.0965},
-	{"Канализация",				594.2696, -450.0134, 975.0784},
-	{"Ком. помещение",		 	587.5798, -349.8280, 977.448},
-	{"Вентиляция",		 		607.7148, -314.8979, 976.4209},
-	{"Хранилище",				897.7623, -786.0826, 1000.8899},
-	{"База Автомехаников",		1175.0863, 2506.8088, 12.4769},
-	{"Остров \"Мальдивы\"",		-4686.6313, 220.6366, 3.0999},
-	{"Шахта",					2317.0410, 1756.6783, 0.9807},
-	{"Тайный инт в Лыткарино",	-2424.5818, 2846.3291, 40.7908},
-	{"Квартира, средний класс",	648.2059, -12.0030, 1001.7723},
-	{"Квартира, высокий класс",	574.6052, 0.7850, 1001.8796},
-	{"Дом, средний класс", 		237.0204, -137.1225, 999.0594},
-	{"Респавн №1",				537.7201,1676.0344,19.1206},
-	{"Респавн №2",				-89.0553,304.6467,12.1026},
-	{"Завод",					-1050.7592,2157.8240,38.2916},
-	{"Эдово",					-2368.0400,2730.2029,37.7892},
-	{"Лыткарино",				-2452.0974,172.7007,21.1570},
-	{"Ферма",					948.6425,-279.7724,4.1404},
-	{"Лесопилка",				2370.0105,-613.3305,12.0020},
-	{"Батырево",				1857.3860,2248.2798,15.2729},
-	{"Салон сотовой связи",		662.4909, -11.8230, 1010.8436},
-	{"Нефтедобывающий завод",	333.0648, -457.6504, 4.2218},
-	{"Нефтеперерабатывающий завод",	1015.6828, 638.0305, 12.0186}
-	// {"Подьезд",					630.4014, -176.7587, 997.6467}
+	{"Hotel",						-119.0193, 969.3237, 12.1494},
+	{"Hotel 2",						-548.8768, -1448.1810, 41.0965},
+	{"Canalizaciуn",					594.2696, -450.0134, 975.0784},
+	{"Compartimento tйcnico",		587.5798, -349.8280, 977.448},
+	{"Ventilaciуn",					607.7148, -314.8979, 976.4209},
+	{"Almacйn",						897.7623, -786.0826, 1000.8899},
+	{"Base de Mecбnicos",			1175.0863, 2506.8088, 12.4769},
+	{"Isla \"Maldivas\"",			-4686.6313, 220.6366, 3.0999},
+	{"Mina",						2317.0410, 1756.6783, 0.9807},
+	{"Interior secreto en Lytkarino", -2424.5818, 2846.3291, 40.7908},
+	{"Apartamento, clase media",	648.2059, -12.0030, 1001.7723},
+	{"Apartamento, clase alta",		574.6052, 0.7850, 1001.8796},
+	{"Casa, clase media", 			237.0204, -137.1225, 999.0594},
+	{"Respawn №1",					537.7201, 1676.0344, 19.1206},
+	{"Respawn №2",					-89.0553, 304.6467, 12.1026},
+	{"Fбbrica",						-1050.7592, 2157.8240, 38.2916},
+	{"Йdovo",						-2368.0400, 2730.2029, 37.7892},
+	{"Lytkarino",					-2452.0974, 172.7007, 21.1570},
+	{"Granja",						948.6425, -279.7724, 4.1404},
+	{"Aserradero",					2370.0105, -613.3305, 12.0020},
+	{"Batyreyevo",					1857.3860, 2248.2798, 15.2729},
+	{"Tienda de telefonнa mуvil",	662.4909, -11.8230, 1010.8436},
+	{"Planta de petrуleo", 333.0648, -457.6504, 4.2218},
+	{"Planta de petrуleo", 1015.6828, 638.0305, 12.0186}
+	// {"Entrada de edificio",		630.4014, -176.7587, 997.6467}
 };
-
 // ------------------------------------------
 new driving_tutorial[4][E_DRIVING_TUTORIAL_STRUCT] =
 {
 	{
-		"Управление системами автомобиля",
-		"{669900}Ниже приведен перечень клавиш управления транспортом и их описание:\n\n"\
-		"{3399FF}Левый Ctrl\t{FFFFFF}завести или заглушить двигатель\n"\
-		"{3399FF}Левый Alt\t{FFFFFF}включить или выключить фары\n"\
-		"{3399FF}Правый Ctrl\t{FFFFFF}открыть или закрыть машину {9966FF}(только для домашней машины)\n"\
-		"{3399FF}Num 4\t\t{FFFFFF}включить или выключить ограничитель скорости\n"\
-		"{3399FF}Num 8\t\t{FFFFFF}управление капотом и багажником {9966FF}(если они имеются у данной модели)\n"\
-		"{3399FF}Num 2\t\t{FFFFFF}заправить транспорт {9966FF}(подробнее в следующих разделах)\n\n"\
-		"{FFFF00}Постарайтесь запомнить назначения клавиш управления\n"\
-		"Когда будете готовы нажмите \"Далее\""
+		"Control de los sistemas del vehнculo",
+		"{669900}A continuaciуn se muestra una lista de teclas para controlar el vehнculo y su descripciуn:\n\n"\
+		"{3399FF}Ctrl izquierdo\t{FFFFFF}Encender o apagar el motor\n"\
+		"{3399FF}Alt izquierdo\t{FFFFFF}Encender o apagar las luces\n"\
+		"{3399FF}Ctrl derecho\t{FFFFFF}Abrir o cerrar el coche {9966FF}(solo para tu vehнculo personal)\n"\
+		"{3399FF}Num 4\t\t{FFFFFF}Activar o desactivar el limitador de velocidad\n"\
+		"{3399FF}Num 8\t\t{FFFFFF}Controlar el capу y maletero {9966FF}(si la modelo los tiene)\n"\
+		"{3399FF}Num 2\t\t{FFFFFF}Repostar combustible {9966FF}(mбs detalles en secciones siguientes)\n\n"\
+		"{FFFF00}Intenta memorizar las funciones de cada tecla.\n"\
+		"Cuando estйs listo, haz clic en \"Siguiente\""
 	},
 	{
-		"Панель индикаторов",
-		"{FFFFFF}Панель индикаторов появляется в правом нижнем углу экрана как только вы заходите в любой транспорт\n"\
-		"Она информирует водителя о его текущем состоянии. Итак, рассмотрим основные элементы этой панели:\n\n"\
+		"Panel de indicadores",
+		"{FFFFFF}El panel de indicadores aparece en la esquina inferior derecha de la pantalla cuando entras en cualquier vehнculo.\n"\
+		"Proporciona al conductor informaciуn sobre su estado actual. Veamos los elementos principales:\n\n"\
 		"\t{3366FF}25 km/h  {00CCFF}Fuel: 45  {006699}1000\n"\
 		"\t{00CC00}Open  {FF3300}max  {FFFFFF}E {009933}S   M {FFFFFF}L B\n\n"\
-		"{FFFF00}На первой строчке панели находятся числовые индикаторы:\n"\
-		"{3366FF}25 km/h\t{FFFFFF}показывает текущую скорость транспорта\n"\
-		"{00CCFF}Fuel: 45\t{FFFFFF}показывает количество бензина в баке\n"\
-		"{006699}1000\t\t{FFFFFF}показывает \"здоровье\" транспорта. Если у него нет повреждений, то оно будет равно 1000\n\n"\
-		"{FFFF00}На второй строчке находятся цветовые индикаторы:\n"\
-		"{00CC00}Open\t\t{FFFFFF}(или {FF3300}Close{FFFFFF}) показывают открыт или закрыт транспорт\n"\
-		"{FF3300}max\t\t{FFFFFF}загорается красным при включенном ограничителе скорости\n"\
-		"E\t\tзагорается красным при низком уровне бензина в баке\n"\
-		"{CC99CC}S\t\t{FFFFFF}загорается пурпурным при включенной сигнализации\n"\
-		"{009933}M\t\t{FFFFFF}индикатор включенного двигателя\n"\
-		"L\t\tиндикатор включенного света фар\n"\
-		"B\t\tзагорается красным при открытом багажнике или капоте\n\n"\
-		"{9966FF}Примечания:\n"\
-		"1. Панель индикаторов обновляется раз в секунду\n"\
-		"2. Выключенные индикаторы во втором ряду {FFFFFF}белого {9966FF}цвета"
+		"{FFFF00}En la primera lнnea estбn los indicadores numйricos:\n"\
+		"{3366FF}25 km/h\t{FFFFFF}Muestra la velocidad actual del vehнculo\n"\
+		"{00CCFF}Fuel: 45\t{FFFFFF}Muestra la cantidad de gasolina en el tanque\n"\
+		"{006699}1000\t\t{FFFFFF}Indica la \"salud\" del vehнculo. Si no tiene daсos, serб 1000\n\n"\
+		"{FFFF00}En la segunda lнnea estбn los indicadores de color:\n"\
+		"{00CC00}Open\t\t{FFFFFF}(o {FF3300}Close{FFFFFF}) Indica si el vehнculo estб abierto o cerrado\n"\
+		"{FF3300}max\t\t{FFFFFF}Se enciende en rojo cuando el limitador de velocidad estб activado\n"\
+		"E\t\tSe enciende en rojo cuando el nivel de combustible es bajo\n"\
+		"{CC99CC}S\t\t{FFFFFF}Se enciende en morado cuando la alarma estб activada\n"\
+		"{009933}M\t\t{FFFFFF}Indicador del motor encendido\n"\
+		"L\t\tIndicador de luces de faros encendidas\n"\
+		"B\t\tSe enciende en rojo si el maletero o el capу estбn abiertos\n\n"\
+		"{9966FF}Notas:\n"\
+		"1. El panel de indicadores se actualiza cada segundo\n"\
+		"2. Los indicadores apagados en la segunda fila son de color {FFFFFF}blanco"
 	},
 	{
-		"Заправка и ремонт",
-		"{FFFFFF}Транспорт время от времени необходимо заправлять. Сделать это можно двумя способами:\n\n"\
-		"{FFFF00}1. На заправочной станции\n"\
-		"{FFFFFF}Для этого подъедьте к ней и нажмите {3366FF}Num 2{FFFFFF}. Каждое нажатие заправляет ваш транспорт на 10 литров\n\n"\
-		"{FFFF00}2. Заправка с канистры\n"\
-		"{FFFFFF}Такой способ подойдет если автомобиль не может ездить из-за отсутствия бензина\n"\
-		"Найдите ближайшую заправку и напишите {3366FF}/buyfuel{FFFFFF}. Вы получите канистру емкостью 15 литров\n"\
-		"После этого просто подойдите к транспорту, который хотите заправить. 15 литров вполне хватит чтобы доехать до ближайшей заправки\n\n"\
-		"{66CCCC}Полезные советы:\n"\
-		"1. Бензобак может вместить максимум 150 литров бензина. Это хватит на 50 минут беспрерывной работы двигателя\n"\
-		"2. Всегда выключайте двигатель когда выходите из машины или долго стоите на месте! Этим вы намного уменьшите расход бензина\n"\
-		"3. Чтобы не бежать за канистрой бензина если бензобак опустел можно вызвать механика (/c)\n\n"\
-		"{99CC66}Починить транспорт можно в любом покрасочном салоне либо вызвав механика (/c)\n"\
-		"Обратите внимание, что если купленный или арендованный вами транспорт взорвется, то придется покупать или арендовать его заново!"
+		"Repostaje y reparaciуn",
+		"{FFFFFF}El vehнculo necesita ser repostado de vez en cuando. Puedes hacerlo de dos formas:\n\n"\
+		"{FFFF00}1. En una estaciуn de servicio\n"\
+		"{FFFFFF}Acйrcate a una gasolinera y presiona {3366FF}Num 2{FFFFFF}. Cada pulsaciуn aсade 10 litros al tanque\n\n"\
+		"{FFFF00}2. Repostar con bidуn\n"\
+		"{FFFFFF}Este mйtodo es ъtil si el coche no puede moverse por falta de gasolina.\n"\
+		"Ve a la gasolinera mбs cercana y escribe {3366FF}/buyfuel{FFFFFF}. Obtendrбs un bidуn de 15 litros.\n"\
+		"Luego, acйrcate al vehнculo que deseas llenar. Con 15 litros serб suficiente para llegar a la gasolinera mбs cercana.\n\n"\
+		"{66CCCC}Consejos ъtiles:\n"\
+		"1. El tanque de gasolina tiene una capacidad mбxima de 150 litros. Eso equivale a unos 50 minutos de funcionamiento continuo del motor\n"\
+		"2. ЎSiempre apaga el motor cuando sales del coche o estбs detenido por mucho tiempo! Asн ahorrarбs combustible\n"\
+		"3. Si te quedas sin gasolina, en lugar de ir a buscar un bidуn, puedes llamar a un mecбnico (/c)\n\n"\
+		"{99CC66}Puedes reparar tu vehнculo en cualquier taller de pintura o llamando a un mecбnico (/c).\n"\
+		"Ten en cuenta que si tu vehнculo comprado o alquilado explota, tendrбs que volver a comprarlo o alquilarlo."
 	},
 	{
-		"Правила дорожного движения",
-		"{66CC00}1. Общие положения\n"\
-		"{FFFFFF}Обгон транспортных средств разрешен только с левой стороны\n"\
-		"При этом водитель должен убедиться что встречная полоса свободна на достаточном для обгона расстоянии\n"\
-		"При ДТП водителям рекомендуется вызвать полицию (/c) и дождаться приезда ГИБДД\n"\
-		"{66CC00}2. Скорость движения\n"\
-		"{FFFFFF}Ограничение скорости движения в пределах городов и поселков 50 км/ч\n"\
-		"За пределами населенных пунктов ограничений скорости нет\n"\
-		"Для соблюдения скоростного режима рекомендуется пользоваться ограничителем скорости, который включается клавишей {3366FF}Num 4\n"\
-		"{66CC00}3. Остановка и стоянка\n"\
-		"{FFFFFF}Остановка и стоянка транспортных средств разрешается только на обочине дороги или в специально отведенных для этого местах\n"\
-		"За нарушение этого правила ваш автомобиль может быть отправлен на штрафстоянку\n"\
-		"{66CC00}4. ГИБДД\n"\
-		"{FFFFFF}При виде автомобиля с включенной сиреной водитель обязан снизить скорость и прижаться к обочине\n"\
-		"Водитель обязан предъявить работнику ГИБДД документы, которые он попросит"
+		"Normas de trбfico",
+		"{66CC00}1. Disposiciones generales\n"\
+		"{FFFFFF}El adelantamiento de vehнculos solo estб permitido por la izquierda.\n"\
+		"Ademбs, el conductor debe asegurarse de que el carril contrario estй libre a una distancia suficiente para adelantar.\n"\
+		"En caso de accidente, se recomienda llamar a la policнa (/c) y esperar la llegada de la GIBDD.\n"\
+		"{66CC00}2. Lнmites de velocidad\n"\
+		"{FFFFFF}El lнmite de velocidad dentro de ciudades y pueblos es de 50 km/h.\n"\
+		"Fuera de zonas urbanas no hay lнmite de velocidad.\n"\
+		"Para cumplir con los lнmites, se recomienda usar el limitador de velocidad, activado con la tecla {3366FF}Num 4.\n"\
+		"{66CC00}3. Parada y estacionamiento\n"\
+		"{FFFFFF}Detener o estacionar un vehнculo solo estб permitido en el arcйn o en бreas especialmente designadas.\n"\
+		"Si incumples esta regla, tu coche podrнa ser remolcado a un depуsito.\n"\
+		"{66CC00}4. GIBDD\n"\
+		"{FFFFFF}Al ver un coche con sirena encendida, el conductor debe reducir la velocidad y acercarse al arcйn.\n"\
+		"El conductor debe mostrar al agente de la GIBDD cualquier documento que le solicite."
 	}
 };
 
@@ -5587,124 +5568,125 @@ new const
 new driving_exam[12][E_DRIVING_EXAM_STRUCT] =
 {
 	{
-		"Что означает зеленая буква \"M\" на панели индикаторов?",
-		"Включенные фары\n"\
-		"Выключенные фары\n"\
-		"Включенный двигатель\n"\
-		"Выключенные двигатель\n"\
-		"Открытый багажник\n"\
-		"Закрытый багажник\n"\
-		"Включенная сигнализация\n"\
-		"Открытый капот",
+		"їQuй significa la letra verde \"M\" en el panel de indicadores?",
+		"Luces encendidas\n"\
+		"Luces apagadas\n"\
+		"Motor encendido\n"\
+		"Motor apagado\n"\
+		"Cajuela abierta\n"\
+		"Cajuela cerrada\n"\
+		"Alarma activada\n"\
+		"Cofre abierto",
 		3
 	},
 	{
-		"Какой клавишей вкл. и откл. фары?",
-		"Левый Ctrl\n"\
-		"Левый Alt\n"\
-		"Правый Ctrl\n"\
+		"їCon quй tecla se encienden y apagan las luces?",
+		"Ctrl izquierdo\n"\
+		"Alt izquierdo\n"\
+		"Ctrl derecho\n"\
 		"Num 2\n"\
 		"Num 4",
 		2
 	},
 	{
-		"Ограничение скорости движения по городу:",
-		"50 км/ч\n"\
-		"60 км/ч\n"\
-		"70 км/ч\n"\
-		"80 км/ч\n"\
-		"90 км/ч",
+		"Lнmite de velocidad dentro de la ciudad:",
+		"50 km/h\n"\
+		"60 km/h\n"\
+		"70 km/h\n"\
+		"80 km/h\n"\
+		"90 km/h",
 		1
 	},
 	{
-		"Чтобы заправиться на заправочной станции надо:",
-		"Вызвать механика\n"\
-		"Нажать {0099CC}правый Ctrl\n"\
-		"Ввести команду {0099CC}/fill\n"\
-		"Нажать {0099CC}левый Alt\n"\
-		"Нажать {0099CC}Num 2\n"\
-		"Ни один из вариантов не подходит",
+		"Para repostar en una gasolinera debes:",
+		"Llamar a un mecбnico\n"\
+		"Presionar {0099CC}Ctrl derecho\n"\
+		"Usar el comando {0099CC}/fill\n"\
+		"Presionar {0099CC}Alt izquierdo\n"\
+		"Presionar {0099CC}Num 2\n"\
+		"Ninguna de las opciones es correcta",
 		5
 	},
 	{
-		"Как включить или выключить двигатель?",
-		"Ввести команду {0099CC}/buyfuel\n"\
-		"Нажать {0099CC}левый Ctrl\n"\
-		"Нажать {0099CC}левый Alt\n"\
-		"Ввести команду {0099CC}/start\n"\
-		"Нажать {0099CC}Num 2\n"\
-		"Все ответы неверны",
+		"їCуmo encender o apagar el motor?",
+		"Usar el comando {0099CC}/buyfuel\n"\
+		"Presionar {0099CC}Ctrl izquierdo\n"\
+		"Presionar {0099CC}Alt izquierdo\n"\
+		"Usar el comando {0099CC}/start\n"\
+		"Presionar {0099CC}Num 2\n"\
+		"Ninguna respuesta es correcta",
 		2
 	},
 	{
-		"Что означает \"Fuel: 45\" на панели индикаторов?",
-		"Текущая скорость {0099CC}45 км/ч\n"\
-		"Уровень повреждений авто {0099CC}45 единиц\n"\
-		"Цвет транспорта {0099CC}45\n"\
-		"В бензобаке осталось {0099CC}45 литров\n"\
-		"Нет правильного ответа",
+		"їQuй significa \"Fuel: 45\" en el panel de indicadores?",
+		"Velocidad actual {0099CC}45 km/h\n"\
+		"Nivel de daсos del vehнculo {0099CC}45 unidades\n"\
+		"Color del vehнculo {0099CC}45\n"\
+		"Quedan {0099CC}45 litros en el tanque\n"\
+		"No hay respuesta correcta",
 		4
 	},
 	{
-		"Что можно сделать, чтобы сократить расход бензина?",
-		"Выйти из машины\n"\
-		"Выключить двигатель\n"\
-		"Отключить фары / сигнализацию\n"\
-		"Включить ограничитеть скорости\n"\
-		"Закрыть машину\n"\
-		"Отремонтировать транспорт",
+		"їQuй se puede hacer para reducir el consumo de gasolina?",
+		"Salir del vehнculo\n"\
+		"Apagar el motor\n"\
+		"Apagar luces / alarma\n"\
+		"Activar limitador de velocidad\n"\
+		"Cerrar el vehнculo\n"\
+		"Reparar el vehнculo",
 		2
 	},
 	{
-		"Как открыть или закрыть домашнюю машину?",
-		"Нажать {0099CC}Num 8\n"\
-		"Нажать {0099CC}левый Ctrl\n"\
-		"Нажать {0099CC}правый Ctrl\n"\
-		"Нажать {0099CC}Num 2\n"\
-		"Ввести команду {0099CC}/fill\n"\
-		"Ввести команду {0099CC}/buyfuel\n"\
-		"Все ответы неверны",
+		"їCуmo abrir o cerrar tu vehнculo personal?",
+		"Presionar {0099CC}Num 8\n"\
+		"Presionar {0099CC}Ctrl izquierdo\n"\
+		"Presionar {0099CC}Ctrl derecho\n"\
+		"Presionar {0099CC}Num 2\n"\
+		"Usar el comando {0099CC}/fill\n"\
+		"Usar el comando {0099CC}/buyfuel\n"\
+		"Ninguna respuesta es correcta",
 		3
 	},
 	{
-		"При полном бензобаке время работы двигателя?",
-		"20 минут\n"\
-		"30 минут\n"\
-		"40 минут\n"\
-		"50 минут\n"\
-		"1 час\n"\
-		"более 1 часа",
+		"їCon un tanque lleno cuбnto dura el motor encendido?",
+		"20 minutos\n"\
+		"30 minutos\n"\
+		"40 minutos\n"\
+		"50 minutos\n"\
+		"1 hora\n"\
+		"Mбs de 1 hora",
 		4
 	},
 	{
-		"Как включить или выключить ограничитель скорости?",
-		"Клавишей {0099CC}Num 2\n"\
-		"Клавишей {0099CC}Num 4\n"\
-		"Клавишей {0099CC}H\n"\
-		"Клавишей {0099CC}левый Ctrl\n"\
-		"Нет правильных ответов",
+		"їCуmo activar o desactivar el limitador de velocidad?",
+		"Con la tecla {0099CC}Num 2\n"\
+		"Con la tecla {0099CC}Num 4\n"\
+		"Con la tecla {0099CC}H\n"\
+		"Con la tecla {0099CC}Ctrl izquierdo\n"\
+		"Ninguna respuesta es correcta",
 		2
 	},
 	{
-		"На панели индикаторов загорелась \"Е\". Что это значит?",
-		"Был включен ограничитель скорости\n"\
-		"Был открыт капот или багажник\n"\
-		"Была включена сигнализация\n"\
-		"Низкий уровень бензина в баке\n"\
-		"Низкий уровень \"здоровья\" авто\n"\
-		"Включены фары",
+		"En el panel de indicadores se encendiу la \"E\". їQuй significa?",
+		"Se activу el limitador de velocidad\n"\
+		"El cofre o la cajuela estб abierto\n"\
+		"Se activу la alarma\n"\
+		"Nivel bajo de combustible en el tanque\n"\
+		"Nivel bajo de \"salud\" del vehнculo\n"\
+		"Luces encendidas",
 		4
 	},
 	{
-		"При виде автомобиля с включенной сиреной вы:",
-		"Продолжите движение с нормальной скоростью\n"\
-		"Продолжите движение снизив скорость\n"\
-		"Увеличите скорость\n"\
-		"Попытаетесь скрыться\n"\
-		"Среди предложенных вариантов нет правильного",
+		"Al ver un vehнculo con la sirena encendida, usted:",
+		"Continъa conduciendo a velocidad normal\n"\
+		"Continъa conduciendo reduciendo la velocidad\n"\
+		"Aumenta la velocidad\n"\
+		"Intenta escapar\n"\
+		"Ninguna de las anteriores es correcta",
 		5
 	}
 };
+
 new driving_exam_CP; // чепоинт сдачи на права
 
 new g_player_driving_exam[MAX_PLAYERS][E_PLAYER_DRIVING_EXAM_STRUCT];
@@ -5769,11 +5751,12 @@ new const
 // ------------------------------------------
 new g_bus_routes[4][E_BUS_ROUTE_STRUCT] =
 {
-	{"Арзамас — Завод",			0, 0},
-	{"Арзамас — Шахта", 		0, 0},
-	{"Арзамас — Лесопилка", 	0, 0},
-	{"Междугородный",			0, 0}
+	{"Arzamas — Fбbrica",		0, 0},
+	{"Arzamas — Mina", 			0, 0},
+	{"Arzamas — Aserradero", 	0, 0},
+	{"Interurbano",				0, 0}
 };
+
 new g_bus_routes_list[40 * (sizeof g_bus_routes) + 1];
 
 new g_bus_route[sizeof g_bus_routes][128][E_BUS_ROUTE_STEP_STRUCT] =
@@ -6429,53 +6412,54 @@ new g_last_m_timer_time;		// время последнего 1-мин таймера
 new const
 	numeric_name[7][11] =
 {
-	"первого",
-	"второго",
-	"третьего",
-	"четвертого",
-	"пятого",
-	"шестого",
-	"седьмого"
+	"primero",
+	"segundo",
+	"tercero",
+	"cuarto",
+	"quinto",
+	"sexto",
+	"sйptimo"
 };
 
 new const
 	job_name[6][18] =
 {
-	"Безработный",
-	"Водитель автобуса",
-	"Курьер",
-	"Автомеханик",
-	"Инкассатор",
-	"Дальнобойщик"
+	"Desempleado",
+	"Conductor de bus",
+	"Repartidor",
+	"Mecбnico",
+	"Transportador",
+	"Camionero"
 };
 
 new const
 	month_name[12][8 + 1] =
 {
-	"января",
-	"февраля",
-	"марта",
-	"апреля",
-	"мая",
-	"июня",
-	"июля",
-	"августа",
-	"сентября",
-	"октября",
-	"ноября",
-	"декабря"
+	"enero",
+	"febrero",
+	"marzo",
+	"abril",
+	"mayo",
+	"junio",
+	"julio",
+	"agosto",
+	"sep",
+	"oct",
+	"nov",
+	"dic"
 };
+
 
 new const
 	day_name[7][12] =
 {
-	"Понедельник",
-	"Вторник",
-	"Среда",
-	"Четверг",
-	"Пятница",
-	"Суббота",
-	"Воскресенье"
+	"Lunes",
+	"Martes",
+	"Miйrcoles",
+	"Jueves",
+	"Viernes",
+	"Sбbado",
+	"Domingo"
 };
 
 
@@ -6485,14 +6469,15 @@ new army_ammo_CP; // взятие патронов со склада воинской части
 new const
 	g_item_type[7][E_ITEM_STRUCT] =
 {
-	{"Error",		"ххх", 	false},
-	{"Деньги", 		"руб", 	true},
-	{"Канистра", 	"л", 	false},
-	{"Аптечка", 	"шт", 	true},
-	{"Материалы", 		"кг", 	true},
-	{"Патроны", 	"шт", 	true},
-	{"Наркотики", 	"г", 	true}
+	{"Error",		"xxx", 	false},
+	{"Dinero", 		"rub", 	true},
+	{"Bidуn", 		"l",   	false},
+	{"Botiquнn", 	"u", 	true},
+	{"Materiales", 	"kg", 	true},
+	{"Balas", 		"u", 	true},
+	{"Drogas", 		"g", 	true}
 };
+
 
 enum // типы предметов
 {
@@ -6509,11 +6494,11 @@ enum // типы предметов
 new const
 	g_player_improvements[5][E_IMPROVEMENTS_STRUCT] =
 {
-	{"Выносливость", 	50_000, 	5},
-	{"Решительность", 	75_000, 	8},
-	{"Рюкзак", 			100_000, 	11},
-	{"Мастер вождения", 125_000, 	15},
-	{"Полная экипировка", 150_000, 	17}
+	{"Resistencia",      50_000,  5},
+	{"Determinaciуn",    75_000,  8},
+	{"Mochila",          100_000, 11},
+	{"Maestro al volante",125_000,15},
+	{"Equipo completo",  150_000, 17}
 };
 
 new chat_message[5][128 + 1];
@@ -6587,7 +6572,7 @@ stock ShowPlayerSkills(playerid, to_player = -1)
 	(
 	    tmp_skills,
 	    sizeof(tmp_skills),
-	    "Сила\t\t%d%s\t%s\n\
+	    "Fuerza\t\t%d%s\t%s\n\
 	    {99ff66}\
 		Colt 45\t\t%d%s\t%s\n\
 		SD Pistol\t%d%s\t%s\n\
@@ -6626,10 +6611,11 @@ stock ShowPlayerSkills(playerid, to_player = -1)
 		GetPlayerData(playerid, P_SKILL_MICRO_UZI), "%",
 		GetSkillBar(GetPlayerData(playerid, P_SKILL_MICRO_UZI))
 	);
-	Dialog(to_player, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX, "{FFCC00}Навыки владения оружием", tmp_skills, "Закрыть", "");
+	Dialog(to_player, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX, "{FFCC00}Habilidades con armas", tmp_skills, "Cerrar", "");
 
 	return 1;
 }
+
 
 stock GetPlayerSkillAmount(playerid, skill_index)
 {
@@ -6686,9 +6672,10 @@ stock ShowTeleportList(playerid)
 		strcat(list_text, dest);
 	}
 
-	Dialog(playerid, DIALOG_TELEPORT_LIST, DIALOG_STYLE_LIST, "{ffcd00}Телепорт лист", list_text, "Выбрать", "Выход");
+	Dialog(playerid, DIALOG_TELEPORT_LIST, DIALOG_STYLE_LIST, "{ffcd00}Lista de teletransportes", list_text, "Seleccionar", "Salir");
 	return 1;
 }
+
 
 stock CreateTicket(playerid, amount, issuer[], description[])
 {
@@ -6707,6 +6694,7 @@ stock PayTicket(playerid, ticketid)
 		Cache: result,
 		rows;
 
+	// Obtener datos del ticket
 	mysql_format(mysql, query, sizeof query, "SELECT * FROM tickets WHERE id=%d LIMIT 1", ticketid);
 	result = mysql_query(mysql, query, true);
 
@@ -6721,28 +6709,31 @@ stock PayTicket(playerid, ticketid)
 
 	cache_delete(result);
 
+	// Validaciones
 	if(!rows)
-		return SendClientMessage(playerid, 0xCECECEFF, "Данный штраф не найден");
+		return SendClientMessage(playerid, 0xCECECEFF, "Ticket no encontrado");
 
 	if(uid != GetPlayerAccountID(playerid))
-		return SendClientMessage(playerid, 0xCECECEFF, "Данный штраф выписан не Вам");
+		return SendClientMessage(playerid, 0xCECECEFF, "Este ticket no fue emitido para usted");
 
 	if(status)
-		return SendClientMessage(playerid, 0xCECECEFF, "Данный штраф уже оплачен");
+		return SendClientMessage(playerid, 0xCECECEFF, "Este ticket ya fue pagado");
 
 	if(GetPlayerBankMoney(playerid) < amount)
-		return SendClientMessage(playerid, 0x999999FF, "Недостаточно средств на основном банковском счету для оплаты штрафа");
+		return SendClientMessage(playerid, 0x999999FF, "No tiene suficiente saldo en su cuenta bancaria para pagar el ticket");
 
-	GivePlayerMoneyEx(playerid, -amount, "Оплата штрафа", true, true);
+	// Restar dinero del jugador y actualizar ticket
+	GivePlayerMoneyEx(playerid, -amount, "Pago de ticket", true, true);
 
 	mysql_format(mysql, query, sizeof query, "UPDATE tickets SET status=1 WHERE id=%d", ticketid);
 	mysql_query(mysql, query, false);
 
-	format(query, sizeof query, "Вы оплатили штраф №%d (%s)", ticketid, desc);
+	format(query, sizeof query, "Ha pagado el ticket Nє%d (%s)", ticketid, desc);
 	SendClientMessage(playerid, 0x66CC33FF, query);
 
 	return 1;
 }
+
 
 stock SendAdvert(playerid, message[])
 {
@@ -6904,54 +6895,55 @@ stock UpdateSpectate(playerid, disconnect)
 new const
 	weapon_names[47][30] =
 {
-	"Пусто",
-	"Кастет",
-	"Клюшка для гольфа",
-	"Дубинка",
-	"Нож",
-	"Бита",
-	"Лопата",
-	"Кий",
-	"Катана",
-	"Бензопила",
-	"Фиолетовый дилдо",
-	"Дилдо",
-	"Вибратор",
-	"Серебряный вибратор",
-	"Цветы",
-	"Топор",
-	"Граната",
-	"Дымовая граната",
-	"Коктейль молотова",
-	"Пусто",
-	"Пусто",
-	"Пусто",
-	"Пистолет",
-	"Пистолет с глушителем",
-	"Пустынный орёл",
-	"Дробовик",
-	"Обрез",
-	"Тактический дробовик",
+	"Pistola",
+	"Caсуn",
+	"Escopeta para golpe",
+	"Dubinka",
+	"Maza",
+	"Bate",
+	"Lopata",
+	"Cuchillo",
+	"Katana",
+	"Benzo-pistola",
+	"Fusil de francotirador",
+	"Dildo",
+	"Vibrador",
+	"Seriбn vibrador",
+	"Flores",
+	"Topor",
+	"Granada",
+	"Granada de humo",
+	"Coctel molotov",
+	"Pistola",
+	"Pistola",
+	"Pistola",
+	"Pistol",
+	"Pistol con silenciador",
+	"Pistola de oro",
+	"Droba",
+	"Obrez",
+	"Tractor de droba",
 	"Micro-Uzi",
 	"MP5",
 	"AK-47",
 	"M4",
 	"TEC-9",
-	"Винтовка",
-	"Снайперская винтовка",
-	"РПГ",
-	"Самонаводящаяся установка",
-	"Огнемет",
-	"Миниган",
+	"Winchok",
+	"Sniper winchok",
+	"RPG",
+	"Canon",
+	"Ognet",
+	"Minigun",
 	"C4",
-	"Кнопка детонатора",
-	"Баллончик",
-	"Огнетушитель",
-	"Фотоаппарат",
-	"Очки ночного видения",
-	"Очки с тепловизором",
-	"Парашют"
+	"Knopka detonatora",
+	"Ballonchik",
+	"Ognetusitel",
+	"Fotoapparat",
+	"Ochi nochnogo videniya",
+	"Ochi s teplovizorom",
+	"Parashut"
 };
+
 
 new const
 	weapon_dialog_tabulation[47][7] =
@@ -7119,17 +7111,17 @@ enum
 new
 	g_organization[MAX_ORG][E_ORG_DATA] =
 {
-	{"Нет",										{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},		0,		{0.0,0.0,0.0,0.0},							{0.0, 0.0, 0.0}, 					0, 0, 0xFFFFFF11, 0, ""},
-	{"Правительство области",					{17,187,227,147,147,147,147,147,147,147}, 141, 	{955.4947,10.5669,1381.0035,274.0993}, 		{0.0, 0.0, 0.0}, 					1, 1, 0xCCFF00FF, 450, ""},
-	{"Воинская часть",							{179,253,287,61,61,61,61,61,61,61}, 191, 	{2879.8826,1456.1178,1050.9984,83.1599},	{2883.7461,1444.4747,1050.9984}, 	1, 1, 0x996633FF, 250, ""},
-	{"Городская больница",						{276,274,275,70,70,70,70,70,70,70},	69, 	{2044.9296,1414.4017,999.1563,83.1599}, 	{0.0, 0.0, 0.0},					1, 1, 0xFF6666FF, 150, ""},
-	{"СМИ",								{184,188,171,186,186,186,186,186,186,186},	263, 	{1981.5616,-17.8172,1381.0035,354.2428}, 	{0.0, 0.0, 0.0}, 					1, 1, 0xFF6600FF, 250, ""},
-	{"Отдел полиции №1 (ГИБДД)",				{282,281,280,288,288,288,288,288,288,288},	76, 	{2873.2549,1512.9464,1551.9464,320.4257},	{0.0, 0.0, 0.0}, 					1, 1, 0x0000FFFF, 450, ""},
-	{"Отдел полиции №2 (УМВД)",					{277,284,285,15,15,15,15,15,15,15}, 76, 	{2873.2549,1512.9464,1551.9464,320.4257}, 	{0.0, 0.0, 0.0}, 					1, 2, 0x0000FFFF, 450, ""},
-	{"ФСБ", 									{72,163,286,164,164,164,164,164,164,164}, 76, 	{2882.0996,2010.4512,2050.9980,179.2590}, 	{0.0, 0.0, 0.0}, 					1, 1, 0x0000FFFF, 300, ""},
-	{"Арзамасская ОПГ",							{112,113,105,111,111,111,111,111,111,111},	148, 	{-2.180953,488.315734,1381.002197,359.671936}, 		{-10.164318,489.312469,1381.002197},		1, 1, 0x009900FF, 450, ""},
-	{"Батыревская ОПГ",							{116,114,115,117,117,117,117,117,117,117},	193, 	{-2.180953,488.315734,1381.002197,359.671936}, 	{-10.164318,489.312469,1381.002197},	1, 2, 0x6666FFFF, 350, ""},
-	{"Лыткаринская ОПГ",						{104,103,102,111,111,111,111,111,111,111},	195, 	{-2.180953,488.315734,1381.002197,359.671936}, 		{-10.164318,489.312469,1381.002197},		1, 3, 0xFFCD00FF, 250, ""}
+	{"Ninguna",										{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},		0,		{0.0,0.0,0.0,0.0},							{0.0, 0.0, 0.0}, 					0, 0, 0xFFFFFF11, 0, ""},
+	{"Gobierno de la ciudad",						{17,187,227,147,147,147,147,147,147,147}, 141, 	{955.4947,10.5669,1381.0035,274.0993}, 		{0.0, 0.0, 0.0}, 					1, 1, 0xCCFF00FF, 450, ""},
+	{"Corte de la ciudad",							{179,253,287,61,61,61,61,61,61,61}, 191, 	{2879.8826,1456.1178,1050.9984,83.1599},	{2883.7461,1444.4747,1050.9984}, 	1, 1, 0x996633FF, 250, ""},
+	{"Comisarнa de la ciudad",						{276,274,275,70,70,70,70,70,70,70},	69, 	{2044.9296,1414.4017,999.1563,83.1599}, 	{0.0, 0.0, 0.0},					1, 1, 0xFF6666FF, 150, ""},
+	{"SMI",										{184,188,171,186,186,186,186,186,186,186},	263, 	{1981.5616,-17.8172,1381.0035,354.2428}, 	{0.0, 0.0, 0.0}, 					1, 1, 0xFF6600FF, 250, ""},
+	{"Departamento de policнa",		{282,281,280,288,288,288,288,288,288,288},	76, 	{2873.2549,1512.9464,1551.9464,320.4257},	{0.0, 0.0, 0.0}, 					1, 1, 0x0000FFFF, 450, ""},
+	{"Departamento de policнa",			{277,284,285,15,15,15,15,15,15,15}, 76, 	{2873.2549,1512.9464,1551.9464,320.4257}, 	{0.0, 0.0, 0.0}, 					1, 2, 0x0000FFFF, 450, ""},
+	{"FSB", 										{72,163,286,164,164,164,164,164,164,164}, 76, 	{2882.0996,2010.4512,2050.9980,179.2590}, 	{0.0, 0.0, 0.0}, 					1, 1, 0x0000FFFF, 300, ""},
+	{"Arzamas OPG",								{112,113,105,111,111,111,111,111,111,111},	148, 	{-2.180953,488.315734,1381.002197,359.671936}, 		{-10.164318,489.312469,1381.002197},		1, 1, 0x009900FF, 450, ""},
+	{"Batyrevo OPG",								{116,114,115,117,117,117,117,117,117,117},	193, 	{-2.180953,488.315734,1381.002197,359.671936}, 	{-10.164318,489.312469,1381.002197},	1, 2, 0x6666FFFF, 350, ""},
+	{"Litkarino OPG",								{104,103,102,111,111,111,111,111,111,111},	195, 	{-2.180953,488.315734,1381.002197,359.671936}, 		{-10.164318,489.312469,1381.002197},		1, 3, 0xFFCD00FF, 250, ""}
 };
 
 enum E_ORG_CAR_DATA
@@ -7146,7 +7138,7 @@ enum E_ORG_CAR_DATA
 new g_org_car[10][E_ORG_CAR_DATA] =
 {
 	{
-        "Правительство",
+        "Gobierno de la ciudad",
         // PICKUP POS
         {-127.3362,619.9552,12.0266},
         // COUNT
@@ -7161,7 +7153,7 @@ new g_org_car[10][E_ORG_CAR_DATA] =
         -1,
     },
     {
-        "Армия",
+        "Armiya",
         // PICKUP POS
         {1712.498046,1672.960327,15.279437},
         // COUNT
@@ -7177,7 +7169,7 @@ new g_org_car[10][E_ORG_CAR_DATA] =
     },
 
     {
-        "Больница",
+        "Comisarнa",
         // PICKUP POS
         {-252.5791,554.1702,12.9443},
         // COUNT
@@ -7192,7 +7184,7 @@ new g_org_car[10][E_ORG_CAR_DATA] =
         -1,
     },
     {
-        "СМИ",
+        "SMI",
         // PICKUP POS
         {-313.2906,761.6114,13.0610},
         // COUNT
@@ -7207,9 +7199,8 @@ new g_org_car[10][E_ORG_CAR_DATA] =
         -1,
     },
 
-
     {
-        "Отделение ГИБДД", //гибдд
+        "Departamento de policнa GIBDD",
         // PICKUP POS
         {1907.3113,-2208.7275,11.6618},
         // COUNT
@@ -7224,7 +7215,7 @@ new g_org_car[10][E_ORG_CAR_DATA] =
         -1,
     },
     {
-        "Отделение УМВД", //умвд
+        "Departamento de policнa UMVD",
         // PICKUP POS
         {2553.8503,-2411.4338,21.9966},
         // COUNT
@@ -7240,7 +7231,7 @@ new g_org_car[10][E_ORG_CAR_DATA] =
     },
 
     {
-        "ФСБ", //умвд
+        "FSB",
         // PICKUP POS
         {1821.8221,2134.1011,15.4769},
         // COUNT
@@ -7256,7 +7247,7 @@ new g_org_car[10][E_ORG_CAR_DATA] =
     },
 
     {
-        "ОПГ Арзамаса",
+        "OPG Arzamas",
         // PICKUP POS
         {454.781494,1040.314575,12.002637},
         // COUNT
@@ -7272,7 +7263,7 @@ new g_org_car[10][E_ORG_CAR_DATA] =
     },
 
     {
-        "ОПГ Батырево",
+        "OPG Batyrevo",
         // PICKUP POS
         {1950.042724,2152.681884,15.705187},
         // COUNT
@@ -7288,7 +7279,7 @@ new g_org_car[10][E_ORG_CAR_DATA] =
     },
 
     {
-        "Лыткаринская ОПГ",
+        "OPG Litkarino",
         // PICKUP POS
         {-2343.5857,72.3564,21.0030},
         // COUNT
@@ -7380,36 +7371,37 @@ new
 new const
 	rank_names[10][10][50] =
 {
-	// Правительство области
-	{"Водитель", "Охранник", "Начальник Охраны", "Секретарь", "Советник", "Лицензер", "Адвокат", "Депутат", "Вице-губернатор", "Губернатор"},
+	// Gobierno de la ciudad
+	{"Soldado", "Guardia", "Jefe de guardia", "Secretario", "Consejero", "Licenciado", "Auditor", "Deputado", "Vice-gubernador", "Gobernador"},
 
-	// Воинская часть
-	{"Рядовой", "Ефрейтор", "Сержант", "Старшина", "Прапорщик", "Лейтенант", "Капитан", "Майор", "Подполковник", "Полковник"},
+	// Comisarнa
+	{"Novato", "Oficial", "Sargento", "Teniente", "Praporchik", "Licenciado", "Capitбn", "Mayor", "Subcomisario", "Comisario"},
 
-	// Городская больница
-	{"Интерн", "Парамедик", "Фельдшер", "Нарколог", "Педиатр", "Терапевт", "Травматолог", "Хирург", "Заведующий", "Глав. врач"},
+	// Ciudad de la montaсa
+	{"Interno", "Paramйdico", "Feldsher", "Enfermero", "Pediatra", "Terapeuta", "Tramabajador", "Cirujano", "Supervisor", "Jefe de turno"},
 
-	// СМИ
-	{"Практикант", "Фотограф", "Журналист", "Корреспондент", "Ведущий", "Редактор", "Маркетолог", "Менеджер", "Продюсер", "Директор"},
+	// SMI
+	{"Practicante", "Fotуgrafo", "Periodista", "Corresponsal", "Editor", "Redactor", "Marketуlogo", "Manejador", "Productor", "Director"},
 
-	// Отдел полиции №1 (ГИБДД)
-	{"Рядовой полиции", "Сержант полиции", "Ст. сержант полиции", "Прапорщик полиции", "Лейтенант полиции", "Ст. лейтенант полиции", "Капитан полиции", "Майор полиции", "Подполковник полиции", "Полковник полиции"},
+	// Departamento de policнa GIBDD
+	{"Raya de policнa", "Sargento de policнa", "Teniente de policнa", "Praporchik de policнa", "Licenciado de policнa", "Teniente licenciado de policнa", "Capitбn de policнa", "Mayor de policнa", "Subcomisario de policнa", "Comisario de policнa"},
 
-	// Отдел полиции №2 (УМВД)
-	{"Рядовой полиции", "Сержант полиции", "Ст. сержант полиции", "Прапорщик полиции", "Лейтенант полиции", "Ст. лейтенант полиции", "Капитан полиции", "Майор полиции", "Подполковник полиции", "Полковник полиции"},
+	// Departamento de policнa UMVD
+	{"Raya de policнa", "Sargento de policнa", "Teniente de policнa", "Praporchik de policнa", "Licenciado de policнa", "Teniente licenciado de policнa", "Capitбn de policнa", "Mayor de policнa", "Subcomisario de policнa", "Comisario de policнa"},
 
-	// ФСБ
-	{"Сотрудник ФСКН", "Сотрудник УБОП", "Зам. начальника ФСКН", "Зам. начальника УБОП", "Оперативник ЦСН", "Зам. начальника ЦСН", "Начальник ЦСН", "Инспектор ФСБ", "Зам. начальника УФСБ", "Начальник УФСБ"},
+	// FSB
+	{"Soldado FSKN", "Soldado UBOP", "Comandante inicial FSKN", "Comandante inicial UBOP", "Operativo CSN", "Comandante inicial CSN", "Jefe CSN", "Inspector FSB", "Comandante inicial OFSB", "Jefe OFSB"},
 
-	// Арзамасская ОПГ
-	{"Пацан", "Шнырь", "Фраер", "Барыга", "Блатной", "Свояк", "Браток", "Смотрящий", "Авторитет", "Вор в законе"},
+	// OPG Arzamas
+	{"Patrуn", "Hienra", "Fraer", "Baryga", "Blatnoy", "Svoyak", "Bratok", "Smotriashiy", "Avtoritet", "Voz en la zona"},
 
-	// Батыревская ОПГ
-	{"Пацан", "Шнырь", "Фраер", "Барыга", "Блатной", "Свояк", "Браток", "Смотрящий", "Авторитет", "Вор в законе"},
+	// OPG Batyrevo
+	{"Patrуn", "Hienra", "Fraer", "Baryga", "Blatnoy", "Svoyak", "Bratok", "Smotriashiy", "Avtoritet", "Voz en la zona"},
 
-	// Лыткаринская ОПГ
-	{"Пацан", "Шнырь", "Фраер", "Барыга", "Блатной", "Свояк", "Браток", "Смотрящий", "Авторитет", "Вор в законе"}
+	// OPG Litkarino
+	{"Patrуn", "Hienra", "Fraer", "Baryga", "Blatnoy", "Svoyak", "Bratok", "Smotriashiy", "Avtoritet", "Voz en la zona"}
 };
+
 
 new const
 	rank_wages[7][10] =
@@ -7428,15 +7420,19 @@ new const
 forward ShowBinderDialog(playerid);
 public ShowBinderDialog(playerid)
 {
-    new string[128];
-    format(string, sizeof(string), "БИНДЕР\n");
+    new string[512]; // Aumentй el tamaсo por si hay mucho texto
+    format(string, sizeof(string), "AGENDA\n");
+
     for(new i = 0; i < 15; i++)
     {
-        format(string, sizeof(string), "%sБИНД #%d: %s %s\n", string, i+1, BindData[i][0], BindData[i][1]);
+        format(string, sizeof(string), "%sAGENDA #%d: %s %s\n", string, i+1, BindData[i][0], BindData[i][1]);
     }
-    format(string, sizeof(string), "%s\nВведите /br <номер бинда> для активации определённого бинда, или /br для проигрывания всех биндов по очереди.", string);
-    ShowPlayerDialog(playerid, DLG_BINDER, DIALOG_STYLE_LIST, "Биндер", string, "Создать Бинд", "Удалить Бинд");
+
+    format(string, sizeof(string), "%s\nEscriba /br <nъmero del bind> para activar la habilidad asignada, o /br para revisar todos los binds actuales.", string);
+
+    ShowPlayerDialog(playerid, DLG_BINDER, DIALOG_STYLE_LIST, "Agenda", string, "Crear Bind", "Eliminar Bind");
 }
+
 
 public OnPlayerStartTruckJob(playerid)
 {
@@ -7498,50 +7494,66 @@ public OnGameModeInit()
 
 	KladoPickup = CreatePickup(1275, 23, 826.955383,-1385.337646,40.716537, 0);
 
-	CreatePickup(1275, 23, -2383.9819, 32.4010, 27.0324, 0, PICKUP_ACTION_TYPE_GAMECLUB);
-	Create3DTextLabel("{ffff00}«Компьютерный клуб»\n\n{ffffff}Подойдите для входа", -1, -2383.9819, 32.4010, 27.0324, 40.0, 0);
+		// Pickups y etiquetas 3D para el club
+		CreatePickup(1275, 23, -2383.9819, 32.4010, 27.0324, 0, PICKUP_ACTION_TYPE_GAMECLUB);
+		Create3DTextLabel("{ffff00}«Club de Computaciуn»\n\n{ffffff}Acйrcate para entrar", -1, -2383.9819, 32.4010, 27.0324, 40.0, 0);
 
-    CreatePickup(1275, 23, -2383.9819, 32.4010, 27.0324, 0, PICKUP_ACTION_TYPE_GAMECLUB);
-	Create3DTextLabel("{ffff00}«Компьютерный клуб»\n\n{ffffff}Подойдите для входа", -1, -2383.9819, 32.4010, 27.0324, 40.0, 0);
+		CreatePickup(1275, 23, -2383.9819, 32.4010, 27.0324, 0, PICKUP_ACTION_TYPE_GAMECLUB);
+		Create3DTextLabel("{ffff00}«Club de Computaciуn»\n\n{ffffff}Acйrcate para entrar", -1, -2383.9819, 32.4010, 27.0324, 40.0, 0);
 
-	CreateDynamic3DTextLabel("{FFFF00}Стол №1\n{FFFFFF}Подойдите для взаимодействия", 0xFFFF00FF, 2508.173583,2464.578857,2499.664062 + 1.0, 10.0);
-	stol1 = CreateDynamicSphere(2508.173583,2464.578857,2499.664062, 5.0);
+		// Mesas dinбmicas
+		CreateDynamic3DTextLabel("{FFFF00}Mesa #1\n{FFFFFF}Acйrcate para participar", 0xFFFF00FF, 2508.173583,2464.578857,2499.664062 + 1.0, 10.0);
+		stol1 = CreateDynamicSphere(2508.173583,2464.578857,2499.664062, 5.0);
 
-	CreateDynamic3DTextLabel("{FFFF00}Стол №2\n{FFFFFF}Подойдите для взаимодействия", 0xFFFF00FF, 2512.847412,2461.920166,2499.664062 + 1.0, 10.0);
-	stol2 = CreateDynamicSphere(2512.847412,2461.920166,2499.664062, 5.0);
+		CreateDynamic3DTextLabel("{FFFF00}Mesa #2\n{FFFFFF}Acйrcate para participar", 0xFFFF00FF, 2512.847412,2461.920166,2499.664062 + 1.0, 10.0);
+		stol2 = CreateDynamicSphere(2512.847412,2461.920166,2499.664062, 5.0);
 
-	CreateDynamic3DTextLabel("{FFFF00}Стол №3\n{FFFFFF}Подойдите для взаимодействия", 0xFFFF00FF, 2509.147949,2455.435302,2499.664062 + 1.0, 10.0);
-	stol3 = CreateDynamicSphere(2509.147949,2455.435302,2499.664062, 5.0);
+		CreateDynamic3DTextLabel("{FFFF00}Mesa #3\n{FFFFFF}Acйrcate para participar", 0xFFFF00FF, 2509.147949,2455.435302,2499.664062 + 1.0, 10.0);
+		stol3 = CreateDynamicSphere(2509.147949,2455.435302,2499.664062, 5.0);
 
-	CreateDynamic3DTextLabel("{FFFF00}Стол №4\n{FFFFFF}Подойдите для взаимодействия", 0xFFFF00FF, 2514.589843,2455.347167,2499.664062 + 1.0, 10.0);
-	stol4 = CreateDynamicSphere(2514.589843,2455.347167,2499.664062, 5.0);
+		CreateDynamic3DTextLabel("{FFFF00}Mesa #4\n{FFFFFF}Acйrcate para participar", 0xFFFF00FF, 2514.589843,2455.347167,2499.664062 + 1.0, 10.0);
+		stol4 = CreateDynamicSphere(2514.589843,2455.347167,2499.664062, 5.0);
 
-	CreateDynamic3DTextLabel("{FFFF00}Стол №5\n{FFFFFF}Подойдите для взаимодействия", 0xFFFF00FF, 2512.984375,2448.713623,2499.664062 + 1.0, 10.0);
-	stol5 = CreateDynamicSphere(2512.984375,2448.713623,2499.664062, 2.0);
+		CreateDynamic3DTextLabel("{FFFF00}Mesa #5\n{FFFFFF}Acйrcate para participar", 0xFFFF00FF, 2512.984375,2448.713623,2499.664062 + 1.0, 10.0);
+		stol5 = CreateDynamicSphere(2512.984375,2448.713623,2499.664062, 2.0);
 
-	CreateDynamic3DTextLabel("{FFFF00}Стол №6\n{FFFFFF}Подойдите для взаимодействия", 0xFFFF00FF, 2508.083984,2445.854980,2499.664062 + 1.0, 10.0);
-	stol6 = CreateDynamicSphere(2508.083984,2445.854980,2499.664062, 5.0);
-
-
-	quest = CreatePickup(19054,23,840.443664,793.378723,13.316965, 0); // АРЗ спавн
-	quest = CreatePickup(19054,23,1805.249633,2511.374023,14.475044,0); // БАТ спавн
-	quest = CreatePickup(19054,23,2746.660644,-2436.637207,21.687500,0); //ЮЖ спавн
-	quest = CreatePickup(19054,23,-2424.026367,200.735214,26.095102,0); //ЛЫТ спавн
-	CreateDynamic3DTextLabel("Квесты для новичков\n/quest", 0xFFFF00FF, 840.443664,793.378723,13.316965 + 1.8, 10.0);
-	CreateDynamic3DTextLabel("Квесты для новичков\n/quest", 0xFFFF00FF, 1805.249633,2511.374023,14.475044 + 1.8, 10.0);
-	CreateDynamic3DTextLabel("Квесты для новичков\n/quest", 0xFFFF00FF, 2746.660644,-2436.637207,21.687500 + 1.8, 10.0);
-	CreateDynamic3DTextLabel("Квесты для новичков\n/quest", 0xFFFF00FF, -2424.026367,200.735214,26.095102 + 1.8, 10.0);
+		CreateDynamic3DTextLabel("{FFFF00}Mesa #6\n{FFFFFF}Acйrcate para participar", 0xFFFF00FF, 2508.083984,2445.854980,2499.664062 + 1.0, 10.0);
+		stol6 = CreateDynamicSphere(2508.083984,2445.854980,2499.664062, 5.0);
 
 
-//	CreateActor(19,1798.2089,2348.1477,15.3705,335.4453);
-//	CreateDynamic3DTextLabel("Назар\nТорговец запрещенным\n[/vz]", 0xFFFF00FF, 1798.2089,2348.1477,15.3705 + 1.8, 10.0);
 
-//	CreateActor(282,1886.5671,2032.1482,17.3037,312.9589);
-//	CreateDynamic3DTextLabel("Полковник Тимур\nКвестовый персонаж\n[/vz]", 0xFFFF00FF, 1886.5671,2032.1482,17.3037 + 1.8, 10.0);
+				// Pickups de quest en diferentes ubicaciones
+			quest = CreatePickup(19054, 23, 840.443664, 793.378723, 13.316965, 0);     // ARZ spawn
+			quest = CreatePickup(19054, 23, 1805.249633, 2511.374023, 14.475044, 0);   // BAT spawn
+			quest = CreatePickup(19054, 23, 2746.660644, -2436.637207, 21.687500, 0);  // UZH spawn
+			quest = CreatePickup(19054, 23, -2424.026367, 200.735214, 26.095102, 0);   // LYT spawn
 
-	CreateDynamic3DTextLabel("{FFFFFF}- Контейнер -\n{FFFFFF}Класс контейнера: {cd853f}Обычный\n{FFFFFF}Цена контейнера: {cd853f}500.000 рублей\n{FFFFFF}Введите /vz чтобы открыть", 0xFFFF00FF, 609.434875,1729.022583,12.078809 + 1.8, 10.0);
-//	CreateDynamic3DTextLabel("{FFFFFF}- Контейнер -\n{FFFFFF}Класс контейнера: {cd853f}Бизнес\n{FFFFFF}Цена контейнера: {cd853f}700.000 рублей\n{FFFFFF}Введите /vz чтобы открыть", 0xFFFF00FF, 613.617675,1729.152465,12.078809 + 1.8, 10.0);
-	CreateDynamic3DTextLabel("{FFFFFF}- Контейнер -\n{FFFFFF}Класс контейнера: {cd853f}Вещевой\n{FFFFFF}Цена контейнера: {cd853f}200.000.000 рублей\n{FFFFFF}Введите /vz чтобы открыть", 0xFFFF00FF, 617.468688,1729.151977,12.078809 + 1.8, 10.0);
+			// Etiquetas 3D para indicar los quests
+			CreateDynamic3DTextLabel("Quests para novatos\n/quest", 0xFFFF00FF, 840.443664, 793.378723, 13.316965 + 1.8, 10.0);
+			CreateDynamic3DTextLabel("Quests para novatos\n/quest", 0xFFFF00FF, 1805.249633, 2511.374023, 14.475044 + 1.8, 10.0);
+			CreateDynamic3DTextLabel("Quests para novatos\n/quest", 0xFFFF00FF, 2746.660644, -2436.637207, 21.687500 + 1.8, 10.0);
+			CreateDynamic3DTextLabel("Quests para novatos\n/quest", 0xFFFF00FF, -2424.026367, 200.735214, 26.095102 + 1.8, 10.0);
+
+
+
+			//	CreateActor(19,1798.2089,2348.1477,15.3705,335.4453);
+			//	CreateDynamic3DTextLabel("Назар\nТорговец запрещенным\n[/vz]", 0xFFFF00FF, 1798.2089,2348.1477,15.3705 + 1.8, 10.0);
+
+			//	CreateActor(282,1886.5671,2032.1482,17.3037,312.9589);
+			//	CreateDynamic3DTextLabel("Полковник Тимур\nКвестовый персонаж\n[/vz]", 0xFFFF00FF, 1886.5671,2032.1482,17.3037 + 1.8, 10.0);
+
+				// Dinero del contenedor
+			CreateDynamic3DTextLabel("{FFFFFF}- Contenedor -\n{FFFFFF}Clase de contenedor: {cd853f}Pequeсo\n{FFFFFF}Valor del contenedor: {cd853f}500.000 RUB\n{FFFFFF}Ingrese /vz para abrirlo",
+			    0xFFFF00FF, 609.434875, 1729.022583, 12.078809 + 1.8, 10.0);
+
+			// Contenedor intermedio (comentado en tu cуdigo original)
+			//CreateDynamic3DTextLabel("{FFFFFF}- Contenedor -\n{FFFFFF}Clase de contenedor: {cd853f}Mediano\n{FFFFFF}Valor del contenedor: {cd853f}700.000 RUB\n{FFFFFF}Ingrese /vz para abrirlo",
+			//    0xFFFF00FF, 613.617675, 1729.152465, 12.078809 + 1.8, 10.0);
+
+			// Contenedor grande
+			CreateDynamic3DTextLabel("{FFFFFF}- Contenedor -\n{FFFFFF}Clase de contenedor: {cd853f}Grande\n{FFFFFF}Valor del contenedor: {cd853f}200.000.000 RUB\n{FFFFFF}Ingrese /vz para abrirlo",
+			    0xFFFF00FF, 617.468688, 1729.151977, 12.078809 + 1.8, 10.0);
+
 
     CreatePickup(19133, 23, -2512.555908,2910.743164,40.274486, 0); // wedding
     CreatePickup(19133, 23, 2500.420898,2500.220703,1500.997192, 143);
@@ -7580,45 +7592,57 @@ public OnGameModeInit()
 
     CreatePickup(1239,23,-34.8391,615.1650,12.1475,0, PICKUP_ACTION_TYPE_MPREG);
 
-	CreateDynamic3DTextLabel("Прием на работу", 0xFFFF00FF, 991.6033,-7.3193,1380.9962 + 1.8, 10.0);
+	CreateDynamic3DTextLabel("Dirнgete al trabajo", 0xFFFF00FF, 991.6033, -7.3193, 1380.9962 + 1.8, 10.0);
+
 	CreatePickup(1210, 23, 991.6033,-7.3193,1380.9962, 1, PICKUP_ACTION_TYPE_MAYOR_JOB);
 	
-	//=================[ВОДОЛАЗ]=================//
-	CreateActor(236, 664.448486,172.818130,2.041145, 182.074157);
-	rabotavodolaz = CreateDynamicSphere(664.448486,172.818130,2.041145, 5.0);
-	Create3DTextLabel("{FFFF00}« Капитан пирса »\n\n{ffffff}Подойдите ближе\nдля взаймодействия", -1, 664.448486,172.818130,2.041145, 40.0, 0); //водолаз
-	CreateObject(19520, 1665.197021, 148.368728, -45.411806, 1665.197021, 148.368728, -45.411806);
-	CreateObject(19528, 1647.591430, 156.802795, -41.586700, 1647.591430, 156.802795, -41.586700);
-	CreateObject(19067, 1628.820556, 157.633850, -41.616458, 1628.820556, 157.633850, -41.616458);
-	CreateObject(19320, 1605.254760, 137.307754, -41.732086, 1605.254760, 137.307754, -41.732086);
-	CreateObject(19878, 1619.426391, 132.629348, -41.329879, 1619.426391, 132.629348, -41.329879);
+			//=================[BUZO]=================//
+			CreateActor(236, 664.448486, 172.818130, 2.041145, 182.074157);
+			rabotavodolaz = CreateDynamicSphere(664.448486, 172.818130, 2.041145, 5.0);
+			Create3DTextLabel("{FFFF00}« Capitan de la balsa »\n\n{ffffff}Acйrcate para iniciar\nla actividad", -1, 664.448486, 172.818130, 2.041145, 40.0, 0); // buzo
+
+			CreateObject(19520, 1665.197021, 148.368728, -45.411806, 1665.197021, 148.368728, -45.411806);
+			CreateObject(19528, 1647.591430, 156.802795, -41.586700, 1647.591430, 156.802795, -41.586700);
+			CreateObject(19067, 1628.820556, 157.633850, -41.616458, 1628.820556, 157.633850, -41.616458);
+			CreateObject(19320, 1605.254760, 137.307754, -41.732086, 1605.254760, 137.307754, -41.732086);
+			CreateObject(19878, 1619.426391, 132.629348, -41.329879, 1619.426391, 132.629348, -41.329879);
+
 	
-	//ИНКОПИКАП
-    carinko = CreatePickup(1239, 23, 1863.971191,2014.900512,16.550636, 0);
-	CreateActorEx("", "{FFDC33}Получение инкассаторского т/с", 83, 1864.074951,2015.682250,17.159925,165.649734);
-	ink_razdev = CreatePickup(1275, 23, 2893.337158,2491.982177,1051.00, 100);
+			//=================[INCAPICIУN]=================//
+			carinko = CreatePickup(1239, 23, 1863.971191, 2014.900512, 16.550636, 0);
+			CreateActorEx("", "{FFDC33}Obtenciуn del kit de incursionista", 83, 1864.074951, 2015.682250, 17.159925, 165.649734);
+			ink_razdev = CreatePickup(1275, 23, 2893.337158, 2491.982177, 1051.00, 100);
+
 	
 
-//ТК 
-	arendafuri = CreatePickup(1239, 23, 2359.143,1975.970,15.694, 0);
-	Create3DTextLabel("{ffff00}Аренда фуры", -1, 2359.143,1975.970,16.0, 40.0, 0);
-	ystroitk = CreatePickup(1275, 23, 2364.492,1976.015,15.513, 0);
-	Create3DTextLabel("{ffff00}Устройство в транспортную компанию", -1, 2364.492,1976.015,16.0, 40.0, 0);
-	//bus job
-	buspick1 = CreatePickup(19134, 23, 2773.839355,-2452.672607,21.882169, -1);
-	CreateDynamic3DTextLabel("{FF6347}Аренда автобуса", 0xFFFF00FF, 2773.839355,-2452.672607,21.882169 + 1.5, 10.0);
-	buspick2 = CreatePickup(19134, 23, 891.995483,764.246459,14.253015, -1); //Арз спавн
-	CreateDynamic3DTextLabel("{FF6347}Аренда автобуса", 0xFFFF00FF, -129.148437,941.458312,12.142677 + 1.5, 10.0);
-	buspick3 = CreatePickup(19134, 23, 1811.239013,2504.082275,14.499378, -1); //Бат спавн
-	CreateDynamic3DTextLabel("{FF6347}Аренда автобуса", 0xFFFF00FF, 1795.219238,2530.799804,15.672040 + 1.5, 10.0);
-	//kyr job
-	razdkyr = CreatePickup(1275, 23, 2761.081054,-2391.775634,21.890625, -1);
-	CreateDynamic3DTextLabel("{FFFF00}Работа курьера", 0xFFFF00FF,2761.081054,-2391.775634,21.890625 + 1.5, 10.0);
-	kyrpick = CreatePickup(19134, 23, 2760.888916,-2395.334716,21.890625, -1);
-	CreateDynamic3DTextLabel("{FFFF00}Мопед для курьера", 0xFFFF00FF, 2760.888916,-2395.334716,21.890625 + 1.5, 10.0);
-	//mex
-	mexpick = CreatePickup(19134, 23, 1846.6710,-111.2327,15.5693, -1);
-    CreateDynamic3DTextLabel("{FFFF00}Работа механника", 0xFFFF00FF,1846.6710,-111.2327,15.5693 + 1.5, 10.0);
+		// TAXI
+		arendafuri = CreatePickup(1239, 23, 2359.143, 1975.970, 15.694, 0);
+		Create3DTextLabel("{ffff00}Arriendo de furgoneta", -1, 2359.143, 1975.970, 16.0, 40.0, 0);
+
+		ystroitk = CreatePickup(1275, 23, 2364.492, 1976.015, 15.513, 0);
+		Create3DTextLabel("{ffff00}Ъsalo en la compaснa de transporte", -1, 2364.492, 1976.015, 16.0, 40.0, 0);
+
+		// Bus job
+		buspick1 = CreatePickup(19134, 23, 2773.839355, -2452.672607, 21.882169, -1);
+		CreateDynamic3DTextLabel("{FF6347}Arriendo de autobъs", 0xFFFF00FF, 2773.839355, -2452.672607, 21.882169 + 1.5, 10.0);
+
+		buspick2 = CreatePickup(19134, 23, 891.995483, 764.246459, 14.253015, -1); // Arz spawn
+		CreateDynamic3DTextLabel("{FF6347}Arriendo de autobъs", 0xFFFF00FF, -129.148437, 941.458312, 12.142677 + 1.5, 10.0);
+
+		buspick3 = CreatePickup(19134, 23, 1811.239013, 2504.082275, 14.499378, -1); // Bat spawn
+		CreateDynamic3DTextLabel("{FF6347}Arriendo de autobъs", 0xFFFF00FF, 1795.219238, 2530.799804, 15.672040 + 1.5, 10.0);
+
+		// Kur job
+		razdkyr = CreatePickup(1275, 23, 2761.081054, -2391.775634, 21.890625, -1);
+		CreateDynamic3DTextLabel("{FFFF00}Trabajo de currier", 0xFFFF00FF, 2761.081054, -2391.775634, 21.890625 + 1.5, 10.0);
+
+		kyrpick = CreatePickup(19134, 23, 2760.888916, -2395.334716, 21.890625, -1);
+		CreateDynamic3DTextLabel("{FFFF00}Lugar para currier", 0xFFFF00FF, 2760.888916, -2395.334716, 21.890625 + 1.5, 10.0);
+
+		// Mex job
+		mexpick = CreatePickup(19134, 23, 1846.6710, -111.2327, 15.5693, -1);
+		CreateDynamic3DTextLabel("{FFFF00}Trabajo de mecбnico", 0xFFFF00FF, 1846.6710, -111.2327, 15.5693 + 1.5, 10.0);
+
 
 	CreatePickup(1279, 23, -1120.4103,2175.6133,38.0294,0);
 	CreatePickup(1650, 23, -1043.8157,2205.5217,38.1195,0);
@@ -7631,7 +7655,7 @@ public OnGameModeInit()
 	CreatePickup(1239, 23, 1562.342407,1642.700073,15.971530, 0, PICKUP_ACTION_TYPE_TEMP_ARMY);
 	army_ammo_shpere = CreateDynamicSphere(1562.342407,1642.700073,15.971530, 2.0);
 
-	CreateDynamic3DTextLabel("- Получение -\n{FFFFFF}номеров на личное ТС", 0x3399FFFF, 2897.3374,1489.8818,1551.9464 + 1.8, 10.0);
+	CreateDynamic3DTextLabel("- Obtenciуn -\n{FFFFFF}Nъmeros en el libro TS", 0x3399FFFF, 2897.3374, 1489.8818, 1551.9464 + 1.8, 10.0);
 	CreatePickup(1239, 23, 2897.3374,1489.8818,1551.9464, 1, PICKUP_ACTION_TYPE_GET_CAR_NUM);
 	CreatePickup(1239, 23, 2897.3374,1489.8818,1551.9464, 2, PICKUP_ACTION_TYPE_GET_CAR_N2);
 
@@ -7691,7 +7715,8 @@ else
 	VoiceChat_Start(1505 + 100, 1004, string);
 
 	if(mysql_errno() != 0)
-		return print("Не удалось подключиться к базе данных!");
+		return print("No se pudo conectar a la base de datos!");
+
 
 	mysql_set_charset("cp1251");
 	mysql_tquery(mysql, "SET NAMES cp1251");
@@ -7803,15 +7828,17 @@ public OnPlayerRequestSpawn(playerid)
 		if(a_state != ACCOUNT_STATE_REG_SKIN)
 		{
 			new fmt_str[64];
-			format(fmt_str, sizeof fmt_str, "{FFFFFF}Для игры на сервере Вы должны %s", a_state == ACCOUNT_STATE_REGISTER ? ("пройти регистрацию") : ("авторизироваться"));
+			format(fmt_str, sizeof fmt_str, "{FFFFFF}Para jugar en el servidor debes %s", a_state == ACCOUNT_STATE_REGISTER ? ("registrarte") : ("autorizarte"));
+
 
 			Dialog
-			(
-				playerid, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX,
-				"{FF6600}Ошибка",
-				fmt_str,
-				"Закрыть", ""
-			);
+				(
+				    playerid, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX,
+				    "{FF6600}Error",
+				    fmt_str,
+				    "Cerrar", ""
+				);
+
 			Kick:(playerid);
 			SendClientMessage(playerid, 0xFF6600FF, fmt_str[8]);
 		}
@@ -7902,9 +7929,10 @@ public OnPlayerConnect(playerid)
 	CreateAvtosalonTextDraws(playerid);
 	
 
-	new fmt_text[50];
-	format(fmt_text, sizeof fmt_text, "%s[%d] подключился к серверу. IP: %s", GetPlayerNameEx(playerid), playerid, GetPlayerIpEx(playerid));
-    SendMessageToAdmins(fmt_text, 0x999999FF);
+	new fmt_text[128];
+	format(fmt_text, sizeof fmt_text, "%s[%d] se ha conectado al servidor. IP: %s", GetPlayerNameEx(playerid), playerid, GetPlayerIpEx(playerid));
+	SendMessageToAdmins(fmt_text, 0x999999FF);
+
 	//if(GetPlayerAdminEx(playerid) < 5) return FixKick(playerid);
 	
 	new hour, minute;
@@ -8004,7 +8032,8 @@ public OnPlayerDisconnect(playerid, reason)
                 if(IsPlayerInDynamicArea(i, GetPVarInt(playerid, "BBArea")))
                 {
                     StopAudioStreamForPlayer(i);
-                    SendClientMessage(i, COLOR_LIGHTBLUE, "Владелец бумбокса отключился от сервера.");
+                    SendClientMessage(i, COLOR_LIGHTBLUE, "El vendedor del bъm-bуks se ha desconectado del servidor.");
+
                 }
             }
         }
@@ -8103,7 +8132,7 @@ public OnPlayerDisconnect(playerid, reason)
 		SetPlayerData(playerid, P_SUSPECT, 0);
 		UpdatePlayerDatabaseInt(playerid, "suspect", 0);
 
-		format(fmt_text, sizeof fmt_text, "%s выходит при аресте (+30 минут заключения)", GetPlayerNameEx(playerid));
+		format(fmt_text, sizeof fmt_text, "%s sale durante la arresto (+30 minutos de bloqueo)", GetPlayerNameEx(playerid));
 		SendClientMessageToAll(0xFF5533FF, fmt_text);
 	}
 
@@ -8168,13 +8197,13 @@ public OnPlayerSpawn(playerid)
 	OnPlayerDisconnectAndSpawn(playerid, -1);
     if(!IsValidDynamic3DTextLabel(g_player[playerid][P_ADMIN_LABEL]) && GetPlayerData(playerid, P_ADMIN) != 0)
 	{
-		g_player[playerid][P_ADMIN_LABEL] = CreateDynamic3DTextLabel("Администратор", 0xFFCC33FF, 0.0, 0.0, 0.7, 10.0, playerid);
+		g_player[playerid][P_ADMIN_LABEL] = CreateDynamic3DTextLabel("Administrador", 0xFFCC33FF, 0.0, 0.0, 0.7, 10.0, playerid);
 		Attach3DTextLabelToPlayer(g_player[playerid][P_ADMIN_LABEL], playerid, 0.0, 0.0, -0.2);
 	}
     if(!IsValidDynamic3DTextLabel(g_player[playerid][P_FAMILY_LABEL]) && GetPlayerData(playerid, P_FAMILY) != 0)
 	{
 		new fm[64];
-		format(fm, sizeof fm, "{FF9900}Семья: %s", GetFamName(playerid));
+		format(fm, sizeof fm, "{FF9900}Familia: %s", GetFamName(playerid));
 		g_player[playerid][P_FAMILY_LABEL] = CreateDynamic3DTextLabel(fm, COLOR_WHITE, 0.0, 0.0, 0.6, 10.0, playerid);
 		Attach3DTextLabelToPlayer(g_player[playerid][P_FAMILY_LABEL], playerid, 0.0, 0.0, -0.5);
 	}
@@ -8295,14 +8324,14 @@ public OnPlayerDeath(playerid, killerid, reason)
                 {
                     pInfo[killer][pFWarPoint] += pInfo[playerid][pFWarPoint];
                     new msg[144];
-                    format(msg, sizeof msg, "[%s] Игрок %s[%d] убил врага и заработал %d очков",
+                    format(msg, sizeof msg, "[%s] El jugador %s[%d] muriу en combate y perdiу %d de salud",
                         GetFamilyData(pInfo[killer][pFamilyId], F_NAME),
                         GetPlayerData(killer, P_NAME), killer, pInfo[playerid][pFWarPoint]);
                     SMF(pInfo[killer][pFamilyId], msg);
                 }
 
                 new msg2[144];
-                format(msg2, sizeof msg2, "[%s] Игрок %s[%d] был убит на сражении и потерял %d очков",
+                format(msg2, sizeof msg2, "[%s] El jugador %s[%d] fue asesinado en emboscada y perdiу %d de salud",
                     GetFamilyData(pInfo[playerid][pFamilyId], F_NAME),
                     GetPlayerData(playerid, P_NAME), playerid, pInfo[playerid][pFWarPoint]);
                 SMF(pInfo[playerid][pFamilyId], msg2);
@@ -8350,26 +8379,27 @@ public OnPlayerDeath(playerid, killerid, reason)
 	new fmt[120];
 
   if(killerid == INVALID_PLAYER_ID || reason >= 47 || !reason)
-        format(fmt, sizeof fmt, "[A] %s[%d] убил себя", GetPlayerNameEx(playerid), playerid);
+        format(fmt, sizeof fmt, "[A] %s[%d] se suicidу", GetPlayerNameEx(playerid), playerid);
     else
-        format(fmt, sizeof fmt, "[A] %s[%d] убил %s[%d] (%s)", GetPlayerNameEx(killerid), killerid, GetPlayerNameEx(playerid), playerid, GetWeaponName(reason));
+        format(fmt, sizeof fmt, "[A] %s[%d] matу a %s[%d] (%s)", GetPlayerNameEx(killerid), killerid, GetPlayerNameEx(playerid), playerid, GetWeaponName(reason));
     SendMessageToAdmins(fmt, 0x999999FF);
 
  if(killerid != INVALID_PLAYER_ID)
     {
         if(GetPlayerSuspect(playerid) && IsPlayerInPoliceTeam(killerid))
         {
-            format(fmt, sizeof fmt, "[Всем постам] %s %s нейтрализовал преступника %s",
-                GetPlayerJobAndRankName(killerid), GetPlayerNameEx(killerid), GetPlayerNameEx(playerid));
-            SendMessageToPoliceTeam(fmt, 0x00CCFFFF);
+    format(fmt, sizeof fmt, "[Todos los post] %s %s neutralizу al prestamista %s",
+        GetPlayerJobAndRankName(killerid), GetPlayerNameEx(killerid), GetPlayerNameEx(playerid));
+    SendMessageToPoliceTeam(fmt, 0x00CCFFFF);
 
             JailPlayer(playerid, GetPlayerSuspect(playerid) * 5);
             SetPlayerData(playerid, P_SUSPECT, 0);
             UpdatePlayerDatabaseInt(playerid, "suspect", 0);
             SetPlayerSuspectInit(playerid);
 
-            SendClientMessage(playerid, 0x66CC33FF, "Вы были нейтрализованы сотрудником правоохранительных органов");
-            SendClientMessage(playerid, 0xCECECEFF, "Время до окончания заключения: {CCCC00}/time");
+            SendClientMessage(playerid, 0x66CC33FF, "Usted ha sido neutralizado por agentes de las organizaciones de la ley");
+			SendClientMessage(playerid, 0xCECECEFF, "Tiempo hasta la reactivaciуn: {CCCC00}/time");
+
         }
 
   if(g_capture[C_STATUS])
@@ -8400,7 +8430,8 @@ public OnPlayerDeath(playerid, killerid, reason)
 
 					if(GetPlayerData(killerid, P_F_QUEST_EXP_2) == 30)
 					{
-					    SendClientMessage(killerid, COR_QUEST, "[Квесты]: "c_b"Вы успешно выполнили квест "c_i"'Мы лучше всех'. "c_b"Награда: "c_s"1 CASE(/opencase)");
+					    SendClientMessage(killerid, COR_QUEST, "[Misiones]: " c_b "ЎHas completado la misiуn " c_i "'Todos juntos'!" c_b " Recompensa: " c_s "1 CAJA(/opencase)");
+
 
                         AddPlayerData(killerid, P_DONATE_CASE, +, 1);
 						UpdatePlayerDatabaseInt(killerid, "case", GetPlayerData(killerid, P_DONATE_CASE));
@@ -8455,7 +8486,8 @@ public OnPlayerTakeDamage(playerid, issuerid, Float:amount, weaponid, bodypart)
         }
     }
 
-    format(fmt_text, sizeof fmt_text, "{8A2BE2}[ANTI-DM]: Игрок %s[%d] атакует игрока %s[%d] без причины.", GetPlayerNameEx(issuerid), issuerid, GetPlayerNameEx(playerid), playerid);
+    format(fmt_text, sizeof fmt_text, "{8A2BE2}[ANTI-DM]: El jugador %s[%d] atacу al jugador %s[%d] sin razуn.",GetPlayerNameEx(issuerid), issuerid, GetPlayerNameEx(playerid), playerid);
+
     SendMessageToAdmins(fmt_text, 0x009900FF);
 
 	if(issuerid == INVALID_PLAYER_ID){ return 1; }
@@ -8473,17 +8505,31 @@ public OnPlayerTakeDamage(playerid, issuerid, Float:amount, weaponid, bodypart)
 			format
 			(
 				fmt_text, sizeof fmt_text,
-				"{FFFFFF}"\
-				"Предупреждение:\n\n"\
-				"Игрок находится в зеленой зоне '{66CC33}%s{FFFFFF}'\n"\
-				"Нанесение урона запрещено. При повторных попытках Вы будете кикнуты.",
+                "{FFFFFF}"\
+				"Advertencia:\n\n"\
+				"El jugador se encuentra en la zona segura'{66CC33}%s{FFFFFF}'\n"\
+				"El uso de armas estб prohibido. Si intentas atacar, recibirбs sanciуn.",
 				g_green_zones[green_zone_id][GZ_NAME]
 			);
 
-			ShowPlayerDialog(issuerid, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX, "{FF5533}Зеленая зона", fmt_text, "Закрыть", "");
+			ShowPlayerDialog(
+		    issuerid,                   // ID del jugador que recibirб el diбlogo
+		    INVALID_DIALOG_ID,           // ID del diбlogo (nuevo cada vez)
+		    DIALOG_STYLE_MSGBOX,         // Estilo de diбlogo: solo un botуn
+		    "{FF5533}Zona segura",       // Tнtulo del diбlogo en color naranja
+		    fmt_text,                    // Texto del diбlogo (mensaje con detalles)
+		    "Cerrar",                    // Texto del botуn
+		    ""                           // Botуn secundario (no usado)
+		);
 
-			format(fmt_text, sizeof fmt_text, "[A] %s[%d] попытался ударить %s[%d] в зеленой зоне %s", GetPlayerNameEx(issuerid), issuerid, GetPlayerNameEx(playerid), playerid, g_green_zones[green_zone_id][GZ_NAME]);
-			SendMessageToAdmins(fmt_text, 0xFF5533FF);
+
+			format(fmt_text, sizeof fmt_text, "[A] %s[%d] intentу atacar a %s[%d] en la zona segura %s",
+		    GetPlayerNameEx(issuerid), issuerid,
+		    GetPlayerNameEx(playerid), playerid,
+		    g_green_zones[green_zone_id][GZ_NAME]
+		);
+		SendMessageToAdmins(fmt_text, 0xFF5533FF);
+
 
 			return 0;
 		}
@@ -8500,10 +8546,14 @@ public OnPlayerTakeDamage(playerid, issuerid, Float:amount, weaponid, bodypart)
 
 			new fmt_text[90];
 
-			format(fmt_text, sizeof fmt_text, "Вы оглушили %s на 15 секунд", GetPlayerNameEx(playerid));
-			SendClientMessage(issuerid, 0x3399FFFF, fmt_text);
+			format(fmt_text, sizeof fmt_text, "?? ???????? %s ?? 15 ??????", GetPlayerNameEx(playerid));
+			// Crea el texto formateado reemplazando %s con el nombre del jugador objetivo.
 
-			format(fmt_text, sizeof fmt_text, "%s оглушил Вас на 15 секунд", GetPlayerNameEx(issuerid));
+			SendClientMessage(issuerid, 0x3399FFFF, fmt_text);
+			// Envнa el mensaje al jugador que realizу la acciуn (issuerid) en color azul claro (0x3399FFFF).
+
+
+			format(fmt_text, sizeof fmt_text, "%s te aturdiу durante 15 segundos", GetPlayerNameEx(issuerid));
 			SendClientMessage(playerid, 0x3399FFFF, fmt_text);
 
 			CheckPlayerFlood(playerid, true, MAX_FLOOD_RATE, 500, FLOOD_RATE_KICK);
@@ -8636,10 +8686,10 @@ public OnPlayerText(playerid, text[])
 {
 	if(GetPlayerAntiFloodData(playerid, AF_RATE) >= MAX_FLOOD_RATE)
 	{
-		SendClientMessage(playerid, 0x6B6B6BFF, "{6B6B6B}Не флудите");
+		SendClientMessage(playerid, 0x6B6B6BFF, "{6B6B6B}No spamees");
 
 		if(GetPlayerAntiFloodData(playerid, AF_RATE) >= MAX_FLOOD_RATE + 500)
-			SendClientMessage(playerid, 0x6B6B6BFF, "{6B6B6B}Пожалуйста, подождите несколько секунд...");
+			SendClientMessage(playerid, 0x6B6B6BFF, "{6B6B6B}Por favor, espere unos segundos...");
 
 		return 0;
 	}
@@ -8647,7 +8697,7 @@ public OnPlayerText(playerid, text[])
 
 	if(IsAIP(text))
 	{
-   		SendClientMessage(playerid, -1, "Подозрения в рекламе!");
+   		SendClientMessage(playerid, -1, "ЎNotificaciуn en la publicidad!");
        	return false;
     }
 
@@ -8673,32 +8723,32 @@ public OnPlayerText(playerid, text[])
 	}
 	else if(!strcmp(text, "(", true))
 	{
-		Action(playerid, "расстроился", _, false);
+		Action(playerid, "se molestу", _, false);
 	}
 	else if(!strcmp(text, "((", true))
 	{
 		if(!IsPlayerInAnyVehicle(playerid))
 			ApplyAnimationEx(playerid, "GRAVEYARD", "mrnF_loop", 4.1, false, 0, 0, 0, 0, 0);
 
-		Action(playerid, "сильно расстроился", _, false);
+		Action(playerid, "se molestу mucho", _, false);
 	}
 	else if(!strcmp(text, ")", true))
 	{
-		Action(playerid, "улыбается", _, false);
+		Action(playerid, "sonrнe", _, false);
 	}
-	else if(!strcmp(text, "))", true))
+ else if(!strcmp(text, "))", true))
 	{
-		Action(playerid, "смеётся", _, false);
+		Action(playerid, "se rнe", _, false);
 	}
 	else if(!strcmp(text, "=0", true))
 	{
-		Action(playerid, "удивился", _, false);
+		Action(playerid, "se sorprendiу", _, false);
 	}
 	else SendMessageInChat(playerid, text);
 
 	return 0;
 }
-
+////vamos a qui amigo
 public OnPlayerCommandText(playerid, cmdtext[])
 {
     if(!strcmp(cmdtext, "/binder", true))
@@ -8717,52 +8767,53 @@ public OnPlayerCommandText(playerid, cmdtext[])
 
 public OnPlayerEnterVehicle(playerid, vehicleid, ispassenger)
 {
-	//SendClientMessage(playerid, -1, ""SC"Для включения музыки в транспортном средстве используйте {ffff00}/music");
+    //SendClientMessage(playerid, -1, ""SC"Para reproducir mъsica en el transporte usa {ffff00}/music");
 
-	if(CheckPlayerFlood(playerid, true, MAX_FLOOD_RATE, FLOOD_RATE_INC, FLOOD_RATE_KICK))
-	{
-		SendClientMessage(playerid, 0x6B6B6BFF, "При продолжении Вы будете отключены от сервера");
+    if(CheckPlayerFlood(playerid, true, MAX_FLOOD_RATE, FLOOD_RATE_INC, FLOOD_RATE_KICK))
+    {
+        SendClientMessage(playerid, 0x6B6B6BFF, "Durante la prueba ha sido bloqueado por el servidor");
 
-		if(GetPlayerAntiFloodData(playerid, AF_RATE) >= MAX_FLOOD_RATE + 500)
-			SendClientMessage(playerid, 0x6B6B6BFF, "Пожалуйста, подождите несколько секунд...");
-		return 0;
-	}
+        if(GetPlayerAntiFloodData(playerid, AF_RATE) >= MAX_FLOOD_RATE + 500)
+            SendClientMessage(playerid, 0x6B6B6BFF, "Por favor, espere unos segundos...");
+        return 0;
+    }
 
-	if(!ispassenger)
-	{
-		if(GetPlayerData(playerid, P_DRIVING_LIC) < 1)
-		{
-			if(!IsABike(vehicleid))
-			{
-				ClearAnimations(playerid);
-				return SendClientMessage(playerid, 0x999999FF, "У Вас нет прав");
-			}
-		}
+    if(!ispassenger)
+    {
+        if(GetPlayerData(playerid, P_DRIVING_LIC) < 1)
+        {
+            if(!IsABike(vehicleid))
+            {
+                ClearAnimations(playerid);
+                return SendClientMessage(playerid, 0x999999FF, "No tiene licencia");
+            }
+        }
 
-		if(GetPlayerData(playerid, P_CUFFED))
-		{
-			ClearAnimations(playerid);
+        if(GetPlayerData(playerid, P_CUFFED))
+        {
+            ClearAnimations(playerid);
 
-			new Float: x, Float: y, Float: z;
-			GetPlayerPos(playerid, x, y, z);
-			SetPlayerPos(playerid, x, y, z);
+            new Float: x, Float: y, Float: z;
+            GetPlayerPos(playerid, x, y, z);
+            SetPlayerPos(playerid, x, y, z);
 
-			return SendClientMessage(playerid, 0x999999FF, "Вы закованы в наручники");
-		}
+            return SendClientMessage(playerid, 0x999999FF, "Estб esposado");
+        }
 
-		if(IsPlayerInVehicle(GetVehicleData(vehicleid, V_DRIVER_ID), vehicleid) && GetPlayerState(GetVehicleData(vehicleid, V_DRIVER_ID)) == PLAYER_STATE_DRIVER)
-		{
-			ClearAnimations(playerid);
+        if(IsPlayerInVehicle(GetVehicleData(vehicleid, V_DRIVER_ID), vehicleid) && GetPlayerState(GetVehicleData(vehicleid, V_DRIVER_ID)) == PLAYER_STATE_DRIVER)
+        {
+            ClearAnimations(playerid);
 
-			new Float: x, Float: y, Float: z;
-			GetPlayerPos(playerid, x, y, z);
-			SetPlayerPos(playerid, x, y, z);
+            new Float: x, Float: y, Float: z;
+            GetPlayerPos(playerid, x, y, z);
+            SetPlayerPos(playerid, x, y, z);
 
-			return GameTextForPlayer(playerid, "~r~~h~car is used", 1000, 4);
-		}
-	}
-	return 1;
+            return GameTextForPlayer(playerid, "~r~~h~el vehнculo estб siendo usado", 1000, 4);
+        }
+    }
+    return 1;
 }
+
 
 public OnPlayerExitVehicle(playerid, vehicleid)
 {
@@ -8793,387 +8844,383 @@ public OnPlayerStateChange(playerid, newstate, oldstate)
 	UpdateSpectate(playerid, false);
 	return 1;
 }
-
+/// haber a qui vamos
 public: OnPlayerEnterVehicleEx(playerid, vehicleid, is_driver)
 {
-    SendClientMessage(playerid, -1, ""SC"Для включения музыки в транспортном средстве используйте {ffff00}/music");
-    
-	SetPlayerData(playerid, P_LAST_VEHICLE, vehicleid);
+    SendClientMessage(playerid, -1, ""SC"Para reproducir mъsica en el transporte usa {ffff00}/music");
 
-	new vehicle_type = GetVehicleData(vehicleid, V_ACTION_TYPE);
-	new action_id = GetVehicleData(vehicleid, V_ACTION_ID);
+    SetPlayerData(playerid, P_LAST_VEHICLE, vehicleid);
 
+    new vehicle_type = GetVehicleData(vehicleid, V_ACTION_TYPE);
+    new action_id = GetVehicleData(vehicleid, V_ACTION_ID);
 
-	if(is_driver)
-	{
-		if(!IsABike(vehicleid))
+    if(is_driver)
+    {
+        if(!IsABike(vehicleid))
         {
-        	if(!GetVehicleParam(vehicleid, V_ENGINE))
-		    {
-               ShowNewNotification(playerid, 4, 5, ENTER_ENGINE, 1, "Завести двигатель автомобиля", "");
-			} 
+            if(!GetVehicleParam(vehicleid, V_ENGINE))
+            {
+                ShowNewNotification(playerid, 4, 5, ENTER_ENGINE, 1, "Encienda el motor del vehнculo", "");
+            }
         }
-		SetVehicleData(vehicleid, V_DRIVER_ID, playerid);
+        SetVehicleData(vehicleid, V_DRIVER_ID, playerid);
 
-		if(!GetVehicleParam(vehicleid, V_LOCK))
-		{
-			if(GetPlayerData(playerid, P_DRIVING_LIC) > 0)
-			{
-
-				switch(vehicle_type)
-				{
-					case VEHICLE_ACTION_ORG_CAR:
-		            {
-		                new frac_id = GetVehicleData(vehicleid, V_ACTION_ID);
-		                if(GetPlayerData(playerid, P_TEAM) != frac_id)
-		                {
-		                    SendClientMessage(playerid, -1, "{808080}Ошибка:{FFFFFF} Вам не доступен данный транспорт [ORG]");
-		                    ShowNewNotification(playerid, 2, 5, 1, 10, "Вам недоступен данный транспорт", "ОК");
-		                    RemovePlayerFromVehicle(playerid);
-		                }
-		            }
-					case VEHICLE_ACTION_TYPE_DRIVING_SCH:
-					{
-						if(GetPlayerDrivingExamInfo(playerid, DE_POINTS) >= 9)
-						{
-							SetPVarFloat(playerid, "car_damage", 1000.0);
-
-							SetVehicleParam(vehicleid, V_LOCK, VEHICLE_PARAM_ON);
-							NextDrivingExamRouteCP(playerid);
-
-							SendClientMessage(playerid, 0x66CC00FF, "[Инструктор] Проедьтесь немного по городу");
-							SendClientMessage(playerid, 0xFFFF00FF, "Внимание! Если Вы попадете в аварию или выйдете из машины, экзамен будет завершен");
-							SendClientMessage(playerid, 0xFFFFFFFF, "Чтобы открыть ворота подайте {0099FF}звуковой сигнал");
-						}
-						else
-						{
-							RemovePlayerFromVehicle(playerid);
-							//SendClientMessage(playerid, 0xCECECEFF, "Транспорт принадлежит автошколе");
-							ShowNewNotification(playerid, 2, 5, 1, 10, "Вам недоступен данный транспорт", "ОК");
-						}
-					}
-					case VEHICLE_ACTION_TYPE_FACTORY:
-					{
-						if(GetPlayerTempJob(playerid) == TEMP_JOB_FACTORY_TRUCKER)
-						{
-							new job_car = GetPlayerJobCar(playerid);
-
-							if(job_car == INVALID_VEHICLE_ID && action_id == VEHICLE_ACTION_ID_NONE)
-							{
-								new bool: take_car = true;
-								switch(GetVehicleData(vehicleid, V_MODELID))
-								{
-									case 514:
-									{
-										CreateVehicleLabel(vehicleid, "Доставка топлива\n{FFFFFF}Загрузка 0 / 8000 л", 0xFF6600FF, 0.0, 2.1, 2.1, 20.0);
-
-										SendClientMessage(playerid, 0x66CC00FF, "Прицепите цистерну и отправляйтесь на нефтезавод для закупки топлива");
-										SendClientMessage(playerid, 0xFFFFFFFF, "Убедитесь, что склад не полон и заводу действительно необходимо топливо");
-									}
-									case 498:
-									{
-										CreateVehicleLabel(vehicleid, "Доставка Материалов\n{FFFFFF}Загрузка 0 / 500 кг", 0x3399FFFF, 0.0, 0.0, 1.8, 20.0);
-
-										SendClientMessage(playerid, 0x66CC00FF, "Отправляйтесь на шахту, чтобы закупить Материалы для завода");
-										SendClientMessage(playerid, 0xFFFFFFFF, "Убедитесь, что склад не полон и заводу действительно нужен Материалы");
-									}
-									default: take_car = false;
-								}
-								if(take_car)
-								{
-									SetVehicleData(vehicleid, V_ACTION_ID, true);
-									SetPlayerData(playerid, P_JOB_CAR, vehicleid);
-								}
-							}
-							else if(vehicleid != job_car)
-							{
-								RemovePlayerFromVehicle(playerid);
-								SendClientMessage(playerid, 0xCECECEFF, "Вы не можете использовать этот транспорт в данный момент");
-							}
-							else KillEndJobTimer(playerid);
-						}
-						else
-						{
-							RemovePlayerFromVehicle(playerid);
-							SendClientMessage(playerid, 0xCECECEFF, "Вы не работник службы доставки завода");
-						}
-					}
-					case VEHICLE_ACTION_TYPE_TAXI_DRIVER: // Таксист
-					{
-						if(GetPlayerJob(playerid) == 6)
-						{
-							new job_car = GetPlayerJobCar(playerid);
-
-							if(!IsPlayerInJob(playerid) && job_car != vehicleid && action_id == VEHICLE_ACTION_ID_NONE)
-							{
-								Dialog
-								(
-									playerid, DIALOG_TAXI_RENT_CAR, DIALOG_STYLE_MSGBOX,
-									"{FFCD00}Таксопарк",
-									"{FFFFFF}Чтобы взять машину, необходимо заплатить городскому таксопарку 200 рублей\n"\
-									"Вы действительно хотите заключить договор аренды?",
-									"Да", "Нет"
-								);
-							}
-							else if(vehicleid != job_car)
-							{
-								RemovePlayerFromVehicle(playerid);
-								SendClientMessage(playerid, 0xCECECEFF, "Вы не можете использовать этот транспорт в данный момент");
-							}
-							else KillEndJobTimer(playerid);
-						}
-						else
-						{
-							RemovePlayerFromVehicle(playerid);
-							SendClientMessage(playerid, 0xCECECEFF, "Вы не таксист");
-						}
-					}
-					case VEHICLE_ACTION_TYPE_TRUCKER: // Дальнобойщик
-					{
-						if(GetPlayerJob(playerid) == JOB_TRUCKER)
-						{
-							new job_car = GetPlayerJobCar(playerid);
-
-							if(!IsPlayerInJob(playerid) && job_car != vehicleid && action_id == VEHICLE_ACTION_ID_NONE)
-							{
-								Dialog
-								(
-									playerid, DIALOG_TRUCKER_RENT_CAR, DIALOG_STYLE_MSGBOX,
-									"{FFCD00}Автопарк",
-									"{FFFFFF}Чтобы взять машину, необходимо заплатить городскому автопарку 180 рублей\n"\
-									"Вы действительно хотите заключить договор аренды?",
-									"Да", "Нет"
-								);
-							}
-							else if(vehicleid != job_car)
-							{
-								RemovePlayerFromVehicle(playerid);
-								SendClientMessage(playerid, 0xCECECEFF, "Вы не можете использовать этот транспорт в данный момент");
-							}
-							else KillEndJobTimer(playerid);
-						}
-						else
-						{
-							RemovePlayerFromVehicle(playerid);
-							SendClientMessage(playerid, 0xCECECEFF, "Вы не дальнобойщик");
-						}
-					}
-					case VEHICLE_ACTION_TYPE_RENT_CAR:
-					{
-						if(!(playerid == rent_cars_data[vehicleid - first_rent_car_id][rent_car_tenant_id] && GetPlayerRentCar(playerid) == vehicleid))
-						{
-							TogglePlayerControllable(playerid, false);
-							CallLocalFunction("ShowBuyCarInfo", "ii", playerid, vehicleid);
-						}
-					}
-					case VEHICLE_ACTION_TYPE_ADMIN_CAR:
-					{
-						if(action_id != 1)
-						{
-							if(!GetPlayerAdminEx(playerid))
-							{
-								RemovePlayerFromVehicle(playerid);
-								SendClientMessage(playerid, 0xCECECEFF, "Вам недоступен данный транспорт");
-							}
-						}
-					}
-					case VEHICLE_ACTION_TYPE_FAMILY_CAR:
+        if(!GetVehicleParam(vehicleid, V_LOCK))
+        {
+            if(GetPlayerData(playerid, P_DRIVING_LIC) > 0)
+            {
+                switch(vehicle_type)
+                {
+                    case VEHICLE_ACTION_ORG_CAR:
                     {
-                        //new fam_id = GetPlayerData(playerid, P_FAMILY);
+                        new frac_id = GetVehicleData(vehicleid, V_ACTION_ID);
+                        if(GetPlayerData(playerid, P_TEAM) != frac_id)
+                        {
+                            SendClientMessage(playerid, -1, "{808080}Error:{FFFFFF} No tiene permiso para usar este transporte [ORG]");
+                            ShowNewNotification(playerid, 2, 5, 1, 10, "No tiene permiso para usar este transporte", "OK");
+                            RemovePlayerFromVehicle(playerid);
+                        }
+                    }
+                    case VEHICLE_ACTION_TYPE_DRIVING_SCH:
+                    {
+                        if(GetPlayerDrivingExamInfo(playerid, DE_POINTS) >= 9)
+                        {
+                            SetPVarFloat(playerid, "car_damage", 1000.0);
+
+                            SetVehicleParam(vehicleid, V_LOCK, VEHICLE_PARAM_ON);
+                            NextDrivingExamRouteCP(playerid);
+
+                            SendClientMessage(playerid, 0x66CC00FF, "[Instructor] Proceda hacia la montaсa");
+                            SendClientMessage(playerid, 0xFFFF00FF, "ЎAtenciуn! Si choca con un vehнculo o sale de la mбquina, el examen serб cancelado");
+                            SendClientMessage(playerid, 0xFFFFFFFF, "Para cerrar la puerta, toque la seсal azul");
+                        }
+                        else
+                        {
+                            RemovePlayerFromVehicle(playerid);
+                            ShowNewNotification(playerid, 2, 5, 1, 10, "No tiene permiso para usar este transporte", "OK");
+                        }
+                    }
+                    case VEHICLE_ACTION_TYPE_FACTORY:
+                    {
+                        if(GetPlayerTempJob(playerid) == TEMP_JOB_FACTORY_TRUCKER)
+                        {
+                            new job_car = GetPlayerJobCar(playerid);
+
+                            if(job_car == INVALID_VEHICLE_ID && action_id == VEHICLE_ACTION_ID_NONE)
+                            {
+                                new bool: take_car = true;
+                                switch(GetVehicleData(vehicleid, V_MODELID))
+                                {
+                                    case 514:
+                                    {
+                                        CreateVehicleLabel(vehicleid, "Entrega de tablones\n{FFFFFF}Carga 0 / 8000 l", 0xFF6600FF, 0.0, 2.1, 2.1, 20.0);
+
+                                        SendClientMessage(playerid, 0x66CC00FF, "Recoja la madera y llйvela a la zona de descarga");
+                                        SendClientMessage(playerid, 0xFFFFFFFF, "Asegъrese de no sobrecargar y entregue la madera correctamente");
+                                    }
+                                    case 498:
+                                    {
+                                        CreateVehicleLabel(vehicleid, "Entrega de materiales\n{FFFFFF}Carga 0 / 500 kg", 0x3399FFFF, 0.0, 0.0, 1.8, 20.0);
+
+                                        SendClientMessage(playerid, 0x66CC00FF, "Lleve los materiales al almacйn");
+                                        SendClientMessage(playerid, 0xFFFFFFFF, "Asegъrese de no sobrecargar y entregue los materiales correctamente");
+                                    }
+                                    default: take_car = false;
+                                }
+                                if(take_car)
+                                {
+                                    SetVehicleData(vehicleid, V_ACTION_ID, true);
+                                    SetPlayerData(playerid, P_JOB_CAR, vehicleid);
+                                }
+                            }
+                            else if(vehicleid != job_car)
+                            {
+                                RemovePlayerFromVehicle(playerid);
+                                SendClientMessage(playerid, 0xCECECEFF, "No puede usar este transporte en este momento");
+                            }
+                            else KillEndJobTimer(playerid);
+                        }
+                        else
+                        {
+                            RemovePlayerFromVehicle(playerid);
+                            SendClientMessage(playerid, 0xCECECEFF, "No es un trabajador autorizado para la entrega");
+                        }
+                    }
+                    case VEHICLE_ACTION_TYPE_TAXI_DRIVER:
+                    {
+                        if(GetPlayerJob(playerid) == 6)
+                        {
+                            new job_car = GetPlayerJobCar(playerid);
+
+                            if(!IsPlayerInJob(playerid) && job_car != vehicleid && action_id == VEHICLE_ACTION_ID_NONE)
+                            {
+                                Dialog
+                                (
+                                    playerid, DIALOG_TAXI_RENT_CAR, DIALOG_STYLE_MSGBOX,
+                                    "{FFCD00}Taxi",
+                                    "{FFFFFF}Para conducir el vehнculo, necesita pagar 200 rublos al taxi urbano\n"\
+                                    "їDesea cerrar el acuerdo de alquiler?",
+                                    "Sн", "No"
+                                );
+                            }
+                            else if(vehicleid != job_car)
+                            {
+                                RemovePlayerFromVehicle(playerid);
+                                SendClientMessage(playerid, 0xCECECEFF, "No puede usar este transporte en este momento");
+                            }
+                            else KillEndJobTimer(playerid);
+                        }
+                        else
+                        {
+                            RemovePlayerFromVehicle(playerid);
+                            SendClientMessage(playerid, 0xCECECEFF, "No es taxista");
+                        }
+                    }
+                    case VEHICLE_ACTION_TYPE_TRUCKER:
+                    {
+                        if(GetPlayerJob(playerid) == JOB_TRUCKER)
+                        {
+                            new job_car = GetPlayerJobCar(playerid);
+
+                            if(!IsPlayerInJob(playerid) && job_car != vehicleid && action_id == VEHICLE_ACTION_ID_NONE)
+                            {
+                                Dialog
+                                (
+                                    playerid, DIALOG_TRUCKER_RENT_CAR, DIALOG_STYLE_MSGBOX,
+                                    "{FFCD00}Camiуn",
+                                    "{FFFFFF}Para conducir el vehнculo, necesita pagar 180 rublos\n"\
+                                    "їDesea cerrar el acuerdo de alquiler?",
+                                    "Sн", "No"
+                                );
+                            }
+                            else if(vehicleid != job_car)
+                            {
+                                RemovePlayerFromVehicle(playerid);
+                                SendClientMessage(playerid, 0xCECECEFF, "No puede usar este transporte en este momento");
+                            }
+                            else KillEndJobTimer(playerid);
+                        }
+                        else
+                        {
+                            RemovePlayerFromVehicle(playerid);
+                            SendClientMessage(playerid, 0xCECECEFF, "No es camionero");
+                        }
+                    }
+                    case VEHICLE_ACTION_TYPE_RENT_CAR:
+                    {
+                        if(!(playerid == rent_cars_data[vehicleid - first_rent_car_id][rent_car_tenant_id] && GetPlayerRentCar(playerid) == vehicleid))
+                        {
+                            TogglePlayerControllable(playerid, false);
+                            CallLocalFunction("ShowBuyCarInfo", "ii", playerid, vehicleid);
+                        }
+                    }
+                    case VEHICLE_ACTION_TYPE_ADMIN_CAR:
+                    {
+                        if(action_id != 1)
+                        {
+                            if(!GetPlayerAdminEx(playerid))
+                            {
+                                RemovePlayerFromVehicle(playerid);
+                                SendClientMessage(playerid, 0xCECECEFF, "No tiene permiso para usar este transporte");
+                            }
+                        }
+                    }
+                    case VEHICLE_ACTION_TYPE_FAMILY_CAR:
+                    {
                         action_id = GetVehicleData(vehicleid, V_ACTION_ID);
                         if(g_family_car[action_id][F_OWNER_ID] == GetPlayerData(playerid, P_FAMILY) + 1)
                         {
                             if(g_family_car[action_id][F_RANG] > GetPlayerData(playerid, P_FAMILY_RANK))
                             {
                                 RemovePlayerFromVehicle(playerid);
-                                SendClientMessage(playerid, 0xCECECEFF, "Вам недоступен данный транспорт (RANG)");
+                                SendClientMessage(playerid, 0xCECECEFF, "No tiene permiso para usar este transporte (RANGO)");
                             }
                         }
                         else
                         {
                             RemovePlayerFromVehicle(playerid);
-                            SendClientMessage(playerid, 0xCECECEFF, "Вам недоступен данный транспорт (FAMILY)");
+                            SendClientMessage(playerid, 0xCECECEFF, "No tiene permiso para usar este transporte (FAMILIA)");
                         }
                     }
-				}
-			}
-			else
-			{
-				if(!IsABike(vehicleid))
-				{
-					RemovePlayerFromVehicle(playerid);
-					SendClientMessage(playerid, 0x999999FF, "У Вас нет прав");
-				}
-			}
-		}
-		else RemovePlayerFromVehicle(playerid);
-	}
-	else
-	{
-		if(GetPlayerData(playerid, P_CUFFED)) TogglePlayerControllable(playerid, false);
+                }
+            }
+            else
+            {
+                if(!IsABike(vehicleid))
+                {
+                    RemovePlayerFromVehicle(playerid);
+                    SendClientMessage(playerid, 0x999999FF, "No tiene licencia");
+                }
+            }
+        }
+        else RemovePlayerFromVehicle(playerid);
+    }
+    else
+    {
+        if(GetPlayerData(playerid, P_CUFFED)) TogglePlayerControllable(playerid, false);
 
-		switch(vehicle_type)
-		{
-			case VEHICLE_ACTION_TYPE_BUS_DRIVER, VEHICLE_ACTION_TYPE_TAXI_DRIVER:
-			{
-				new driver = GetVehicleData(vehicleid, V_DRIVER_ID);
-				if(driver != INVALID_PLAYER_ID && IsPlayerInJob(driver) && IsPlayerDriver(driver))
-				{
-					if(GetPlayerJobCar(driver) == vehicleid && IsPlayerInVehicle(driver, vehicleid))
-					{
-						new tariff = GetPlayerData(driver, P_JOB_TARIFF);
+        switch(vehicle_type)
+        {
+            case VEHICLE_ACTION_TYPE_BUS_DRIVER, VEHICLE_ACTION_TYPE_TAXI_DRIVER:
+            {
+                new driver = GetVehicleData(vehicleid, V_DRIVER_ID);
+                if(driver != INVALID_PLAYER_ID && IsPlayerInJob(driver) && IsPlayerDriver(driver))
+                {
+                    if(GetPlayerJobCar(driver) == vehicleid && IsPlayerInVehicle(driver, vehicleid))
+                    {
+                        new tariff = GetPlayerData(driver, P_JOB_TARIFF);
 
-						if(vehicle_type == VEHICLE_ACTION_TYPE_TAXI_DRIVER)
-						{
-							if(GetPlayerMoneyEx(playerid) >= tariff)
-							{
-								new fmt_str[90];
-								g_taxi_mileage[playerid] = 0.0;
+                        if(vehicle_type == VEHICLE_ACTION_TYPE_TAXI_DRIVER)
+                        {
+                            if(GetPlayerMoneyEx(playerid) >= tariff)
+                            {
+                                new fmt_str[90];
+                                g_taxi_mileage[playerid] = 0.0;
 
-								format(fmt_str, sizeof fmt_str, "%s сел в ваше такси. Счетчик включен", GetPlayerNameEx(playerid));
-								SendClientMessage(driver, 0x3399FFFF, fmt_str);
+                                format(fmt_str, sizeof fmt_str, "%s ha tomado su taxi. Contador activado", GetPlayerNameEx(playerid));
+                                SendClientMessage(driver, 0x3399FFFF, fmt_str);
 
-								format(fmt_str, sizeof fmt_str, "Вы сели в такси %s. Тариф: %d рублей (оплата за каждые 100 м поездки)", GetPlayerNameEx(driver), tariff);
-								SendClientMessage(playerid, 0x3399FFFF, fmt_str);
+                                format(fmt_str, sizeof fmt_str, "Ha tomado un taxi de %s. Tarifa: %d rublos (aprox. cada 100 m recorrido)", GetPlayerNameEx(driver), tariff);
+                                SendClientMessage(playerid, 0x3399FFFF, fmt_str);
 
-								AddPlayerData(driver, P_JOB_LOAD_ITEMS, +, 1);
-							}
-							else
-							{
-								RemovePlayerFromVehicle(playerid);
-								SendClientMessage(playerid, 0xFF6600FF, "Недостаточно денег для оплаты тарифа");
-							}
-						}
-						else
-						{
-							if(GetPlayerMoneyEx(playerid) >= tariff)
-							{
-								AddPlayerData(driver, P_JOB_LOAD_ITEMS, +, 1);
-								GivePlayerMoneyEx(driver, tariff, "+ Оплата проезда в автобусе", true, true);
-							}
-							else
-							{
-								RemovePlayerFromVehicle(playerid);
-								SendClientMessage(playerid, 0xFF6600FF, "Недостаточно денег для оплаты проезда");
-							}
-						}
-					}
-				}
-			}
-		}
-	}
-	return 1;
+                                AddPlayerData(driver, P_JOB_LOAD_ITEMS, +, 1);
+                            }
+                            else
+                            {
+                                RemovePlayerFromVehicle(playerid);
+                                SendClientMessage(playerid, 0xFF6600FF, "No tiene dinero suficiente para pagar la tarifa");
+                            }
+                        }
+                        else
+                        {
+                            if(GetPlayerMoneyEx(playerid) >= tariff)
+                            {
+                                AddPlayerData(driver, P_JOB_LOAD_ITEMS, +, 1);
+                                GivePlayerMoneyEx(driver, tariff, "+ Pago recibido en el autobъs", true, true);
+                            }
+                            else
+                            {
+                                RemovePlayerFromVehicle(playerid);
+                                SendClientMessage(playerid, 0xFF6600FF, "No tiene dinero suficiente para pagar la tarifa");
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 1;
 }
+
 
 public: OnPlayerExitVehicleEx(playerid, vehicleid, is_driver)
 {
+    SetPlayerData(playerid, P_LAST_VEHICLE, INVALID_VEHICLE_ID);
 
+    if(is_driver)
+    {
+        SetVehicleData(vehicleid, V_DRIVER_ID, INVALID_PLAYER_ID);
 
-	SetPlayerData(playerid, P_LAST_VEHICLE, INVALID_VEHICLE_ID);
-	
-	if(is_driver)
-	{
-		SetVehicleData(vehicleid, V_DRIVER_ID, INVALID_PLAYER_ID);
+        if(GetPlayerDrivingExamInfo(playerid, DE_POINTS) >= 9)
+        {
+            DisablePlayerRaceCheckpoint(playerid);
 
-		if(GetPlayerDrivingExamInfo(playerid, DE_POINTS) >= 9)
-		{
-			DisablePlayerRaceCheckpoint(playerid);
+            if(GetVehicleData(vehicleid, V_ACTION_TYPE) == VEHICLE_ACTION_TYPE_DRIVING_SCH)
+            {
+                SetVehicleToRespawn(vehicleid);
+            }
+            SetPlayerData(playerid, P_DRIVING_LIC, 0);
+            ClearPlayerDrivingExamInfo(playerid);
 
-			if(GetVehicleData(vehicleid, V_ACTION_TYPE) == VEHICLE_ACTION_TYPE_DRIVING_SCH)
-			{
-				SetVehicleToRespawn(vehicleid);
-			}
-			SetPlayerData(playerid, P_DRIVING_LIC, 0);
-			ClearPlayerDrivingExamInfo(playerid);
+            SendClientMessage(playerid, 0xFF6600FF, "Has estacionado el automуvil de examen");
+            SendClientMessage(playerid, 0xFF0000FF, "ЎEl examen terminу!");
 
-			SendClientMessage(playerid, 0xFF6600FF, "Вы покинули учебный автомобиль");
-			SendClientMessage(playerid, 0xFF0000FF, "Экзамен провален!");
+            DeletePVar(playerid, "car_damage");
+        }
 
-			DeletePVar(playerid, "car_damage");
-		}
-
-		switch(GetVehicleData(vehicleid, V_ACTION_TYPE))
-		{
-		    case VEHICLE_ACTION_TYPE_RENT_BIKE:
+        switch(GetVehicleData(vehicleid, V_ACTION_TYPE))
+        {
+            case VEHICLE_ACTION_TYPE_RENT_BIKE:
             {
                 if(GetPlayerData(playerid, P_RENT_BIKE) != vehicleid) return 1;
-                //SendClientMessage(playerid, 0xCECECEFF, "У Вас есть 40 сек чтобы вернуться в транспорт , после чего он будет удален");
+                //SendClientMessage(playerid, 0xCECECEFF, "Tienes 40 seg para devolver el vehнculo, de lo contrario serб eliminado");
             }
-			case VEHICLE_ACTION_TYPE_FACTORY:
-			{
-				if(GetPlayerTempJob(playerid) == TEMP_JOB_FACTORY_TRUCKER)
-				{
-					if(GetPlayerJobCar(playerid) == vehicleid)
-					{
-						StartEndJobTimer(playerid);
-						SendClientMessage(playerid, 0xFF6600FF, "У Вас есть 15 секунд чтобы вернуться в транспорт");
-					}
-				}
-			}
-			case VEHICLE_ACTION_TYPE_BUS_DRIVER:
-			{
-				if(GetPlayerJob(playerid) == JOB_BUS_DRIVER)
-				{
-					if(IsPlayerInJob(playerid))
-					{
-						if(GetPlayerJobCar(playerid) == vehicleid)
-						{
-							StartEndJobTimer(playerid);
-							SendClientMessage(playerid, 0xFF6600FF, "У Вас есть 15 секунд чтобы вернуться в автобус");
-						}
-					}
-				}
-			}
-			case VEHICLE_ACTION_TYPE_TAXI_DRIVER:
-			{
-				if(GetPlayerJob(playerid) == 6)
-				{
-					if(IsPlayerInJob(playerid))
-					{
-						if(GetPlayerJobCar(playerid) == vehicleid)
-						{
-							StartEndJobTimer(playerid);
-							SendClientMessage(playerid, 0xFF6600FF, "У Вас есть 15 секунд чтобы вернуться в транспорт");
-						}
-					}
-				}
-			}
-			case VEHICLE_ACTION_TYPE_MECHANIC:
-			{
-				if(GetPlayerJob(playerid) == JOB_MECHANIC)
-				{
-					if(IsPlayerInJob(playerid))
-					{
-						if(GetPlayerJobCar(playerid) == vehicleid)
-						{
-							StartEndJobTimer(playerid);
-							SendClientMessage(playerid, 0xFF6600FF, "У Вас есть 15 секунд чтобы вернуться в транспорт");
-						}
-					}
-				}
-			}
-			case VEHICLE_ACTION_TYPE_TRUCKER:
-			{
-				if(GetPlayerJob(playerid) == JOB_TRUCKER)
-				{
-					if(IsPlayerInJob(playerid))
-					{
-						if(GetPlayerJobCar(playerid) == vehicleid)
-						{
-							StartEndJobTimer(playerid);
-							SendClientMessage(playerid, 0xFF6600FF, "У Вас есть 15 секунд чтобы вернуться в транспорт");
-						}
-					}
-				}
-			}
-		}
-	}
-	else
-	{
-		if(GetPlayerData(playerid, P_CUFFED)) TogglePlayerControllable(playerid, true);
-	}
-	return 1;
+            case VEHICLE_ACTION_TYPE_FACTORY:
+            {
+                if(GetPlayerTempJob(playerid) == TEMP_JOB_FACTORY_TRUCKER)
+                {
+                    if(GetPlayerJobCar(playerid) == vehicleid)
+                    {
+                        StartEndJobTimer(playerid);
+                        SendClientMessage(playerid, 0xFF6600FF, "Tienes 15 segundos para devolver el transporte");
+                    }
+                }
+            }
+            case VEHICLE_ACTION_TYPE_BUS_DRIVER:
+            {
+                if(GetPlayerJob(playerid) == JOB_BUS_DRIVER)
+                {
+                    if(IsPlayerInJob(playerid))
+                    {
+                        if(GetPlayerJobCar(playerid) == vehicleid)
+                        {
+                            StartEndJobTimer(playerid);
+                            SendClientMessage(playerid, 0xFF6600FF, "Tienes 15 segundos para devolver el autobъs");
+                        }
+                    }
+                }
+            }
+            case VEHICLE_ACTION_TYPE_TAXI_DRIVER:
+            {
+                if(GetPlayerJob(playerid) == 6)
+                {
+                    if(IsPlayerInJob(playerid))
+                    {
+                        if(GetPlayerJobCar(playerid) == vehicleid)
+                        {
+                            StartEndJobTimer(playerid);
+                            SendClientMessage(playerid, 0xFF6600FF, "Tienes 15 segundos para devolver el transporte");
+                        }
+                    }
+                }
+            }
+            case VEHICLE_ACTION_TYPE_MECHANIC:
+            {
+                if(GetPlayerJob(playerid) == JOB_MECHANIC)
+                {
+                    if(IsPlayerInJob(playerid))
+                    {
+                        if(GetPlayerJobCar(playerid) == vehicleid)
+                        {
+                            StartEndJobTimer(playerid);
+                            SendClientMessage(playerid, 0xFF6600FF, "Tienes 15 segundos para devolver el transporte");
+                        }
+                    }
+                }
+            }
+            case VEHICLE_ACTION_TYPE_TRUCKER:
+            {
+                if(GetPlayerJob(playerid) == JOB_TRUCKER)
+                {
+                    if(IsPlayerInJob(playerid))
+                    {
+                        if(GetPlayerJobCar(playerid) == vehicleid)
+                        {
+                            StartEndJobTimer(playerid);
+                            SendClientMessage(playerid, 0xFF6600FF, "Tienes 15 segundos para devolver el transporte");
+                        }
+                    }
+                }
+            }
+        }
+    }
+    else
+    {
+        if(GetPlayerData(playerid, P_CUFFED)) TogglePlayerControllable(playerid, true);
+    }
+    return 1;
 }
+
 
 public OnVehicleDamageStatusUpdate(vehicleid, playerid)
 {
@@ -9215,8 +9262,8 @@ public OnPlayerEnterCheckpoint(playerid)
 	{
 	  DisablePlayerCheckpoint(playerid);
 	  SetPlayerCheckpoint(playerid, PizzaCheckpoint[2][0], PizzaCheckpoint[2][1], PizzaCheckpoint[2][2], 2.0);
-	  SendClientMessage(playerid, COLOR_LIGHTBLUE, ""SC"Вы доставили заказ на нужную точку. На карте отмечена новая точка, отправляйтесь туда");
-	  SendClientMessage(playerid, COLOR_LIGHTBLUE, ""SC"Для завершения работы и получения зарплаты {ffff00}/gps - По работе");
+	  SendClientMessage(playerid, COLOR_LIGHTBLUE, "[SC] Has entregado el pedido en la ubicaciуn correcta. En la tarjeta se asignarб la siguiente ubicaciуn, dirнgete allн");
+	  SendClientMessage(playerid, COLOR_LIGHTBLUE, "[SC] Para finalizar el trabajo y recibir la recompensa usa {ffff00}/gps - Por el trabajo");
 	  SetPVarInt(playerid, "PizzaCheck", 2);
 	  SetPVarInt(playerid, "PizzaMoney", GetPVarInt(playerid, "PizzaMoney") + PizzaMoney);
 	  return 1;
@@ -9225,8 +9272,8 @@ public OnPlayerEnterCheckpoint(playerid)
 	{
 	  DisablePlayerCheckpoint(playerid);
 	  SetPlayerCheckpoint(playerid, PizzaCheckpoint[3][0], PizzaCheckpoint[3][1], PizzaCheckpoint[3][2], 2.0);
-	  SendClientMessage(playerid, COLOR_LIGHTBLUE, ""SC"Вы доставили заказ на нужную точку. На карте отмечена новая точка, отправляйтесь туда");
-	  SendClientMessage(playerid, COLOR_LIGHTBLUE, ""SC"Для завершения работы и получения зарплаты {ffff00}/gps - По работе");
+	  SendClientMessage(playerid, COLOR_LIGHTBLUE, "[SC] Has entregado el pedido en la ubicaciуn correcta. En la tarjeta se asignarб la siguiente ubicaciуn, dirнgete allн");
+	  SendClientMessage(playerid, COLOR_LIGHTBLUE, "[SC] Para finalizar el trabajo y recibir la recompensa usa {ffff00}/gps - Por el trabajo");
 	  SetPVarInt(playerid, "PizzaCheck", 3);
 	  SetPVarInt(playerid, "PizzaMoney", GetPVarInt(playerid, "PizzaMoney") + PizzaMoney);
 	  return 1;
@@ -9235,8 +9282,8 @@ public OnPlayerEnterCheckpoint(playerid)
 	{
 	  DisablePlayerCheckpoint(playerid);
 	  SetPlayerCheckpoint(playerid, PizzaCheckpoint[4][0], PizzaCheckpoint[4][1], PizzaCheckpoint[4][2], 2.0);
-	  SendClientMessage(playerid, COLOR_LIGHTBLUE, ""SC"Вы доставили заказ на нужную точку. На карте отмечена новая точка, отправляйтесь туда");
-	  SendClientMessage(playerid, COLOR_LIGHTBLUE, ""SC"Для завершения работы и получения зарплаты {ffff00}/gps - По работе");
+	  SendClientMessage(playerid, COLOR_LIGHTBLUE, "[SC] Has entregado el pedido en la ubicaciуn correcta. En la tarjeta se asignarб la siguiente ubicaciуn, dirнgete allн");
+	  SendClientMessage(playerid, COLOR_LIGHTBLUE, "[SC] Para finalizar el trabajo y recibir la recompensa usa {ffff00}/gps - Por el trabajo");
 	  SetPVarInt(playerid, "PizzaCheck", 4);
 	  SetPVarInt(playerid, "PizzaMoney", GetPVarInt(playerid, "PizzaMoney") + PizzaMoney);
 	  return 1;
@@ -9245,8 +9292,8 @@ public OnPlayerEnterCheckpoint(playerid)
 	{
 	  DisablePlayerCheckpoint(playerid);
 	  SetPlayerCheckpoint(playerid, PizzaCheckpoint[5][0], PizzaCheckpoint[5][1], PizzaCheckpoint[5][2], 2.0);
-	  SendClientMessage(playerid, COLOR_LIGHTBLUE, ""SC"Вы доставили заказ на нужную точку. На карте отмечена новая точка, отправляйтесь туда");
-	  SendClientMessage(playerid, COLOR_LIGHTBLUE, ""SC"Для завершения работы и получения зарплаты {ffff00}/gps - По работе");
+	  SendClientMessage(playerid, COLOR_LIGHTBLUE, "[SC] Has entregado el pedido en la ubicaciуn correcta. En la tarjeta se asignarб la siguiente ubicaciуn, dirнgete allн");
+	  SendClientMessage(playerid, COLOR_LIGHTBLUE, "[SC] Para finalizar el trabajo y recibir la recompensa usa {ffff00}/gps - Por el trabajo");
 	  SetPVarInt(playerid, "PizzaCheck", 5);
 	  SetPVarInt(playerid, "PizzaMoney", GetPVarInt(playerid, "PizzaMoney") + PizzaMoney);
 	  return 1;
@@ -9255,8 +9302,8 @@ public OnPlayerEnterCheckpoint(playerid)
 	{
 	  DisablePlayerCheckpoint(playerid);
 	  SetPlayerCheckpoint(playerid, PizzaCheckpoint[6][0], PizzaCheckpoint[6][1], PizzaCheckpoint[6][2], 2.0);
-	  SendClientMessage(playerid, COLOR_LIGHTBLUE, ""SC"Вы доставили заказ на нужную точку. На карте отмечена новая точка, отправляйтесь туда");
-	  SendClientMessage(playerid, COLOR_LIGHTBLUE, ""SC"Для завершения работы и получения зарплаты {ffff00}/gps - По работе");
+	  SendClientMessage(playerid, COLOR_LIGHTBLUE, "[SC] Has entregado el pedido en la ubicaciуn correcta. En la tarjeta se asignarб la siguiente ubicaciуn, dirнgete allн");
+	  SendClientMessage(playerid, COLOR_LIGHTBLUE, "[SC] Para finalizar el trabajo y recibir la recompensa usa {ffff00}/gps - Por el trabajo");
 	  SetPVarInt(playerid, "PizzaCheck", 6);
 	  SetPVarInt(playerid, "PizzaMoney", GetPVarInt(playerid, "PizzaMoney") + PizzaMoney);
 	  return 1;
@@ -9265,8 +9312,8 @@ public OnPlayerEnterCheckpoint(playerid)
 	{
 	  DisablePlayerCheckpoint(playerid);
 	  SetPlayerCheckpoint(playerid, PizzaCheckpoint[7][0], PizzaCheckpoint[7][1], PizzaCheckpoint[7][2], 2.0);
-	  SendClientMessage(playerid, COLOR_LIGHTBLUE, ""SC"Вы доставили заказ на нужную точку. На карте отмечена новая точка, отправляйтесь туда");
-	  SendClientMessage(playerid, COLOR_LIGHTBLUE, ""SC"Для завершения работы и получения зарплаты {ffff00}/gps - По работе");
+	  SendClientMessage(playerid, COLOR_LIGHTBLUE, "[SC] Has entregado el pedido en la ubicaciуn correcta. En la tarjeta se asignarб la siguiente ubicaciуn, dirнgete allн");
+	  SendClientMessage(playerid, COLOR_LIGHTBLUE, "[SC] Para finalizar el trabajo y recibir la recompensa usa {ffff00}/gps - Por el trabajo");
 	  SetPVarInt(playerid, "PizzaCheck", 7);
 	  SetPVarInt(playerid, "PizzaMoney", GetPVarInt(playerid, "PizzaMoney") + PizzaMoney);
 	  return 1;
@@ -9275,8 +9322,8 @@ public OnPlayerEnterCheckpoint(playerid)
 	{
 	  DisablePlayerCheckpoint(playerid);
 	  SetPlayerCheckpoint(playerid, PizzaCheckpoint[8][0], PizzaCheckpoint[8][1], PizzaCheckpoint[8][2], 2.0);
-	  SendClientMessage(playerid, COLOR_LIGHTBLUE, ""SC"Вы доставили заказ на нужную точку. На карте отмечена новая точка, отправляйтесь туда");
-	  SendClientMessage(playerid, COLOR_LIGHTBLUE, ""SC"Для завершения работы и получения зарплаты {ffff00}/gps - По работе");
+	  SendClientMessage(playerid, COLOR_LIGHTBLUE, "[SC] Has entregado el pedido en la ubicaciуn correcta. En la tarjeta se asignarб la siguiente ubicaciуn, dirнgete allн");
+	  SendClientMessage(playerid, COLOR_LIGHTBLUE, "[SC] Para finalizar el trabajo y recibir la recompensa usa {ffff00}/gps - Por el trabajo");
 	  SetPVarInt(playerid, "PizzaCheck", 8);
 	  SetPVarInt(playerid, "PizzaMoney", GetPVarInt(playerid, "PizzaMoney") + PizzaMoney);
 	  return 1;
@@ -9285,8 +9332,8 @@ public OnPlayerEnterCheckpoint(playerid)
 	{
 	  DisablePlayerCheckpoint(playerid);
 	  SetPlayerCheckpoint(playerid, PizzaCheckpoint[9][0], PizzaCheckpoint[9][1], PizzaCheckpoint[9][2], 2.0);
-	  SendClientMessage(playerid, COLOR_LIGHTBLUE, ""SC"Вы доставили заказ на нужную точку. На карте отмечена новая точка, отправляйтесь туда");
-	  SendClientMessage(playerid, COLOR_LIGHTBLUE, ""SC"Для завершения работы и получения зарплаты {ffff00}/gps - По работе");
+	  SendClientMessage(playerid, COLOR_LIGHTBLUE, "[SC] Has entregado el pedido en la ubicaciуn correcta. En la tarjeta se asignarб la siguiente ubicaciуn, dirнgete allн");
+	  SendClientMessage(playerid, COLOR_LIGHTBLUE, "[SC] Para finalizar el trabajo y recibir la recompensa usa {ffff00}/gps - Por el trabajo");
 	  SetPVarInt(playerid, "PizzaCheck", 9);
 	  SetPVarInt(playerid, "PizzaMoney", GetPVarInt(playerid, "PizzaMoney") + PizzaMoney);
 	  return 1;
@@ -9295,18 +9342,18 @@ public OnPlayerEnterCheckpoint(playerid)
 	{
 	  DisablePlayerCheckpoint(playerid);
 	  SetPlayerCheckpoint(playerid, PizzaCheckpoint[1][0], PizzaCheckpoint[1][1], PizzaCheckpoint[1][2], 2.0);
-	  SendClientMessage(playerid, COLOR_LIGHTBLUE, ""SC"Вы доставили заказ на нужную точку. На карте отмечена новая точка, отправляйтесь туда");
-	  SendClientMessage(playerid, COLOR_LIGHTBLUE, ""SC"Для завершения работы и получения зарплаты {ffff00}/gps - По работе");
+	  SendClientMessage(playerid, COLOR_LIGHTBLUE, "[SC] Has entregado el pedido en la ubicaciуn correcta. En la tarjeta se asignarб la siguiente ubicaciуn, dirнgete allн");
+	  SendClientMessage(playerid, COLOR_LIGHTBLUE, "[SC] Para finalizar el trabajo y recibir la recompensa usa {ffff00}/gps - Por el trabajo");
 	  SetPVarInt(playerid, "PizzaCheck", 1);
 	  SetPVarInt(playerid, "PizzaMoney", GetPVarInt(playerid, "PizzaMoney") + PizzaMoney);
 	  return 1;
 	}
-	
+
 	if(GetPVarInt(playerid, "ZakazVodolaz") == 1)
 	{
 	    DisablePlayerCheckpoint(playerid);
 	    SetPlayerCheckpoint(playerid, zakazvodolazvodo[0][0], zakazvodolazvodo[0][1], zakazvodolazvodo[0][2], 5.0);
-        SendClientMessage(playerid, -1, "{ffff00}|{ffffff} Вы прибыли на место поиска предметов, теперь ныряйте и удачи в поисках");
+        SendClientMessage(playerid, -1, "| Has atrapado al primer cliente, dirнgete a los puntos de pesca");
         callcmd::vodogm(playerid, "");
         SetPVarInt(playerid, "ZakazVodolaz", 2);
  	   return 1;
@@ -9315,65 +9362,65 @@ public OnPlayerEnterCheckpoint(playerid)
 	{
 	    DisablePlayerCheckpoint(playerid);
 	    SetPlayerCheckpoint(playerid, zakazvodolazvodo[1][0], zakazvodolazvodo[1][1], zakazvodolazvodo[1][2], 5.0);
-        SendClientMessage(playerid, -1, "{ffff00}| {ffffff}Вы успешно нашли предмет {ffff00}#1");
+        SendClientMessage(playerid, -1, "| Has atrapado al cliente #1");
         SetPVarInt(playerid, "ZakazVodolaz", 3);
     	return 1;
 	}
-	
+
 	if(GetPVarInt(playerid, "ZakazVodolaz") == 3)
 	{
 	    DisablePlayerCheckpoint(playerid);
 	    SetPlayerCheckpoint(playerid, zakazvodolazvodo[2][0], zakazvodolazvodo[2][1], zakazvodolazvodo[2][2], 5.0);
-        SendClientMessage(playerid, -1, "{ffff00}| {ffffff}Вы успешно нашли предмет {ffff00}#2");
+        SendClientMessage(playerid, -1, "| Has atrapado al cliente #2");
         SetPVarInt(playerid, "ZakazVodolaz", 4);
     	return 1;
 	}
-	
+
 	if(GetPVarInt(playerid, "ZakazVodolaz") == 4)
 	{
 	    DisablePlayerCheckpoint(playerid);
 	    SetPlayerCheckpoint(playerid, zakazvodolazvodo[3][0], zakazvodolazvodo[3][1], zakazvodolazvodo[3][2], 5.0);
-        SendClientMessage(playerid, -1, "{ffff00}| {ffffff}Вы успешно нашли предмет {ffff00}#3");
+        SendClientMessage(playerid, -1, "| Has atrapado al cliente #3");
         SetPVarInt(playerid, "ZakazVodolaz", 5);
     	return 1;
 	}
-	
+
 	if(GetPVarInt(playerid, "ZakazVodolaz") == 5)
 	{
 	    DisablePlayerCheckpoint(playerid);
 	    SetPlayerCheckpoint(playerid, zakazvodolazvodo[4][0], zakazvodolazvodo[4][1], zakazvodolazvodo[4][2], 5.0);
-        SendClientMessage(playerid, -1, "{ffff00}| {ffffff}Вы успешно нашли предмет {ffff00}#4");
+        SendClientMessage(playerid, -1, "| Has atrapado al cliente #4");
         SetPVarInt(playerid, "ZakazVodolaz", 6);
     	return 1;
 	}
-	
+
 	if(GetPVarInt(playerid, "ZakazVodolaz") == 6)
 	{
 	    DisablePlayerCheckpoint(playerid);
 	    SetPlayerCheckpoint(playerid, zakazvodolazvodo[5][0], zakazvodolazvodo[5][1], zakazvodolazvodo[5][2], 5.0);
-        SendClientMessage(playerid, -1, "{ffff00}| {ffffff}Вы успешно нашли предмет {ffff00}#5");
-        SendClientMessage(playerid, -1, "{ffff00}| {ffffff}Теперь вам нужно ехать к пирсу и сдать придметы");
+        SendClientMessage(playerid, -1, "| Has atrapado al cliente #5");
+        SendClientMessage(playerid, -1, "| Ahora dirнgete al muelle y entrega los pedidos");
         SetPVarInt(playerid, "ZakazVodolaz", 7);
     	return 1;
 	}
-	
+
 	if(GetPVarInt(playerid, "ZakazVodolaz") == 7)
 	{
 	    DisablePlayerCheckpoint(playerid);
 	    SetPlayerCheckpoint(playerid, zakazvodolazvodo[6][0], zakazvodolazvodo[6][1], zakazvodolazvodo[6][2], 5.0);
-        SendClientMessage(playerid, -1, "{ffff00}| {ffffff}Метка пирса отмечена на вашем GPS");
+        SendClientMessage(playerid, -1, "| El muelle del cliente ha sido marcado en tu GPS");
         callcmd::vodogm(playerid, "");
         SetPVarInt(playerid, "ZakazVodolaz", 8);
     	return 1;
 	}
-	
+
 	if(GetPVarInt(playerid, "ZakazVodolaz") == 8)
 	{
 	    DisablePlayerCheckpoint(playerid);
 	    RemovePlayerFromVehicle(playerid);
 	    DestroyVehicle(boadcar[playerid]);
 	    GivePlayerMoneyEx(playerid, 120000);
-        SendClientMessage(playerid, -1, "{ffff00}| {ffffff}Вы успешно сдали найденые предметы и получили 120.000 рублей");
+        SendClientMessage(playerid, -1, "| Has entregado correctamente los pedidos y recibido 120.000 rubles");
         SetPVarInt(playerid, "ZakazVodolaz", 0);
     	return 1;
 	}
@@ -9386,7 +9433,7 @@ public OnPlayerEnterCheckpoint(playerid)
 	    DeletePVar(playerid, "cargosp");
 	    GivePlayerMoneyEx(playerid, 50000);
 	    DestroyVehicle(cargo[playerid]);
-        SendClientMessage(playerid, -1, "{ffff00}|{ffffff} Вы успешно завершили заказ. С учётом премии ваша зарплата составила {ffff00}50000{ffffff} рублей");
+        SendClientMessage(playerid, -1, "| Has entregado correctamente la carga. Recibiste 50.000 rubles");
         return true;
 	}
 	if(PlayerIsDalnoboi[playerid] == 1)
@@ -9396,25 +9443,27 @@ public OnPlayerEnterCheckpoint(playerid)
 	    new randomize;
    		randomize = random(sizeof(zakazlist));
      	SetPlayerCheckpoint(playerid, zakazlist[randomize][0], zakazlist[randomize][1], zakazlist[randomize][2], 5.0);
-     	SendClientMessage(playerid, -1, "{ffff00}|{ffffff} Вы успешно загрузили прицеп вашей фуры! Теперь езжайте на разгрузку(метка на карте)");
+     	SendClientMessage(playerid, -1, "| Has recogido un pedido de tu camiуn. Dirнgete al punto de entrega (marca en el mapa)");
   		return true;
 	}
     if(PlayerIsInkasator[playerid] == 2)
     {
 	    DisablePlayerCheckpoint(playerid);
-	    SendClientMessage(playerid,-1,"{FFDC33}| {FFFFFF}Вы забрали деньги! Отвезите их в нужную точку");
+	    SendClientMessage(playerid,-1,"| Has recogido dinero! Llйvalo al punto correspondiente");
 	    SetPlayerCheckpoint(playerid, 2376.4221,-2141.5938,21.9713, 3.0);
 	    PlayerIsInkasator[playerid] = 3;
     }
     else if(PlayerIsInkasator[playerid] == 3)
     {
 	    DisablePlayerCheckpoint(playerid);
-	    SendClientMessage(playerid,-1,"{FFDC33}| {FFFFFF}Вы успешно завершили заказ");
+	    SendClientMessage(playerid,-1,"| Has entregado correctamente el dinero");
 	    GivePlayerMoneyEx(playerid, 40000);
 
 	    PlayerIsInkasator[playerid] = 0;
 	    return 1;
     }
+
+
 
 	CheckPlayerFlood(playerid, true, MAX_FLOOD_RATE, 500, FLOOD_RATE_KICK);
 
@@ -9441,53 +9490,54 @@ public OnPlayerEnterCheckpoint(playerid)
 				}
 			}
 			case CP_ACTION_TYPE_MINER_JOB_PUT:
-            {
-                new fmt_str[64];
-                //
-                new rand = random(10) + 5;
-                new items = GetPlayerJobLoadItems(playerid) + rand;
-                //
-                RemovePlayerAttachedObjectEx(playerid, A_OBJECT_SLOT_SPINE, A_OBJECT_SLOT_HAND + 1);
-                RemovePlayerAttachedObjectEx(playerid, A_OBJECT_SLOT_SPINE + 1, A_OBJECT_BONE_SPINE);
-                //
-                ApplyAnimationEx(playerid, "CARRY", "putdwn", 4.0, 0, 0, 0, 0, 0, 1);
-                SetPlayerJobLoadItems(playerid, items);
-                //
-                SetPlayerTempJobState(playerid, TEMP_JOB_STATE_MINER_LOAD);
-                //
-                format(fmt_str, sizeof fmt_str, "Вы доставили {FF9900}%d кг {32a44b}руды", rand);
-                SendClientMessage(playerid, 0x32a44bFF, fmt_str);
-                //
-                format(fmt_str, sizeof fmt_str, "Общее количество добытого сырья: {FF9900}%d кг", items);
-                SendClientMessage(playerid, 0x1E90FFFF, fmt_str);
-                //
-                format(fmt_str, sizeof fmt_str, "+ %d кг", rand);
-                SetPlayerChatBubble(playerid, fmt_str, 0x32a44bFF, 10.0, 2000);
+{
+    new fmt_str[64];
+    //
+    new rand = random(10) + 5;
+    new items = GetPlayerJobLoadItems(playerid) + rand;
+    //
+    RemovePlayerAttachedObjectEx(playerid, A_OBJECT_SLOT_SPINE, A_OBJECT_SLOT_HAND + 1);
+    RemovePlayerAttachedObjectEx(playerid, A_OBJECT_SLOT_SPINE + 1, A_OBJECT_BONE_SPINE);
+    //
+    ApplyAnimationEx(playerid, "CARRY", "putdwn", 4.0, 0, 0, 0, 0, 0, 1);
+    SetPlayerJobLoadItems(playerid, items);
+    //
+    SetPlayerTempJobState(playerid, TEMP_JOB_STATE_MINER_LOAD);
+    //
+    format(fmt_str, sizeof fmt_str, "Has entregado {FF9900}%d kg {32a44b}de mineral", rand);
+    SendClientMessage(playerid, 0x32a44bFF, fmt_str);
+    //
+    format(fmt_str, sizeof fmt_str, "Cantidad total de mineral: {FF9900}%d kg", items);
+    SendClientMessage(playerid, 0x1E90FFFF, fmt_str);
+    //
+    format(fmt_str, sizeof fmt_str, "+ %d kg", rand);
+    SetPlayerChatBubble(playerid, fmt_str, 0x32a44bFF, 10.0, 2000);
 
-				new type = GetRepositoryData(REPOSITORY_TYPE_MINER, REPOSITORY_ACTION_MINER_ORE, R_AMOUNT);
+    new type = GetRepositoryData(REPOSITORY_TYPE_MINER, REPOSITORY_ACTION_MINER_ORE, R_AMOUNT);
 
-				SetRepositoryData(REPOSITORY_TYPE_MINER, REPOSITORY_ACTION_MINER_ORE, R_AMOUNT, type + 50);
-				UpdateRepository(REPOSITORY_TYPE_MINER, REPOSITORY_ACTION_MINER_ORE);
-                //
-                SetPlayerAttachedObject(playerid, A_OBJECT_SLOT_HAND, 18634, A_OBJECT_BONE_RIGHT_HAND, 0.07, 0.03, 0.04, 0.0, 270.0, 270.0, 1.5, 2.1, 1.8, 0);
-                SetPlayerMinerJobLoadCP(playerid);
+    SetRepositoryData(REPOSITORY_TYPE_MINER, REPOSITORY_ACTION_MINER_ORE, R_AMOUNT, type + 50);
+    UpdateRepository(REPOSITORY_TYPE_MINER, REPOSITORY_ACTION_MINER_ORE);
+    //
+    SetPlayerAttachedObject(playerid, A_OBJECT_SLOT_HAND, 18634, A_OBJECT_BONE_RIGHT_HAND, 0.07, 0.03, 0.04, 0.0, 270.0, 270.0, 1.5, 2.1, 1.8, 0);
+    SetPlayerMinerJobLoadCP(playerid);
 
-                AddPlayerData(playerid, P_QUEST_EXP_3, +, 1);
-				UpdatePlayerDatabaseInt(playerid, "quest_exp_3", GetPlayerData(playerid, P_QUEST_EXP_3));
+    AddPlayerData(playerid, P_QUEST_EXP_3, +, 1);
+    UpdatePlayerDatabaseInt(playerid, "quest_exp_3", GetPlayerData(playerid, P_QUEST_EXP_3));
 
-				if(GetPlayerData(playerid, P_QUEST_EXP_3) == 20)
-				{
-				    SendClientMessage(playerid, COR_SERVER, "[Квесты]: "c_b"Вы успешно выполнили квест "c_i"'Тяжелая профессия'. "c_b"Награда: "c_m"5000 rub");
-				    GivePlayerMoneyEx(playerid, 5000, "Выполнение квеста");
+    if(GetPlayerData(playerid, P_QUEST_EXP_3) == 20)
+    {
+        SendClientMessage(playerid, COR_SERVER, "[Misiones]: Has completado con йxito la misiуn "c_i"'Profesiуn Minero'. "c_b"Recompensa: "c_m"5000 rub");
+        GivePlayerMoneyEx(playerid, 5000, "Recompensa de misiуn");
 
-				    SetPlayerData(playerid, P_QUEST_3, 1);
-				    UpdatePlayerDatabaseInt(playerid, "quest_3", 1);
-				    
-				    AddPlayerData(playerid, P_TOP_5, +, 1);
-					UpdatePlayerDatabaseInt(playerid, "TOP_Quest", GetPlayerData(playerid, P_TOP_5));
-				}
-            }
-			case CP_ACTION_TYPE_LOADER_JOB_PUT:
+        SetPlayerData(playerid, P_QUEST_3, 1);
+        UpdatePlayerDatabaseInt(playerid, "quest_3", 1);
+
+        AddPlayerData(playerid, P_TOP_5, +, 1);
+        UpdatePlayerDatabaseInt(playerid, "TOP_Quest", GetPlayerData(playerid, P_TOP_5));
+    }
+}
+// vamos a qui nuevo 1.1.1.1
+   case CP_ACTION_TYPE_LOADER_JOB_PUT:
 			{
 //				if(GetPlayerTempJob(playerid) == TEMP_JOB_LOADER)
 //				{
@@ -9501,20 +9551,21 @@ public OnPlayerEnterCheckpoint(playerid)
 				SetPlayerLoaderJobLoadCP(playerid);
 
 				new fmt_str[120];
-				format(fmt_str, sizeof fmt_str, "[Информация]: "c_server"Ящик доставлен на склад! Всего перенесено ящиков: {FF9900}%d шт.", GetPlayerJobLoadItems(playerid));
+				format(fmt_str, sizeof fmt_str, "[Informaciуn]: ЎHas entregado en la plataforma! Total entregado: {FF9900}%d cajas.", GetPlayerJobLoadItems(playerid));
 				SendClientMessage(playerid, COR_SERVER, fmt_str);
+
 
 				AddPlayerData(playerid, P_QUEST_EXP_1, +, 1);
 				UpdatePlayerDatabaseInt(playerid, "quest_exp_1", GetPlayerData(playerid, P_QUEST_EXP_1));
 
 				if(GetPlayerData(playerid, P_QUEST_EXP_1) == 10)
 				{
-				    SendClientMessage(playerid, COR_SERVER, "[Квесты]: "c_b"Вы успешно выполнили квест "c_i"'Первые деньги'. "c_b"Награда: "c_m"5000 руб");
-				    GivePlayerMoneyEx(playerid, 5000, "Выполнение квеста");
+				    SendClientMessage(playerid, COR_SERVER, "[Misiones]: "c_b"Has completado la misiуn "c_i"'Primer dнa'. "c_b"Recompensa: "c_m"5000 rub");
+					GivePlayerMoneyEx(playerid, 5000, "Recompensa de misiуn");
 
 				    SetPlayerData(playerid, P_QUEST_1, 1);
 				    UpdatePlayerDatabaseInt(playerid, "quest_1", 1);
-				    
+
 				    AddPlayerData(playerid, P_TOP_5, +, 1);
 					UpdatePlayerDatabaseInt(playerid, "TOP_Quest", GetPlayerData(playerid, P_TOP_5));
 				}
@@ -9522,7 +9573,8 @@ public OnPlayerEnterCheckpoint(playerid)
 			case CP_ACTION_TYPE_GPS:
 			{
 			    DisablePlayerCheckpoint(playerid);
-			    Send(playerid,COR_SERVER,"[Навигатор]: Вы прибыли до места назначения.");
+				Send(playerid, COR_SERVER, "[Navegador]: Has llegado al punto indicado.");
+
 			}
 			case CP_ACTION_TYPE_MINER_JOB_TAKE:
 			{
@@ -9551,8 +9603,9 @@ public OnPlayerEnterCheckpoint(playerid)
 
 				new fmt_text[65];
 
-				format(fmt_text, sizeof fmt_text, "Дрова доставлены на склад! Всего перенесено дров: {FF9900}%d шт", GetPlayerJobLoadItems(playerid));
+				format(fmt_text, sizeof fmt_text, "Los troncos se han colocado en el camiуn! Total entregado: {FF9900}%d unidades", GetPlayerJobLoadItems(playerid));
 				SendClientMessage(playerid, 0x66CC00FF, fmt_text);
+
 
 				SetPlayerLumberJackChopCP(playerid);
 
@@ -9561,12 +9614,13 @@ public OnPlayerEnterCheckpoint(playerid)
 
 				if(GetPlayerData(playerid, P_QUEST_EXP_4) == 20)
 				{
-				    SendClientMessage(playerid, COR_SERVER, "[Квесты]: "c_b"Вы успешно выполнили квест "c_i"'Высокие заводы'. "c_b"Награда: "c_m"5000 руб");
-				    GivePlayerMoneyEx(playerid, 5000, "Выполнение квеста");
+				    SendClientMessage(playerid, COR_SERVER, "[Misiones]: "c_b"Has completado la misiуn "c_i"'Recolecciуn de madera'. "c_b"Recompensa: "c_m"5000 RUB");
+					GivePlayerMoneyEx(playerid, 5000, "Recompensa de la misiуn");
+
 
 				    SetPlayerData(playerid, P_QUEST_4, 1);
 				    UpdatePlayerDatabaseInt(playerid, "quest_4", 1);
-				    
+
 				    AddPlayerData(playerid, P_TOP_5, +, 1);
 					UpdatePlayerDatabaseInt(playerid, "TOP_Quest", GetPlayerData(playerid, P_TOP_5));
 				}
@@ -9631,14 +9685,15 @@ public OnPlayerEnterRaceCheckpoint(playerid)
 
 							Dialog
 							(
-								playerid, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX,
-								"{FF9900}Экзамен провален",
-								"{FFFFFF}К сожалению, Вам не удалось справиться с практической частью экзамена.\n"\
-								"Уровень повреждений машины слишком высокий.\n\n"\
-								"В сдедующий раз постарайтесь ехать аккуратнее, соблюдая ПДД.\n"\
-								"Ждем Вас на пересдаче!",
-								"Ок", ""
+							    playerid, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX,
+							    "{FF9900}Examen aprobado",
+							    "{FFFFFF}Por motivos de seguridad, no se le permitiу interactuar con la parte prбctica del examen.\n"\
+							    "El nivel de habilidad de manejo de la mбquina es demasiado alto.\n\n"\
+							    "En la siguiente vez, obtenga la acreditaciуn correspondiente, por favor.\n"\
+							    "ЎLe deseamos йxito!",
+							    "Aceptar", ""
 							);
+
 						}
 						else
 						{
@@ -9650,22 +9705,24 @@ public OnPlayerEnterRaceCheckpoint(playerid)
 							{
 								Dialog
 								(
-									playerid, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX,
-									"{66CC00}Экзамен пройден успешно",
-									"{FFFFFF}Вы успешно сдали практическую часть экзамена по вождению\n"\
-									"и получаете водительское удостоверение!\n"\
-									"{9999FF}На Вашей машине не обнаружено никаких повреждений, либо\n"\
-									"они незначительны.\n"\
-									"{FFFFFF}Не забывайте клавиши управления транспортом, а также\n"\
-									"правила дорожного движения. Они будут постоянно нужны\n"\
-									"Вам на дороге. Обучающий раздел в автошколе будет все\n"\
-									"время доступен если понадобится какая-либо помощь.",
-									"Ок", ""
+								    playerid, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX,
+								    "{66CC00}Examen prбctico completado con йxito",
+								    "{FFFFFF}Ha completado la parte prбctica del examen segъn lo esperado\n"\
+								    "y ha obtenido el permiso de conducciуn!\n"\
+								    "{9999FF}En su mбquina no se han encontrado errores, o\n"\
+								    "son insignificantes.\n"\
+								    "{FFFFFF}No obstruya la llave de control del transporte, y tambiйn\n"\
+								    "respete las reglas de trбfico. Ellos serбn necesarios\n"\
+								    "para usted en la carretera. La experiencia adquirida en el simulador le\n"\
+								    "serб ъtil en cualquier momento si sucede algъn imprevisto.",
+								    "Aceptar", ""
 								);
+
 							}
 							else
 							{
-								SendClientMessage(playerid, 0xFF6600FF, "Ошибка сохранения, обратитесь к администрации {FF0000}(equ-code 07)");
+								SendClientMessage(playerid, 0xFF6600FF, "Error de guardado, comunнquese con el administrador {FF0000}(equ-code 07)");
+
 							}
 						}
 					}
@@ -9694,11 +9751,13 @@ public OnPlayerEnterRaceCheckpoint(playerid)
 							new fmt_str[90];
 							DisablePlayerRaceCheckpoint(playerid);
 
-							GameTextForPlayer(playerid, "~r~Stop", 4000, 1);
-							SendClientMessage(playerid, 0x66CC00FF, "Остановка. Ждите пассажиров");
+							GameTextForPlayer(playerid, "~r~Alto", 4000, 1);
+							SendClientMessage(playerid, 0x66CC00FF, "Detenido. Espere a los pasajeros");
 
-							format(fmt_str, sizeof fmt_str, "Автобус по маршруту %s отправляется через 10 секунд", g_bus_routes[route_id][BR_NAME]);
+
+							format(fmt_str, sizeof fmt_str, "El autobъs en la ruta %s pasa cada 10 segundos", g_bus_routes[route_id][BR_NAME]);
 							SendMessageInLocal(playerid, fmt_str, 0x669999FF, 45.0);
+
 
 							SetTimerEx("NextBusRouteCP", 10_000, false, "i", playerid);
 						}
@@ -9725,15 +9784,17 @@ public OnPlayerEnterRaceCheckpoint(playerid)
 							if(!IsPlayerInRangeOfPoint(playerid, 4.5, GetBusinessData(biz_id, B_EXIT_POS_X), GetBusinessData(biz_id, B_EXIT_POS_Y), GetBusinessData(biz_id, B_EXIT_POS_Z))) return 1;
 
 							if(!GetPlayerJobLoadItems(playerid))
-								return SendClientMessage(playerid, 0xCECECEFF, "В Вашем транспорте нет продуктов");
+								return SendClientMessage(playerid, 0xCECECEFF, "En su transporte no hay pasajeros");
+
 
 							new fmt_msg[90];
 
 							if(GetPlayerJobLoadItems(playerid) < GetOrderData(order_id, O_AMOUNT))
 							{
-								SendClientMessage(playerid, 0xFF9933FF, "Недостаточно продуктов для выполнения заказа");
-								format(fmt_msg, sizeof fmt_msg, "Вы загрузили %d шт., а требуется %d шт.", GetPlayerJobLoadItems(playerid), GetOrderData(order_id, O_AMOUNT));
+								SendClientMessage(playerid, 0xFF9933FF, "No hay productos para entregar");
+								format(fmt_msg, sizeof fmt_msg, "Ha cargado %d unidades, y se requieren %d unidades.", GetPlayerJobLoadItems(playerid), GetOrderData(order_id, O_AMOUNT));
 								SendClientMessage(playerid, 0xCECECEFF, fmt_msg);
+
 							}
 							else
 							{
@@ -9749,13 +9810,16 @@ public OnPlayerEnterRaceCheckpoint(playerid)
 
 								new income = salary - (GetOrderData(order_id, O_AMOUNT) * 24);
 
-								SendClientMessage(playerid, 0xFFFF00FF, "Заказ выполнен!");
+								SendClientMessage(playerid, 0xFFFF00FF, "ЎPedido completado!");
 
-								format(fmt_msg, sizeof fmt_msg, "Вы продали предприятию \"%s\" %d продуктов на сумму %d рублей", GetBusinessData(biz_id, B_NAME), GetOrderData(order_id, O_AMOUNT), salary);
+
+								format(fmt_msg, sizeof fmt_msg, "Ha completado el pedido \"%s\" con %d productos por un total de %d rublos", GetBusinessData(biz_id, B_NAME), GetOrderData(order_id, O_AMOUNT), salary);
 								SendClientMessage(playerid, 0x3399FFFF, fmt_msg);
 
-								format(fmt_msg, sizeof fmt_msg, "Чистая прибыль от этой продажи составляет %d рублей", income);
+
+								format(fmt_msg, sizeof fmt_msg, "El pedido entregado de este encargo genera %d rublos", income);
 								SendClientMessage(playerid, 0x66CC00FF, fmt_msg);
+
 
 								AddPlayerData(playerid, P_JOB_WAGE, +, income);
 
@@ -9770,15 +9834,17 @@ public OnPlayerEnterRaceCheckpoint(playerid)
 							if(!IsPlayerInRangeOfPoint(playerid, 4.5, GetFuelStationData(fs_id, FS_POS_X), GetFuelStationData(fs_id, FS_POS_Y), GetFuelStationData(fs_id, FS_POS_Z))) return 1;
 
 							if(!GetPlayerJobLoadItems(playerid))
-								return SendClientMessage(playerid, 0xCECECEFF, "В Вашем транспорте нет топлива");
+								return SendClientMessage(playerid, 0xCECECEFF, "En su transporte no hay carga");
+
 
 							new fmt_msg[90];
 
 							if(GetPlayerJobLoadItems(playerid) < GetOrderData(order_id, O_AMOUNT))
 							{
-								SendClientMessage(playerid, 0xFF9933FF, "Недостаточно топлива для выполнения заказа");
-								format(fmt_msg, sizeof fmt_msg, "Вы загрузили %d л., а требуется %d л.", GetPlayerJobLoadItems(playerid), GetOrderData(order_id, O_AMOUNT));
+								SendClientMessage(playerid, 0xFF9933FF, "No hay suficiente carga para completar el pedido");
+								format(fmt_msg, sizeof fmt_msg, "Ha entregado %d u., y se requieren %d u.", GetPlayerJobLoadItems(playerid), GetOrderData(order_id, O_AMOUNT));
 								SendClientMessage(playerid, 0xCECECEFF, fmt_msg);
+
 							}
 							else
 							{
@@ -9794,13 +9860,16 @@ public OnPlayerEnterRaceCheckpoint(playerid)
 
 								new income = salary - (GetOrderData(order_id, O_AMOUNT) * 24);
 
-								SendClientMessage(playerid, 0xFFFF00FF, "Заказ выполнен!");
+								SendClientMessage(playerid, 0xFFFF00FF, "ЎPedido completado!");
 
-								format(fmt_msg, sizeof fmt_msg, "Вы продали АЗС \"%s\" %d л. топлива на сумму %d рублей", GetFuelStationData(fs_id, FS_NAME), GetOrderData(order_id, O_AMOUNT), salary);
+
+								format(fmt_msg, sizeof fmt_msg, "Ha entregado en la GASOLINERA \"%s\" %d l. de combustible por un total de %d rublos", GetFuelStationData(fs_id, FS_NAME), GetOrderData(order_id, O_AMOUNT), salary);
 								SendClientMessage(playerid, 0x3399FFFF, fmt_msg);
 
-								format(fmt_msg, sizeof fmt_msg, "Чистая прибыль от этой продажи составляет %d рублей", income);
+
+								format(fmt_msg, sizeof fmt_msg, "El negocio generado a partir de esta orden proporciona %d rublos", income);
 								SendClientMessage(playerid, 0x66CC00FF, fmt_msg);
+
 
 								AddPlayerData(playerid, P_JOB_WAGE, +, income);
 
@@ -9859,8 +9928,9 @@ stock UpdateMedBed(bedid) // обновить койку
 {
 	new fmt_text[85];
 
-	format(fmt_text, sizeof fmt_text, "Койка №%d\n{00CC00}Свободна\n\n{AAAAAA}Введите /vz\nчтобы занять ее\n(/medbed)", bedid + 1);
+	format(fmt_text, sizeof fmt_text, "Cama nє%d\n{00CC00}Disponible\n\n{AAAAAA}Escriba /vz\npara ocuparla\n(/medbed)", bedid + 1);
 	UpdateDynamic3DTextLabelText(g_med_bed_label[bedid], 0xFFFFFFEE, fmt_text);
+
 
 	return 1;
 }
@@ -9924,29 +9994,30 @@ public: BuyCarPTDUpdate(playerid)
 
 public: ShowBuyCarInfo(playerid, vehicleid)
 {
-	new text[275];
+    new text[275];
 
-	new modelid = GetVehicleModel(vehicleid) - 400;
-	format
-	(
-		text, sizeof text,
-		"{FFFFFF}Тип автомобиля:\t%s класс\n\
-		Название:\t\t%s\n\
-		Номер модели:\t%d\n\
-		Стоимость аренды:\t{FFFF00}%d руб.\n\
-		{FFFFFF}Стоимость покупки:\t{00CC00}%d руб.\n\n\
-		{FFFFFF}Для покупки этой модели нажмите \"Купить\"\n\
-		Чтобы взять авто в аренду используйте /rentcar",
-		"Неопределённый",
-		GetVehicleInfo(modelid, VI_NAME),
-		modelid + 400,
-		GetVehicleInfo(modelid, VI_PRICE) / 100,
-		GetVehicleInfo(modelid, VI_PRICE)
-	);
+    new modelid = GetVehicleModel(vehicleid) - 400;
+    format
+    (
+        text, sizeof text,
+        "{FFFFFF}Tipo de vehнculo:\t%s clase\n\
+        Nombre:\t\t%s\n\
+        Nъmero de modelo:\t%d\n\
+        Precio de alquiler:\t{FFFF00}%d rub.\n\
+        {FFFFFF}Precio de compra:\t{00CC00}%d rub.\n\n\
+        {FFFFFF}Para comprar este modelo presione \"Comprar\"\n\
+        para usar el vehнculo en el бrea utilice /rentcar",
+        "No especificado",
+        GetVehicleInfo(modelid, VI_NAME),
+        modelid + 400,
+        GetVehicleInfo(modelid, VI_PRICE) / 100,
+        GetVehicleInfo(modelid, VI_PRICE)
+    );
 
-	Dialog(playerid, DIALOG_BIZ_CAR_MARKET_CAR_INFO, DIALOG_STYLE_MSGBOX, "{FF9900}Авторынок", text, "Купить", "Выйти");
-	return 1;
+    Dialog(playerid, DIALOG_BIZ_CAR_MARKET_CAR_INFO, DIALOG_STYLE_MSGBOX, "{FF9900}Vendedor", text, "Comprar", "Salir");
+    return 1;
 }
+
 
 stock ExitPlayerBuyCarMarket(playerid)
 {
@@ -10035,28 +10106,27 @@ public: ChangeColorPTDUpdate(playerid)
 public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 {
     if(pickupid == KladoPickup)
-	{
-		if(pINFO[playerid][pOnKlado] == false)
-		{
-			new strkbass[875];
-		    format(strkbass, sizeof strkbass,
-			"Кладоискатель — это одна из самых интереснейших и увлекательнейших работ сервера,\n"\
-			"которая предоставляет возможность всем игрокам проявить множество внутренних\n"\
-			"личных качеств, а также свою интуицию. Постарайтесь только вдуматься: отправится в\n"\
-			"путешествие на поиски затерянного клада — это невероятно здорово и интересно.\n"\
-			"Мы реализовали действительно интересную, а также динамичную интерактивную игру\n"\
-			"от которой зависит насколько быстро клад будет найден и откопан,\n\n");
-			
-		    format(strkbass, sizeof strkbass,
-			"%sНельзя не упомянуть о системе скиллов: каждый найденный клад повышает уровень\n"\
-			"кладоискателя, который, в свою очередь, преувеличивает прибыль игрока.\n"\
-			"Наданный момент Ваш уровень кладоискателя составляет. 0 / 170.\n"\
-			"Для того, чтобы отправиться на поиски необходимо будет арендовать специальный металоискатель\n"\
-			"с помощью которого Вы будете искать местоположение непосредственно самого спрятанного клада.", strkbass);
-			
-	    	SPD(playerid, 19986, DSM, ""CR"Кладоискатель", strkbass, "Начать", "Выйти");
-	    }
-	}
+    {
+        if(pINFO[playerid][pOnKlado] == false)
+        {
+            new strkbass[875];
+            format(strkbass, sizeof strkbass,
+            "El buscador de tesoros — es uno de los trabajos mбs interesantes y lucrativos del servidor,\n"\
+            "que permite a todos los jugadores encontrar una gran cantidad de objetos internos,\n"\
+            "asн como su propia intuiciуn. Debes hacer solo una cosa: participar en la bъsqueda del tesoro asignado — esto\n"\
+            "se hace en modo seguro e internamente. Hemos realizado la investigaciуn internamente, asн como una investigaciуn dinбmica,\n"\
+            "de la cual depende cuбn rбpido se encuentre el tesoro y se desbloquee,\n\n");
+
+            format(strkbass, sizeof strkbass,
+            "%sNo intentes interferir con el sistema de calificaciones: cada tesoro encontrado aumenta la reputaciуn del jugador.\n"\
+            "El momento adecuado de tu bъsqueda del tesoro importa. 0 / 170.\n"\
+            "Para participar en la bъsqueda, debes ser un metajugador especial con la ayuda de quien puedas usar\n"\
+            "un mйtodo que no interrumpa la progresiуn del tesoro asignado.", strkbass);
+
+            SPD(playerid, 19986, DSM, ""CR"Buscador de tesoros", strkbass, "Comenzar", "Salir");
+        }
+    }
+
 	
     if(pickupid == quest)
     {
@@ -10082,38 +10152,40 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 		{
 			new job_car = GetPlayerJobCar(playerid);
 
-				Dialog
-				(
-					playerid, DIALOG_MECHANIC_RENT_CAR, DIALOG_STYLE_MSGBOX,
-					"{FFCD00}Автопарк",
-					"{FFFFFF}Чтобы взять машину, необходимо заплатить городскому автопарку 180 рублей\n"\
-					"Вы действительно хотите заключить договор аренды?",
-					"Да", "Нет"
-				);
+			Dialog
+			(
+			    playerid, DIALOG_MECHANIC_RENT_CAR, DIALOG_STYLE_MSGBOX,
+			    "{FFCD00}Autoparque",
+			    "{FFFFFF}Para sacar el coche, es necesario pagar al taller de autos 180 rublos.\n"\
+			    "їRealmente quieres completar la entrega del coche?",
+			    "Sн", "No"
+			);
+
 		}
 		else
 		{
 			RemovePlayerFromVehicle(playerid);
-			SendClientMessage(playerid, 0xCECECEFF, "Вы не автомеханик");
+			SendClientMessage(playerid, 0xCECECEFF, "Usted no es un mecбnico");
+
 		}
 	}
 	
     if(pickupid == razdkyr)
-	{
-		if(GetPlayerJob(playerid) == 2)
-		{
-		    if(!GetPVarInt(playerid, "PizzaCheck"))
-		    {
-		    	Dialog(playerid, 17173, DIALOG_STYLE_MSGBOX, "{ffff00}Работа курьера", "Вы хотите начать работу курьера?", "Да", "Отмена");
-			}
-			else
-			{
-			    Dialog(playerid, 17174, DIALOG_STYLE_MSGBOX, "{ffff00}Работа курьера", "Вы хотите завершить работу курьера?", "Да", "Отмена");
-			}
-		}
-		else return SendClientMessage(playerid, 0xCECECEFF, ""USC"Вы не курьер");
+{
+    if(GetPlayerJob(playerid) == 2)
+    {
+        if(!GetPVarInt(playerid, "PizzaCheck"))
+        {
+            Dialog(playerid, 17173, DIALOG_STYLE_MSGBOX, "{ffff00}Trabajo de repartidor", "їDesea comenzar a trabajar como repartidor?", "Sн", "No");
+        }
+        else
+        {
+            Dialog(playerid, 17174, DIALOG_STYLE_MSGBOX, "{ffff00}Trabajo de repartidor", "їDesea terminar su trabajo como repartidor?", "Sн", "No");
+        }
+    }
+    else return SendClientMessage(playerid, 0xCECECEFF, ""USC"No eres repartidor");
+}
 
-	}
 		
 	if(pickupid == buspick1)
 	{
@@ -10126,19 +10198,21 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 			{
 				Dialog
 				(
-					playerid, DIALOG_BUS_RENT_CAR, DIALOG_STYLE_MSGBOX,
-					"{FFCD00}Автобусный парк",
-					"{FFFFFF}Чтобы взять машину, необходимо заплатить городскому автопарку 180 рублей\n"\
-					"Вы действительно хотите взять автобус в аренду?",
-					"Да", "Нет"
+				    playerid, DIALOG_BUS_RENT_CAR, DIALOG_STYLE_MSGBOX,
+				    "{FFCD00}Autobъs parque",
+				    "{FFFFFF}Para subir al autobъs, primero debe pagar el autobъs de la ciudad 180 rub.\n"\
+				    "їDesea subir el autobъs al garaje?",
+				    "Sн", "No"
 				);
+
 				}
 							else KillEndJobTimer(playerid);
 						}
 						else
 						{
 							RemovePlayerFromVehicle(playerid);
-							SendClientMessage(playerid, 0xCECECEFF, "Вы не водитель автобуса");
+       SendClientMessage(playerid, 0xCECECEFF, "No ha subido al autobъs");
+
 						}
 	}
 	if(pickupid == buspick2)
@@ -10150,13 +10224,13 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 
 							if(!IsPlayerInJob(playerid) && job_car != vehicleid && action_id == VEHICLE_ACTION_ID_NONE)
 							{
-								Dialog
+        Dialog
 								(
 									playerid, DIALOG_BUS_RENT_CAR, DIALOG_STYLE_MSGBOX,
-									"{FFCD00}Автобусный парк",
-									"{FFFFFF}Чтобы взять машину, необходимо заплатить городскому автопарку 180 рублей\n"\
-									"Вы действительно хотите взять автобус в аренду?",
-									"Да", "Нет"
+         "{FFCD00}Parque de autobuses",
+									"{FFFFFF}Para alquilar un vehнculo, primero debe pagar 180 rublos por el parque de autobuses.\n"\
+									"їRealmente desea sacar el autobъs al patio?",
+									"Sн", "No"
 								);
 							}
 							else KillEndJobTimer(playerid);
@@ -10164,7 +10238,7 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 						else
 						{
 							RemovePlayerFromVehicle(playerid);
-							SendClientMessage(playerid, 0xCECECEFF, "Вы не водитель автобуса");
+							SendClientMessage(playerid, 0xCECECEFF, "No ha recogido el autobъs");
 						}
 	}
 	
@@ -10180,60 +10254,89 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 								Dialog
 								(
 									playerid, DIALOG_BUS_RENT_CAR, DIALOG_STYLE_MSGBOX,
-									"{FFCD00}Автобусный парк",
-									"{FFFFFF}Чтобы взять машину, необходимо заплатить городскому автопарку 180 рублей\n"\
-									"Вы действительно хотите взять автобус в аренду?",
-									"Да", "Нет"
+									"{FFCD00}Autobъs parque",
+									"{FFFFFF}Para tomar el vehнculo, primero debe pagar el parque de autobuses 180 rublos\n"\
+									"їRealmente desea tomar el autobъs en el garaje?",
+									"Sн", "No"
 								);
+
 							}
 							else KillEndJobTimer(playerid);
 						}
 						else
 						{
 							RemovePlayerFromVehicle(playerid);
-							SendClientMessage(playerid, 0xCECECEFF, "Вы не водитель автобуса");
+							SendClientMessage(playerid, 0xCECECEFF, "No ha tomado el autobъs");
+
 						}
 	}
 
-	if(pickupid == ystroitk)
-	{
-        if(GetPlayerJob(playerid) >= 10)
-        {
-        	SendClientMessage(playerid, -1, "{ff2400}|{ffffff} Вы успешно устроились в транспортную команию!");
-		}
-		else
-		{
-        	ShowPlayerDialog(playerid, 8652, DIALOG_STYLE_MSGBOX, ""SERVER"Устройство в «Транспортную команию»", "Вы действительно хотите устроиться в Транспортную Компанию?\nДля устройства вам необходим {ffff00}10 уровень{ffffff} и {ffff00}права категории В{ffffff}", "Да", "Нет");
-		}
-		return 1;
-	}
-
-	if(pickupid == arendafuri)
-	{
-	    if(GetPlayerJob(playerid) == 10)
-	    {
-	    	ShowPlayerDialog(playerid, 8653, DIALOG_STYLE_MSGBOX, ""SERVER"Аренда фуры", "Вы действительно хотите арендовать фуру за{ffff00} 1500 {ffffff}рублей?", "ДА", "Отмена");
-	    }
-	    else
-	    {
-	        SendClientMessage(playerid, -1, "{ff2400}|{ffffff} Вы не работаете в траснпортной компании");
-		}
-	}
+	if (pickupid == ystroitk)
+{
+    if (GetPlayerJob(playerid) >= 10)
+    {
+        SendClientMessage(playerid, -1, "{ff2400}|{ffffff} ЎYa estбs registrado en la Comisiуn de Transporte!");
+    }
+    else
+    {
+        ShowPlayerDialog(
+            playerid, 8652, DIALOG_STYLE_MSGBOX,
+            ""SERVER"Registro en la «Comisiуn de Transporte»",
+            "їDesea registrarse en la Comisiуn de Transporte?\nPara registrarse necesitas {ffff00}10 niveles{ffffff} y el derecho de categorнa V{ffffff}.",
+            "Sн", "No"
+        );
+    }
+    return 1;
+}
 
 
-    if(pickupid == carinko)
-	{
-		if(GetPlayerJob(playerid) != JOB_INK) return 0;
-		if(!GetPVarInt(playerid, "Ink")) return SendClientMessage(playerid, -1, "{ff2400}| {ffffff} Вы не на службе, начните рабочий день в банке");
-		ShowPlayerDialog(playerid, 8642, DIALOG_STYLE_LIST, "{FFDC33}Автомобили", "1. Газель", "Начать", "Отмена");
-	}
+	if (pickupid == arendafuri)
+{
+    if (GetPlayerJob(playerid) == 10)
+    {
+        ShowPlayerDialog(
+            playerid, 8653, DIALOG_STYLE_MSGBOX,
+            ""SERVER"Alquiler de furgoneta",
+            "їDesea alquilar una furgoneta por {ffff00}1500 {ffffff}rъb?","SН","No"
+        );
+    }
+    else
+    {
+        SendClientMessage(playerid, -1, "{ff2400}|{ffffff} No trabajas en la Comisiуn de Transporte");
+    }
+}
 
-	if(pickupid == ink_razdev)
-	{
-	    if(GetPlayerJob(playerid) != JOB_INK) return 0;
-	    ShowPlayerDialog(playerid, 8643, DIALOG_STYLE_LIST, "Работа инкассатора", "1. Информация о работе\n2. Начать/закончить работу", "Далее", "Отмена");
-	    SetPlayerPos(playerid, 2893.609375,2493.714599,1051.000000);
-	}
+
+
+    if (pickupid == carinko)
+{
+    if (GetPlayerJob(playerid) != JOB_INK) return 0;
+
+    if (!GetPVarInt(playerid, "Ink"))
+        return SendClientMessage(playerid, -1, "{ff2400}| {ffffff} No tiene dinero en efectivo, comience a trabajar un dнa en el banco");
+
+    ShowPlayerDialog(
+        playerid, 8642, DIALOG_STYLE_LIST,
+        "{FFDC33}Automуviles",
+        "1. Gazelle", "Comenzar", "Cancelar"
+    );
+}
+
+
+	if (pickupid == ink_razdev)
+{
+    if (GetPlayerJob(playerid) != JOB_INK) return 0;
+
+    ShowPlayerDialog(
+        playerid, 8643, DIALOG_STYLE_LIST,
+        "Trabajo de Inspector",
+        "1. Informaciуn sobre el trabajo\n2. Comenzar/terminar trabajo",
+        "Aceptar", "Cancelar"
+    );
+
+    SetPlayerPos(playerid, 2893.609375, 2493.714599, 1051.0);
+}
+
 
 	if(GetPlayerData(playerid, P_PICKUP_TIME) < gettime())
 	{
@@ -10262,10 +10365,15 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 							{
 								if(GetPlayerData(playerid, P_HOSPITAL))
 								{
-									if(GetPlayerHealthEx(playerid) < 70.0) return SendClientMessage(playerid, -1, "Медперсонал не может отпустить Вас в таком состоянии. Отправляйтесь на лечение");
+									if (GetPlayerHealthEx(playerid) < 70.0)
+									{
+									    return SendClientMessage(playerid, -1, "El medipersonal no puede atenderle en este estado. Dirнjase a una camilla.");
+									}
+
 									else if(GetPlayerData(playerid, P_OCCUPIED_BED) != -1)
 									{
-										SendClientMessage(playerid, 0x66CC00FF, "Вы выписались из больницы");
+										SendClientMessage(playerid, 0x66CC00FF, "ЎSe ha retirado del vehнculo!");
+
 										ClearMedBed(playerid, GetPlayerData(playerid, P_OCCUPIED_BED));
 									}
 									SetPlayerData(playerid, P_HOSPITAL, false);
@@ -10275,7 +10383,8 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 							{
 								if(GetPlayerData(playerid, P_JAIL))
 								{
-									SendClientMessage(playerid, 0x999999FF, "Время заключения не истекло");
+									SendClientMessage(playerid, 0x999999FF, "El tiempo de cierre no estб activo");
+
 
 									SetPlayerSpawnPos(playerid);
 
@@ -10328,7 +10437,8 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 	            {
 	                printf("%d != %d", GetPlayerData(playerid, P_TEAM), g_org_car[action_id][O_FRAC_ID]);
 	                if(GetPlayerData(playerid, P_TEAM) != g_org_car[action_id][O_FRAC_ID])
-	                	return SendClientMessage(playerid, -1, ""USC" Вам не доступен данный раздел!");
+	                	return SendClientMessage(playerid, -1, ""USC" ЎNo ha recibido ningъn regalo!");
+
 
 	                if(GetPlayerData(playerid, P_FRACTION_CAR) == INVALID_VEHICLE_ID)
 	                {
@@ -10342,25 +10452,29 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 	                        strcat(stringer, sctring );
 	                    }
 	                    SetPlayerListitemValue(playerid, 0, action_id);
-	                    Dialog(playerid, DIALOG_ORG_CAR_GET, DIALOG_STYLE_LIST, g_org_car[action_id][O_NAME], stringer, "Выбрать", "Отмена");
+	                    Dialog(playerid, DIALOG_ORG_CAR_GET, DIALOG_STYLE_LIST, g_org_car[action_id][O_NAME], stringer, "Tomar", "Cancelar");
+
 	                }
 	                else
-	                SendClientMessage(playerid, -1, ""USC"Вы уже взяли транспорт, для отмены прошлого транспорта введите {FFFF00}/unfcar");
+	                SendClientMessage(playerid, -1, ""USC"Ya ha salido un transporte, para cancelar el transporte solicitado ingrese {FFFF00}/unfcar");
+
 
 	                return 1;
 	            }
 				case PICKUP_ACTION_TYPE_MAYOR_JOB:
 				{
 					if(IsPlayerInJob(playerid) || GetPlayerTempJob(playerid) != TEMP_JOB_NONE)
-						return SendClientMessage(playerid, 0xCECECEFF, ""USC"В данный момент Вы не можете устроиться на работу");
+						return SendClientMessage(playerid, 0xCECECEFF, ""USC"En este momento no puede registrarse para trabajar");
+
 
 					Dialog
 					(
-						playerid, DIALOG_VIEV_JOBS_LIST, DIALOG_STYLE_MSGBOX,
-						"{FFCD00}Прием на работу",
-						"{FFFFFF}Вы хотите просмотреть список доступных работ?",
-						"Да", "Нет"
+					    playerid, DIALOG_VIEV_JOBS_LIST, DIALOG_STYLE_MSGBOX,
+					    "{FFCD00}Inscribirse en el trabajo",
+					    "{FFFFFF}їDesea ver la lista de trabajos disponibles?",
+					    "Sн", "No"
 					);
+
 				}
 				case PICKUP_ACTION_HELP_SPAWN:
 				{
@@ -10368,7 +10482,13 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 				}
 				case PICKUP_ACTION_RENT_BIKE:
 	            {
-	                Dialog(playerid, DIALOG_RENT_BIKE, DIALOG_STYLE_MSGBOX,"{FF6347}"SERVER_NAME"{ffffff} | Аренда","Вы уверены, что хотите арендовать скутер за {FF6347}50 {ffffff}рублей?","Да","Отмена");
+	                Dialog(playerid, DIALOG_RENT_BIKE, DIALOG_STYLE_MSGBOX,
+				    "{FF6347}"SERVER_NAME"{ffffff} | Alquiler",
+				    "Se le ha ofrecido alquilar una scooter por {FF6347}50 {ffffff}rublos. їDesea alquilarla?",
+				    "Sн",
+				    "No"
+				);
+
 	            }
 	            case PICKUP_ACTION_QUEST_MENU:
 				{
@@ -10391,7 +10511,8 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 							SetPlayerJobLoadItems(playerid, items + 1);
 
 							AddPlayerData(playerid, P_JOB_WAGE, +, 1);
-							SendClientMessage(playerid, 0x00FF00FF, "* {8FC0FF}Вы положили продукт на склад.");
+							SendClientMessage(playerid, 0x00FF00FF, "* {8FC0FF}Ha colocado el producto en el estante.");
+
 
 							RemovePlayerAttachedObject(playerid, A_OBJECT_SLOT_FOREARM);
 							SetPlayerTempJobState(playerid, TEMP_JOB_STATE_FACTORY_TAKE_MET);
@@ -10437,21 +10558,23 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 							{
 								Dialog
 								(
-									playerid, DIALOG_TEMP_JOB_LOADER_START, DIALOG_STYLE_MSGBOX,
-									"{FFCD00}Работа грузчика",
-									"{FFFFFF}Вы хотите устроиться на работу грузчиком?",
-									"Да", "Нет"
+								    playerid, DIALOG_TEMP_JOB_LOADER_START, DIALOG_STYLE_MSGBOX,
+								    "{FFCD00}Trabajo de cargador",
+								    "{FFFFFF}їDesea comenzar a trabajar como cargador?",
+								    "Sн", "No"
 								);
+
 							}
 							else if(job == action_id)
 							{
 								Dialog
 								(
-									playerid, DIALOG_TEMP_JOB_LOADER_END, DIALOG_STYLE_MSGBOX,
-									"{FFCD00}Работа грузчика",
-									"{FFFFFF}Вы уверены что хотите завершить рабочий день?",
-									"Да", "Нет"
+								    playerid, DIALOG_TEMP_JOB_LOADER_END, DIALOG_STYLE_MSGBOX,
+								    "{FFCD00}Trabajo de cargador",
+								    "{FFFFFF}їEstб seguro de que desea finalizar su jornada laboral?",
+								    "Sн", "No"
 								);
+
 							}
 							else SendClientMessage(playerid, 0xCECECEFF, "Чтобы устроиться сюда закончите текущую работу");
 						}
@@ -10461,23 +10584,25 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 							{
 								Dialog
 								(
-									playerid, DIALOG_TEMP_JOB_MINER_START, DIALOG_STYLE_MSGBOX,
-									"{FFCD00}Работа шахтера",
-									"{FFFFFF}Вы хотите устроиться на работу шахтера?",
-									"Да", "Нет"
+								    playerid, DIALOG_TEMP_JOB_MINER_START, DIALOG_STYLE_MSGBOX,
+								    "{FFCD00}Trabajo de minero",
+								    "{FFFFFF}їEstб seguro de que desea comenzar su jornada como minero?",
+								    "Sн", "No"
 								);
+
 							}
 							else if(job == action_id)
 							{
 								Dialog
 								(
-									playerid, DIALOG_TEMP_JOB_MINER_END, DIALOG_STYLE_MSGBOX,
-									"{FFCD00}Работа шахтера",
-									"{FFFFFF}Вы уверены что хотите завершить рабочий день?",
-									"Да", "Нет"
+								    playerid, DIALOG_TEMP_JOB_MINER_END, DIALOG_STYLE_MSGBOX,
+								    "{FFCD00}Trabajo de minero",
+								    "{FFFFFF}їEstб seguro de que desea finalizar su jornada como minero?",
+								    "Sн", "No"
 								);
+
 							}
-							else SendClientMessage(playerid, 0xCECECEFF, "В данный момент устроиться на эту работу нельзя");
+							else SendClientMessage(playerid, 0xCECECEFF, "En este momento no puede trabajar en este empleo");
 						}
 						case TEMP_JOB_FACTORY_TRUCKER:
 						{
@@ -10485,47 +10610,50 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 							{
 								Dialog
 								(
-									playerid, DIALOG_TEMP_JOB_FACTORY_TRUCKER, DIALOG_STYLE_MSGBOX,
-									"{FFCD00}Завод",
-									"{FFFFFF}Вы хотите начать работу в отделе доставки исходных материалов?",
-									"Да", "Нет"
+								    playerid, DIALOG_TEMP_JOB_FACTORY_TRUCKER, DIALOG_STYLE_MSGBOX,
+								    "{FFCD00}Finalizar",
+								    "{FFFFFF}їDesea comenzar a trabajar en la entrega de materiales utilizados?",
+								    "Sн", "No"
 								);
+
 							}
 							else if(job == action_id)
 							{
 								Dialog
 								(
-									playerid, DIALOG_TEMP_JOB_FACTORY_TRUCKER, DIALOG_STYLE_MSGBOX,
-									"{FFCD00}Завод",
-									"{FFFFFF}Закончить работу в отделе доставки исходных материалов?",
-									"Да", "Нет"
+								    playerid, DIALOG_TEMP_JOB_FACTORY_TRUCKER, DIALOG_STYLE_MSGBOX,
+								    "{FFCD00}Finalizar",
+								    "{FFFFFF}їDesea finalizar el trabajo en la entrega de materiales usados?",
+								    "Sн", "No"
 								);
+
 							}
-							else SendClientMessage(playerid, 0xCECECEFF, "В данный момент устроиться на эту работу нельзя");
+							else SendClientMessage(playerid, 0xCECECEFF, "En este momento no puede trabajar en este empleo");
+//vamo a qui f.f
 						}
 						case TEMP_JOB_FACTORY:
 						{
 							if(job == TEMP_JOB_NONE)
 							{
-								Dialog
-								(
+                            Dialog
+							(
 									playerid, DIALOG_TEMP_JOB_FACTORY, DIALOG_STYLE_MSGBOX,
-									"{FFCD00}Завод",
-									"{FFFFFF}Вы хотите начать работу в производственном цеху?",
-									"Да", "Нет"
+									"{FFCD00}Fбbrica",
+									"{FFFFFF}їQuieres comenzar a trabajar en el taller de producciуn?",
+									"Sн", "No"
 								);
 							}
 							else if(job == action_id)
 							{
-								Dialog
-								(
-									playerid, DIALOG_TEMP_JOB_FACTORY, DIALOG_STYLE_MSGBOX,
-									"{FFCD00}Завод",
-									"{FFFFFF}Закончить работу в производственном цеху?",
-									"Да", "Нет"
-								);
+							Dialog
+							(
+							playerid, DIALOG_TEMP_JOB_FACTORY, DIALOG_STYLE_MSGBOX,
+							"{FFCD00}Fбbrica",
+							"{FFFFFF}їTerminar el trabajo en el taller de producciуn?",
+							"Sн", "No"
+							);
 							}
-							else SendClientMessage(playerid, 0xCECECEFF, "В данный момент устроиться на эту работу нельзя");
+							else SendClientMessage(playerid, 0xCECECEFF, "En este momento no es posible conseguir este trabajo");
 						}
 						case TEMP_JOB_LUMBERJACK:
 						{
@@ -10534,9 +10662,9 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 								Dialog
 								(
 									playerid, DIALOG_TEMP_JOB_LUMBERJACK_ST, DIALOG_STYLE_MSGBOX,
-									"{FFCD00}Работа лесоруба",
-									"{FFFFFF}Вы хотите устроиться на работу лесоруба?",
-									"Да", "Нет"
+									"{FFCD00}Trabajo de leсador",
+									"{FFFFFF}їQuieres conseguir un trabajo como leсador?",
+									"Sн", "No"
 								);
 							}
 							else if(job == action_id)
@@ -10544,9 +10672,9 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 								Dialog
 								(
 									playerid, DIALOG_TEMP_JOB_LUMBERJACK_END, DIALOG_STYLE_MSGBOX,
-									"{FFCD00}Работа лесоруба",
-									"{FFFFFF}Вы уверены что хотите завершить рабочий день?",
-									"Да", "Нет"
+									"{FFCD00}Trabajo de leсador",
+									"{FFFFFF}їEstбs seguro de que quieres terminar el dнa de trabajo?",
+									"Sн", "No"
 								);
 							}
 							else SendClientMessage(playerid, 0xCECECEFF, "В данный момент устроиться на эту работу нельзя");
@@ -10569,7 +10697,7 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 
 						if(rows)
 						{
-							SendClientMessage(playerid, 0xCECECEFF, "Вы уже собрали этот подарок!");
+							SendClientMessage(playerid, 0xCECECEFF, "ЎYa has recogido este regalo!");
 							cache_delete(result);
 							return 1;
 						}
@@ -10589,17 +10717,17 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 
 						AddPlayerData(playerid, P_GIFTS, +, 1);
 
-						format(fmt_str, sizeof fmt_str, "Вы собрали подарок! У Вас всего %d шт. подарков!", GetPlayerData(playerid, P_GIFTS));
+						format(fmt_str, sizeof fmt_str, "ЎHas recogido un regalo! ЎEn total tienes %d regalos!", GetPlayerData(playerid, P_GIFTS));
 
 						SendClientMessage(playerid, 0xffff00FF, fmt_str);
 
-						format(fmt_str, sizeof fmt_str, "Всего собрано %d подарков!", GetPlayerData(playerid, P_GIFTS));
+						format(fmt_str, sizeof fmt_str, "ЎEn total se han recogido %d regalos!", GetPlayerData(playerid, P_GIFTS));
 
 						SendClientMessage(playerid, 0xffff00FF, fmt_str);
 
-	                    SendClientMessage(playerid, 0xffff00FF, "Подарки можно обменять в правительстве!");
+	                    SendClientMessage(playerid, 0xffff00FF, "ЎLos regalos se pueden canjear en el gobierno!");
 
-	                    format(query, sizeof query, "{D6325B}[Подарки]: {FFFFFF}%s[%d] собрал подарок.", GetPlayerNameEx(playerid), playerid, GetPlayerData(playerid, P_GIFTS), g_gift_loaded);
+	                    format(query, sizeof query, "{D6325B}[Regalos]: {FFFFFF}%s[%d] recogiу un regalo.", GetPlayerNameEx(playerid), playerid, GetPlayerData(playerid, P_GIFTS), g_gift_loaded);
 	                    SendClientMessageToAll(-1, query);
 
 						cache_delete(result);
@@ -10608,7 +10736,7 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 						format(query, sizeof query, "UPDATE accounts SET gifts=%d WHERE id=%d", GetPlayerData(playerid, P_GIFTS), GetPlayerAccountID(playerid));
 						mysql_query(mysql, query, false);
 					}
-					else SendClientMessage(playerid, 0xCECECEFF, "Собирать подарки можно с 3-х лет проживания в штате");
+					else SendClientMessage(playerid, 0xCECECEFF, "Se puede recoger regalos a partir de 3 aсos de residencia en el estado");
 				}
 				case PICKUP_ACTION_TYPE_MINER_SELL_M:
 				{
@@ -10618,7 +10746,7 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 				{
 					SetPlayerPos(playerid, 785,0, 1749,0, 1201,0);
 					SetPlayerInterior(playerid, 1);
-					SendClientMessage(playerid, -1, "Потом инту ПК клуба сделаю");
+					SendClientMessage(playerid, -1, "Luego harй la secciуn de PC del club");
 				}
 				case PICKUP_ACTION_TYPE_FACTORY_MET:
 				{
@@ -10650,7 +10778,7 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 							}
 							case TEMP_JOB_STATE_FACTORY_CREATE_P:
 							{
-								SendClientMessage(playerid, 0x999999FF, "Вы уже взяли Материалы");
+								SendClientMessage(playerid, 0x999999FF, "Ya has recogido los Materiales");
 							}
 						}
 					}
@@ -10679,7 +10807,7 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 
 							new fmt_text[65];
 
-							format(fmt_text, sizeof fmt_text, "Дрова доставлены на склад! Всего перенесено дров: {FF9900}%d шт", GetPlayerJobLoadItems(playerid));
+							format(fmt_text, sizeof fmt_text, "ЎLeсa entregada en el almacйn! Total de leсos transportados: {FF9900}%d unidades", GetPlayerJobLoadItems(playerid));
 							SendClientMessage(playerid, 0x66CC00FF, fmt_text);
 
 							SetPlayerLumberJackChopCP(playerid);
@@ -10713,7 +10841,7 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 					if(GetPlayerInBiz(playerid) == -1)
 					{
 	                    if(IsBusinessNoEnter(action_id))
-							return SendClientMessage(playerid, 0xCECECEFF, "В данный тип бизнеса нельзя зайти.");
+							return SendClientMessage(playerid, 0xCECECEFF, "No se puede entrar en este tipo de negocio.");
 
 						if(GetBusinessData(action_id, B_TYPE) == BUSINESS_TYPE_CLOTHING_SHOP)
 						{
@@ -10731,7 +10859,7 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 							{
 								SetPlayerListitemValue(playerid, 0, action_id);
 								if((GetPlayerOwnableCars(playerid) + 1) > GetPlayerCarSlots(playerid))
-								return SendClientMessage(playerid, 0x3399FFFF, ""USC"Все слоты для транспорта заняты. Вы можете увеличить их: {FFFF00}/donate");
+								return SendClientMessage(playerid, 0x3399FFFF, ""USC"Todos los espacios para vehнculos estбn ocupados. Puedes aumentarlos: {FFFF00}/donate");
 								
 								SetPlayerInBiz(playerid, GetPlayerListitemValue(playerid, 0));
 
@@ -10783,7 +10911,7 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 								return 1;
 							}
 							else
-								return SendClientMessage(playerid, 0x999999FF, "Ваш личный транспорт загружен на сервер, выгрузите его для покупки. (/car)");
+								return SendClientMessage(playerid, 0x999999FF, "Tu vehнculo personal estб cargado en el servidor, descбrgalo para realizar la compra. (/car)");
 
 						}
 
@@ -10797,9 +10925,9 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 							if(oc_id == INVALID_VEHICLE_ID)
 							{
 								if(GetPlayerOwnableCars(playerid) == 0)
-									SendClientMessage(playerid, 0x999999FF, "У Вас нет личного транспорта");
+									SendClientMessage(playerid, 0x999999FF, "No tienes vehнculo personal");
 								else
-									SendClientMessage(playerid, 0x999999FF, "Ваш личный транспорт не загружен на сервер");
+									SendClientMessage(playerid, 0x999999FF, "Tu vehнculo personal no estб cargado en el servidor");
 
 								return 1;
 							}
@@ -10813,7 +10941,7 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 
 								if(!IsPlayerInRangeOfPoint(playerid, 15.0, veh_x, veh_y, veh_z))
 								{
-									SendClientMessage(playerid, 0x999999FF, "Ваш личный транспорт слишком далеко от Вас");
+									SendClientMessage(playerid, 0x999999FF, "Tu vehнculo personal estб demasiado lejos de ti");
 
 									return 1;
 								}
@@ -10835,8 +10963,8 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 									format
 									(
 										fmt_str, sizeof fmt_str,
-										"{FFFFFF}Вход платный и составляет {FF9900}%d руб\n"\
-										"{99FF00}Вы уверены что хотите войти сюда?",
+										"{FFFFFF}La entrada es de pago y tiene un costo de {FF9900}%d rublos\n"\
+										"{99FF00}їEstбs seguro de que quieres entrar aquн?",
 										GetBusinessData(action_id, B_ENTER_PRICE)
 									);
 									return Dialog(playerid, DIALOG_BIZ_ENTER, DIALOG_STYLE_MSGBOX, GetBusinessData(action_id, B_NAME), fmt_str, "Да", "Нет");
@@ -10902,7 +11030,7 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 
 									if(!mysql_errno())
 									{
-										GivePlayerMoneyEx(playerid, -price, "Использование аптечки в бизнесе", false, true);
+										GivePlayerMoneyEx(playerid, -price, "Uso de botiquнn en el negocio", false, true);
 
 										if(GetBusinessData(businessid, B_PRODS) >= 1)
 										{
@@ -10915,11 +11043,11 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 										mysql_format(mysql, query, sizeof query, "INSERT INTO business_profit (bid,uid,uip,time,money,view) VALUES (%d,%d,'%e',%d,%d,%d)", GetBusinessData(businessid, B_SQL_ID), GetPlayerAccountID(playerid), GetPlayerIpEx(playerid), time, price, IsBusinessOwned(businessid));
 										mysql_query(mysql, query, false);
 									}
-									else SendClientMessage(playerid, 0xFF6600FF, "Ошибка сохранения, повторите попытку {FF0000}(equ-code 24)");
+									else SendClientMessage(playerid, 0xFF6600FF, "Error de guardado, intйntalo de nuevo {FF0000}(equ-code 24)");
 								}
-								else SendClientMessage(playerid, 0x999999FF, "Услуги медпункта стоят 150 рублей");
+								else SendClientMessage(playerid, 0x999999FF, "Los servicios del puesto mйdico cuestan 150 rublos");
 							}
-							else SendClientMessage(playerid, 0x999999FF, "Недавно Вы уже пользовались услугами медпункта");
+							else SendClientMessage(playerid, 0x999999FF, "Recientemente ya has utilizado los servicios del puesto mйdico");
 
 						}
 					}
@@ -10978,9 +11106,9 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 							Dialog
 							(
 								playerid, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX,
-								"{99CC00}Номера свободных домов",
+								"{99CC00}Nъmeros de casas disponibles",
 								g_house_realtor_list,
-								"Закрыть", ""
+								"Cerrar", ""
 							);
 						}
 					}
@@ -11001,7 +11129,7 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 				{
 					
 					if((GetPlayerOwnableCars(playerid) + 1) > GetPlayerCarSlots(playerid))
-					return SendClientMessage(playerid, 0x3399FFFF, ""USC"Все слоты для транспорта заняты. Вы можете увеличить их: {FFFF00}/donate");
+					return SendClientMessage(playerid, 0x3399FFFF, ""USC"Todas las plazas para vehнculos estбn ocupadas. Puedes aumentarlas: {FFFF00}/donate");
 
 					SetPlayerInBiz(playerid, GetPlayerListitemValue(playerid, 0));
 
@@ -11062,7 +11190,7 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 							SetPlayerInEntranceFloor(playerid, -1);
 						}
 						else
-							SendClientMessage(playerid, -1, "Выход работает только на этаже 'Подъезд'!");
+							SendClientMessage(playerid, -1, "ЎLa salida solo funciona en el piso 'Entrada'!");
 					}
 				}
 				case PICKUP_ACTION_TYPE_ENTRANCE_LIF:
@@ -11092,9 +11220,9 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 					if(GetPlayerOwnableCar(playerid) == INVALID_VEHICLE_ID)
 					{
 						if(GetPlayerOwnableCars(playerid) == 0)
-							SendClientMessage(playerid, 0x999999FF, "У Вас нет личного транспорта");
+							SendClientMessage(playerid, 0x999999FF, "No tienes vehнculo personal");
 						else
-							SendClientMessage(playerid, 0x999999FF, "Ваш личный транспорт не загружен на сервер");
+							SendClientMessage(playerid, 0x999999FF, "Tu vehнculo personal no estб cargado en el servidor");
 					}
 					else
 					{
@@ -11106,13 +11234,13 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 							Dialog
 							(
 								playerid, DIALOG_OWNABLE_CAR_NUMBER, DIALOG_STYLE_MSGBOX,
-								"{FFCD00}Получение номеров",
-								"{FFFFFF}Стоимость покупки номеров для Вашего ТС составит 5000 руб",
-								"Купить", "Выйти"
+								"{FFCD00}Obtenciуn de nъmeros",
+								"{FFFFFF}El costo de compra de matrнculas para tu vehнculo serб de 5000 rublos",
+								"Comprar", "Salir"
 							);
 						}
 						else
-							SendClientMessage(playerid, 0x999999FF, "На Вашем ТС уже есть номерные знаки");
+							SendClientMessage(playerid, 0x999999FF, "Tu vehнculo ya tiene placas registradas");
 					}
 				}
 				case PICKUP_ACTION_TYPE_GET_CAR_N2:
@@ -11120,9 +11248,9 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 					if(GetPlayerOwnableCar(playerid) == INVALID_VEHICLE_ID)
 					{
 						if(GetPlayerOwnableCars(playerid) == 0)
-							SendClientMessage(playerid, 0x999999FF, "У Вас нет личного транспорта");
+							SendClientMessage(playerid, 0x999999FF, "No tienes vehнculo personal");
 						else
-							SendClientMessage(playerid, 0x999999FF, "Ваш личный транспорт не загружен на сервер");
+							SendClientMessage(playerid, 0x999999FF, "Tu vehнculo personal no estб cargado en el servidor");
 					}
 					else
 					{
@@ -11134,13 +11262,13 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 							Dialog
 							(
 								playerid, DIALOG_OWNABLE_CAR_NUMBER, DIALOG_STYLE_MSGBOX,
-								"{FFCD00}Получение номеров",
-								"{FFFFFF}Стоимость покупки номеров для Вашего ТС составит 5000 руб",
-								"Купить", "Выйти"
+								"{FFCD00}Obtenciуn de nъmeros",
+								"{FFFFFF}El costo de compra de matrнculas para tu vehнculo serб de 5000 rublos",
+								"Comprar", "Salir"
 							);
 						}
 						else
-							SendClientMessage(playerid, 0x999999FF, "На Вашем ТС уже есть номерные знаки");
+							SendClientMessage(playerid, 0x999999FF, "Tu vehнculo ya tiene placas registradas");
 					}
 				}
 				case PICKUP_ACTION_TYPE_MINER_CARRI:
@@ -11161,13 +11289,13 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 							ApplyAnimationEx(playerid, "CARRY", "putdwn", 4.0, 0, 0, 0, 0, 0, 0);
 							SetPlayerJobLoadItems(playerid, items);
 
-							format(fmt_str, sizeof fmt_str, "Вы доставили в вагонетку {FF9900}%d кг {66CC00}руды", rand);
+							format(fmt_str, sizeof fmt_str, "Has entregado {FF9900}%d kg {66CC00}de mineral en el carrito");
 							SendClientMessage(playerid, 0x66CC00FF, fmt_str);
 
-							format(fmt_str, sizeof fmt_str, "Общее количество добытого сырья: {FF9900}%d кг", items);
+							format(fmt_str, sizeof fmt_str, "Cantidad total de materia prima extraнda: {FF9900}%d kg", items);
 							SendClientMessage(playerid, 0x3399FFFF, fmt_str);
 
-							format(fmt_str, sizeof fmt_str, "+ %d кг", rand);
+							format(fmt_str, sizeof fmt_str, "+ %d kg", rand);
 							SetPlayerChatBubble(playerid, fmt_str, 0x66CC00FF, 10.0, 2000);
 
 							miner_carriage[0][MC_ORE_COUNT] += rand;
@@ -11179,11 +11307,11 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 
 								SetTimerEx("MinerCarriageMove", 7_000, false, "i", 0);
 
-								UpdateDynamic3DTextLabelText(miner_carriage[0][MC_LABEL], 0xFFFF00FF, "Ожидание...");
+								UpdateDynamic3DTextLabelText(miner_carriage[0][MC_LABEL], 0xFFFF00FF, "Esperando...");
 							}
 							else
 							{
-								format(fmt_str, sizeof fmt_str, "Загрузка\n\n{FFCC00}Количество руды\n%d / 10000 кг", miner_carriage[0][MC_ORE_COUNT]);
+								format(fmt_str, sizeof fmt_str, "Carga\n\n{FFCC00}Cantidad de mineral\n%d / 10000 kg", miner_carriage[0][MC_ORE_COUNT]);
 								UpdateDynamic3DTextLabelText(miner_carriage[0][MC_LABEL], 0x66CC00FF, fmt_str);
 							}
 
@@ -11196,31 +11324,31 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 					Dialog
 						(
 							playerid, DIALOG_MPREG, DIALOG_STYLE_LIST,
-							"{FFCD00}Регистрация на мероприятия",
+							"{FFCD00}Registro para eventos",
 							""c_s"[1] "c_b"DeathMatch Zone",
-							"Выбрать", "Отмена"
+							"Seleccionar", "Cancelar"
 						);
 				}
 				case PICKUP_ACTION_TYPE_GANG_REPOSIT:
 				{
 					if(GetPlayerTeamEx(playerid) != (action_id + TEAM_OPG_ARZAMASKAYA - 1))
-						return SendClientMessage(playerid, 0x999999FF, "У Вас нет доступа к этому складу");
+						return SendClientMessage(playerid, 0x999999FF, "No tienes acceso a este almacйn");
 
 					Dialog
 					(
 						playerid, DIALOG_GANG_REPOSITORY, DIALOG_STYLE_LIST,
-						"{FFCD00}Склад банды",
+						"{FFCD00}Almacйn de la banda",
 						"\
-						{00CC00}1. Положить наркотики\n\
-						{00CC00}2. Положить Патроны\n\
-						{00CC00}3. Положить Материалы\n\
-						{00CC00}4. Положить деньги\n\
-						5. Взять наркотики\n\
-						6. Взять Патроны\n\
-						7. Взять Материалы\n\
-						8. Взять деньги\n\
+						{00CC00}1. Depositar drogas\n\
+						{00CC00}2. Depositar balas\n\
+						{00CC00}3. Depositar materiales\n\
+						{00CC00}4. Depositar dinero\n\
+						5. Retirar drogas\n\
+						6. Retirar balas\n\
+						7. Retirar materiales\n\
+						8. Retirar dinero\n\
 						",
-						"Выбрать", "Отмена"
+						"Seleccionar", "Cancelar"
 					);
 				}
 				case PICKUP_ACTION_TYPE_ARMORY:
@@ -11230,37 +11358,37 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 						case ARMORY_TYPE_ARMOR:
 						{
 							if(GetPlayerTeamEx(playerid) != TEAM_ARMY)
-								return SendClientMessage(playerid, 0x999999FF, "У Вас нет доступа к этому");
+								return SendClientMessage(playerid, 0x999999FF, "No tienes acceso a esto");
 
 							new Float: armour;
 
 							GetPlayerArmour(playerid, armour);
 
 							if(armour > 20.0)
-								return SendClientMessage(playerid, 0x999999FF, "У Вас уже есть бронежилет");
+								return SendClientMessage(playerid, 0x999999FF, "Ya tienes chaleco antibalas");
 
 							SetPlayerArmour(playerid, 100.0);
 						}
 						case ARMORY_TYPE_SECURITY:
 						{
 							if(GetPlayerTeamEx(playerid) != TEAM_GOVERNMENT)
-								return SendClientMessage(playerid, 0x999999FF, "У Вас нет доступа к этому");
+								return SendClientMessage(playerid, 0x999999FF, "No tienes acceso a esto");
 
 							if(!(1 <= GetPlayerJob(playerid) <= 3))
-								return SendClientMessage(playerid, 0x999999FF, "Оружейный склад доступен только сотрудникам службы охраны");
+								return SendClientMessage(playerid, 0x999999FF, "El almacйn de armas solo estб disponible para los empleados del servicio de seguridad");
 
 							Dialog
 							(
 								playerid, DIALOG_ARMORY, DIALOG_STYLE_LIST,
-								"{FFCD00}Оружейный склад",
-								"1. Взять дубинку\n"\
-								"2. Взять маску\n"\
-								"3. Взять бронежилет\n"\
-								"4. Взять пистолет с глушителем\n"\
-								"5. Взять Desert Eagle\n"\
-								"6. Взять MP5\n"\
-								"7. Взять дробовик",
-								"Взять", "Отмена"
+								"{FFCD00}Almacйn de armas",
+								"1. Coger porra\n"\
+								"2. Coger mбscara\n"\
+								"3. Coger chaleco antibalas\n"\
+								"4. Coger pistola con silenciador\n"\
+								"5. Coger Desert Eagle\n"\
+								"6. Coger MP5\n"\
+								"7. Coger escopeta",
+								"Coger", "Cancelar"
 							);
 						}
 						case ARMORY_TYPE_POLICE:
@@ -11275,22 +11403,22 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 							}
 
 							if(GetPlayerTeamEx(playerid) != (TEAM_DPS + armory_index))
-								return SendClientMessage(playerid, 0x999999FF, "У Вас нет доступа к этому");
+								return SendClientMessage(playerid, 0x999999FF, "No tienes acceso a esto");
 
 							Dialog
 							(
 								playerid, DIALOG_ARMORY, DIALOG_STYLE_LIST,
-								"{FFCD00}Оружейный склад",
-								"1. Взять дубинку\n"\
-								"2. Взять маску\n"\
-								"3. Взять бронежилет\n"\
-								"4. Взять пистолет с глушителем\n"\
-								"5. Взять Desert Eagle\n"\
-								"6. Взять MP5\n"\
-								"7. Взять дробовик\n"\
-								"8. Взять AK47\n"\
-								"9. Взять винтовку",
-								"Взять", "Отмена"
+								"{FFCD00}Almacйn de armas",
+								"1. Coger porra\n"\
+								"2. Coger mбscara\n"\
+								"3. Coger chaleco antibalas\n"\
+								"4. Coger pistola con silenciador\n"\
+								"5. Coger Desert Eagle\n"\
+								"6. Coger MP5\n"\
+								"7. Coger escopeta\n"\
+								"8. Coger AK47\n"\
+								"9. Coger rifle",
+								"Coger", "Cancelar"
 							);
 						}
 					}
@@ -11310,7 +11438,7 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 				case PICKUP_ACTION_TYPE_BIZ_CAR_TUN:
 				{
 				    if(GetPlayerOwnableCars(playerid) == 0)
-						SendClientMessage(playerid, 0x999999FF, "У Вас нет личного транспорта");
+						SendClientMessage(playerid, 0x999999FF, "No tienes vehнculo personal");
 					///else
 						//SendClientMessage(playerid, 0x999999FF, "Ваш личный транспорт не загружен на сервер");
 									
@@ -11323,14 +11451,14 @@ public OnPlayerPickUpPickupEx(playerid, pickupid, action_type, action_id)
 							Dialog
 							(
 								playerid, DIALOG_BIZ_CAR_TUNING, DIALOG_STYLE_LIST,
-								"{ffff00}Тюнинг транспорта",
-								"1. Починить транспорта\t{ffff00}25.000 руб\n"\
-								"2. Прокачка комплектующих\n"\
-								"3. Покраска транспорта\t{ffff00}5.000 руб\n"\
-								"4. Установить цвет фар\t{ffff00}10.000 руб\n"\
-								"5. Большие шины и диски\t{ffff00}2.000 руб\n"\
-								"5. Установка подцветки автомобиля\t{ffff00}2.000 руб",
-								"Выбрать", "Отмена"
+								"{ffff00}Tuning de vehнculo",
+								"1. Reparar vehнculo\t{ffff00}25.000 rub\n"\
+								"2. Mejora de componentes\n"\
+								"3. Pintura de vehнculo\t{ffff00}5.000 rub\n"\
+								"4. Instalar color de faros\t{ffff00}10.000 rub\n"\
+								"5. Neumбticos y llantas grandes\t{ffff00}2.000 rub\n"\
+								"6. Instalar iluminaciуn del automуvil\t{ffff00}2.000 rub",
+								"Seleccionar", "Cancelar"
 							);
 						}
 					}
@@ -11542,9 +11670,9 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 										Dialog
 										(
 											playerid, DIALOG_END_JOB, DIALOG_STYLE_MSGBOX,
-											"{FFCD00}Диспетчер автопарка",
-											"{FFFFFF}Вы уверены что хотите завершить рабочий день?",
-											"Да", "Нет"
+											"{FFCD00}Despachador de parque automotor",
+											"{FFFFFF}їEstбs seguro de que quieres finalizar el dнa de trabajo?",
+											"Sн", "No"
 										);
 									}
 									else
@@ -11552,10 +11680,10 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 										Dialog
 										(
 											playerid, DIALOG_BUS_ROUTE_COST, DIALOG_STYLE_INPUT,
-											"{FFCD00}Стоимость проезда",
-											"{FFFFFF}Сколько будет стоить проезд?\n"\
-											"Укажите цену от 0 до 100 рублей",
-											"Далее", "Отмена"
+											"{FFCD00}Costo del pasaje",
+											"{FFFFFF}їCuбnto costarб el pasaje?\n"\
+											"Indica un precio entre 0 y 100 rublos",
+											"Continuar", "Cancelar"
 										);
 									}
 								}
@@ -11566,9 +11694,9 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 										Dialog
 										(
 											playerid, DIALOG_END_JOB, DIALOG_STYLE_MSGBOX,
-											"{FFCD00}Диспетчер таксопарка",
-											"{FFFFFF}Вы уверены что хотите завершить рабочий день?",
-											"Да", "Нет"
+											"{FFCD00}Despachador de parque de taxis",
+											"{FFFFFF}їEstбs seguro de que quieres finalizar el dнa de trabajo?",
+											"Sн", "No"
 										);
 									}
 									else
@@ -11576,12 +11704,12 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 										Dialog
 										(
 											playerid, DIALOG_TAXI_NAME, DIALOG_STYLE_INPUT,
-											"{FFCD00}Название такси",
-											"{FFFFFF}Придумайте название для вашего такси\n"\
-											"Максимальная длина 15 символов\n\n"\
-											"Если вы не хотите как-то называться\n"\
-											"нажмите кнопку \"Пропустить\"",
-											"Далее", "Пропустить"
+											"{FFCD00}Nombre del taxi",
+											"{FFFFFF}Piensa un nombre para tu taxi\n"\
+											"Longitud mбxima de 15 caracteres\n\n"\
+											"Si no deseas ponerle nombre\n"\
+											"presiona el botуn \"Omitir\"",
+											"Continuar", "Omitir"
 										);
 									}
 								}
@@ -11592,9 +11720,9 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 										Dialog
 										(
 											playerid, DIALOG_END_JOB, DIALOG_STYLE_MSGBOX,
-											"{FFCD00}Автомеханик",
-											"{FFFFFF}Вы уверены что хотите завершить рабочий день?",
-											"Да", "Нет"
+											"{FFCD00}Mecбnico de autos",
+											"{FFFFFF}їEstбs seguro de que quieres finalizar el dнa de trabajo?",
+											"Sн", "No"
 										);
 									}
 									else
@@ -11602,9 +11730,9 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 										Dialog
 										(
 											playerid, DIALOG_MECHANIC_START_JOB, DIALOG_STYLE_MSGBOX,
-											"{FFCD00}Диспетчер",
-											"{FFFFFF}Вы хотите начать работу автомеханика?",
-											"Да", "Нет"
+											"{FFCD00}Despachador",
+											"{FFFFFF}їQuieres comenzar a trabajar como mecбnico de autos?",
+											"Sн", "No"
 										);
 									}
 								}
@@ -11615,9 +11743,9 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 										Dialog
 										(
 											playerid, DIALOG_END_JOB, DIALOG_STYLE_MSGBOX,
-											"{FFCD00}Диспетчер автопарка",
-											"{FFFFFF}Вы уверены что хотите завершить рабочий день?",
-											"Да", "Нет"
+											"{FFCD00}Despachador de parque automotor",
+											"{FFFFFF}їEstбs seguro de que quieres finalizar el dнa de trabajo?",
+											"Sн", "No"
 										);
 									}
 									else
@@ -11625,9 +11753,9 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 										Dialog
 										(
 											playerid, DIALOG_TRUCKER_START_JOB, DIALOG_STYLE_MSGBOX,
-											"{FFCD00}Дальнобойщик",
-											"{FFFFFF}Вы хотите начать работу дальнобойщика?",
-											"Да", "Нет"
+											"{FFCD00}Camionero",
+											"{FFFFFF}їQuieres comenzar a trabajar como camionero?",
+											"Sн", "No"
 										);
 									}
 								}
@@ -11711,10 +11839,10 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 					Dialog
 					(
 						playerid, DIALOG_ACTION_EXIT_HOUSE, DIALOG_STYLE_LIST,
-						"{FFCC00}Выход",
-						"1. Улица\n\
-						2. Гараж",
-						"Далее", "Закрыть"
+						"{FFCC00}Salida",
+						"1. Calle\n\
+						2. Garaje",
+						"Continuar", "Cerrar"
 					);
 					return 1;
 				}
@@ -11737,14 +11865,14 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 				Dialog
 				(
 					playerid, DIALOG_CONTENER1, DIALOG_STYLE_MSGBOX,
-					"{FFCD00}Может выпасть:",
-					"- Аптечки\n"\
-					"- Ремонтные комлекты\n"\
-					"- Аксессуар на спину\n"\
-					"- Пачка денег\n"\
-					"- Сертификат на опыт\n"\
-					"- Любое оружие",
-					"Выбрать", "Закрыть"
+					"{FFCD00}Puede salir:",
+					"- Botiquines\n"\
+					"- Kits de reparaciуn\n"\
+					"- Accesorio para la espalda\n"\
+					"- Paquete de dinero\n"\
+					"- Certificado de experiencia\n"\
+					"- Cualquier arma",
+					"Seleccionar", "Cerrar"
 				);
 				
 				//return 1;
@@ -11754,14 +11882,14 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 				Dialog
 				(
 					playerid, DIALOG_CONTENER2, DIALOG_STYLE_MSGBOX,
-					"{FFCD00}Может выпасть:",
-					"- Одежда работника ДПС\n"\
-					"- Одежда генирала армии\n"\
-					"- Одежда снегурочки\n"\
-					"- Одежда 'Илья'\n"\
-					"- Одежда генирала ФСБ\n"\
-					"- Одежда работника медицинской службы",
-					"Понятно", "Закрыть"
+					"{FFCD00}Puede salir:",
+					"- Ropa de trabajador de trбfico\n"\
+					"- Ropa de general del ejйrcito\n"\
+					"- Ropa de muсeca de nieve\n"\
+					"- Ropa 'Ilya'\n"\
+					"- Ropa de general del FSB\n"\
+					"- Ropa de trabajador del servicio mйdico",
+					"Entendido", "Cerrar"
 				);
 				//return 1;
 			}
@@ -11777,12 +11905,12 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 				}
 
 				if(bedid == -1) return 1;
-				else if(GetPlayerData(playerid, P_OCCUPIED_BED) != -1) return SendClientMessage(playerid, 0xCECECEFF, "Вы уже заняли койку");
+				else if(GetPlayerData(playerid, P_OCCUPIED_BED) != -1) return SendClientMessage(playerid, 0xCECECEFF, "Ya has ocupado una cama");
 				else if(GetPlayerHealthEx(playerid) >= 95.0)
 				{
-					return SendClientMessage(playerid, 0xCECECEFF, "Вы не нуждаетесь в лечении");
+					return SendClientMessage(playerid, 0xCECECEFF, "No necesitas tratamiento");
 				}
-				else if(g_med_bed_used[bedid]) return SendClientMessage(playerid, 0xCECECEFF, "Эта койка занята");
+				else if(g_med_bed_used[bedid]) return SendClientMessage(playerid, 0xCECECEFF, "Esta cama estб ocupada");
 
 				else
 				{
@@ -11792,13 +11920,13 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 
 					new fmt_msg[85];
 
-					format(fmt_msg, sizeof fmt_msg, "Койка №%d\n\n{FFCC00}Пациент:\n%s", bedid + 1, GetPlayerNameEx(playerid));
+					format(fmt_msg, sizeof fmt_msg, "Cama Nє%d\n\n{FFCC00}Paciente:\n%s", bedid + 1, GetPlayerNameEx(playerid));
 					UpdateDynamic3DTextLabelText(g_med_bed_label[bedid], 0xFFFFFFEE, fmt_msg);
 
-					format(fmt_msg, sizeof fmt_msg, "Вы заняли койку №%d. В зависимости от состояния здоровья лечение может занять время", bedid + 1);
+					format(fmt_msg, sizeof fmt_msg, "Has ocupado la cama Nє%d. Dependiendo de tu estado de salud, el tratamiento puede llevar cierto tiempo", bedid + 1);
 					SendClientMessage(playerid, 0x66CC00FF, fmt_msg);
 
-					SendClientMessage(playerid, -1, "Чтобы выписаться подойдите к врачу или выйдите за пределы больницы");
+					SendClientMessage(playerid, -1, "Para darte de alta, acйrcate al mйdico o sal de los lнmites del hospital");
 				}
 			}
 
@@ -11823,17 +11951,17 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 				SetPlayerData(playerid, P_TARGET_ID, targetid);
 
 				new fmt_str[64];
-				format(fmt_str, sizeof fmt_str, "{FFCD00}Действия (%s)", GetPlayerNameEx(targetid));
+				format(fmt_str, sizeof fmt_str, "{FFCD00}Acciones (%s)", GetPlayerNameEx(targetid));
 
 				Dialog
 				(
 					playerid, DIALOG_ACTION, DIALOG_STYLE_LIST,
 					fmt_str,
-					"1. Приветствие\n\
-					2. Показать паспорт\n\
-					3. Показать лицензии\n\
-					4. Показать навыки",
-					"Выбрать", "Закрыть"
+					"1. Saludo\n\
+					2. Mostrar pasaporte\n\
+					3. Mostrar licencias\n\
+					4. Mostrar habilidades",
+					"Seleccionar", "Cerrar"
 				);
 			}
 		}
@@ -11849,9 +11977,9 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 					Dialog
 					(
 						playerid, DIALOG_JERRICAN_FILL_CAR, DIALOG_STYLE_MSGBOX,
-						"{6699FF}Канистра",
-						"{FFFFFF}Вы хотите заправить этот транспорт с канистры?",
-						"Да", "Нет"
+						"{6699FF}Bidуn",
+						"{FFFFFF}їQuieres llenar este vehнculo desde el bidуn?",
+						"Sн", "No"
 					);
 				}
 			}
@@ -12262,7 +12390,7 @@ if (dialogid == DIALOG_BIZ_SHOP_GUN1)
             }
             else
             {
-                SendClientMessage(playerid, COLOR_RED, "Количество патронов должно быть меньше 500.");
+                SendClientMessage(playerid, COLOR_RED, "La cantidad de balas debe ser menor a 500.");
             }
         }
     }
@@ -12279,7 +12407,7 @@ if (dialogid == DIALOG_BIZ_SHOP_GUN1)
             }
             else
             {
-                SendClientMessage(playerid, COLOR_RED, "Количество патронов должно быть меньше 500.");
+                SendClientMessage(playerid, COLOR_RED, "La cantidad de balas debe ser menor a 500.");
             }
         }
     }
@@ -12296,7 +12424,7 @@ if (dialogid == DIALOG_BIZ_SHOP_GUN1)
             }
             else
             {
-                SendClientMessage(playerid, COLOR_RED, "Количество патронов должно быть меньше 500.");
+                SendClientMessage(playerid, COLOR_RED, "La cantidad de balas debe ser menor a 500.");
             }
         }
     }
@@ -12313,7 +12441,7 @@ if (dialogid == DIALOG_BIZ_SHOP_GUN1)
             }
             else
             {
-                SendClientMessage(playerid, COLOR_RED, "Количество патронов должно быть меньше 500.");
+                SendClientMessage(playerid, COLOR_RED, "La cantidad de balas debe ser menor a 500.");
             }
         }
     }
@@ -12352,7 +12480,7 @@ if(dialogid == 19986)
 			
 			
 			new name[MAX_PLAYER_NAME]; GetPlayerName(playerid, name, MAX_PLAYER_NAME);
-			printf("Позиции сундука для игрока %s: X:%d Y:%d", name, klad_chestx, klad_chesty);
+			printf("Posiciуn del cofre para el jugador %s: X:%d Y:%d", name, klad_chestx, klad_chesty);
 		}
 	}
 	if(dialogid == 19996)
@@ -12363,7 +12491,7 @@ if(dialogid == 19986)
 			if(cont == 0) return printf("ERROR PLAYERID: %d (contuse == 0)");
 			if(cInfo[cont][Saled] == true)
 			{
-				if(cInfo[cont][BetedId] == playerid) return Send(playerid, CLRED, "| "CW"Ставка на контейнер уже ваша, вы не можете перебить свою ставку");
+				if(cInfo[cont][BetedId] == playerid) return Send(playerid, CLRED, "| "CW"Tu apuesta en el contenedor ya estб activa, no puedes superar tu propia apuesta");
 				if(0 < strval(inputtext) < 100000000)
 				{
 				    if(GetPlayerMoney(playerid) >= strval(inputtext))
@@ -12377,7 +12505,7 @@ if(dialogid == 19986)
 
 								if(cInfo[cont][BetedId] < 1000 || cInfo[cont][ContPrice] != cInfo[cont][BetPrice])
 								{
-								    format(strkbass, sizeof strkbass, "| "CW"Ваша ставка была отменена в связи с тем, что игрок "CLR"%s "CW"поставил больше!", name);
+								    format(strkbass, sizeof strkbass, "| "CW"Tu apuesta ha sido anulada porque el jugador "CLR"%s "CW"ha puesto una mayor!", name);
 								    Send(cInfo[cont][BetedId], CLRED, strkbass);
 								}
 
@@ -12388,43 +12516,43 @@ if(dialogid == 19986)
 
 								new betstr[10];
 								ConvertMoney(cInfo[cont][BetPrice], betstr);
-								format(strkbass, sizeof strkbass, "| "CW"Вы успешно сделали ставку в размере "CY"%s "CW"рублей за контейнер "CY"#%d", betstr, cont);
+								format(strkbass, sizeof strkbass, "| "CW"Has realizado con йxito una apuesta de "CY"%s "CW"rublos por el contenedor "CY"#%d", betstr, cont);
 								Send(playerid, CYELLOW, strkbass);
 							}
 							else
 							{
 								new strkbass[140], betstr[10];
 								ConvertMoney(cInfo[cont][BetPrice], betstr);
-								format(strkbass, sizeof strkbass, "Последняя сделанная ставка: %s рублей\n\nДля того, чтобы сделать свою ставку Вам необходимо\nбудет ввести ее в диалоговом поле ниже:", betstr);
-							    SPD(playerid, 19996, DSI, ""CLR"KNYAZEV MOBILE "CW"| Битва за контейнер", strkbass,  "Готово", "Отмена");
-								Send(playerid, CLRED, "| "CW"Ваша ставка должна быть выше последней!");
+								format(strkbass, sizeof strkbass, "Ъltima apuesta realizada: %s rublos\n\nPara hacer tu apuesta, deberбs\nintroducirla en el campo de diбlogo inferior:", betstr);
+							    SPD(playerid, 19996, DSI, ""CLR"KNYAZEV MOBILE "CW"| Batalla por el contenedor", strkbass,  "Listo", "Cancelar");
+								Send(playerid, CLRED, "| "CW"Tu apuesta debe ser mayor que la ъltima!");
 							}
 						}
 						else
 						{
 							new strkbass[140], betstr[10];
 							ConvertMoney(cInfo[cont][BetPrice], betstr);
-							format(strkbass, sizeof strkbass, "Последняя сделанная ставка: %s рублей\n\nДля того, чтобы сделать свою ставку Вам необходимо\nбудет ввести ее в диалоговом поле ниже:", betstr);
-						    SPD(playerid, 19996, DSI, ""CLR"KNYAZEV MOBILE "CW"| Битва за контейнер", strkbass,  "Готово", "Отмена");
-							Send(playerid, CLRED, "| "CW"Минимальный подьем ставки 100.000 рублей!");
+							format(strkbass, sizeof strkbass, "Ъltima apuesta realizada: %s rublos\n\nPara hacer tu apuesta, deberбs\nintroducirla en el campo de diбlogo inferior:", betstr);
+						    SPD(playerid, 19996, DSI, ""CLR"KNYAZEV MOBILE "CW"| Batalla por el contenedor", strkbass,  "Listo", "Cancelar");
+							Send(playerid, CLRED, "| "CW"ЎEl aumento mнnimo de la apuesta es de 100.000 rublos!");
 						}
 					}
 					else
 					{
 						new strkbass[140], betstr[10];
 						ConvertMoney(cInfo[cont][BetPrice], betstr);
-						format(strkbass, sizeof strkbass, "Последняя сделанная ставка: %s рублей\n\nДля того, чтобы сделать свою ставку Вам необходимо\nбудет ввести ее в диалоговом поле ниже:", betstr);
-					    SPD(playerid, 19996, DSI, ""CLR"KNYAZEV MOBILE "CW"| Битва за контейнер", strkbass,  "Готово", "Отмена");
-					    Send(playerid, CLRED, "| "CW"У вас недостаточно средств для такой ставки!");
+						format(strkbass, sizeof strkbass, "Ъltima apuesta realizada: %s rublos\n\nPara hacer tu apuesta, deberбs\nintroducirla en el campo de diбlogo inferior:", betstr);
+					    SPD(playerid, 19996, DSI, ""CLR"KNYAZEV MOBILE "CW"| Batalla por el contenedor", strkbass,  "Listo", "Cancelar");
+					    Send(playerid, CLRED, "| "CW"ЎNo tienes suficiente dinero para esta apuesta!");
 					}
 				}
 				else
 				{
 					new strkbass[140], betstr[10];
 					ConvertMoney(cInfo[cont][BetPrice], betstr);
-					format(strkbass, sizeof strkbass, "Последняя сделанная ставка: %s рублей\n\nДля того, чтобы сделать свою ставку Вам необходимо\nбудет ввести ее в диалоговом поле ниже:", betstr);
-				    SPD(playerid, 19996, DSI, ""CLR"KNYAZEV MOBILE "CW"| Битва за контейнер", strkbass,  "Готово", "Отмена");
-				    Send(playerid, CLRED, "| "CW"Введите корректную ставку!");
+					format(strkbass, sizeof strkbass, "Ъltima apuesta realizada: %s rublos\n\nPara hacer tu apuesta, deberбs\nintroducirla en el campo de diбlogo inferior:", betstr);
+				    SPD(playerid, 19996, DSI, ""CLR"KNYAZEV MOBILE "CW"| Batalla por el contenedor", strkbass,  "Listo", "Cancelar");
+				    Send(playerid, CLRED, "| "CW"ЎIntroduce una apuesta vбlida!");
 				}
 			}
 		}
@@ -12441,32 +12569,32 @@ if(dialogid == 19986)
 				new bet;
 	            if(sscanf(inputtext,"d",bet))
 	            {
-	                SCM(playerid, CLRED, "| "CW"Введите ставку на которую хотите сыграть!");
-	                SPD(playerid, 19999, DSI, "{00FFFF}BlackJack", "Введите сумму на которую хотите сыграть: (Минимально 1000 рублей, Максимально 500000 рублей.)", "Играть", "Закрыть");
+	                SCM(playerid, CLRED, "| "CW"ЎIntroduce la apuesta con la que deseas jugar!");
+	                SPD(playerid, 19999, DSI, "{00FFFF}BlackJack", "Introduce la cantidad con la que deseas jugar: (Mнnimo 1000 rublos, Mбximo 500000 rublos.)", "Jugar", "Cerrar");
 	                return 0;
 	            }
 	            if(!(999 < bet < 5000001))
 	            {
-	                SCM(playerid, CLRED, "| "CW"Минимально 1000 рублей, Максимально 500000 рублей.");
-	                SPD(playerid, 19999, DSI, "{00FFFF}BlackJack", "Введите сумму на которую хотите сыграть: (Минимально 1000 рублей, Максимально 500000 рублей.)", "Играть", "Закрыть");
+	                SCM(playerid, CLRED, "| "CW"Mнnimo 1000 rublos, Mбximo 500000 rublos.");
+	                SPD(playerid, 19999, DSI, "{00FFFF}BlackJack", "Introduce la cantidad con la que deseas jugar: (Mнnimo 1000 rublos, Mбximo 500000 rublos.)", "Jugar", "Cerrar");
 	                return 0;
 	            }
 	            if(playermoney(playerid) < bet)
 	            {
-	                SCM(playerid, CLRED, "| "CW"У вас недостаточно средств.");
-	                SPD(playerid, 19999, DSI, "{00FFFF}BlackJack", "Введите сумму на которую хотите сыграть: (Минимально 1000 рублей, Максимально 500000 рублей.)", "Играть", "Закрыть");
+	                SCM(playerid, CLRED, "| "CW"No tienes suficiente dinero.");
+	                SPD(playerid, 19999, DSI, "{00FFFF}BlackJack", "Introduce la cantidad con la que deseas jugar: (Mнnimo 1000 rublos, Mбximo 500000 rublos.)", "Jugar", "Cerrar");
 	                return 0;
 	            }
 
-				format(str, sizeof str, "%d py—", bet);
+				format(str, sizeof str, "%d rub", bet);
 				PlayerTextDrawShow(playerid, bj_bet[playerid]);
 				PlayerTextDrawSetString(playerid, bj_bet[playerid], str);
 				pBJInfo[playerid][pBJBet] = bet;
-				//SCM(playerid, CYELLOW, "| "CW"Вы поставили ставку.");
+				//SCM(playerid, CYELLOW, "| "CW"Has hecho una apuesta.");
 
 				new lobby = pBJInfo[playerid][pBJLobby];
 
-				TextDrawSetString(bj_table_ready[lobby][pBJInfo[playerid][pBJTable]], "‚OЏO‹");
+				TextDrawSetString(bj_table_ready[lobby][pBJInfo[playerid][pBJTable]], "Listo");
 				TextDrawColor(bj_table_ready[lobby][pBJInfo[playerid][pBJTable]], 0x00FF00FF);
 
 				if(BlackJackLobby[lobby][Table1Id] < 1000) TextDrawShowForPlayer(BlackJackLobby[lobby][Table1Id], bj_table_ready[lobby][pBJInfo[playerid][pBJTable]]);
@@ -12518,7 +12646,7 @@ if(dialogid == 19986)
             {
                 if(!response) return 1;
 
-                if(GetPlayerData(playerid, P_FAMILY) != 0) return SendClientMessage(playerid, 0xCECECEFF, "Вы уже состоите в семье");
+                if(GetPlayerData(playerid, P_FAMILY) != 0) return SendClientMessage(playerid, 0xCECECEFF, "Ya estбs en una familia");
                 if(GetPlayerMoneyEx(playerid) >= 3000000)
                 {
                     if(GetPlayerData(playerid, P_LEVEL) >= 3)
@@ -12542,13 +12670,13 @@ if(dialogid == 19986)
 
                         if(rows)
                         {
-                            SendClientMessage(playerid, 0xCECECEFF, "Данное имя уже используется");
+                            SendClientMessage(playerid, 0xCECECEFF, "Este nombre ya estб en uso");
                             Dialog
                             (
                                 playerid, DIALOG_CREATE_FAMILY, DIALOG_STYLE_INPUT,
-                                "Создание семьи",
-                                "{FFFFFF}Введите название семьи, и нажмите 'Создать'",
-                                "Создать", "Отмена"
+                                "Creaciуn de familia",
+                                "{FFFFFF}Introduce el nombre de la familia y pulsa 'Crear'",
+                                "Crear", "Cancelar"
                             );
 
                             return 1;
@@ -12598,27 +12726,27 @@ if(dialogid == 19986)
 						SetFamilyData(fam_id, F_TAKE_MONEY, 5);
 
                         SetFamilyData(fam_id, F_USER_ID, GetPlayerAccountID(playerid));
-                        format(g_family[fam_id][F_RANK1], 32, "Пусто");
-                        format(g_family[fam_id][F_RANK2], 32, "Пусто");
-                        format(g_family[fam_id][F_RANK3], 32, "Пусто");
-                        format(g_family[fam_id][F_RANK4], 32, "Пусто");
-                        format(g_family[fam_id][F_RANK5], 32, "Пусто");
+                        format(g_family[fam_id][F_RANK1], 32, "Vacнo");
+                        format(g_family[fam_id][F_RANK2], 32, "Vacнo");
+                        format(g_family[fam_id][F_RANK3], 32, "Vacнo");
+                        format(g_family[fam_id][F_RANK4], 32, "Vacнo");
+                        format(g_family[fam_id][F_RANK5], 32, "Vacнo");
                         
 						printf("id: %d", fam_id);
                         cache_delete(result);
 
-                        GivePlayerMoneyEx(playerid, -300, "Создание семьи", true);
+                        GivePlayerMoneyEx(playerid, -300, "Creaciуn de familia", true);
 
-                        format(query, sizeof query, "Семья '%s' создана. {d8284c}Команды по управлению /mn > 2", inputtext);
+                        format(query, sizeof query, "Familia '%s' creada. {d8284c}Comandos de gestiуn /mn > 2", inputtext);
                         SendClientMessage(playerid, 0x1E90FFFF, query);
 
                         format(query, sizeof query, "UPDATE accounts SET family=%d, family_rank=%d WHERE id=%d LIMIT 1", GetPlayerData(playerid, P_FAMILY), GetPlayerData(playerid, P_FAMILY_RANK), GetPlayerAccountID(playerid));
 						mysql_query(mysql, query, false);
 
                     }
-                    else SendClientMessage(playerid, 0xCECECEFF, "Для создания семьи необходимо проживать в штате не менее 3-ex лет");
+                    else SendClientMessage(playerid, 0xCECECEFF, "Para crear una familia, es necesario residir en el estado al menos 3 aсos");
                 }
-                else SendClientMessage(playerid, 0xCECECEFF, "У Вас недостаточно донат-рублей");
+                else SendClientMessage(playerid, 0xCECECEFF, "No tienes suficientes rublos donados");
             }
 		if(dialogid == DLG_MAKE_ADMIN)
             {
@@ -12632,9 +12760,9 @@ if(dialogid == 19986)
 					 {
                          SetPlayerData(id, P_YOUTUBE, 3);
 	 					UpdatePlayerDatabaseInt(id, "youtube", 3);
-    					 format(textPlayer, sizeof(textPlayer), "{ffff00}|{ffffff} Администратор %s[%d] выдал вам полномочия {ffff00}\"Ютубера\"", GetPlayerNameEx(playerid), playerid);
-						 format(textAdmin, sizeof(textAdmin), "{ffff00}|{ffffff} Вы успешно выдали %s[%d] полномочия{ffff00} \"Ютубера\"", GetPlayerNameEx(id), id);
-						 format(textAdmins, sizeof(textAdmins), "{ffff00}[ADMIN INFO]{ffffff} Администратор %s[%d] выдал полномочия \"Ютубера\" %s[%d]", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
+    					 format(textPlayer, sizeof(textPlayer), "{ffff00}|{ffffff} El administrador %s[%d] te ha otorgado los permisos {ffff00}\"YouTuber\"", GetPlayerNameEx(playerid), playerid);
+						 format(textAdmin, sizeof(textAdmin), "{ffff00}|{ffffff} Has otorgado con йxito a %s[%d] los permisos {ffff00}\"YouTuber\"", GetPlayerNameEx(id), id);
+						 format(textAdmins, sizeof(textAdmins), "{ffff00}[ADMIN INFO]{ffffff} El administrador %s[%d] ha otorgado los permisos \"YouTuber\" a %s[%d]", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textAdmin);
 						 SendClientMessage(id, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmins, 0x999999FF);
@@ -12643,9 +12771,9 @@ if(dialogid == 19986)
 					 {
                          SetPlayerData(id, P_HELPER, 1);
 		 				UpdatePlayerDatabaseInt(id, "helper", 1);
-						 format(textPlayer, sizeof(textPlayer), "{ffff00}|{ffffff} Администратор %s[%d] выдал вам полномочия {ffff00}\"Хелпера\"", GetPlayerNameEx(playerid), playerid);
-						 format(textAdmin, sizeof(textAdmin), "{ffff00}|{ffffff} Вы успешно выдали %s[%d] полномочия{ffff00} \"Хелпера\"", GetPlayerNameEx(id), id);
-						 format(textAdmins, sizeof(textAdmins), "{ffff00}[ADMIN INFO]{ffffff} Администратор %s[%d] выдал полномочия \"Хелпера\" %s[%d]", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
+						 format(textPlayer, sizeof(textPlayer), "{ffff00}|{ffffff} El administrador %s[%d] te ha otorgado los permisos {ffff00}\"Helper\"", GetPlayerNameEx(playerid), playerid);
+						 format(textAdmin, sizeof(textAdmin), "{ffff00}|{ffffff} Has otorgado con йxito a %s[%d] los permisos {ffff00}\"Helper\"", GetPlayerNameEx(id), id);
+						 format(textAdmins, sizeof(textAdmins), "{ffff00}[ADMIN INFO]{ffffff} El administrador %s[%d] ha otorgado los permisos \"Helper\" a %s[%d]", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textAdmin);
 						 SendClientMessage(id, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmins, 0x999999FF);
@@ -12654,11 +12782,11 @@ if(dialogid == 19986)
 					 {
                          SetPlayerData(id, P_ADMIN, 1);
 						UpdatePlayerDatabaseInt(id, "admin", 1);
-						format(GetPlayerData(id, P_PREFIX), 15, "Мл. Модератор");
-						UpdatePlayerDatabaseString(id, "prefix", "Мл. Модератор");
-						 format(textPlayer, sizeof(textPlayer), "{ffff00}|{ffffff} Администратор %s[%d] выдал вам полномочия {ffff00}\"Мл. Модератор\"", GetPlayerNameEx(playerid), playerid);
-						 format(textAdmin, sizeof(textAdmin), "{ffff00}|{ffffff} Вы успешно выдали %s[%d] полномочия{ffff00} \"Мл. Модератора\"", GetPlayerNameEx(id), id);
-						 format(textAdmins, sizeof(textAdmins), "{ffff00}[ADMIN INFO]{ffffff} %s[%d] выдал полномочия \"Мл. Модератора\" %s[%d]", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
+						format(GetPlayerData(id, P_PREFIX), 15, "Mod. Jъnior");
+						UpdatePlayerDatabaseString(id, "prefix", "Mod. Jъnior");
+						 format(textPlayer, sizeof(textPlayer), "{ffff00}|{ffffff} El administrador %s[%d] te ha otorgado los permisos {ffff00}\"Mod. Jъnior\"", GetPlayerNameEx(playerid), playerid);
+						 format(textAdmin, sizeof(textAdmin), "{ffff00}|{ffffff} Has otorgado con йxito a %s[%d] los permisos {ffff00}\"Mod. Jъnior\"", GetPlayerNameEx(id), id);
+						 format(textAdmins, sizeof(textAdmins), "{ffff00}[ADMIN INFO]{ffffff} %s[%d] ha otorgado los permisos \"Mod. Jъnior\" a %s[%d]", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textAdmin);
 						 SendClientMessage(id, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmins, 0x999999FF);
@@ -12667,11 +12795,11 @@ if(dialogid == 19986)
 					 {
 						SetPlayerData(id, P_ADMIN, 2);
 						UpdatePlayerDatabaseInt(id, "admin", 2);
-						format(GetPlayerData(id, P_PREFIX), 15, "Модератор");
-						UpdatePlayerDatabaseString(id, "prefix", "Модератор");
-						 format(textPlayer, sizeof(textPlayer), "{ffff00}|{ffffff} Администратор %s[%d] выдал вам полномочия {ffff00}\"Модератора\"", GetPlayerNameEx(playerid), playerid);
-						 format(textAdmin, sizeof(textAdmin), "{ffff00}|{ffffff} Вы успешно выдали %s[%d] полномочия{ffff00} \"Модератора\"", GetPlayerNameEx(id), id);
-						 format(textAdmins, sizeof(textAdmins), "{ffff00}[ADMIN INFO]{ffffff} Администратор %s[%d] выдал полномочия \"Модератора\" %s[%d]", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
+						format(GetPlayerData(id, P_PREFIX), 15, "Moderador");
+						UpdatePlayerDatabaseString(id, "prefix", "Moderador");
+						 format(textPlayer, sizeof(textPlayer), "{ffff00}|{ffffff} El administrador %s[%d] te ha otorgado los permisos {ffff00}\"Moderador\"", GetPlayerNameEx(playerid), playerid);
+						 format(textAdmin, sizeof(textAdmin), "{ffff00}|{ffffff} Has otorgado con йxito a %s[%d] los permisos {ffff00}\"Moderador\"", GetPlayerNameEx(id), id);
+						 format(textAdmins, sizeof(textAdmins), "{ffff00}[ADMIN INFO]{ffffff} El administrador %s[%d] ha otorgado los permisos \"Moderador\" a %s[%d]", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textAdmin);
 						 SendClientMessage(id, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmins, 0x999999FF);					 }
@@ -12679,11 +12807,11 @@ if(dialogid == 19986)
 					 {
                          SetPlayerData(id, P_ADMIN, 3);
 						UpdatePlayerDatabaseInt(id, "admin", 3);
-						format(GetPlayerData(id, P_PREFIX), 15, "Ст. Модератор");
-						UpdatePlayerDatabaseString(id, "prefix", "Ст. Модератор");
-						 format(textPlayer, sizeof(textPlayer), "{ffff00}|{ffffff} Администратор %s[%d] выдал вам полномочия {ffff00}\"Ст. Модератора\"", GetPlayerNameEx(playerid), playerid);
-						 format(textAdmin, sizeof(textAdmin), "{ffff00}|{ffffff} Вы успешно выдали %s[%d] полномочия{ffff00} \"Ст. Модератора\"", GetPlayerNameEx(id), id);
-						 format(textAdmins, sizeof(textAdmins), "{ffff00}[ADMIN INFO]{ffffff} Администратор %s[%d] выдал полномочия \"Ст. Модератора\" %s[%d]", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
+						format(GetPlayerData(id, P_PREFIX), 15, "Mod. Sйnior");
+						UpdatePlayerDatabaseString(id, "prefix", "Mod. Sйnior");
+						 format(textPlayer, sizeof(textPlayer), "{ffff00}|{ffffff} El administrador %s[%d] te ha otorgado los permisos {ffff00}\"Mod. Sйnior\"", GetPlayerNameEx(playerid), playerid);
+						 format(textAdmin, sizeof(textAdmin), "{ffff00}|{ffffff} Has otorgado con йxito a %s[%d] los permisos {ffff00}\"Mod. Sйnior\"", GetPlayerNameEx(id), id);
+						 format(textAdmins, sizeof(textAdmins), "{ffff00}[ADMIN INFO]{ffffff} El administrador %s[%d] ha otorgado los permisos \"Mod. Sйnior\" a %s[%d]", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textAdmin);
 						 SendClientMessage(id, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmins, 0x999999FF);
@@ -12692,11 +12820,11 @@ if(dialogid == 19986)
 					 {
                          SetPlayerData(id, P_ADMIN, 4);
 						UpdatePlayerDatabaseInt(id, "admin", 4);
-						format(GetPlayerData(id, P_PREFIX), 15, "Администратор");
-						UpdatePlayerDatabaseString(id, "prefix", "Администратор");
-						 format(textPlayer, sizeof(textPlayer), "{ffff00}|{ffffff} Администратор %s[%d] выдал вам полномочия {ffff00}\"Администратора\"", GetPlayerNameEx(playerid), playerid);
-						 format(textAdmin, sizeof(textAdmin), "{ffff00}|{ffffff} Вы успешно выдали %s[%d] полномочия{ffff00} \"Администратора\"", GetPlayerNameEx(id), id);
-						 format(textAdmins, sizeof(textAdmins), "{ffff00}[ADMIN INFO]{ffffff} Администратор %s[%d] выдал полномочия \"Администратора\" %s[%d]", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
+						format(GetPlayerData(id, P_PREFIX), 15, "Administrador");
+						UpdatePlayerDatabaseString(id, "prefix", "Administrador");
+						 format(textPlayer, sizeof(textPlayer), "{ffff00}|{ffffff} El administrador %s[%d] te ha otorgado los permisos {ffff00}\"Administrador\"", GetPlayerNameEx(playerid), playerid);
+						 format(textAdmin, sizeof(textAdmin), "{ffff00}|{ffffff} Has otorgado con йxito a %s[%d] los permisos {ffff00}\"Administrador\"", GetPlayerNameEx(id), id);
+						 format(textAdmins, sizeof(textAdmins), "{ffff00}[ADMIN INFO]{ffffff} El administrador %s[%d] ha otorgado los permisos \"Administrador\" a %s[%d]", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textAdmin);
 						 SendClientMessage(id, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmins, 0x999999FF);
@@ -12705,11 +12833,11 @@ if(dialogid == 19986)
 					 {
                          SetPlayerData(id, P_ADMIN, 5);
 						UpdatePlayerDatabaseInt(id, "admin", 5);
-						format(GetPlayerData(id, P_PREFIX), 15, "Ст. Администратор");
-						UpdatePlayerDatabaseString(id, "prefix", "Ст. Администратор");
-						 format(textPlayer, sizeof(textPlayer), "{ffff00}|{ffffff} Администратор %s[%d] выдал вам полномочия {ffff00}\"Ст. Администратора\"", GetPlayerNameEx(playerid), playerid);
-						 format(textAdmin, sizeof(textAdmin), "{ffff00}|{ffffff} Вы успешно выдали %s[%d] полномочия{ffff00} \"Ст. Администратора\"", GetPlayerNameEx(id), id);
-						 format(textAdmins, sizeof(textAdmins), "{ffff00}[ADMIN INFO]{ffffff} Администратор %s[%d] выдал полномочия \"Ст. Администратора\" %s[%d]", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
+						format(GetPlayerData(id, P_PREFIX), 15, "Adm. Sйnior");
+						UpdatePlayerDatabaseString(id, "prefix", "Adm. Sйnior");
+						 format(textPlayer, sizeof(textPlayer), "{ffff00}|{ffffff} El administrador %s[%d] te ha otorgado los permisos {ffff00}\"Adm. Sйnior\"", GetPlayerNameEx(playerid), playerid);
+						 format(textAdmin, sizeof(textAdmin), "{ffff00}|{ffffff} Has otorgado con йxito a %s[%d] los permisos {ffff00}\"Adm. Sйnior\"", GetPlayerNameEx(id), id);
+						 format(textAdmins, sizeof(textAdmins), "{ffff00}[ADMIN INFO]{ffffff} El administrador %s[%d] ha otorgado los permisos \"Adm. Sйnior\" a %s[%d]", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textAdmin);
 						 SendClientMessage(id, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmins, 0x999999FF);
@@ -12718,11 +12846,11 @@ if(dialogid == 19986)
 					 {
                          SetPlayerData(id, P_ADMIN, 6);
 						UpdatePlayerDatabaseInt(id, "admin", 6);
-						format(GetPlayerData(id, P_PREFIX), 15, "Следящий");
-						UpdatePlayerDatabaseString(id, "prefix", "Следящий");
-						 format(textPlayer, sizeof(textPlayer), "{ffff00}|{ffffff} Администратор %s[%d] выдал вам полномочия {ffff00}\"Следящего\"", GetPlayerNameEx(playerid), playerid);
-						 format(textAdmin, sizeof(textAdmin), "{ffff00}|{ffffff} Вы успешно выдали %s[%d] полномочия{ffff00} \"Следящего\"", GetPlayerNameEx(id), id);
-						 format(textAdmins, sizeof(textAdmins), "{ffff00}[ADMIN INFO]{ffffff} Администратор %s[%d] выдал полномочия \"Следящего\" %s[%d]", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
+						format(GetPlayerData(id, P_PREFIX), 15, "El Vigilante");
+						UpdatePlayerDatabaseString(id, "prefix", "El Vigilante");
+						 format(textPlayer, sizeof(textPlayer), "{ffff00}|{ffffff} El administrador %s[%d] te ha otorgado los permisos {ffff00}\"El Vigilante\"", GetPlayerNameEx(playerid), playerid);
+						 format(textAdmin, sizeof(textAdmin), "{ffff00}|{ffffff} Has otorgado con йxito a %s[%d] los permisos {ffff00}\"El Vigilante\"", GetPlayerNameEx(id), id);
+						 format(textAdmins, sizeof(textAdmins), "{ffff00}[ADMIN INFO]{ffffff} El administrador %s[%d] ha otorgado los permisos \"El Vigilante\" a %s[%d]", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textAdmin);
 						 SendClientMessage(id, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmins, 0x999999FF);
@@ -12731,11 +12859,11 @@ if(dialogid == 19986)
 					 {
                          SetPlayerData(id, P_ADMIN, 7);
 						UpdatePlayerDatabaseInt(id, "admin", 7);
-						format(GetPlayerData(id, P_PREFIX), 15, "Ст. Следящий");
-						UpdatePlayerDatabaseString(id, "prefix", "Ст. Следящий");
-						 format(textPlayer, sizeof(textPlayer), "{ffff00}|{ffffff} Администратор %s[%d] выдал вам полномочия {ffff00}\"Старшего Следящего\"", GetPlayerNameEx(playerid), playerid);
-						 format(textAdmin, sizeof(textAdmin), "{ffff00}|{ffffff} Вы успешно выдали %s[%d] полномочия{ffff00} \"Старшего Следящего\"", GetPlayerNameEx(id), id);
-						 format(textAdmins, sizeof(textAdmins), "{ffff00}[ADMIN INFO]{ffffff} Администратор %s[%d] выдал полномочия \"Старшего Следящего\" %s[%d]", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
+						format(GetPlayerData(id, P_PREFIX), 15, "Vigilante Sйnior");
+						UpdatePlayerDatabaseString(id, "prefix", "Vigilante Sйnior");
+						 format(textPlayer, sizeof(textPlayer), "{ffff00}|{ffffff} El administrador %s[%d] te ha otorgado los permisos {ffff00}\"Vigilante Sйnior\"", GetPlayerNameEx(playerid), playerid);
+						 format(textAdmin, sizeof(textAdmin), "{ffff00}|{ffffff} Has otorgado con йxito a %s[%d] los permisos {ffff00}\"Vigilante Sйnior\"", GetPlayerNameEx(id), id);
+						 format(textAdmins, sizeof(textAdmins), "{ffff00}[ADMIN INFO]{ffffff} El administrador %s[%d] ha otorgado los permisos \"Vigilante Sйnior\" a %s[%d]", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textAdmin);
 						 SendClientMessage(id, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmins, 0x999999FF);
@@ -12744,11 +12872,11 @@ if(dialogid == 19986)
 					 {
                          SetPlayerData(id, P_ADMIN, 8);
 						UpdatePlayerDatabaseInt(id, "admin", 8);
-						format(GetPlayerData(id, P_PREFIX), 15, "Гл. Следящий");
-						UpdatePlayerDatabaseString(id, "prefix", "Гл. Следящий");
-						 format(textPlayer, sizeof(textPlayer), "{ffff00}|{ffffff} Администратор %s[%d] выдал вам полномочия {ffff00}\"Главного следящего\"", GetPlayerNameEx(playerid), playerid);
-						 format(textAdmin, sizeof(textAdmin), "{ffff00}|{ffffff} Вы успешно выдали %s[%d] полномочия{ffff00} \"Главного следящего\"", GetPlayerNameEx(id), id);
-						 format(textAdmins, sizeof(textAdmins), "{ffff00}[ADMIN INFO]{ffffff} Администратор %s[%d] выдал полномочия \"Главного следящего\" %s[%d]", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
+						format(GetPlayerData(id, P_PREFIX), 15, "Vigilante Jefe");
+						UpdatePlayerDatabaseString(id, "prefix", "Vigilante Jefe");
+						 format(textPlayer, sizeof(textPlayer), "{ffff00}|{ffffff} El administrador %s[%d] te ha otorgado los permisos {ffff00}\"Vigilante Jefe\"", GetPlayerNameEx(playerid), playerid);
+						 format(textAdmin, sizeof(textAdmin), "{ffff00}|{ffffff} Has otorgado con йxito a %s[%d] los permisos {ffff00}\"Vigilante Jefe\"", GetPlayerNameEx(id), id);
+						 format(textAdmins, sizeof(textAdmins), "{ffff00}[ADMIN INFO]{ffffff} El administrador %s[%d] ha otorgado los permisos \"Vigilante Jefe\" a %s[%d]", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textAdmin);
 						 SendClientMessage(id, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmins, 0x999999FF);
@@ -12757,11 +12885,11 @@ if(dialogid == 19986)
 					 {
                          SetPlayerData(id, P_ADMIN, 9);
 						UpdatePlayerDatabaseInt(id, "admin", 9);
-						format(GetPlayerData(id, P_PREFIX), 15, "ЗГА");
-						UpdatePlayerDatabaseString(id, "prefix", "ЗГА");
-						 format(textPlayer, sizeof(textPlayer), "{ffff00}|{ffffff} Администратор %s[%d] выдал вам полномочия {ffff00}\"Заместителя Главного Администратора\"", GetPlayerNameEx(playerid), playerid);
-						 format(textAdmin, sizeof(textAdmin), "{ffff00}|{ffffff} Вы успешно выдали %s[%d] полномочия{ffff00} \"Заместителя Главного Администратора\"", GetPlayerNameEx(id), id);
-						 format(textAdmins, sizeof(textAdmins), "{ffff00}[ADMIN INFO]{ffffff} Администратор %s[%d] выдал полномочия \"Заместителя Главного Администратора\" %s[%d]", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
+						format(GetPlayerData(id, P_PREFIX), 15, "SGA");
+						UpdatePlayerDatabaseString(id, "prefix", "SGA");
+						 format(textPlayer, sizeof(textPlayer), "{ffff00}|{ffffff} El administrador %s[%d] te ha otorgado los permisos {ffff00}\"Subdirector General de Administraciуn\"", GetPlayerNameEx(playerid), playerid);
+						 format(textAdmin, sizeof(textAdmin), "{ffff00}|{ffffff} Has otorgado con йxito a %s[%d] los permisos {ffff00}\"Subdirector General de Administraciуn\"", GetPlayerNameEx(id), id);
+						 format(textAdmins, sizeof(textAdmins), "{ffff00}[ADMIN INFO]{ffffff} El administrador %s[%d] ha otorgado los permisos \"Subdirector General de Administraciуn\" a %s[%d]", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textAdmin);
 						 SendClientMessage(id, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmins, 0x999999FF);
@@ -12770,11 +12898,11 @@ if(dialogid == 19986)
 					 {
                          SetPlayerData(id, P_ADMIN, 10);
 						UpdatePlayerDatabaseInt(id, "admin", 10);
-						format(GetPlayerData(id, P_PREFIX), 15, "ГА");
-						UpdatePlayerDatabaseString(id, "prefix", "ГА");
-						 format(textPlayer, sizeof(textPlayer), "{ffff00}|{ffffff} Администратор %s[%d] выдал вам полномочия {ffff00}\"Главного Администратора", GetPlayerNameEx(playerid), playerid);
-						 format(textAdmin, sizeof(textAdmin), "{ffff00}|{ffffff} Вы успешно выдали %s[%d] полномочия{ffff00} \"Главного Администратора \"", GetPlayerNameEx(id), id);
-						 format(textAdmins, sizeof(textAdmins), "{ffff00}[ADMIN INFO]{ffffff} Администратор %s[%d] выдал полномочия \"Главного Администратора \" %s[%d]", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
+						format(GetPlayerData(id, P_PREFIX), 15, "GA");
+						UpdatePlayerDatabaseString(id, "prefix", "GA");
+						 format(textPlayer, sizeof(textPlayer), "{ffff00}|{ffffff} El administrador %s[%d] te ha otorgado los permisos {ffff00}\"Director General\"", GetPlayerNameEx(playerid), playerid);
+						 format(textAdmin, sizeof(textAdmin), "{ffff00}|{ffffff} Has otorgado con йxito a %s[%d] los permisos {ffff00}\"Director General\"", GetPlayerNameEx(id), id);
+						 format(textAdmins, sizeof(textAdmins), "{ffff00}[ADMIN INFO]{ffffff} El administrador %s[%d] ha otorgado los permisos \"Director General\" a %s[%d]", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textAdmin);
 						 SendClientMessage(id, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmins, 0x999999FF);
@@ -12783,11 +12911,11 @@ if(dialogid == 19986)
 					 {
                          SetPlayerData(id, P_ADMIN, 11);
 						UpdatePlayerDatabaseInt(id, "admin", 11);
-						format(GetPlayerData(id, P_PREFIX), 15, "Основатель");
-						UpdatePlayerDatabaseString(id, "prefix", "Основатель");
-						 format(textPlayer, sizeof(textPlayer), "{ffff00}|{ffffff} Администратор %s[%d] выдал вам полномочия {ffff00}\"Основателя\"", GetPlayerNameEx(playerid), playerid);
-						 format(textAdmin, sizeof(textAdmin), "{ffff00}|{ffffff} Вы успешно выдали %s[%d] полномочия{ffff00} \"Основателя\"", GetPlayerNameEx(id), id);
-						 format(textAdmins, sizeof(textAdmins), "{ffff00}[ADMIN INFO]{ffffff} Администратор %s[%d] выдал полномочия \"Основателя\" %s[%d]", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
+						format(GetPlayerData(id, P_PREFIX), 15, "Fundador");
+						UpdatePlayerDatabaseString(id, "prefix", "Fundador");
+						 format(textPlayer, sizeof(textPlayer), "{ffff00}|{ffffff} El administrador %s[%d] te ha otorgado los permisos {ffff00}\"Fundador\"", GetPlayerNameEx(playerid), playerid);
+						 format(textAdmin, sizeof(textAdmin), "{ffff00}|{ffffff} Has otorgado con йxito a %s[%d] los permisos {ffff00}\"Fundador\"", GetPlayerNameEx(id), id);
+						 format(textAdmins, sizeof(textAdmins), "{ffff00}[ADMIN INFO]{ffffff} El administrador %s[%d] ha otorgado los permisos \"Fundador\" a %s[%d]", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textAdmin);
 						 SendClientMessage(id, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmins, 0x999999FF);
@@ -12796,11 +12924,11 @@ if(dialogid == 19986)
 					 {
                          SetPlayerData(id, P_ADMIN, 0);
 						UpdatePlayerDatabaseInt(id, "admin", 0);
-						format(GetPlayerData(id, P_PREFIX), 15, "Снят");
-						UpdatePlayerDatabaseString(id, "prefix", "Снят");
-						 format(textPlayer, sizeof(textPlayer), "{ffff00}|{ffffff} Администратор %s[%d] забрал у вас полномочия {ffff00}Администратора сервера", GetPlayerNameEx(playerid), playerid);
-						 format(textAdmin, sizeof(textAdmin), "{ffff00}|{ffffff} Вы успешно забрали у %s[%d] полномочия{ffff00} Администратора сервера", GetPlayerNameEx(id), id);
-						 format(textAdmins, sizeof(textAdmins), "{ffff00}[ADMIN INFO]{ffffff} Администратор %s[%d] забрал полномочия Администратора сервера %s[%d]", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
+						format(GetPlayerData(id, P_PREFIX), 15, "Revocado");
+						UpdatePlayerDatabaseString(id, "prefix", "Revocado");
+						 format(textPlayer, sizeof(textPlayer), "{ffff00}|{ffffff} El administrador %s[%d] te ha retirado los permisos {ffff00}de administrador del servidor", GetPlayerNameEx(playerid), playerid);
+						 format(textAdmin, sizeof(textAdmin), "{ffff00}|{ffffff} Has retirado con йxito los permisos {ffff00}de administrador del servidor a %s[%d]", GetPlayerNameEx(id), id);
+						 format(textAdmins, sizeof(textAdmins), "{ffff00}[ADMIN INFO]{ffffff} El administrador %s[%d] ha retirado los permisos de administrador del servidor a %s[%d]", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textAdmin);
 						 SendClientMessage(id, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmins, 0x999999FF);
@@ -12817,55 +12945,55 @@ if(dialogid == 19986)
 				        case 0:
 				        {
 				            new hstats[999];
-				            format(hstats, sizeof(hstats),"{FFFF00}| {FFFFFF}Имя хелпера:{FFFF00}%s\n {FFFFFF}|Ответов на репорт: {FFFF00}0\n| {FFFFFF}Выдано блокировок чата: {FFFF00}0\n| {FFFFFF}Заблокировано игроков: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
-							Dialog(playerid,123127, DIALOG_STYLE_MSGBOX,"{FFFF00}| {FFFFFF}Статистика за Понедельник", hstats, "Хорошо", "");
+				            format(hstats, sizeof(hstats),"{FFFF00}| {FFFFFF}Nombre del helper:{FFFF00}%s\n {FFFFFF}|Respuestas a reportes: {FFFF00}0\n| {FFFFFF}Bloqueos de chat otorgados: {FFFF00}0\n| {FFFFFF}Jugadores bloqueados: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
+							Dialog(playerid,123127, DIALOG_STYLE_MSGBOX,"{FFFF00}| {FFFFFF}Estadнsticas del Lunes", hstats, "Bien", "");
 				        }
 				        case 1:
 				        {
 				            new hstats[999];
-				            format(hstats, sizeof(hstats),"{FFFF00}| {FFFFFF}Имя хелпера:{FFFF00}%s\n {FFFFFF}|Ответов на репорт: {FFFF00}0\n| {FFFFFF}Выдано блокировок чата: {FFFF00}0\n| {FFFFFF}Заблокировано игроков: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
-							Dialog(playerid,123127, DIALOG_STYLE_MSGBOX,"{FFFF00}| {FFFFFF}Статистика за Вторник", hstats, "Хорошо", "");
+				            format(hstats, sizeof(hstats),"{FFFF00}| {FFFFFF}Nombre del helper:{FFFF00}%s\n {FFFFFF}|Respuestas a reportes: {FFFF00}0\n| {FFFFFF}Bloqueos de chat otorgados: {FFFF00}0\n| {FFFFFF}Jugadores bloqueados: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
+							Dialog(playerid,123127, DIALOG_STYLE_MSGBOX,"{FFFF00}| {FFFFFF}Estadнsticas del Martes", hstats, "Bien", "");
 				        }
             			case 2:
 				        {
 				            new hstats[999];
-				            format(hstats, sizeof(hstats),"{FFFF00}| {FFFFFF}Имя хелпера:{FFFF00}%s\n {FFFFFF}|Ответов на репорт: {FFFF00}0\n| {FFFFFF}Выдано блокировок чата: {FFFF00}0\n| {FFFFFF}Заблокировано игроков: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
-							Dialog(playerid,123127, DIALOG_STYLE_MSGBOX,"{FFFF00}| {FFFFFF}Статистика за Среду", hstats, "Хорошо", "");
+				            format(hstats, sizeof(hstats),"{FFFF00}| {FFFFFF}Nombre del helper:{FFFF00}%s\n {FFFFFF}|Respuestas a reportes: {FFFF00}0\n| {FFFFFF}Bloqueos de chat otorgados: {FFFF00}0\n| {FFFFFF}Jugadores bloqueados: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
+							Dialog(playerid,123127, DIALOG_STYLE_MSGBOX,"{FFFF00}| {FFFFFF}Estadнsticas del Miйrcoles", hstats, "Bien", "");
 				        }
 				        case 3:
 				        {
 				            new hstats[999];
-				            format(hstats, sizeof(hstats),"{FFFF00}| {FFFFFF}Имя хелпера:{FFFF00}%s\n {FFFFFF}|Ответов на репорт: {FFFF00}0\n| {FFFFFF}Выдано блокировок чата: {FFFF00}0\n| {FFFFFF}Заблокировано игроков: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
-							Dialog(playerid,123127, DIALOG_STYLE_MSGBOX,"{FFFF00}| {FFFFFF}Статистика за Четверг", hstats, "Хорошо", "");
+				            format(hstats, sizeof(hstats),"{FFFF00}| {FFFFFF}Nombre del helper:{FFFF00}%s\n {FFFFFF}|Respuestas a reportes: {FFFF00}0\n| {FFFFFF}Bloqueos de chat otorgados: {FFFF00}0\n| {FFFFFF}Jugadores bloqueados: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
+							Dialog(playerid,123127, DIALOG_STYLE_MSGBOX,"{FFFF00}| {FFFFFF}Estadнsticas del Jueves", hstats, "Bien", "");
 				        }
                         case 4:
 				        {
 				            new hstats[999];
-				            format(hstats, sizeof(hstats),"{FFFF00}| {FFFFFF}Имя хелпера:{FFFF00}%s\n {FFFFFF}|Ответов на репорт: {FFFF00}0\n| {FFFFFF}Выдано блокировок чата: {FFFF00}0\n| {FFFFFF}Заблокировано игроков: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
-							Dialog(playerid,123127, DIALOG_STYLE_MSGBOX,"{FFFF00}| {FFFFFF}Статистика за Пятницу", hstats, "Хорошо", "");
+				            format(hstats, sizeof(hstats),"{FFFF00}| {FFFFFF}Nombre del helper:{FFFF00}%s\n {FFFFFF}|Respuestas a reportes: {FFFF00}0\n| {FFFFFF}Bloqueos de chat otorgados: {FFFF00}0\n| {FFFFFF}Jugadores bloqueados: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
+							Dialog(playerid,123127, DIALOG_STYLE_MSGBOX,"{FFFF00}| {FFFFFF}Estadнsticas del Viernes", hstats, "Bien", "");
 				        }
 				        case 5:
 				        {
 				            new hstats[999];
-				            format(hstats, sizeof(hstats),"{FFFF00}| {FFFFFF}Имя хелпера:{FFFF00}%s\n {FFFFFF}|Ответов на репорт: {FFFF00}0\n| {FFFFFF}Выдано блокировок чата: {FFFF00}0\n| {FFFFFF}Заблокировано игроков: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
-							Dialog(playerid,123127, DIALOG_STYLE_MSGBOX,"{FFFF00}| {FFFFFF}Статистика за Субботу", hstats, "Хорошо", "");
+				            format(hstats, sizeof(hstats),"{FFFF00}| {FFFFFF}Nombre del helper:{FFFF00}%s\n {FFFFFF}|Respuestas a reportes: {FFFF00}0\n| {FFFFFF}Bloqueos de chat otorgados: {FFFF00}0\n| {FFFFFF}Jugadores bloqueados: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
+							Dialog(playerid,123127, DIALOG_STYLE_MSGBOX,"{FFFF00}| {FFFFFF}Estadнsticas del Sбbado", hstats, "Bien", "");
 				        }
 				       case 6:
 				        {
 				            new hstats[999];
-				            format(hstats, sizeof(hstats),"{FFFF00}| {FFFFFF}Имя хелпера:{FFFF00}%s\n {FFFFFF}|Ответов на репорт: {FFFF00}0\n| {FFFFFF}Выдано блокировок чата: {FFFF00}0\n| {FFFFFF}Заблокировано игроков: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
-							Dialog(playerid,123127, DIALOG_STYLE_MSGBOX,"{FFFF00}| {FFFFFF}Статистика за Воскресение", hstats, "Хорошо", "");
+				            format(hstats, sizeof(hstats),"{FFFF00}| {FFFFFF}Nombre del helper:{FFFF00}%s\n {FFFFFF}|Respuestas a reportes: {FFFF00}0\n| {FFFFFF}Bloqueos de chat otorgados: {FFFF00}0\n| {FFFFFF}Jugadores bloqueados: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
+							Dialog(playerid,123127, DIALOG_STYLE_MSGBOX,"{FFFF00}| {FFFFFF}Estadнsticas del Domingo", hstats, "Bien", "");
 				        }
             			case 7:
 				        {
 				            new hstats[999];
-				            format(hstats, sizeof(hstats),"{FFFF00}| {FFFFFF}Имя хелпера:{FFFF00}%s\n {FFFFFF}|Ответов на репорт: {FFFF00}0\n| {FFFFFF}Выдано блокировок чата: {FFFF00}0\n| {FFFFFF}Заблокировано игроков: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
-							Dialog(playerid,123127, DIALOG_STYLE_MSGBOX,"{FFFF00}| {FFFFFF}Общая статистика", hstats, "Хорошо", "");
+				            format(hstats, sizeof(hstats),"{FFFF00}| {FFFFFF}Nombre del helper:{FFFF00}%s\n {FFFFFF}|Respuestas a reportes: {FFFF00}0\n| {FFFFFF}Bloqueos de chat otorgados: {FFFF00}0\n| {FFFFFF}Jugadores bloqueados: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
+							Dialog(playerid,123127, DIALOG_STYLE_MSGBOX,"{FFFF00}| {FFFFFF}Estadнsticas generales", hstats, "Bien", "");
 				        }
 				    }
 				}
             }
-	if(dialogid == DLG_ADMHELP)
+if(dialogid == DLG_ADMHELP)
 	{
 		if(response)
 		{
@@ -12874,17 +13002,17 @@ if(dialogid == 19986)
       			case 0:
 	        	{
 		        	SetPlayerHealth(playerid, 100);
-		        	ShowNewNotification(playerid, 3, 5, 1, 10, "Успешно", "ОК");
+		        	ShowNewNotification(playerid, 3, 5, 1, 10, "Йxito", "OK");
 			        }
 			        case 1:
 			        {
 			        SetPlayerArmour(playerid, 100);
-			        ShowNewNotification(playerid, 3, 5, 1, 10, "Успешно", "ОК");
+			        ShowNewNotification(playerid, 3, 5, 1, 10, "Йxito", "OK");
 			        }
 			        case 2:
 			        {
 					GivePlayerWeapon(playerid,30, 1000);
-     				ShowNewNotification(playerid, 3, 5, 1, 10, "Успешно", "ОК");
+     				ShowNewNotification(playerid, 3, 5, 1, 10, "Йxito", "OK");
 	        		}
 	    		}
 		}
@@ -12894,20 +13022,20 @@ if(dialogid == 19986)
        if(response)
        {
 			new vehicleid = GetPlayerVehicleID(playerid);
-			if(vehicleid > 0 && GetPlayerState(playerid) == PLAYER_STATE_DRIVER) 
+			if(vehicleid > 0 && GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
 			{
 			SetVehiclePos(vehicleid, pos[playerid][0], pos[playerid][1], pos[playerid][2]);
-			ShowNewNotification(playerid, 3, 5, 1, 10, "Успешно", "ОК");
+			ShowNewNotification(playerid, 3, 5, 1, 10, "Йxito", "OK");
 			return 1;
 			}
 			SetPlayerInterior(playerid,0);
 			SetPlayerVirtualWorld(playerid, 0);
 			SetPlayerPos(playerid, pos[playerid][0], pos[playerid][1], pos[playerid][2]);
-			ShowNewNotification(playerid, 3, 5, 1, 10, "Успешно", "ОК");
+			ShowNewNotification(playerid, 3, 5, 1, 10, "Йxito", "OK");
         }
         else
         {
-			ShowNewNotification(playerid, 3, 5, 1, 10, "Вы отменили перемещение", "ОК");
+			ShowNewNotification(playerid, 3, 5, 1, 10, "Has cancelado el desplazamiento", "OK");
 			return 1;
     	}
 }
@@ -12945,16 +13073,16 @@ if(dialogid == 19986)
 			// new client = RequestsClient("http://212.109.218.230");
 			// Request(client, url, HTTP_GET, "OnRequestResponse");
 
-			ShowPlayerDialog(playerid, 9913, DIALOG_STYLE_INPUT, "{FFFF00}Почта", "Введите в поле ниже код, которые был отправлен на указанный электронный ящик.", "Далее", "Закрыть");
+			ShowPlayerDialog(playerid, 9913, DIALOG_STYLE_INPUT, "{FFFF00}Correo", "Introduce en el campo inferior el cуdigo que fue enviado al correo electrуnico indicado.", "Continuar", "Cerrar");
 		}
-		case 9913: 
+		case 9913:
 		{
 			if (response) {
 				if (strcmp(player_email_confirm_code[playerid], inputtext, false) == 0) {
-					SendClientMessage(playerid, -1, "{FFFF00}| {FFFFFF}Вы успешно привязали электронную почту!");
+					SendClientMessage(playerid, -1, "{FFFF00}| {FFFFFF}ЎHas vinculado exitosamente tu correo electrуnico!");
 					SetPlayerData(playerid, P_CONFIRM_EMAIL, true);
 				} else {
-					SendClientMessage(playerid, -1, "{FF0000}| {FFFFFF}Вы ввели неверный код, повторите попытку!");
+					SendClientMessage(playerid, -1, "{FF0000}| {FFFFFF}Has ingresado un cуdigo incorrecto, intйntalo de nuevo!");
 				}
         	}
 		}
@@ -12965,8 +13093,8 @@ if(dialogid == 19986)
 		            new carid = GetPlayerVehicleID(playerid);
 				    Pizza[playerid] = AddStaticVehicleEx(462,2772.048828,-2394.696044,21.486932,183.298797,0,0,6000);
 					PutPlayerInVehicle(playerid, Pizza[playerid], 0);
-	  				SendClientMessage(playerid, COLOR_LIGHTBLUE, ""SC"Вы успешно начали работать курьером!");
-	  				SendClientMessage(playerid, COLOR_LIGHTBLUE, ""SC"На карте отмечена точка, куда необходимо ехать");
+	  				SendClientMessage(playerid, COLOR_LIGHTBLUE, ""SC"ЎHas comenzado exitosamente a trabajar como repartidor!");
+	  				SendClientMessage(playerid, COLOR_LIGHTBLUE, ""SC"En el mapa se ha marcado el punto al que debes dirigirte");
 	  				SetPlayerCheckpoint(playerid, PizzaCheckpoint[1][0], PizzaCheckpoint[1][1], PizzaCheckpoint[1][2], 2.0);
 	  				SetPVarInt(playerid, "GetPlayerSkin", GetPlayerSkin(playerid));
 	  				SetPlayerSkin(playerid, 155);
@@ -12980,7 +13108,7 @@ if(dialogid == 19986)
 	            if(response)
 	            {
 	                new s[30];
-	                SendClientMessage(playerid, COLOR_LIGHTBLUE, ""SC"Вы успешно завершили работать курьером!");
+	                SendClientMessage(playerid, COLOR_LIGHTBLUE, ""SC"ЎHas terminado con йxito tu trabajo como repartidor!");
 					GivePlayerMoneyEx(playerid, GetPVarInt(playerid, "PizzaMoney"), "kyr", true, true);
 					SetPlayerSkin(playerid, GetPVarInt(playerid, "GetPlayerSkin"));
 					DisablePlayerCheckpoint(playerid);
@@ -13003,10 +13131,10 @@ if(dialogid == 19986)
 							  Dialog
 	                          (
 		                      playerid, DIALOG_PROMO_DLG, DIALOG_STYLE_LIST,
-		                      "{FF0000}Выберите промокод",
-		                      "{FF6347}#1 {FFFFFF}Обычный промокод\n"\
-		                      "{FF6347}#2 {FFFFFF}Ютуберский промокод",
-		                      "Далее", "Назад"
+		                      "{FF0000}Selecciona un cуdigo promocional",
+		                      "{FF6347}#1 {FFFFFF}Cуdigo promocional normal\n"\
+		                      "{FF6347}#2 {FFFFFF}Cуdigo promocional de YouTuber",
+		                      "Continuar", "Atrбs"
 		                      );
 					  }
 					  case 1:
@@ -13014,17 +13142,17 @@ if(dialogid == 19986)
 					   Dialog
 	                   (
 		               playerid, DIALOG_GIFT_PROMO_YT, DIALOG_STYLE_LIST,
-		               "{FF0000}Подарок ютуберу",
-		               "{FF6347}#1 {FFFFFF}Подбросить наверх (слапнуть)\t\t\t\t\t\t{00CC00}25 донат-рублей\n"\
-		               "{FF6347}#2 {FFFFFF}Забрать оружие\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t{00CC00}100 донат-рублей\n"\
-		               "{FF6347}#3 {FFFFFF}Установить 1 хп ютуберу\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t{00CC00}100 донат-рублей\n"\
-		               "{FF6347}#4 {FFFFFF}Телепортировать авто ютубера к себе\t\t\t\t\t\t\t\t{00CC00}100 донат-рублей\n"\
-		               "{FF6347}#5 {FFFFFF}Телепортироваться к ютуберу\t\t\t\t\t\t{00CC00}250 донат-рублей\n"\
-		               "{FF6347}#6 {FFFFFF}Телепортировать к себе\t\t\t\t\t\t\t\t\t\t\t{00CC00}250 донат-рублей\n"\
-		               "{FF6347}#7 {FFFFFF}Выдать мут на 5 минут\t\t\t\t\t\t\t\t\t\t\t\t{00CC00}500 донат-рублей\n"\
-		               "{FF6347}#8 {FFFFFF}Посадить в тюрьму на 5 минут\t\t\t\t\t\t{00CC00}500 донат-рублей\n"\
-		               "{FF6347}#9 {FFFFFF}Кикнуть с сервера\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t{00CC00}1000 донат-рублей",
-		               "Далее", "Назад"
+		               "{FF0000}Regalo para YouTuber",
+		               "{FF6347}#1 {FFFFFF}Lanzarlo hacia arriba (golpear)\t\t\t\t\t\t{00CC00}25 rublos donados\n"\
+		               "{FF6347}#2 {FFFFFF}Quitarle el arma\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t{00CC00}100 rublos donados\n"\
+		               "{FF6347}#3 {FFFFFF}Establecer 1 punto de vida al YouTuber\t\t\t\t\t\t\t\t\t{00CC00}100 rublos donados\n"\
+		               "{FF6347}#4 {FFFFFF}Teletransportar el vehнculo del YouTuber a ti\t\t\t\t{00CC00}100 rublos donados\n"\
+		               "{FF6347}#5 {FFFFFF}Teletransportarte al YouTuber\t\t\t\t\t\t{00CC00}250 rublos donados\n"\
+		               "{FF6347}#6 {FFFFFF}Teletransportarlo a tu posiciуn\t\t\t\t\t\t\t\t\t{00CC00}250 rublos donados\n"\
+		               "{FF6347}#7 {FFFFFF}Aplicar mute durante 5 minutos\t\t\t\t\t\t\t\t\t{00CC00}500 rublos donados\n"\
+		               "{FF6347}#8 {FFFFFF}Encarcelarlo durante 5 minutos\t\t\t\t\t\t{00CC00}500 rublos donados\n"\
+		               "{FF6347}#9 {FFFFFF}Expulsarlo del servidor\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t{00CC00}1000 rublos donados",
+		               "Continuar", "Atrбs"
 		               );
 					  }
 					  case 2:					  
@@ -13045,27 +13173,27 @@ if(dialogid == 19986)
 
 		                rows = cache_num_rows();
 
-		                if(!rows) SendClientMessage(playerid, 0x999999FF, "У Вас нет личного промокода");
+		                if(!rows) SendClientMessage(playerid, 0x999999FF, "No tienes un cуdigo promocional personal");
 
 					    if(rows == 1)
 					    {
 						type = cache_get_field_content_int(0, "type");
 						paydays = cache_get_field_content_int(0, "paydays");
 						cache_get_field_content(0, "code", code);
-						
+
 						format
 	                    (
 		                fmt_text, sizeof fmt_text,
-		                "{FF6347}#1 {FFFFFF}Ваш промокод: {FFFF00}%s\n"\
-		                "{FF6347}#2 {FFFFFF}Тип Вашего промокода: {FFFF00}%s\n"\
-		                "{FF6347}#3 {FFFFFF}Уровень промокода: {FFFF00}в разработке\n"\
-		                "{FF6347}#4 {FFFFFF}Сообщение в промокоде: {FFFF00}в разработке\n"\
-		                "{FF6347}#5 {FFFFFF}Информация о промокодах",
+		                "{FF6347}#1 {FFFFFF}Tu cуdigo promocional: {FFFF00}%s\n"\
+		                "{FF6347}#2 {FFFFFF}Tipo de tu cуdigo promocional: {FFFF00}%s\n"\
+		                "{FF6347}#3 {FFFFFF}Nivel del cуdigo promocional: {FFFF00}en desarrollo\n"\
+		                "{FF6347}#4 {FFFFFF}Mensaje en el cуdigo promocional: {FFFF00}en desarrollo\n"\
+		                "{FF6347}#5 {FFFFFF}Informaciуn sobre cуdigos promocionales",
 		                code,
 		                promo_info[type][P_NAME]
                         );
     
-	                    Dialog(playerid, DIALOG_PROMO_CONTROL, DIALOG_STYLE_LIST, "{FF6347}"SERVER_NAME" {FFFFFF}| Промокод", fmt_text, "Далее", "Выйти");
+	                    Dialog(playerid, DIALOG_PROMO_CONTROL, DIALOG_STYLE_LIST, "{FF6347}"SERVER_NAME" {FFFFFF}| Cуdigo promocional", fmt_text, "Continuar", "Salir");
 
 
 						cache_delete(result);
@@ -13076,7 +13204,7 @@ if(dialogid == 19986)
 			          }				      
 					  case 3:
 					  {
-					  if(GetPlayerDonateRub(playerid) <= 100) return SendClientMessage(playerid, -1, "У Вас должно быть 100 донат-рублей для создания промокода");
+					  if(GetPlayerDonateRub(playerid) <= 100) return SendClientMessage(playerid, -1, "Debes tener 100 rublos donados para crear un cуdigo promocional");
 					
 					    new fmt_text[999],
 						Cache: result,
@@ -13098,7 +13226,7 @@ if(dialogid == 19986)
 						paydays = cache_get_field_content_int(0, "paydays");
 						cache_get_field_content(0, "code", code);
 
-                        ShowNewNotification(playerid, 2, 5, 1, 10, "Вы уже имеете свой промокод", "");
+                        ShowNewNotification(playerid, 2, 5, 1, 10, "Ya tienes tu propio cуdigo promocional", "");
 
 						cache_delete(result);
 
@@ -13108,11 +13236,11 @@ if(dialogid == 19986)
 						Dialog
 	                    (
 		                playerid, DIALOG_YTPROMO_CREATE_DLG, DIALOG_STYLE_LIST,
-		                "{FF0000}Выберите тип промокода",
-		                "{FF6347}#1 {FFFFFF}Деньги\n"\
-		                "{FF6347}#2 {FFFFFF}Донат-рубли\n"\
-		                "{FF6347}#3 {FFFFFF}Опыт (EXP)",
-		                "Далее", "Назад"
+		                "{FF0000}Selecciona el tipo de cуdigo promocional",
+		                "{FF6347}#1 {FFFFFF}Dinero\n"\
+		                "{FF6347}#2 {FFFFFF}Rublos donados\n"\
+		                "{FF6347}#3 {FFFFFF}Experiencia (EXP)",
+		                "Continuar", "Atrбs"
 		                );
 				      }
 				      case 4:
@@ -13135,9 +13263,9 @@ if(dialogid == 19986)
 							    new code[32];
 							    cache_get_field_content(idx, "code", code);
 
-								format(query, sizeof query, "\n#%d \t\t{FFFF00}%s \t\t{FFFFFF}%d кол-во использований", idx + 1, code, activated);
+								format(query, sizeof query, "\n#%d \t\t{FFFF00}%s \t\t{FFFFFF}%d cantidad de usos", idx + 1, code, activated);
 								strcat(fmt_text, query);
-								Dialog(playerid, INVALID_DIALOG_ID, DIALOG_STYLE_LIST, "{FF6347}"SERVER_NAME" {FFFFFF}| Топ 10 промокодов", fmt_text, "Закрыть", "");
+								Dialog(playerid, INVALID_DIALOG_ID, DIALOG_STYLE_LIST, "{FF6347}"SERVER_NAME" {FFFFFF}| Top 10 cуdigos promocionales", fmt_text, "Cerrar", "");
 						   }
 						}
 				      }
@@ -13155,21 +13283,21 @@ if(dialogid == 19986)
 					    Dialog
 	                    (
 		                playerid, DIALOG_PROMO_ACTIVATE, DIALOG_STYLE_INPUT,
-		                "{FFCD00}Активация промокода",
-		                "{FFFFFF}Введите промокод в окно ниже:",
-		                "Далее", "Отмена"
+		                "{FFCD00}Activaciуn de cуdigo promocional",
+		                "{FFFFFF}Introduce el cуdigo promocional en el campo inferior:",
+		                "Continuar", "Cancelar"
 	                    );
 					  }
-					  case 1: // ютуберский
+					  case 1: // de YouTuber
 					  {
-					  if(GetPlayerData(playerid, P_YTPROMO_ACTIVATE) == 1) return SendClientMessage(playerid, -1, "[{FFFF00}Ошибка{FFFFFF}]: Ютуберский промокод можно активировать только один раз");
-					
+					  if(GetPlayerData(playerid, P_YTPROMO_ACTIVATE) == 1) return SendClientMessage(playerid, -1, "[{FFFF00}Error{FFFFFF}]: El cуdigo promocional de YouTuber solo se puede activar una vez");
+
 					     Dialog
 	                     (
 		                 playerid, DIALOG_YTPROMO_ACTIVATE, DIALOG_STYLE_INPUT,
-		                 "{FFCD00}Активация ютуберского промокода",
-		                 "{FFFFFF}Введите ютуберский-промокод в окно ниже:",
-		                 "Далее", "Отмена"
+		                 "{FFCD00}Activaciуn del cуdigo promocional de YouTuber",
+		                 "{FFFFFF}Introduce el cуdigo promocional de YouTuber en el campo inferior:",
+		                 "Continuar", "Cancelar"
 	                     );
 					  }
 				   }
@@ -13183,17 +13311,17 @@ if(dialogid == 19986)
 				  {
 				   case 4: // инфо
 					{
-					    Dialog
+					   Dialog
 	                   (
 		               playerid, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX,
-		               "{FF0000}Информация",
-		               "{FFFF00}Промокод {FFFFFF}– уникальный набор символов, позволяющий пользователям использовать\n"\
-		               "его при регистрации и получить бонусы.\n"\
-		               "{FFFF00}Промокод {FFFFFF}разделен на 10 уровней, на каждом из которых Вы будете\n"\
-		               "получать {FFFF00}увеличенный бонус {FFFFFF}за ввод промокода игроком.\n"\
-		               "Повысить свой уровень можно за активации промокода или за донат в управлении промокода\n"\
-		               "Для получения наград используйте {FFFF00}/checkpromo",
-		               "Назад", ""
+		               "{FF0000}Informaciуn",
+		               "{FFFF00}Cуdigo promocional {FFFFFF}– un conjunto ъnico de sнmbolos que permite a los usuarios usarlo\n"\
+		               "durante el registro y obtener bonificaciones.\n"\
+		               "{FFFF00}El cуdigo promocional {FFFFFF}estб dividido en 10 niveles; en cada uno de ellos\n"\
+		               "recibirбs un {FFFF00}bono incrementado {FFFFFF}por cada uso del cуdigo por un jugador.\n"\
+		               "Puedes subir de nivel activando el cуdigo promocional o mediante donaciones en la gestiуn del cуdigo.\n"\
+		               "Para recibir tus recompensas, usa {FFFF00}/checkpromo",
+		               "Atrбs", ""
 		               );
 					  }					  
 				   }
@@ -13207,15 +13335,15 @@ if(dialogid == 19986)
 				  {
 				   case 0: // подкинуть
 					{
-					if(GetPlayerDonateRub(playerid) <= 25) return SendClientMessage(playerid, 0xCECECEFF, "У Вас нет 25 донат-рублей");
+					if(GetPlayerDonateRub(playerid) <= 25) return SendClientMessage(playerid, 0xCECECEFF, "No tienes 25 rublos donados");
 					
 					    Dialog
 							(
 								playerid, DIALOG_YT_SLAP_DLG, DIALOG_STYLE_INPUT,
-								"Подарок ютуберу",
-								"{FFFFFF}Введите {FFFF00}id {FFFFFF}ютубера которому хотите сделать подарок\n\n"\
-								"{FFFF00}Примечание: {FFFFFF}Команда {FFFF00}/youtubers {FFFFFF}ютуберы онлайн",
-								"Далее", "Отмена"
+								"Regalo para YouTuber",
+								"{FFFFFF}Introduce el {FFFF00}id {FFFFFF}del YouTuber al que deseas hacer un regalo\n\n"\
+								"{FFFF00}Nota: {FFFFFF}El comando {FFFF00}/youtubers {FFFFFF}muestra los YouTubers en lнnea",
+								"Continuar", "Cancelar"
 							);
 					  }
 					  case 1: // забрать оружие
@@ -13233,93 +13361,93 @@ if(dialogid == 19986)
 					  }
 					  case 2: // 1 хп ютуберу
 					  {
-					  if(GetPlayerDonateRub(playerid) <= 100) return SendClientMessage(playerid, 0xCECECEFF, "У Вас нет 100 донат-рублей");
-					
+					  if(GetPlayerDonateRub(playerid) <= 100) return SendClientMessage(playerid, 0xCECECEFF, "No tienes 100 rublos donados");
+
 					  Dialog
 							(
 								playerid, DIALOG_YT_HP_DLG, DIALOG_STYLE_INPUT,
-								"Подарок ютуберу",
-								"{FFFFFF}Введите {FFFF00}id {FFFFFF}ютубера которому хотите сделать подарок\n\n"\
-								"{FFFF00}Примечание: {FFFFFF}Команда {FFFF00}/youtubers {FFFFFF}ютуберы онлайн",
-								"Далее", "Отмена"
+								"Regalo para YouTuber",
+								"{FFFFFF}Introduce el {FFFF00}id {FFFFFF}del YouTuber al que deseas hacer un regalo\n\n"\
+								"{FFFF00}Nota: {FFFFFF}El comando {FFFF00}/youtubers {FFFFFF}muestra los YouTubers en lнnea",
+								"Continuar", "Cancelar"
 							);
 				      }
-					  case 3: // тп тачку к себе
+					  case 3: // teletransportar el coche a mн
 					  {
-					  if(GetPlayerDonateRub(playerid) <= 100) return SendClientMessage(playerid, 0xCECECEFF, "У Вас нет 100 донат-рублей");
-					
+					  if(GetPlayerDonateRub(playerid) <= 100) return SendClientMessage(playerid, 0xCECECEFF, "No tienes 100 rublos donados");
+
 					   Dialog
 							(
 								playerid, DIALOG_YT_GETV_DLG, DIALOG_STYLE_INPUT,
-								"Подарок ютуберу",
-								"{FFFFFF}Введите {FFFF00}id {FFFFFF}ютубера которому хотите сделать подарок\n\n"\
-								"{FFFF00}Примечание: {FFFFFF}Команда {FFFF00}/youtubers {FFFFFF}ютуберы онлайн",
-								"Далее", "Отмена"
+								"Regalo para YouTuber",
+								"{FFFFFF}Introduce el {FFFF00}id {FFFFFF}del YouTuber al que deseas hacer un regalo\n\n"\
+								"{FFFF00}Nota: {FFFFFF}El comando {FFFF00}/youtubers {FFFFFF}muestra los YouTubers en lнnea",
+								"Continuar", "Cancelar"
 							);
 				      }
-				      case 4: // тп к ютуберу
+				      case 4: // teletransportarse al YouTuber
 					  {
-					  if(GetPlayerDonateRub(playerid) <= 250) return SendClientMessage(playerid, 0xCECECEFF, "У Вас нет 250 донат-рублей");
-					
+					  if(GetPlayerDonateRub(playerid) <= 250) return SendClientMessage(playerid, 0xCECECEFF, "No tienes 250 rublos donados");
+
 					   Dialog
 							(
 								playerid, DIALOG_YT_GOTO_DLG, DIALOG_STYLE_INPUT,
-								"Подарок ютуберу",
-								"{FFFFFF}Введите {FFFF00}id {FFFFFF}ютубера которому хотите сделать подарок\n\n"\
-								"{FFFF00}Примечание: {FFFFFF}Команда {FFFF00}/youtubers {FFFFFF}ютуберы онлайн",
-								"Далее", "Отмена"
+								"Regalo para YouTuber",
+								"{FFFFFF}Introduce el {FFFF00}id {FFFFFF}del YouTuber al que deseas hacer un regalo\n\n"\
+								"{FFFF00}Nota: {FFFFFF}El comando {FFFF00}/youtubers {FFFFFF}muestra los YouTubers en lнnea",
+								"Continuar", "Cancelar"
 							);
 				      }
-				      case 5: // тп к себе
+				      case 5: // teletransportarlo a mн
 					  {
-					  if(GetPlayerDonateRub(playerid) <= 250) return SendClientMessage(playerid, 0xCECECEFF, "У Вас нет 250 донат-рублей");
-					
+					  if(GetPlayerDonateRub(playerid) <= 250) return SendClientMessage(playerid, 0xCECECEFF, "No tienes 250 rublos donados");
+
 					   Dialog
 							(
 								playerid, DIALOG_YT_GETHERE_DLG, DIALOG_STYLE_INPUT,
-								"Подарок ютуберу",
-								"{FFFFFF}Введите {FFFF00}id {FFFFFF}ютубера которому хотите сделать подарок\n\n"\
-								"{FFFF00}Примечание: {FFFFFF}Команда {FFFF00}/youtubers {FFFFFF}ютуберы онлайн",
-								"Далее", "Отмена"
+								"Regalo para YouTuber",
+								"{FFFFFF}Introduce el {FFFF00}id {FFFFFF}del YouTuber al que deseas hacer un regalo\n\n"\
+								"{FFFF00}Nota: {FFFFFF}El comando {FFFF00}/youtubers {FFFFFF}muestra los YouTubers en lнnea",
+								"Continuar", "Cancelar"
 							);
 				      }
-				      case 6: // мут на 5 мин
+				      case 6: // mute durante 5 minutos
 					  {
-					  if(GetPlayerDonateRub(playerid) <= 500) return SendClientMessage(playerid, 0xCECECEFF, "У Вас нет 500 донат-рублей");
-					
+					  if(GetPlayerDonateRub(playerid) <= 500) return SendClientMessage(playerid, 0xCECECEFF, "No tienes 500 rublos donados");
+
 					   Dialog
 							(
 								playerid, DIALOG_YT_MUTE_DLG, DIALOG_STYLE_INPUT,
-								"Подарок ютуберу",
-								"{FFFFFF}Введите {FFFF00}id {FFFFFF}ютубера которому хотите сделать подарок\n\n"\
-								"{FFFF00}Примечание: {FFFFFF}Команда {FFFF00}/youtubers {FFFFFF}ютуберы онлайн",
-								"Далее", "Отмена"
+								"Regalo para YouTuber",
+								"{FFFFFF}Introduce el {FFFF00}id {FFFFFF}del YouTuber al que deseas hacer un regalo\n\n"\
+								"{FFFF00}Nota: {FFFFFF}El comando {FFFF00}/youtubers {FFFFFF}muestra los YouTubers en lнnea",
+								"Continuar", "Cancelar"
 							);
 				      }
-				      case 7: // дмг на 5 мин
+				      case 7: // encarcelar durante 5 minutos
 					  {
-					  if(GetPlayerDonateRub(playerid) <= 500) return SendClientMessage(playerid, 0xCECECEFF, "У Вас нет 500 донат-рублей");
-					
+					  if(GetPlayerDonateRub(playerid) <= 500) return SendClientMessage(playerid, 0xCECECEFF, "No tienes 500 rublos donados");
+
 					   Dialog
 							(
 								playerid, DIALOG_YT_JAIL_DLG, DIALOG_STYLE_INPUT,
-								"Подарок ютуберу",
-								"{FFFFFF}Введите {FFFF00}id {FFFFFF}ютубера которому хотите сделать подарок\n\n"\
-								"{FFFF00}Примечание: {FFFFFF}Команда {FFFF00}/youtubers {FFFFFF}ютуберы онлайн",
-								"Далее", "Отмена"
+								"Regalo para YouTuber",
+								"{FFFFFF}Introduce el {FFFF00}id {FFFFFF}del YouTuber al que deseas hacer un regalo\n\n"\
+								"{FFFF00}Nota: {FFFFFF}El comando {FFFF00}/youtubers {FFFFFF}muestra los YouTubers en lнnea",
+								"Continuar", "Cancelar"
 							);
 				      }
-				      case 8: // кикнуть
+				      case 8: // expulsar
 					  {
-					  if(GetPlayerDonateRub(playerid) <= 1000) return SendClientMessage(playerid, 0xCECECEFF, "У Вас нет 1000 донат-рублей");
-					
+					  if(GetPlayerDonateRub(playerid) <= 1000) return SendClientMessage(playerid, 0xCECECEFF, "No tienes 1000 rublos donados");
+
 					   Dialog
 							(
 								playerid, DIALOG_YT_KICK_DLG, DIALOG_STYLE_INPUT,
-								"Подарок ютуберу",
-								"{FFFFFF}Введите {FFFF00}id {FFFFFF}ютубера которому хотите сделать подарок\n\n"\
-								"{FFFF00}Примечание: {FFFFFF}Команда {FFFF00}/youtubers {FFFFFF}ютуберы онлайн",
-								"Далее", "Отмена"
+								"Regalo para YouTuber",
+								"{FFFFFF}Introduce el {FFFF00}id {FFFFFF}del YouTuber al que deseas hacer un regalo\n\n"\
+								"{FFFF00}Nota: {FFFFFF}El comando {FFFF00}/youtubers {FFFFFF}muestra los YouTubers en lнnea",
+								"Continuar", "Cancelar"
 							);
 				      }
 				   }
@@ -13329,28 +13457,28 @@ if(dialogid == 19986)
 			{
 			    if(!response) return callcmd::promo(playerid, " ");
 			    if(response)
-                {				                
+                {
                 new to_player = GetPlayerData(playerid, P_YOUTUBER_NAMEID);
-				new Float: x, Float: y, Float: z, fmt_text[300];	         
+				new Float: x, Float: y, Float: z, fmt_text[300];
 
-	            format(fmt_text, sizeof fmt_text, "Вы подбросили ютубера %s[%d] за 25 донат-рублей", GetPlayerNameEx(to_player), to_player);
+	            format(fmt_text, sizeof fmt_text, "Has lanzado al YouTuber %s[%d] por 25 rublos donados", GetPlayerNameEx(to_player), to_player);
 	            SendClientMessage(playerid, 0x3399FFFF, fmt_text);
 
- 	           format(fmt_text, sizeof fmt_text, "Игрок %s[%d] подбросил Вас за 25 донат-рублей", GetPlayerNameEx(playerid), playerid);
+ 	           format(fmt_text, sizeof fmt_text, "El jugador %s[%d] te ha lanzado por 25 rublos donados", GetPlayerNameEx(playerid), playerid);
 	            SendClientMessage(to_player, 0x3399FFFF, fmt_text);
-	
+
 	            GetPlayerPos(to_player, x, y, z);
-	
-	            ShowNewNotification(playerid, 2, 5, 1, 10, "Вы потратили 25 BC", "");
+
+	            ShowNewNotification(playerid, 2, 5, 1, 10, "Has gastado 25 BC", "");
 	            GivePlayerDonateRub(playerid, -25);
-	            ShowNewNotification(to_player, 1, 5, 1, 10, "Вы получили 25 BC", "");
+	            ShowNewNotification(to_player, 1, 5, 1, 10, "Has recibido 25 BC", "");
 	            GivePlayerDonateRub(to_player, 25);
 
 	            SetPlayerPos(to_player, x, y, z + 5);
 	            PlayerPlaySound(to_player, 1130, 0.0, 0.0, 0.0);
-	
-	            SetPlayerData(playerid, P_YOUTUBER_NAMEID, 0);	            	
-              }			                                       
+
+	            SetPlayerData(playerid, P_YOUTUBER_NAMEID, 0);
+              }
 			}
 			case DIALOG_YT_SLAP_DLG:
 			{
@@ -13360,29 +13488,29 @@ if(dialogid == 19986)
 
 					if(sscanf(inputtext, "%d", to_player))
 					{
-						SendClientMessage(playerid, 0xCECECEFF, "Некорректный ввод");
+						SendClientMessage(playerid, 0xCECECEFF, "Entrada incorrecta");
 						callcmd::promo(playerid, "");
 
 						return 1;
 					}
 					else
 					{
-						if(!IsPlayerConnected(to_player) || !IsPlayerLogged(to_player)) return SendClientMessage(playerid, 0x999999FF, "Такого Ютубера нет в сети");
-						if(GetPlayerYouTubeEx(to_player) < 1) return SendClientMessage(playerid, -1, "{FFFF00}| {FFFFFF}ID игрока который Вы ввели не стоит на посту {FFFF00}Ютубера");
+						if(!IsPlayerConnected(to_player) || !IsPlayerLogged(to_player)) return SendClientMessage(playerid, 0x999999FF, "Ese YouTuber no estб en lнnea");
+						if(GetPlayerYouTubeEx(to_player) < 1) return SendClientMessage(playerid, -1, "{FFFF00}| {FFFFFF}El ID del jugador que ingresaste no corresponde a un {FFFF00}YouTuber");
 
 	                    SetPlayerData(playerid, P_YOUTUBER_NAMEID, to_player);
-	
+
 	                    new fmt_text[999];
-	
+
 	                    format
 	                    (
 		                fmt_text, sizeof fmt_text,
-				        "Вы действительно хотите {FFFF00}подбросить {FFFFFF}ютубера {FFFF00}%s[%d] {FFFFFF}и потратить {FFFF00}25 {FFFFFF}донат-рублей?",
+				        "їRealmente deseas {FFFF00}lanzar {FFFFFF}al YouTuber {FFFF00}%s[%d] {FFFFFF}y gastar {FFFF00}25 {FFFFFF}rublos donados?",
 				        GetPlayerNameEx(to_player),
 				        to_player
 				        );
-		
-				       Dialog(playerid, DIALOG_PROMO_YT_SLAP, DIALOG_STYLE_MSGBOX, "{FF6347}KNYAZEV MOBILE {FFFFFF}| Подарок ютуберу", fmt_text, "Да", "Назад");
+
+				       Dialog(playerid, DIALOG_PROMO_YT_SLAP, DIALOG_STYLE_MSGBOX, "{FF6347}KNYAZEV MOBILE {FFFFFF}| Regalo para YouTuber", fmt_text, "Sн", "Atrбs");
 					}
 				}
 			}
@@ -13390,25 +13518,25 @@ if(dialogid == 19986)
 			{
 			    if(!response) return callcmd::promo(playerid, " ");
 			    if(response)
-                {				                
+                {
                 new to_player = GetPlayerData(playerid, P_YOUTUBER_NAMEID);
-				new fmt_text[300];					          
+				new fmt_text[300];
 
-	            format(fmt_text, sizeof fmt_text, "Вы забрали оружие ютубера %s[%d] за 100 донат-рублей", GetPlayerNameEx(to_player), to_player);
+	            format(fmt_text, sizeof fmt_text, "Has quitado el arma al YouTuber %s[%d] por 100 rublos donados", GetPlayerNameEx(to_player), to_player);
 	            SendClientMessage(playerid, 0x3399FFFF, fmt_text);
 
- 	           format(fmt_text, sizeof fmt_text, "Игрок %s[%d] забрал у Вас оружие за 100 донат-рублей", GetPlayerNameEx(playerid), playerid);
+ 	           format(fmt_text, sizeof fmt_text, "El jugador %s[%d] te ha quitado el arma por 100 rublos donados", GetPlayerNameEx(playerid), playerid);
 	            SendClientMessage(to_player, 0x3399FFFF, fmt_text);
-	
-	            ShowNewNotification(playerid, 0, 5, 1, 10, "Вы потратили 100 BC", "");
+
+	            ShowNewNotification(playerid, 0, 5, 1, 10, "Has gastado 100 BC", "");
 	            GivePlayerDonateRub(playerid, -100);
-	            ShowNewNotification(to_player, 1, 5, 1, 10, "Вы получили 100 BC", "");
+	            ShowNewNotification(to_player, 1, 5, 1, 10, "Has recibido 100 BC", "");
 	            GivePlayerDonateRub(to_player, 100);
-	
+
 	            ResetPlayerWeapons(to_player);
-	
-	            SetPlayerData(playerid, P_YOUTUBER_NAMEID, 0);	            	
-              }			                                       
+
+	            SetPlayerData(playerid, P_YOUTUBER_NAMEID, 0);
+              }
 			}
 			case DIALOG_YT_TAKE_WEAP_DLG:
 			{
@@ -13418,29 +13546,29 @@ if(dialogid == 19986)
 
 					if(sscanf(inputtext, "%d", to_player))
 					{
-						SendClientMessage(playerid, 0xCECECEFF, "Некорректный ввод");
+						SendClientMessage(playerid, 0xCECECEFF, "Entrada incorrecta");
 						callcmd::promo(playerid, "");
 
 						return 1;
 					}
 					else
 					{
-						if(!IsPlayerConnected(to_player) || !IsPlayerLogged(to_player)) return SendClientMessage(playerid, 0x999999FF, "Такого Ютубера нет в сети");
-						if(GetPlayerYouTubeEx(to_player) < 1) return SendClientMessage(playerid, -1, "{FFFF00}| {FFFFFF}ID игрока который Вы ввели не стоит на посту {FFFF00}Ютубера");
+						if(!IsPlayerConnected(to_player) || !IsPlayerLogged(to_player)) return SendClientMessage(playerid, 0x999999FF, "Ese YouTuber no estб en lнnea");
+						if(GetPlayerYouTubeEx(to_player) < 1) return SendClientMessage(playerid, -1, "{FFFF00}| {FFFFFF}El ID del jugador que ingresaste no corresponde a un {FFFF00}YouTuber");
 
 	                    SetPlayerData(playerid, P_YOUTUBER_NAMEID, to_player);
-	
+
 	                    new fmt_text[999];
-	
+
 	                    format
 	                    (
 		                fmt_text, sizeof fmt_text,
-				        "Вы действительно хотите {FFFF00}забрать оружие {FFFFFF}у ютубера {FFFF00}%s[%d] {FFFFFF}и потратить {FFFF00}100 {FFFFFF}донат-рублей?",
+				        "їRealmente deseas {FFFF00}quitar el arma {FFFFFF}al YouTuber {FFFF00}%s[%d] {FFFFFF}y gastar {FFFF00}100 {FFFFFF}rublos donados?",
 				        GetPlayerNameEx(to_player),
 				        to_player
 				        );
-		
-				       Dialog(playerid, DIALOG_PROMO_YT_TAKE_WEAP, DIALOG_STYLE_MSGBOX, "{FF6347}KNYAZEV MOBILE {FFFFFF}| Подарок ютуберу", fmt_text, "Да", "Назад");
+
+				       Dialog(playerid, DIALOG_PROMO_YT_TAKE_WEAP, DIALOG_STYLE_MSGBOX, "{FF6347}KNYAZEV MOBILE {FFFFFF}| Regalo para YouTuber", fmt_text, "Sн", "Atrбs");
 					}
 				}
 			}
@@ -13448,26 +13576,26 @@ if(dialogid == 19986)
 			{
 			    if(!response) return callcmd::promo(playerid, " ");
 			    if(response)
-                {				                
+                {
                 new to_player = GetPlayerData(playerid, P_YOUTUBER_NAMEID);
-				new fmt_text[300];					      
+				new fmt_text[300];
 
-	            format(fmt_text, sizeof fmt_text, "Вы установили ютуберу %s[%d] 1 хп за 100 донат-рублей", GetPlayerNameEx(to_player), to_player);
+	            format(fmt_text, sizeof fmt_text, "Has establecido 1 punto de vida al YouTuber %s[%d] por 100 rublos donados", GetPlayerNameEx(to_player), to_player);
 	            SendClientMessage(playerid, 0x3399FFFF, fmt_text);
 
- 	           format(fmt_text, sizeof fmt_text, "Игрок %s[%d] установил Вам 1 хп за 100 донат-рублей", GetPlayerNameEx(playerid), playerid);
+ 	           format(fmt_text, sizeof fmt_text, "El jugador %s[%d] te ha establecido 1 punto de vida por 100 rublos donados", GetPlayerNameEx(playerid), playerid);
 	            SendClientMessage(to_player, 0x3399FFFF, fmt_text);
-	
-	            ShowNewNotification(playerid, 0, 5, 1, 10, "Вы потратили 100 BC", "");
+
+	            ShowNewNotification(playerid, 0, 5, 1, 10, "Has gastado 100 BC", "");
 	            GivePlayerDonateRub(playerid, -100);
-	            ShowNewNotification(to_player, 1, 5, 1, 10, "Вы потратили 100 BC", "");
+	            ShowNewNotification(to_player, 1, 5, 1, 10, "Has recibido 100 BC", "");
 	            GivePlayerDonateRub(to_player, 100);
-	
+
 	            SetPlayerData(to_player, P_HEALTH, 1);
 	            SetPlayerHealthEx(to_player, 1);
-	
-	            SetPlayerData(playerid, P_YOUTUBER_NAMEID, 0);	            	
-              }			                                       
+
+	            SetPlayerData(playerid, P_YOUTUBER_NAMEID, 0);
+              }
 			}
 			case DIALOG_YT_HP_DLG:
 			{
@@ -13477,29 +13605,29 @@ if(dialogid == 19986)
 
 					if(sscanf(inputtext, "%d", to_player))
 					{
-						SendClientMessage(playerid, 0xCECECEFF, "Некорректный ввод");
+						SendClientMessage(playerid, 0xCECECEFF, "Entrada incorrecta");
 						callcmd::promo(playerid, "");
 
 						return 1;
 					}
 					else
 					{
-						if(!IsPlayerConnected(to_player) || !IsPlayerLogged(to_player)) return SendClientMessage(playerid, 0x999999FF, "Такого Ютубера нет в сети");
-						if(GetPlayerYouTubeEx(to_player) < 1) return SendClientMessage(playerid, -1, "{FFFF00}| {FFFFFF}ID игрока который Вы ввели не стоит на посту {FFFF00}Ютубера");
+						if(!IsPlayerConnected(to_player) || !IsPlayerLogged(to_player)) return SendClientMessage(playerid, 0x999999FF, "Ese YouTuber no estб en lнnea");
+						if(GetPlayerYouTubeEx(to_player) < 1) return SendClientMessage(playerid, -1, "{FFFF00}| {FFFFFF}El ID del jugador que ingresaste no corresponde a un {FFFF00}YouTuber");
 
 	                    SetPlayerData(playerid, P_YOUTUBER_NAMEID, to_player);
-	
+
 	                    new fmt_text[999];
-	
+
 	                    format
 	                    (
 		                fmt_text, sizeof fmt_text,
-				        "Вы действительно хотите {FFFF00}установить 1 хп {FFFFFF}ютуберу {FFFF00}%s[%d] {FFFFFF}и потратить {FFFF00}100 {FFFFFF}донат-рублей?",
+				        "їRealmente deseas {FFFF00}establecer 1 punto de vida {FFFFFF}al YouTuber {FFFF00}%s[%d] {FFFFFF}y gastar {FFFF00}100 {FFFFFF}rublos donados?",
 				        GetPlayerNameEx(to_player),
 				        to_player
 				        );
-		
-				       Dialog(playerid, DIALOG_PROMO_YT_HP, DIALOG_STYLE_MSGBOX, "{FF6347}KNYAZEV MOBILE {FFFFFF}| Подарок ютуберу", fmt_text, "Да", "Назад");
+
+				       Dialog(playerid, DIALOG_PROMO_YT_HP, DIALOG_STYLE_MSGBOX, "{FF6347}KNYAZEV MOBILE {FFFFFF}| Regalo para YouTuber", fmt_text, "Sн", "Atrбs");
 					}
 				}
 			}
@@ -13507,31 +13635,31 @@ if(dialogid == 19986)
 			{
 			    if(!response) return callcmd::promo(playerid, " ");
 			    if(response)
-                {				                
+                {
                 new to_player = GetPlayerData(playerid, P_YOUTUBER_NAMEID);
-				new fmt_text[300];	
-    
-                if(GetPlayerOwnableCar(to_player) == INVALID_VEHICLE_ID) return SendClientMessage(playerid, 0x999999FF, "У ютубера не загружен личный транспорт");				      
+				new fmt_text[300];
 
-	            format(fmt_text, sizeof fmt_text, "Вы телепортировали к себе авто ютубера %s[%d] 100 донат-рублей", GetPlayerNameEx(to_player), to_player);
+                if(GetPlayerOwnableCar(to_player) == INVALID_VEHICLE_ID) return SendClientMessage(playerid, 0x999999FF, "El YouTuber no tiene un vehнculo personal cargado");
+
+	            format(fmt_text, sizeof fmt_text, "Has teletransportado el vehнculo del YouTuber %s[%d] a tu posiciуn por 100 rublos donados", GetPlayerNameEx(to_player), to_player);
 	            SendClientMessage(playerid, 0x3399FFFF, fmt_text);
 
- 	           format(fmt_text, sizeof fmt_text, "Игрок %s[%d] телепортировал Ваше авто к себе за 100 донат-рублей", GetPlayerNameEx(playerid), playerid);
-	            SendClientMessage(to_player, 0x3399FFFF, fmt_text);		            
+ 	           format(fmt_text, sizeof fmt_text, "El jugador %s[%d] ha teletransportado tu vehнculo a su posiciуn por 100 rublos donados", GetPlayerNameEx(playerid), playerid);
+	            SendClientMessage(to_player, 0x3399FFFF, fmt_text);
 
 	            new Float: x, Float: y, Float: z;
 
 	            GetPlayerPos(playerid, x, y, z);
-	
-	            ShowNewNotification(playerid, 0, 5, 1, 10, "Вы потратили 100 BC", "");
+
+	            ShowNewNotification(playerid, 0, 5, 1, 10, "Has gastado 100 BC", "");
 	            GivePlayerDonateRub(playerid, -100);
-	            ShowNewNotification(to_player, 1, 5, 1, 10, "Вы потратили 100 BC", "");
+	            ShowNewNotification(to_player, 1, 5, 1, 10, "Has recibido 100 BC", "");
 	            GivePlayerDonateRub(to_player, 100);
 
 	            SetVehiclePos(GetPlayerOwnableCar(to_player), x + 2.0, y + 2.0, z);
-	
-	            SetPlayerData(playerid, P_YOUTUBER_NAMEID, 0);	            	
-              }			                                       
+
+	            SetPlayerData(playerid, P_YOUTUBER_NAMEID, 0);
+              }
 			}
 			case DIALOG_YT_GETV_DLG:
 			{
@@ -13541,29 +13669,29 @@ if(dialogid == 19986)
 
 					if(sscanf(inputtext, "%d", to_player))
 					{
-						SendClientMessage(playerid, 0xCECECEFF, "Некорректный ввод");
+						SendClientMessage(playerid, 0xCECECEFF, "Entrada incorrecta");
 						callcmd::promo(playerid, "");
 
 						return 1;
 					}
 					else
 					{
-						if(!IsPlayerConnected(to_player) || !IsPlayerLogged(to_player)) return SendClientMessage(playerid, 0x999999FF, "Такого Ютубера нет в сети");
-						if(GetPlayerYouTubeEx(to_player) < 1) return SendClientMessage(playerid, -1, "{FFFF00}| {FFFFFF}ID игрока который Вы ввели не стоит на посту {FFFF00}Ютубера");
+						if(!IsPlayerConnected(to_player) || !IsPlayerLogged(to_player)) return SendClientMessage(playerid, 0x999999FF, "Ese YouTuber no estб en lнnea");
+						if(GetPlayerYouTubeEx(to_player) < 1) return SendClientMessage(playerid, -1, "{FFFF00}| {FFFFFF}El ID del jugador que ingresaste no corresponde a un {FFFF00}YouTuber");
 
 	                    SetPlayerData(playerid, P_YOUTUBER_NAMEID, to_player);
-	
+
 	                    new fmt_text[999];
-	
+
 	                    format
 	                    (
 		                fmt_text, sizeof fmt_text,
-				        "Вы действительно хотите {FFFF00}телепортировать к себе авто {FFFFFF}ютубера {FFFF00}%s[%d] {FFFFFF}и потратить {FFFF00}100 {FFFFFF}донат-рублей?",
+				        "їRealmente deseas {FFFF00}teletransportar el vehнculo {FFFFFF}del YouTuber {FFFF00}%s[%d] {FFFFFF}a tu posiciуn y gastar {FFFF00}100 {FFFFFF}rublos donados?",
 				        GetPlayerNameEx(to_player),
 				        to_player
 				        );
-		
-				       Dialog(playerid, DIALOG_PROMO_YT_GETV, DIALOG_STYLE_MSGBOX, "{FF6347}KNYAZEV MOBILE {FFFFFF}| Подарок ютуберу", fmt_text, "Да", "Назад");
+
+				       Dialog(playerid, DIALOG_PROMO_YT_GETV, DIALOG_STYLE_MSGBOX, "{FF6347}KNYAZEV MOBILE {FFFFFF}| Regalo para YouTuber", fmt_text, "Sн", "Atrбs");
 					}
 				}
 			}
@@ -13571,33 +13699,33 @@ if(dialogid == 19986)
 			{
 			    if(!response) return callcmd::promo(playerid, " ");
 			    if(response)
-                {				                
+                {
                 new to_player = GetPlayerData(playerid, P_YOUTUBER_NAMEID);
-				new fmt_text[300];					      
+				new fmt_text[300];
 
-	            format(fmt_text, sizeof fmt_text, "Вы телепортировались к ютуберу %s[%d] 250 донат-рублей", GetPlayerNameEx(to_player), to_player);
+	            format(fmt_text, sizeof fmt_text, "Te has teletransportado al YouTuber %s[%d] por 250 rublos donados", GetPlayerNameEx(to_player), to_player);
 	            SendClientMessage(playerid, 0x3399FFFF, fmt_text);
 
- 	           format(fmt_text, sizeof fmt_text, "Игрок %s[%d] телепортировался к Вам за 250 донат-рублей", GetPlayerNameEx(playerid), playerid);
+ 	           format(fmt_text, sizeof fmt_text, "El jugador %s[%d] se ha teletransportado a ti por 250 rublos donados", GetPlayerNameEx(playerid), playerid);
 	            SendClientMessage(to_player, 0x3399FFFF, fmt_text);
-	
+
 	            new Float: x, Float: y, Float: z, interior, virtual_world;
 	            GetPlayerPos(to_player, x, y, z);
 	            interior = GetPlayerInterior(to_player);
 	            virtual_world = GetPlayerVirtualWorld(to_player);
-	
-	            ShowNewNotification(playerid, 0, 5, 1, 10, "Вы потратили 250 BC", "");
+
+	            ShowNewNotification(playerid, 0, 5, 1, 10, "Has gastado 250 BC", "");
 	            GivePlayerDonateRub(playerid, -250);
-	            ShowNewNotification(to_player, 1, 5, 1, 10, "Вы получили 250 BC", "");
+	            ShowNewNotification(to_player, 1, 5, 1, 10, "Has recibido 250 BC", "");
 	            GivePlayerDonateRub(to_player, 250);
 
 	            SetPlayerPosEx(playerid, x + 1, y + 1, z, 0.0, interior, virtual_world, false);
 
 	            SetPlayerInHouse(playerid, GetPlayerInHouse(to_player));
 	            SetPlayerInBiz(playerid, GetPlayerInBiz(to_player));
-	
-	            SetPlayerData(playerid, P_YOUTUBER_NAMEID, 0);	            	
-              }			                                       
+
+	            SetPlayerData(playerid, P_YOUTUBER_NAMEID, 0);
+              }
 			}
 			case DIALOG_YT_GOTO_DLG:
 			{
@@ -13607,29 +13735,29 @@ if(dialogid == 19986)
 
 					if(sscanf(inputtext, "%d", to_player))
 					{
-						SendClientMessage(playerid, 0xCECECEFF, "Некорректный ввод");
+						SendClientMessage(playerid, 0xCECECEFF, "Entrada incorrecta");
 						callcmd::promo(playerid, "");
 
 						return 1;
 					}
 					else
 					{
-						if(!IsPlayerConnected(to_player) || !IsPlayerLogged(to_player)) return SendClientMessage(playerid, 0x999999FF, "Такого Ютубера нет в сети");
-						if(GetPlayerYouTubeEx(to_player) < 1) return SendClientMessage(playerid, -1, "{FFFF00}| {FFFFFF}ID игрока который Вы ввели не стоит на посту {FFFF00}Ютубера");
+						if(!IsPlayerConnected(to_player) || !IsPlayerLogged(to_player)) return SendClientMessage(playerid, 0x999999FF, "Ese YouTuber no estб en lнnea");
+						if(GetPlayerYouTubeEx(to_player) < 1) return SendClientMessage(playerid, -1, "{FFFF00}| {FFFFFF}El ID del jugador que ingresaste no corresponde a un {FFFF00}YouTuber");
 
 	                    SetPlayerData(playerid, P_YOUTUBER_NAMEID, to_player);
-	
+
 	                    new fmt_text[999];
-	
+
 	                    format
 	                    (
 		                fmt_text, sizeof fmt_text,
-				        "Вы действительно хотите {FFFF00}телепортироваться к {FFFFFF}ютуберу {FFFF00}%s[%d] {FFFFFF}и потратить {FFFF00}250 {FFFFFF}донат-рублей?",
+				        "їRealmente deseas {FFFF00}teletransportarte al {FFFFFF}YouTuber {FFFF00}%s[%d] {FFFFFF}y gastar {FFFF00}250 {FFFFFF}rublos donados?",
 				        GetPlayerNameEx(to_player),
 				        to_player
 				        );
-		
-				       Dialog(playerid, DIALOG_PROMO_YT_GOTO, DIALOG_STYLE_MSGBOX, "{FF6347}KNYAZEV MOBILE {FFFFFF}| Подарок ютуберу", fmt_text, "Да", "Назад");
+
+				       Dialog(playerid, DIALOG_PROMO_YT_GOTO, DIALOG_STYLE_MSGBOX, "{FF6347}KNYAZEV MOBILE {FFFFFF}| Regalo para YouTuber", fmt_text, "Sн", "Atrбs");
 					}
 				}
 			}
@@ -13637,33 +13765,33 @@ if(dialogid == 19986)
 			{
 			    if(!response) return callcmd::promo(playerid, " ");
 			    if(response)
-                {				                
+                {
                 new to_player = GetPlayerData(playerid, P_YOUTUBER_NAMEID);
-				new fmt_text[300];					      
+				new fmt_text[300];
 
-	            format(fmt_text, sizeof fmt_text, "Вы телепортировали к себе ютубера %s[%d] 250 донат-рублей", GetPlayerNameEx(to_player), to_player);
+	            format(fmt_text, sizeof fmt_text, "Has teletransportado al YouTuber %s[%d] a tu posiciуn por 250 rublos donados", GetPlayerNameEx(to_player), to_player);
 	            SendClientMessage(playerid, 0x3399FFFF, fmt_text);
 
- 	           format(fmt_text, sizeof fmt_text, "Игрок %s[%d] телепортировал Вас к себе за 250 донат-рублей", GetPlayerNameEx(playerid), playerid);
+ 	           format(fmt_text, sizeof fmt_text, "El jugador %s[%d] te ha teletransportado a su posiciуn por 250 rublos donados", GetPlayerNameEx(playerid), playerid);
 	            SendClientMessage(to_player, 0x3399FFFF, fmt_text);
-	
+
 	            new Float: x, Float: y, Float: z, interior, virtual_world;
 	            GetPlayerPos(playerid, x, y, z);
 	            interior = GetPlayerInterior(playerid);
 	            virtual_world = GetPlayerVirtualWorld(playerid);
-	
-	            ShowNewNotification(playerid, 0, 5, 1, 10, "Вы потратили 250 BC", "");
+
+	            ShowNewNotification(playerid, 0, 5, 1, 10, "Has gastado 250 BC", "");
 	            GivePlayerDonateRub(playerid, -250);
-	            ShowNewNotification(to_player, 1, 5, 1, 10, "Вы получили 250 BC", "");
+	            ShowNewNotification(to_player, 1, 5, 1, 10, "Has recibido 250 BC", "");
 	            GivePlayerDonateRub(to_player, 250);
 
 	            SetPlayerPosEx(to_player, x + 1, y + 1, z, 0.0, interior, virtual_world, false);
 
 	            SetPlayerInHouse(to_player, GetPlayerInHouse(playerid));
 	            SetPlayerInBiz(to_player, GetPlayerInBiz(playerid));
-	
-	            SetPlayerData(playerid, P_YOUTUBER_NAMEID, 0);	            	
-              }			                                       
+
+	            SetPlayerData(playerid, P_YOUTUBER_NAMEID, 0);
+              }
 			}
 			case DIALOG_YT_GETHERE_DLG:
 			{
@@ -13673,29 +13801,29 @@ if(dialogid == 19986)
 
 					if(sscanf(inputtext, "%d", to_player))
 					{
-						SendClientMessage(playerid, 0xCECECEFF, "Некорректный ввод");
+						SendClientMessage(playerid, 0xCECECEFF, "Entrada incorrecta");
 						callcmd::promo(playerid, "");
 
 						return 1;
 					}
 					else
 					{
-						if(!IsPlayerConnected(to_player) || !IsPlayerLogged(to_player)) return SendClientMessage(playerid, 0x999999FF, "Такого Ютубера нет в сети");
-						if(GetPlayerYouTubeEx(to_player) < 1) return SendClientMessage(playerid, -1, "{FFFF00}| {FFFFFF}ID игрока который Вы ввели не стоит на посту {FFFF00}Ютубера");
+						if(!IsPlayerConnected(to_player) || !IsPlayerLogged(to_player)) return SendClientMessage(playerid, 0x999999FF, "Ese YouTuber no estб en lнnea");
+						if(GetPlayerYouTubeEx(to_player) < 1) return SendClientMessage(playerid, -1, "{FFFF00}| {FFFFFF}El ID del jugador que ingresaste no corresponde a un {FFFF00}YouTuber");
 
 	                    SetPlayerData(playerid, P_YOUTUBER_NAMEID, to_player);
-	
+
 	                    new fmt_text[999];
-	
+
 	                    format
 	                    (
 		                fmt_text, sizeof fmt_text,
-				        "Вы действительно хотите {FFFF00}телепортировать к себе {FFFFFF}ютубера {FFFF00}%s[%d] {FFFFFF}и потратить {FFFF00}250 {FFFFFF}донат-рублей?",
+				        "їRealmente deseas {FFFF00}teletransportar a {FFFFFF}al YouTuber {FFFF00}%s[%d] {FFFFFF}a tu posiciуn y gastar {FFFF00}250 {FFFFFF}rublos donados?",
 				        GetPlayerNameEx(to_player),
 				        to_player
 				        );
-		
-				       Dialog(playerid, DIALOG_PROMO_YT_GETHERE, DIALOG_STYLE_MSGBOX, "{FF6347}KNYAZEV MOBILE {FFFFFF}| Подарок ютуберу", fmt_text, "Да", "Назад");
+
+				       Dialog(playerid, DIALOG_PROMO_YT_GETHERE, DIALOG_STYLE_MSGBOX, "{FF6347}KNYAZEV MOBILE {FFFFFF}| Regalo para YouTuber", fmt_text, "Sн", "Atrбs");
 					}
 				}
 			}
@@ -13703,32 +13831,32 @@ if(dialogid == 19986)
 			{
 			    if(!response) return callcmd::promo(playerid, " ");
 			    if(response)
-                {				                
+                {
                 new to_player = GetPlayerData(playerid, P_YOUTUBER_NAMEID);
-				new fmt_text[300];					      
+				new fmt_text[300];
 
-	            format(fmt_text, sizeof fmt_text, "Вы выдали мут на 5 минут ютуберу %s[%d] 500 донат-рублей", GetPlayerNameEx(to_player), to_player);
+	            format(fmt_text, sizeof fmt_text, "Has aplicado mute durante 5 minutos al YouTuber %s[%d] por 500 rublos donados", GetPlayerNameEx(to_player), to_player);
 	            SendClientMessage(playerid, 0x3399FFFF, fmt_text);
 
- 	           format(fmt_text, sizeof fmt_text, "Игрок %s[%d] выдал Вам мут на 5 минут за 500 донат-рублей", GetPlayerNameEx(playerid), playerid);
+ 	           format(fmt_text, sizeof fmt_text, "El jugador %s[%d] te ha aplicado mute durante 5 minutos por 500 rublos donados", GetPlayerNameEx(playerid), playerid);
 	            SendClientMessage(to_player, 0x3399FFFF, fmt_text);
-	
-	            new mute_time = 5;
-	            if(GetPlayerData(to_player, P_MUTE) > 0) return SendClientMessage(playerid, 0xCECECEFF, "У этого ютубера уже есть мут");
-	            else if(to_player == playerid) return SendClientMessage(playerid, 0xCECECEFF, "Нельзя выдать мут самому себе");
 
-                ShowNewNotification(playerid, 0, 5, 1, 10, "Вы потратили 500 BC", "");
+	            new mute_time = 5;
+	            if(GetPlayerData(to_player, P_MUTE) > 0) return SendClientMessage(playerid, 0xCECECEFF, "Este YouTuber ya tiene mute");
+	            else if(to_player == playerid) return SendClientMessage(playerid, 0xCECECEFF, "No puedes aplicarte mute a ti mismo");
+
+                ShowNewNotification(playerid, 0, 5, 1, 10, "Has gastado 500 BC", "");
 	            GivePlayerDonateRub(playerid, -500);
-	            ShowNewNotification(to_player, 1, 5, 1, 10, "Вы получили 500 BC", "");
-	            GivePlayerDonateRub(to_player, 500);	
+	            ShowNewNotification(to_player, 1, 5, 1, 10, "Has recibido 500 BC", "");
+	            GivePlayerDonateRub(to_player, 500);
 
 	            SetPlayerData(to_player, P_MUTE, mute_time * 60);
 	            UpdatePlayerDatabaseInt(to_player, "mute", mute_time * 60);
 
-	            SendClientMessage(to_player, 0xCECECEFF, "Время до окончания бана чата: {CCCC00}/time");
-	
-	            SetPlayerData(playerid, P_YOUTUBER_NAMEID, 0);	            	
-              }			                                       
+	            SendClientMessage(to_player, 0xCECECEFF, "Tiempo restante hasta el fin del baneo del chat: {CCCC00}/time");
+
+	            SetPlayerData(playerid, P_YOUTUBER_NAMEID, 0);
+              }
 			}
 			case DIALOG_YT_MUTE_DLG:
 			{
@@ -13738,29 +13866,29 @@ if(dialogid == 19986)
 
 					if(sscanf(inputtext, "%d", to_player))
 					{
-						SendClientMessage(playerid, 0xCECECEFF, "Некорректный ввод");
+						SendClientMessage(playerid, 0xCECECEFF, "Entrada incorrecta");
 						callcmd::promo(playerid, "");
 
 						return 1;
 					}
 					else
 					{
-						if(!IsPlayerConnected(to_player) || !IsPlayerLogged(to_player)) return SendClientMessage(playerid, 0x999999FF, "Такого Ютубера нет в сети");
-						if(GetPlayerYouTubeEx(to_player) < 1) return SendClientMessage(playerid, -1, "{FFFF00}| {FFFFFF}ID игрока который Вы ввели не стоит на посту {FFFF00}Ютубера");
+						if(!IsPlayerConnected(to_player) || !IsPlayerLogged(to_player)) return SendClientMessage(playerid, 0x999999FF, "Ese YouTuber no estб en lнnea");
+						if(GetPlayerYouTubeEx(to_player) < 1) return SendClientMessage(playerid, -1, "{FFFF00}| {FFFFFF}El ID del jugador que ingresaste no corresponde a un {FFFF00}YouTuber");
 
 	                    SetPlayerData(playerid, P_YOUTUBER_NAMEID, to_player);
-	
+
 	                    new fmt_text[999];
-	
+
 	                    format
 	                    (
 		                fmt_text, sizeof fmt_text,
-				        "Вы действительно хотите {FFFF00}выдать мут на 5 минут {FFFFFF}ютуберу {FFFF00}%s[%d] {FFFFFF}и потратить {FFFF00}500 {FFFFFF}донат-рублей?",
+				        "їRealmente deseas {FFFF00}aplicar mute durante 5 minutos {FFFFFF}al YouTuber {FFFF00}%s[%d] {FFFFFF}y gastar {FFFF00}500 {FFFFFF}rublos donados?",
 				        GetPlayerNameEx(to_player),
 				        to_player
 				        );
-		
-				       Dialog(playerid, DIALOG_PROMO_YT_MUTE, DIALOG_STYLE_MSGBOX, "{FF6347}KNYAZEV MOBILE {FFFFFF}| Подарок ютуберу", fmt_text, "Да", "Назад");
+
+				       Dialog(playerid, DIALOG_PROMO_YT_MUTE, DIALOG_STYLE_MSGBOX, "{FF6347}KNYAZEV MOBILE {FFFFFF}| Regalo para YouTuber", fmt_text, "Sн", "Atrбs");
 					}
 				}
 			}
@@ -13768,31 +13896,31 @@ if(dialogid == 19986)
 			{
 			    if(!response) return callcmd::promo(playerid, " ");
 			    if(response)
-                {				                
+                {
                 new to_player = GetPlayerData(playerid, P_YOUTUBER_NAMEID);
-				new fmt_text[300];					      
+				new fmt_text[300];
 
-	            format(fmt_text, sizeof fmt_text, "Вы посадили в тюрьму на 5 минут ютубера %s[%d] 500 донат-рублей", GetPlayerNameEx(to_player), to_player);
+	            format(fmt_text, sizeof fmt_text, "Has encarcelado al YouTuber %s[%d] durante 5 minutos por 500 rublos donados", GetPlayerNameEx(to_player), to_player);
 	            SendClientMessage(playerid, 0x3399FFFF, fmt_text);
 
- 	           format(fmt_text, sizeof fmt_text, "Игрок %s[%d] посадил Вас в тюрьму на 5 минут за 500 донат-рублей", GetPlayerNameEx(playerid), playerid);
+ 	           format(fmt_text, sizeof fmt_text, "El jugador %s[%d] te ha encarcelado durante 5 minutos por 500 rublos donados", GetPlayerNameEx(playerid), playerid);
 	            SendClientMessage(to_player, 0x3399FFFF, fmt_text);
-	
-	            new jail_time = 5;
-                if(GetPlayerData(to_player, P_JAIL) > 0) return SendClientMessage(playerid, 0xCECECEFF, "Этот ютубер уже сидит в тюрьме");
-	            else if(to_player == playerid) return SendClientMessage(playerid, 0xCECECEFF, "Нельзя посадить самого себя");
 
-	            SendClientMessage(to_player, 0xCECECEFF, "Время до окончания заключения: {CCCC00}/time");
-	
-	            ShowNewNotification(playerid, 0, 5, 1, 10, "Вы потратили 500 BC", "");
+	            new jail_time = 5;
+                if(GetPlayerData(to_player, P_JAIL) > 0) return SendClientMessage(playerid, 0xCECECEFF, "Este YouTuber ya estб en prisiуn");
+	            else if(to_player == playerid) return SendClientMessage(playerid, 0xCECECEFF, "No puedes encarcelarte a ti mismo");
+
+	            SendClientMessage(to_player, 0xCECECEFF, "Tiempo restante hasta el fin de la condena: {CCCC00}/time");
+
+	            ShowNewNotification(playerid, 0, 5, 1, 10, "Has gastado 500 BC", "");
 	            GivePlayerDonateRub(playerid, -500);
-	            ShowNewNotification(to_player, 1, 5, 1, 10, "Вы получили 500 BC", "");
+	            ShowNewNotification(to_player, 1, 5, 1, 10, "Has recibido 500 BC", "");
 	            GivePlayerDonateRub(to_player, 500);
 
 	            JailPlayer(to_player, jail_time);
-	
-	            SetPlayerData(playerid, P_YOUTUBER_NAMEID, 0);	            	
-              }			                                       
+
+	            SetPlayerData(playerid, P_YOUTUBER_NAMEID, 0);
+              }
 			}
 			case DIALOG_YT_JAIL_DLG:
 			{
@@ -13802,29 +13930,29 @@ if(dialogid == 19986)
 
 					if(sscanf(inputtext, "%d", to_player))
 					{
-						SendClientMessage(playerid, 0xCECECEFF, "Некорректный ввод");
+						SendClientMessage(playerid, 0xCECECEFF, "Entrada incorrecta");
 						callcmd::promo(playerid, "");
 
 						return 1;
 					}
 					else
 					{
-						if(!IsPlayerConnected(to_player) || !IsPlayerLogged(to_player)) return SendClientMessage(playerid, 0x999999FF, "Такого Ютубера нет в сети");
-						if(GetPlayerYouTubeEx(to_player) < 1) return SendClientMessage(playerid, -1, "{FFFF00}| {FFFFFF}ID игрока который Вы ввели не стоит на посту {FFFF00}Ютубера");
+						if(!IsPlayerConnected(to_player) || !IsPlayerLogged(to_player)) return SendClientMessage(playerid, 0x999999FF, "Ese YouTuber no estб en lнnea");
+						if(GetPlayerYouTubeEx(to_player) < 1) return SendClientMessage(playerid, -1, "{FFFF00}| {FFFFFF}El ID del jugador que ingresaste no corresponde a un {FFFF00}YouTuber");
 
 	                    SetPlayerData(playerid, P_YOUTUBER_NAMEID, to_player);
-	
+
 	                    new fmt_text[999];
-	
+
 	                    format
 	                    (
 		                fmt_text, sizeof fmt_text,
-				        "Вы действительно хотите {FFFF00}посадить в тюрьму на 5 минут {FFFFFF}ютубера {FFFF00}%s[%d] {FFFFFF}и потратить {FFFF00}500 {FFFFFF}донат-рублей?",
+				        "їRealmente deseas {FFFF00}encarcelar durante 5 minutos {FFFFFF}al YouTuber {FFFF00}%s[%d] {FFFFFF}y gastar {FFFF00}500 {FFFFFF}rublos donados?",
 				        GetPlayerNameEx(to_player),
 				        to_player
 				        );
-		
-				       Dialog(playerid, DIALOG_PROMO_YT_JAIL, DIALOG_STYLE_MSGBOX, "{FF6347}KNYAZEV MOBILE {FFFFFF}| Подарок ютуберу", fmt_text, "Да", "Назад");
+
+				       Dialog(playerid, DIALOG_PROMO_YT_JAIL, DIALOG_STYLE_MSGBOX, "{FF6347}KNYAZEV MOBILE {FFFFFF}| Regalo para YouTuber", fmt_text, "Sн", "Atrбs");
 					}
 				}
 			}
@@ -13832,25 +13960,25 @@ if(dialogid == 19986)
 			{
 			    if(!response) return callcmd::promo(playerid, " ");
 			    if(response)
-                {				                
+                {
                 new to_player = GetPlayerData(playerid, P_YOUTUBER_NAMEID);
-				new fmt_text[300];					      
+				new fmt_text[300];
 
-	            format(fmt_text, sizeof fmt_text, "Вы кикнули с сервера ютубера %s[%d] 1000 донат-рублей", GetPlayerNameEx(to_player), to_player);
-	            SendClientMessage(playerid, 0x3399FFFF, fmt_text);				
+	            format(fmt_text, sizeof fmt_text, "Has expulsado del servidor al YouTuber %s[%d] por 1000 rublos donados", GetPlayerNameEx(to_player), to_player);
+	            SendClientMessage(playerid, 0x3399FFFF, fmt_text);
 
- 	           format(fmt_text, sizeof fmt_text, "Игрок %s[%d] кикнул Вас с сервера за 1000 донат-рублей", GetPlayerNameEx(playerid), playerid);
+ 	           format(fmt_text, sizeof fmt_text, "El jugador %s[%d] te ha expulsado del servidor por 1000 rublos donados", GetPlayerNameEx(playerid), playerid);
 	            SendClientMessage(to_player, 0x3399FFFF, fmt_text);
-	
-	            ShowNewNotification(playerid, 0, 5, 1, 10, "Вы потратили 1000 BC", "");
+
+	            ShowNewNotification(playerid, 0, 5, 1, 10, "Has gastado 1000 BC", "");
 	            GivePlayerDonateRub(playerid, -1000);
-	            ShowNewNotification(to_player, 1, 5, 1, 10, "Вы получили 1000 BC", "");
+	            ShowNewNotification(to_player, 1, 5, 1, 10, "Has recibido 1000 BC", "");
 	            GivePlayerDonateRub(to_player, 1000);
-	
+
 	            Kick:(to_player, " ", 8000);
-	
-	            SetPlayerData(playerid, P_YOUTUBER_NAMEID, 0);	            	
-              }			                                       
+
+	            SetPlayerData(playerid, P_YOUTUBER_NAMEID, 0);
+              }
 			}
 			case DIALOG_YT_KICK_DLG:
 			{
@@ -13860,29 +13988,29 @@ if(dialogid == 19986)
 
 					if(sscanf(inputtext, "%d", to_player))
 					{
-						SendClientMessage(playerid, 0xCECECEFF, "Некорректный ввод");
+						SendClientMessage(playerid, 0xCECECEFF, "Entrada incorrecta");
 						callcmd::promo(playerid, "");
 
 						return 1;
 					}
 					else
 					{
-						if(!IsPlayerConnected(to_player) || !IsPlayerLogged(to_player)) return SendClientMessage(playerid, 0x999999FF, "Такого Ютубера нет в сети");
-						if(GetPlayerYouTubeEx(to_player) < 1) return SendClientMessage(playerid, -1, "{FFFF00}| {FFFFFF}ID игрока который Вы ввели не стоит на посту {FFFF00}Ютубера");
+						if(!IsPlayerConnected(to_player) || !IsPlayerLogged(to_player)) return SendClientMessage(playerid, 0x999999FF, "Ese YouTuber no estб en lнnea");
+						if(GetPlayerYouTubeEx(to_player) < 1) return SendClientMessage(playerid, -1, "{FFFF00}| {FFFFFF}El ID del jugador que ingresaste no corresponde a un {FFFF00}YouTuber");
 
 	                    SetPlayerData(playerid, P_YOUTUBER_NAMEID, to_player);
-	
+
 	                    new fmt_text[999];
-	
+
 	                    format
 	                    (
 		                fmt_text, sizeof fmt_text,
-				        "Вы действительно хотите {FFFF00}кикнуть с сервера {FFFFFF}ютубера {FFFF00}%s[%d] {FFFFFF}и потратить {FFFF00}1000 {FFFFFF}донат-рублей?",
+				        "їRealmente deseas {FFFF00}expulsar del servidor {FFFFFF}al YouTuber {FFFF00}%s[%d] {FFFFFF}y gastar {FFFF00}1000 {FFFFFF}rublos donados?",
 				        GetPlayerNameEx(to_player),
 				        to_player
 				        );
-		
-				       Dialog(playerid, DIALOG_PROMO_YT_KICK, DIALOG_STYLE_MSGBOX, "{FF6347}KNYAZEV MOBILE {FFFFFF}| Подарок ютуберу", fmt_text, "Да", "Назад");
+
+				       Dialog(playerid, DIALOG_PROMO_YT_KICK, DIALOG_STYLE_MSGBOX, "{FF6347}KNYAZEV MOBILE {FFFFFF}| Regalo para YouTuber", fmt_text, "Sн", "Atrбs");
 					}
 				}
 			}
@@ -13891,8 +14019,8 @@ if(dialogid == 19986)
 			{
 			    if(response)
 			    {
-					SendClientMessage(playerid, 0x3399FFFF, "{ffff00}| {ffffff}Место поиска предметов отмечено на вашем GPS");
-					ShowNewNotification(playerid, 3, 5, 1, 10, "Вы успешно арендовали лодку", "ОК");
+					SendClientMessage(playerid, 0x3399FFFF, "{ffff00}| {ffffff}El lugar de bъsqueda de objetos ha sido marcado en tu GPS");
+					ShowNewNotification(playerid, 3, 5, 1, 10, "Has alquilado exitosamente el bote", "OK");
 					new Rndm = random(sizeof(RandomSpawnsV));
 					new vodolazcar = random(sizeof(vodolazboad));
 					SetPlayerCheckpoint(playerid, 1665.197021,148.368728,1.411806, 5.0);
@@ -13903,9 +14031,9 @@ if(dialogid == 19986)
 				    return 1;
 				}
 			}
-			
-			
-	            
+
+
+
    			case DLG_SETADMIN:
 			{
     			if(!response)
@@ -13916,23 +14044,23 @@ if(dialogid == 19986)
         			return true;
 
     			if(id_player == INVALID_PLAYER_ID || !IsPlayerLogged(id_player) || id_player == playerid)
-        			return SendClientMessage(playerid, 0x999999FF, "Такого игрока нет!");
+        			return SendClientMessage(playerid, 0x999999FF, "ЎEse jugador no existe!");
 
     			if(GetPlayerAdminEx(id_player))
-        			return SendClientMessage(playerid, 0x999999FF, "Игрок уже стоит на посту администратора");
+        			return SendClientMessage(playerid, 0x999999FF, "El jugador ya tiene el cargo de administrador");
 
     			new string[128];
-    			format(string, sizeof string, "Главная администрация %s[%d] поставила вас на пост администратора",
+    			format(string, sizeof string, "La administraciуn principal %s[%d] te ha nombrado administrador",
         			GetPlayerNameEx(playerid), playerid
     			);
     			SendClientMessage(id_player, 0xFF5533FF, string);
 
-    			format(string, sizeof string, "[A] Администратор %s[%d] поставил %s[%d] на пост администратора",
+    			format(string, sizeof string, "[A] El administrador %s[%d] ha nombrado a %s[%d] como administrador",
         			GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id_player), id_player
     			);
    				SendMessageToAdmins(string, 0xFF5533FF);
 
-    			format(string, sizeof string, "Поставил %s[acc:%d] на пост администратора",
+    			format(string, sizeof string, "Nombrу a %s[acc:%d] como administrador",
         			GetPlayerNameEx(id_player), GetPlayerAccountID(id_player)
     			);
     			SendLog(playerid, LOG_TYPE_SUPERADMIN_ACTION, string);
@@ -13957,7 +14085,7 @@ if(dialogid == 19986)
 
                 if(!(-1 <= color1 <= 128))
                 {
-                    SendClientMessage(playerid, 0xCECECEFF, "Цвет транспорт от 0 до 255");
+                    SendClientMessage(playerid, 0xCECECEFF, "El color del vehнculo debe estar entre 0 y 128");
                     new all_colors_str[1808], color_str[15];
 
                     for(new idxx; idxx < 128; idxx ++)
@@ -13966,16 +14094,16 @@ if(dialogid == 19986)
                         strcat(all_colors_str, color_str);
                         if(!(idxx % 10)) strcat(all_colors_str, "\n");
                     }
-                    strcat(all_colors_str,"\n{FFFFFF}Введите число в окошко ниже \nПример: 10\nСтоимость покраски {ffff00}5000{ffffff} рублей");
-                    ShowPlayerDialog(playerid, 9873, DIALOG_STYLE_INPUT,""SERVER"Перекраска кузова",
+                    strcat(all_colors_str,"\n{FFFFFF}Introduce un nъmero en el campo inferior \nEjemplo: 10\nEl costo de la pintura es de {ffff00}5000{ffffff} rublos");
+                    ShowPlayerDialog(playerid, 9873, DIALOG_STYLE_INPUT,""SERVER"Pintura de carrocerнa",
                     all_colors_str,
-                    "Покрасить", "Отмена");
+                    "Pintar", "Cancelar");
 
                     return true;
                 }
                 SetOwnableCarData(GetPlayerOwnableCar(playerid), OC_COLOR_1, color1);
                 ChangeVehicleColor(GetPlayerOwnableCar(playerid), color1, GetOwnableCarData(GetPlayerOwnableCar(playerid), OC_COLOR_2));
-                GivePlayerMoneyEx(playerid, -5000, "покраска", true, true);
+                GivePlayerMoneyEx(playerid, -5000, "pintura", true, true);
 
                 //mysql_format(connects, fmt_text, sizeof fmt_text, "UPDATE ownable_cars SET color_1='%d' WHERE id='%d' LIMIT 1", color1, idx);
                 //mysql_query(connects, fmt_text, false);
@@ -13988,7 +14116,7 @@ if(dialogid == 19986)
             }
             else
 			{
-				SendClientMessage(playerid, 0xCECECEFF, ""USC"У вас недостаточно средств для покупки покраски!");
+				SendClientMessage(playerid, 0xCECECEFF, ""USC"No tienes suficiente dinero para comprar la pintura!");
 				ShowTuneShowPlayerDialog(playerid);
 			}
         }
@@ -14007,7 +14135,7 @@ if(dialogid == 19986)
 
                 if(!(-1 <= color2 <= 128))
                 {
-                    SendClientMessage(playerid, 0xCECECEFF, "Цвет транспорт от 0 до 255");
+                    SendClientMessage(playerid, 0xCECECEFF, "El color del vehнculo debe estar entre 0 y 128");
                     new all_colors_str[1808], color_str[15];
 
                     for(new idxx; idxx < 128; idxx ++)
@@ -14016,31 +14144,31 @@ if(dialogid == 19986)
                         strcat(all_colors_str, color_str);
                         if(!(idxx % 10)) strcat(all_colors_str, "\n");
                     }
-                    strcat(all_colors_str,"\n{FFFFFF}Введите число в окошко ниже \nПример: 10\nСтоимость покраски {ffff00}5000{ffffff} рублей");
-                    ShowPlayerDialog(playerid, 9874, DIALOG_STYLE_INPUT,""SERVER"Перекраска колёс",
+                    strcat(all_colors_str,"\n{FFFFFF}Introduce un nъmero en el campo inferior \nEjemplo: 10\nEl costo de la pintura es de {ffff00}5000{ffffff} rublos");
+                    ShowPlayerDialog(playerid, 9874, DIALOG_STYLE_INPUT,""SERVER"Pintura de ruedas",
                     all_colors_str,
-                    "Покрасить", "Отмена");
+                    "Pintar", "Cancelar");
 
                     return true;
                 }
     			SetOwnableCarData(GetPlayerOwnableCar(playerid), OC_COLOR_2, color2);
                 ChangeVehicleColor(GetPlayerOwnableCar(playerid), GetOwnableCarData(GetPlayerOwnableCar(playerid), OC_COLOR_1), color2);
 
-                GivePlayerMoneyEx(playerid, -5000, "покраска", true, true);
+                GivePlayerMoneyEx(playerid, -5000, "pintura", true, true);
 
                 mysql_format(mysql, fmt_text, sizeof fmt_text, "UPDATE ownable_cars SET color_2='%d'  WHERE id='%d' LIMIT 1", color2, idx);
 				mysql_query(mysql, fmt_text, false);
-				
+
 				SetCameraBehindPlayer(playerid);
 				ShowTuneShowPlayerDialog(playerid);
             }
             else
 			{
-				SendClientMessage(playerid, 0xCECECEFF, ""USC"У вас недостаточно средств для покупки покраски!");
+				SendClientMessage(playerid, 0xCECECEFF, ""USC"No tienes suficiente dinero para comprar la pintura!");
 				ShowTuneShowPlayerDialog(playerid);
 			}
         }
-	
+
 	    case 9892:
 			{
 			    if(!response) return ShowTuneShowPlayerDialog(playerid);
@@ -14050,33 +14178,33 @@ if(dialogid == 19986)
 				{
 				    case 0:
 						{
-							AddVehicleComponent(GetPlayerOwnableCar(playerid), Nitro[0][0]), SendClientMessage(playerid, COLOR_WHITE, !""SC"Нитро X2 успешно установлено");
+							AddVehicleComponent(GetPlayerOwnableCar(playerid), Nitro[0][0]), SendClientMessage(playerid, COLOR_WHITE, !""SC"ЎNitro X2 instalado con йxito!");
                             mysql_format(mysql, fmt_text, sizeof fmt_text, "UPDATE ownable_cars SET nitro='1'  WHERE id='%d' LIMIT 1", idx);
 							mysql_query(mysql, fmt_text, false);
-							GivePlayerMoneyEx(playerid, -5000, "нитро", true, true);
+							GivePlayerMoneyEx(playerid, -5000, "nitro", true, true);
 						}
 					case 1:
 						{
-							AddVehicleComponent(GetPlayerOwnableCar(playerid), Nitro[1][0]), SendClientMessage(playerid, COLOR_WHITE, !""SC"Нитро X5 успешно установлено");
+							AddVehicleComponent(GetPlayerOwnableCar(playerid), Nitro[1][0]), SendClientMessage(playerid, COLOR_WHITE, !""SC"ЎNitro X5 instalado con йxito!");
                             mysql_format(mysql, fmt_text, sizeof fmt_text, "UPDATE ownable_cars SET nitro='2'  WHERE id='%d' LIMIT 1", idx);
 							mysql_query(mysql, fmt_text, false);
-							GivePlayerMoneyEx(playerid, -10000, "нитро", true, true);
+							GivePlayerMoneyEx(playerid, -10000, "nitro", true, true);
 						}
 				    case 2:
 						{
-							AddVehicleComponent(GetPlayerOwnableCar(playerid), Nitro[2][0]), SendClientMessage(playerid, COLOR_WHITE, !""SC"Нитро X10 успешно установлено");
+							AddVehicleComponent(GetPlayerOwnableCar(playerid), Nitro[2][0]), SendClientMessage(playerid, COLOR_WHITE, !""SC"ЎNitro X10 instalado con йxito!");
                             mysql_format(mysql, fmt_text, sizeof fmt_text, "UPDATE ownable_cars SET nitro='3'  WHERE id='%d' LIMIT 1", idx);
 							mysql_query(mysql, fmt_text, false);
-							GivePlayerMoneyEx(playerid, -15000, "нитро", true, true);
+							GivePlayerMoneyEx(playerid, -15000, "nitro", true, true);
 						}
                     case 3:
 						{
-							RemoveVehicleComponent(GetPlayerOwnableCar(playerid), Nitro[0][0]), SendClientMessage(playerid, COLOR_WHITE, !""SC"Нитро успешно удалено");
+							RemoveVehicleComponent(GetPlayerOwnableCar(playerid), Nitro[0][0]), SendClientMessage(playerid, COLOR_WHITE, !""SC"ЎNitro eliminado con йxito!");
 							RemoveVehicleComponent(GetPlayerOwnableCar(playerid), Nitro[1][0]);
 							RemoveVehicleComponent(GetPlayerOwnableCar(playerid), Nitro[2][0]);
                             mysql_format(mysql, fmt_text, sizeof fmt_text, "UPDATE ownable_cars SET nitro='0'  WHERE id='%d' LIMIT 1", idx);
 							mysql_query(mysql, fmt_text, false);
-							GivePlayerMoneyEx(playerid, -1000, "нитро", true, true);
+							GivePlayerMoneyEx(playerid, -1000, "nitro", true, true);
 						}
 				}
 				ShowTuneShowPlayerDialog(playerid);
@@ -14097,10 +14225,10 @@ if(dialogid == 19986)
 						strcat(stringer, stringer1);
 						if(!(idx % 10)) strcat(stringer, "\n");
 						}
-						strcat(stringer,"\n{FFFFFF}Введите число в окошко ниже \nПример: 10");
-						ShowPlayerDialog(playerid, 9873, DIALOG_STYLE_INPUT, !""SERVER"Перекраска кузова",
+						strcat(stringer,"\n{FFFFFF}Introduce un nъmero en el campo inferior \nEjemplo: 10");
+						ShowPlayerDialog(playerid, 9873, DIALOG_STYLE_INPUT, !""SERVER"Pintura de carrocerнa",
 						stringer,
-						!"Покрасить", !"Отмена");
+						!"Pintar", !"Cancelar");
 				    }
 				    case 1:
 				    {
@@ -14113,10 +14241,10 @@ if(dialogid == 19986)
 						strcat(stringer, stringer1);
 						if(!(idx % 10)) strcat(stringer, "\n");
 						}
-						strcat(stringer,"\n{FFFFFF}Введите число в окошко ниже \nПример: 10");
-						ShowPlayerDialog(playerid, 9874, DIALOG_STYLE_INPUT, ""SERVER"Перекраска колёс",
+						strcat(stringer,"\n{FFFFFF}Introduce un nъmero en el campo inferior \nEjemplo: 10");
+						ShowPlayerDialog(playerid, 9874, DIALOG_STYLE_INPUT, ""SERVER"Pintura de ruedas",
 						stringer,
-						"Покрасить", "Отмена");
+						"Pintar", "Cancelar");
 				    }
 
 					}
@@ -14140,56 +14268,56 @@ if(dialogid == 19986)
 	                switch(listitem)
 	                {
 	                case 0:
-	                    {
-	                        SetVehicleLightsColors(vehicleid, 255, 0, 0); //Red
-	                        mysql_format(mysql, fmt_text, sizeof fmt_text, "UPDATE ownable_cars SET fars='1'  WHERE id='%d' LIMIT 1", idx);
-							mysql_query(mysql, fmt_text, false);
-							GivePlayerMoneyEx(playerid, -5000, "фары", true, true), Send(playerid, -1, ""SC"Вы успешно купили изменение цвета фар!");
-	                    }
-	                case 1:
-	                    {
-	                        SetVehicleLightsColors(vehicleid, 0, 255, 0); //Green
-	                        mysql_format(mysql, fmt_text, sizeof fmt_text, "UPDATE ownable_cars SET fars='2'  WHERE id='%d' LIMIT 1", idx);
-							mysql_query(mysql, fmt_text, false);
-							GivePlayerMoneyEx(playerid, -5000, "фары", true, true), Send(playerid, -1, ""SC"Вы успешно купили изменение цвета фар!");
-	                    }
-	                case 2:
-	                    {
-	                        SetVehicleLightsColors(vehicleid, 0, 0, 255); //Blue(akцent)
-	                        mysql_format(mysql, fmt_text, sizeof fmt_text, "UPDATE ownable_cars SET fars='3'  WHERE id='%d' LIMIT 1", idx);
-							mysql_query(mysql, fmt_text, false);
-							GivePlayerMoneyEx(playerid, -5000, "фары", true, true), Send(playerid, -1, ""SC"Вы успешно купили изменение цвета фар!");
-	                    }
-	                case 3:
-	                    {
-	                        SetVehicleLightsColors(vehicleid, 255, 0, 132); // Розовый
-	                        mysql_format(mysql, fmt_text, sizeof fmt_text, "UPDATE ownable_cars SET fars='4'  WHERE id='%d' LIMIT 1", idx);
-							mysql_query(mysql, fmt_text, false);
-							GivePlayerMoneyEx(playerid, -5000, "фары", true, true), Send(playerid, -1, ""SC"Вы успешно купили изменение цвета фар!");
-	                    }
-	                case 4:
-	                    {
-	                        SetVehicleLightsColors(vehicleid, 255, 191, 0); //Yeloww
-	                        mysql_format(mysql, fmt_text, sizeof fmt_text, "UPDATE ownable_cars SET fars='5'  WHERE id='%d' LIMIT 1", idx);
-							mysql_query(mysql, fmt_text, false);
-							GivePlayerMoneyEx(playerid, -5000, "фары", true, true), Send(playerid, -1, ""SC"Вы успешно купили изменение цвета фар!");
-	                    }
-	                case 5:
-	                    {
-	                        SetVehicleLightsColors(vehicleid, 255, 102, 0); //Orange
-	                        mysql_format(mysql, fmt_text, sizeof fmt_text, "UPDATE ownable_cars SET fars='6'  WHERE id='%d' LIMIT 1", idx);
-							mysql_query(mysql, fmt_text, false);
-							GivePlayerMoneyEx(playerid, -5000, "фары", true, true), Send(playerid, -1, ""SC"Вы успешно купили изменение цвета фар!");
-	                    }
-                    case 6:
-	                    {
-	                        SetVehicleLightsColors(vehicleid, 255, 255, 254); //White
-	                        mysql_format(mysql, fmt_text, sizeof fmt_text, "UPDATE ownable_cars SET fars='0'  WHERE id='%d' LIMIT 1", idx);
-							mysql_query(mysql, fmt_text, false);
-							GivePlayerMoneyEx(playerid, -5000, "фары", true, true), Send(playerid, -1, ""SC"Вы успешно купили изменение цвета фар!");
-	                    }
-	                }
-	            }
+                    {
+                        SetVehicleLightsColors(vehicleid, 255, 0, 0); //Rojo
+                        mysql_format(mysql, fmt_text, sizeof fmt_text, "UPDATE ownable_cars SET fars='1'  WHERE id='%d' LIMIT 1", idx);
+						mysql_query(mysql, fmt_text, false);
+						GivePlayerMoneyEx(playerid, -5000, "faros", true, true), Send(playerid, -1, ""SC"ЎHas comprado con йxito el cambio de color de faros!");
+                    }
+                case 1:
+                    {
+                        SetVehicleLightsColors(vehicleid, 0, 255, 0); //Verde
+                        mysql_format(mysql, fmt_text, sizeof fmt_text, "UPDATE ownable_cars SET fars='2'  WHERE id='%d' LIMIT 1", idx);
+						mysql_query(mysql, fmt_text, false);
+						GivePlayerMoneyEx(playerid, -5000, "faros", true, true), Send(playerid, -1, ""SC"ЎHas comprado con йxito el cambio de color de faros!");
+                    }
+                case 2:
+                    {
+                        SetVehicleLightsColors(vehicleid, 0, 0, 255); //Azul (acentuado)
+                        mysql_format(mysql, fmt_text, sizeof fmt_text, "UPDATE ownable_cars SET fars='3'  WHERE id='%d' LIMIT 1", idx);
+						mysql_query(mysql, fmt_text, false);
+						GivePlayerMoneyEx(playerid, -5000, "faros", true, true), Send(playerid, -1, ""SC"ЎHas comprado con йxito el cambio de color de faros!");
+                    }
+                case 3:
+                    {
+                        SetVehicleLightsColors(vehicleid, 255, 0, 132); //Rosa
+                        mysql_format(mysql, fmt_text, sizeof fmt_text, "UPDATE ownable_cars SET fars='4'  WHERE id='%d' LIMIT 1", idx);
+						mysql_query(mysql, fmt_text, false);
+						GivePlayerMoneyEx(playerid, -5000, "faros", true, true), Send(playerid, -1, ""SC"ЎHas comprado con йxito el cambio de color de faros!");
+                    }
+                case 4:
+                    {
+                        SetVehicleLightsColors(vehicleid, 255, 191, 0); //Amarillo
+                        mysql_format(mysql, fmt_text, sizeof fmt_text, "UPDATE ownable_cars SET fars='5'  WHERE id='%d' LIMIT 1", idx);
+						mysql_query(mysql, fmt_text, false);
+						GivePlayerMoneyEx(playerid, -5000, "faros", true, true), Send(playerid, -1, ""SC"ЎHas comprado con йxito el cambio de color de faros!");
+                    }
+                case 5:
+                    {
+                        SetVehicleLightsColors(vehicleid, 255, 102, 0); //Naranja
+                        mysql_format(mysql, fmt_text, sizeof fmt_text, "UPDATE ownable_cars SET fars='6'  WHERE id='%d' LIMIT 1", idx);
+						mysql_query(mysql, fmt_text, false);
+						GivePlayerMoneyEx(playerid, -5000, "faros", true, true), Send(playerid, -1, ""SC"ЎHas comprado con йxito el cambio de color de faros!");
+                    }
+                case 6:
+                    {
+                        SetVehicleLightsColors(vehicleid, 255, 255, 254); //Blanco
+                        mysql_format(mysql, fmt_text, sizeof fmt_text, "UPDATE ownable_cars SET fars='0'  WHERE id='%d' LIMIT 1", idx);
+						mysql_query(mysql, fmt_text, false);
+						GivePlayerMoneyEx(playerid, -5000, "faros", true, true), Send(playerid, -1, ""SC"ЎHas comprado con йxito el cambio de color de faros!");
+                    }
+                }
+            }
 	            else ShowTuneShowPlayerDialog(playerid);
 	        } //Закрывная
 
@@ -14209,28 +14337,28 @@ if(dialogid == 19986)
 	                switch(listitem)
 	                {
 	                case 0:
-	                    {
-	                        AddVehicleComponent(veh, 1073);
-	                        mysql_format(mysql, fmt_text, sizeof fmt_text, "UPDATE ownable_cars SET diski='1'  WHERE id='%d' LIMIT 1", idx);
-							mysql_query(mysql, fmt_text, false);
-							GivePlayerMoneyEx(playerid, -2000, "диски", true, true), Send(playerid, -1, ""SC"Вы успешно купили новые диски!");
-	                    }
-	                case 1:
-	                    {
-	                        AddVehicleComponent(veh, 1074);
-                         	mysql_format(mysql, fmt_text, sizeof fmt_text, "UPDATE ownable_cars SET diski='2'  WHERE id='%d' LIMIT 1", idx);
-							mysql_query(mysql, fmt_text, false);
-							GivePlayerMoneyEx(playerid, -2000, "диски", true, true), Send(playerid, -1, ""SC"Вы успешно купили новые диски!");
-	                    }
-	                case 2:
-	                    {
-	                        AddVehicleComponent(veh, 1075);
-                         	mysql_format(mysql, fmt_text, sizeof fmt_text, "UPDATE ownable_cars SET diski='3'  WHERE id='%d' LIMIT 1", idx);
-							mysql_query(mysql, fmt_text, false);
-							GivePlayerMoneyEx(playerid, -2000, "диски", true, true), Send(playerid, -1, ""SC"Вы успешно купили новые диски!");
-	                    }
-	                }
-	            }
+                    {
+                        AddVehicleComponent(veh, 1073);
+                        mysql_format(mysql, fmt_text, sizeof fmt_text, "UPDATE ownable_cars SET diski='1'  WHERE id='%d' LIMIT 1", idx);
+						mysql_query(mysql, fmt_text, false);
+						GivePlayerMoneyEx(playerid, -2000, "discos", true, true), Send(playerid, -1, ""SC"ЎHas comprado con йxito nuevas llantas!");
+                    }
+                case 1:
+                    {
+                        AddVehicleComponent(veh, 1074);
+                        mysql_format(mysql, fmt_text, sizeof fmt_text, "UPDATE ownable_cars SET diski='2'  WHERE id='%d' LIMIT 1", idx);
+						mysql_query(mysql, fmt_text, false);
+						GivePlayerMoneyEx(playerid, -2000, "discos", true, true), Send(playerid, -1, ""SC"ЎHas comprado con йxito nuevas llantas!");
+                    }
+                case 2:
+                    {
+                        AddVehicleComponent(veh, 1075);
+                        mysql_format(mysql, fmt_text, sizeof fmt_text, "UPDATE ownable_cars SET diski='3'  WHERE id='%d' LIMIT 1", idx);
+						mysql_query(mysql, fmt_text, false);
+						GivePlayerMoneyEx(playerid, -2000, "discos", true, true), Send(playerid, -1, ""SC"ЎHas comprado con йxito nuevas llantas!");
+                    }
+                }
+            }
 	            else ShowTuneShowPlayerDialog(playerid);
 	        } //Закрывная
 
@@ -14306,31 +14434,31 @@ if(dialogid == 19986)
 	                switch(listitem)
 	                {
 	                case 0:
-	                    {
-	                        Dialog(playerid, 9893, DIALOG_STYLE_LIST, !""SERVER"Перекраска элементов", !"1. Перекрасить кузов\t{ffff00}\t5000{ffffff} P\n2. Перекрасить колёса\t{ffff00}\t5000{ffffff} P", !"Далее", !"Назад");
-	                    }
-	                case 1:
-	                    {
-							Dialog(playerid, 9892, DIALOG_STYLE_LIST, !""SERVER"Установка нитро", !"1. Nitro X2\t{ffff00}\t5000{ffffff} P\n2. Nitro X5\t{ffff00}\t10000{ffffff} P\n3. Nitro X10\t{ffff00}\t15000{ffffff} P\n4. Удалить\t{ffff00}\t1000{ffffff} P", !"Установить", !"Назад");
-	                    }
-	                case 2:
-	                    {
-							Dialog(playerid, 17188, DIALOG_STYLE_LIST, !""SERVER"Установка цвета фар", !"1. Красный\t{ffff00}\t5000{ffffff} P\n2. Зелёный\t{ffff00}\t5000{ffffff} P\n3. Синий\t{ffff00}\t5000{ffffff} P\n4. Розовый\t{ffff00}\t5000{ffffff} P\n5. Желтый\t{ffff00}\t5000{ffffff} P\n6. Оранжевый\t{ffff00}\t5000{ffffff} P\n7. Белый\t{ffff00}\t5000{ffffff} P", !"Установить", !"Назад");
-	                    }
-	                case 3:
-	                    {
-							Dialog(playerid, 17171, DIALOG_STYLE_LIST, !""SERVER"Установка дисков", !"1. 1\t{ffff00}\t2000{ffffff} P\n2. 2\t{ffff00}\t2000{ffffff} P\n3. 3\t{ffff00}\t2000{ffffff} P", !"Установить", !"Назад");
-	                    }
-	                case 4:
-	                    {
-							SetVehicleWheelSize(vehicleid, 0.8);
-							ShowTuneShowPlayerDialog(playerid);
-	                    }
-                    case 5:
-	                    {
-							Dialog(playerid, 17172, DIALOG_STYLE_LIST, !""SERVER"Установка лаунч-контроля", !"1. Установить\t{ffff00}\t20000{ffffff} P\n2. Удалить\t{ffff00}\t1000{ffffff} P", !"Далее", !"Назад");
-	                    }
-	                }
+                    {
+                        Dialog(playerid, 9893, DIALOG_STYLE_LIST, !""SERVER"Pintura de elementos", !"1. Pintar carrocerнa\t{ffff00}\t5000{ffffff} P\n2. Pintar ruedas\t{ffff00}\t5000{ffffff} P", !"Continuar", !"Atrбs");
+                    }
+                case 1:
+                    {
+                        Dialog(playerid, 9892, DIALOG_STYLE_LIST, !""SERVER"Instalaciуn de nitro", !"1. Nitro X2\t{ffff00}\t5000{ffffff} P\n2. Nitro X5\t{ffff00}\t10000{ffffff} P\n3. Nitro X10\t{ffff00}\t15000{ffffff} P\n4. Eliminar\t{ffff00}\t1000{ffffff} P", !"Instalar", !"Atrбs");
+                    }
+                case 2:
+                    {
+                        Dialog(playerid, 17188, DIALOG_STYLE_LIST, !""SERVER"Instalaciуn de color de faros", !"1. Rojo\t{ffff00}\t5000{ffffff} P\n2. Verde\t{ffff00}\t5000{ffffff} P\n3. Azul\t{ffff00}\t5000{ffffff} P\n4. Rosa\t{ffff00}\t5000{ffffff} P\n5. Amarillo\t{ffff00}\t5000{ffffff} P\n6. Naranja\t{ffff00}\t5000{ffffff} P\n7. Blanco\t{ffff00}\t5000{ffffff} P", !"Instalar", !"Atrбs");
+                    }
+                case 3:
+                    {
+                        Dialog(playerid, 17171, DIALOG_STYLE_LIST, !""SERVER"Instalaciуn de llantas", !"1. 1\t{ffff00}\t2000{ffffff} P\n2. 2\t{ffff00}\t2000{ffffff} P\n3. 3\t{ffff00}\t2000{ffffff} P", !"Instalar", !"Atrбs");
+                    }
+                case 4:
+                    {
+                        SetVehicleWheelSize(vehicleid, 0.8);
+                        ShowTuneShowPlayerDialog(playerid);
+                    }
+                case 5:
+                    {
+                        Dialog(playerid, 17172, DIALOG_STYLE_LIST, !""SERVER"Instalaciуn de control de lanzamiento", !"1. Instalar\t{ffff00}\t20000{ffffff} P\n2. Eliminar\t{ffff00}\t1000{ffffff} P", !"Continuar", !"Atrбs");
+                    }
+                }
 	/*
 
 	      Угол калёс - SetVehicleWheelAngle(vehicleid, 1, 25);
@@ -14397,14 +14525,14 @@ if(dialogid == 19986)
 			 		case 0:
 			 		{
 			   			new fmt_text[600];
-	
-   		   			    Dialog(playerid, DIALOG_REPORT_CLAIM, DIALOG_STYLE_INPUT, "{FF6347}"SERVER_NAME" {ffffff}| Жалобa", "Для того, чтобы отправить свою жалобу администрации\nсервера - просто введите ее в диалоговое поле ниже.\n\nПросьба корректно формулировать и излагать свои мысли,\nчтобы администрация смогла полностью понять суть\nпроблнмы и максимально быстро среагировать. Не\nзабывайте о правилах этики, а также првилах сервера.", "Готово", "Назад");
+
+   		   			    Dialog(playerid, DIALOG_REPORT_CLAIM, DIALOG_STYLE_INPUT, "{FF6347}"SERVER_NAME" {ffffff}| Reclamaciуn", "Para enviar tu queja a la administraciуn del servidor,\n simplemente escrнbela en el campo de diбlogo inferior.\n\nTe pedimos que formules y expreses tus ideas correctamente,\npara que la administraciуn pueda entender completamente la esencia\ndel problema y reaccionar lo mбs rбpido posible. No\nolvides las normas de etiqueta, asн como las reglas del servidor.", "Listo", "Atrбs");
 			   			return 1;
 					}
 					case 1:
 					{
 			    		new fmt_text[600];
-   		   			    Dialog(playerid, DIALOG_ASK_CLAIM, DIALOG_STYLE_INPUT, "{FF6347}"SERVER_NAME" {ffffff}| Вопрос", "Для того, чтобы отправить свой вопрос помощникам сервера - просто\nвведите его в диалоговое поле ниже.\n\nПожалуйста, убедительная просьба, прежде чем отправить свой\nвопрос - постарайтесь четко и понятно его сформулировать. Не\nзабывайте о правилах этики, а также правилах сервера.", "Готово", "Назад");
+   		   			    Dialog(playerid, DIALOG_ASK_CLAIM, DIALOG_STYLE_INPUT, "{FF6347}"SERVER_NAME" {ffffff}| Pregunta", "Para enviar tu pregunta a los ayudantes del servidor, simplemente\nescrнbela en el campo de diбlogo inferior.\n\nPor favor, te rogamos encarecidamente que, antes de enviar tu\npregunta, la formules de forma clara y comprensible. No\nolvides las normas de etiqueta, asн como las reglas del servidor.", "Listo", "Atrбs");
 			   			return 1;
 					}
 				}
@@ -14415,20 +14543,20 @@ if(dialogid == 19986)
 	    {
 	        if (!response)
 			{
-			
+
 			    if(gettime() < AntiSpamReport[playerid])
-                  return ShowNewNotification(playerid, 2, 5, 1, 10, "Использовать репорт можно раз в 2 минуты", "ОК");
-    
+                  return ShowNewNotification(playerid, 2, 5, 1, 10, "Puedes usar el reporte una vez cada 2 minutos", "OK");
+
                 AntiSpamReport[playerid] = gettime() + 120;
-			    
+
                 Dialog
                 (
                     playerid, DIALOG_REPORT_SELECTOR, DIALOG_STYLE_LIST,
-                    "{FF6347}"SERVER_NAME" {ffffff}| Связь",
-	                "{FF0000}#1 {FFFFFF}Связь с администрацией {FF0000}(жалоба)\t\t\t{808080}нажмите для взаимодействия\n\
-	                {FF0000}#2 {FFFFFF}Связь с помощниками {FF0000}(вопрос)\t\t\t{808080}нажмите для взаимодействия",
-	                "Выбрать",
-	                "Закрыть"
+                    "{FF6347}"SERVER_NAME" {ffffff}| Contacto",
+	                "{FF0000}#1 {FFFFFF}Contacto con la administraciуn {FF0000}(reclamaciуn)\t\t\t{808080}haz clic para interactuar\n\
+	                {FF0000}#2 {FFFFFF}Contacto con los ayudantes {FF0000}(pregunta)\t\t\t{808080}haz clic para interactuar",
+	                "Seleccionar",
+	                "Cerrar"
                 );
 	            return 1;
 			}
@@ -14436,10 +14564,10 @@ if(dialogid == 19986)
             {
                 if (strlen (inputtext) > 500)
                 {
-                    SendClientMessage(playerid, -1, "Максимальное количество символов 500");
-                    
+                    SendClientMessage(playerid, -1, "El nъmero mбximo de caracteres es 500");
+
                 }
-				
+
 				if (strlen (inputtext) == 0)
                 {
                     return 1;
@@ -14450,35 +14578,35 @@ if(dialogid == 19986)
 
                 new fmt_text[600];
 
-                
-			    
-				
-				format(fmt_text, sizeof fmt_text, "{008000}[R]: Жалоба от %s[%d]: {FFD700}%s", GetPlayerNameEx(playerid), playerid, inputtext);
+
+
+
+				format(fmt_text, sizeof fmt_text, "{008000}[R]: Reclamaciуn de %s[%d]: {FFD700}%s", GetPlayerNameEx(playerid), playerid, inputtext);
 				SendMessageToAdmins(fmt_text, 0xFFFFFFFF);
-	
-				SendClientMessage(playerid, -1, ""SC"Ваша жалоба была отправлена администрации сервера, ожидайте ответа.");
+
+				SendClientMessage(playerid, -1, ""SC"Tu reclamaciуn ha sido enviada a la administraciуn del servidor, espera una respuesta.");
 				return 1;
-            }			
+            }
 		}
-		
+
 	if(dialogid == DIALOG_ASK_CLAIM)
 	    {
 	        if (!response)
 			{
-			    
+
                 if(gettime() < AntiSpamReport[playerid])
-                  return ShowNewNotification(playerid, 2, 5, 1, 10, "Использовать репорт можно раз в 2 минуты", "ОК");
-    
-                AntiSpamReport[playerid] = gettime() + 120;			
+                  return ShowNewNotification(playerid, 2, 5, 1, 10, "Puedes usar el reporte una vez cada 2 minutos", "OK");
+
+                AntiSpamReport[playerid] = gettime() + 120;
 
                 Dialog
                 (
                     playerid, DIALOG_REPORT_SELECTOR, DIALOG_STYLE_LIST,
-                    "{FF6347}"SERVER_NAME" {ffffff}| Связь",
-	                "{FF0000}#1 {FFFFFF}Связь с администрацией {FF0000}(жалоба)\t\t\t{808080}нажмите для взаимодействия\n\
-	                {FF0000}#2 {FFFFFF}Связь с помощниками {FF0000}(вопрос)\t\t\t{808080}нажмите для взаимодействия",
-	                "Выбрать",
-	                "Закрыть"
+                    "{FF6347}"SERVER_NAME" {ffffff}| Contacto",
+	                "{FF0000}#1 {FFFFFF}Contacto con la administraciуn {FF0000}(reclamaciуn)\t\t\t{808080}haz clic para interactuar\n\
+	                {FF0000}#2 {FFFFFF}Contacto con los ayudantes {FF0000}(pregunta)\t\t\t{808080}haz clic para interactuar",
+	                "Seleccionar",
+	                "Cerrar"
                 );
 	            return 1;
 			}
@@ -14486,10 +14614,10 @@ if(dialogid == 19986)
             {
                 if (strlen (inputtext) > 500)
                 {
-                    SendClientMessage(playerid, -1, "Максимальное количество символов 500");
-                    
+                    SendClientMessage(playerid, -1, "El nъmero mбximo de caracteres es 500");
+
                 }
-				
+
 				if (strlen (inputtext) == 0)
                 {
                     return 1;
@@ -14500,19 +14628,19 @@ if(dialogid == 19986)
 
                 new fmt_text[600];
 
-                
-			    
-				
-				format(fmt_text, sizeof fmt_text, "{008000}[H]: Вопрос от %s[%d]: {FFD700}%s", GetPlayerNameEx(playerid), playerid, inputtext);
+
+
+
+				format(fmt_text, sizeof fmt_text, "{008000}[H]: Pregunta de %s[%d]: {FFD700}%s", GetPlayerNameEx(playerid), playerid, inputtext);
 				SendMessageToAdmins(fmt_text, 0xFFFFFFFF);
-				
-				format(fmt_text, sizeof fmt_text, "{008000}[H]: Вопрос от %s[%d]: {FFD700}%s", GetPlayerNameEx(playerid), playerid, inputtext);
-				SendMessageToHelpers(fmt_text, 0xFFFFFFFF);				
-	
-				SendClientMessage(playerid, -1, ""SC"Вы отправили свой вопрос для агентов поддержки сервера, ожидайте ответа.");
+
+				format(fmt_text, sizeof fmt_text, "{008000}[H]: Pregunta de %s[%d]: {FFD700}%s", GetPlayerNameEx(playerid), playerid, inputtext);
+				SendMessageToHelpers(fmt_text, 0xFFFFFFFF);
+
+				SendClientMessage(playerid, -1, ""SC"Has enviado tu pregunta a los agentes de soporte del servidor, espera una respuesta.");
 				return 1;
-            }			
-		}   
+            }
+		}
 	    
 
     if(dialogid == 8654)
@@ -14521,7 +14649,7 @@ if(dialogid == 19986)
 	    {
 	        cargo[playerid] = CreateVehicle(584, 2353.493652, 1969.504028, 15.956883, 187.914962, 1, 1, 0, 0);
 	        SetPVarInt(playerid, "cargosp", 1);
-			return SendClientMessage(playerid, -1, "{ffff00}|{ffffff} Ваш прицеп был успешно загружен! Подцепите его к своей фуре, подъехав к нему");
+			return SendClientMessage(playerid, -1, "{ffff00}|{ffffff} ЎTu remolque fue cargado con йxito! Engбnchalo a tu camiуn acercбndote a йl");
 	    }
 	}
 	if(dialogid == 8652)
@@ -14537,7 +14665,7 @@ if(dialogid == 19986)
 		{
 			SetPlayerData(playerid, P_JOB, 10);
 		}
-		else SendClientMessage(playerid, 0xFF6600FF, "Ошибка сохранения, повторите попытку {FF0000}(equ-code 14)");
+		else SendClientMessage(playerid, 0xFF6600FF, "Error de guardado, intйntalo de nuevo {FF0000}(equ-code 14)");
 		}
 	}
 
@@ -14551,8 +14679,8 @@ if(dialogid == 19986)
 
 		     fura[playerid] = CreateVehicle(403, 2354.685546,1957.061767,15.942543,173.230606, 1, 1, -1, 0);
 		     PutPlayerInVehicle(playerid, fura[vehicleid], 0);
-			 SendClientMessage(playerid, -1, "{ffff00}|{ffffff} Вы успешно взяли фуру!");
-			 SendClientMessage(playerid, -1, "{ffff00}|{ffffff} Используйте {ffff00}/cargo{ffffff} чтобы появился Ваш прицеп");
+			 SendClientMessage(playerid, -1, "{ffff00}|{ffffff} ЎHas tomado con йxito el camiуn!");
+			 SendClientMessage(playerid, -1, "{ffff00}|{ffffff} Usa {ffff00}/cargo{ffffff} para que aparezca tu remolque");
 		     SetPVarInt(playerid, "furavzat", 1);
 		     return 1;
 		}
@@ -14561,7 +14689,7 @@ if(dialogid == 19986)
 		  {
 		    DeletePVar(playerid, "furavzat");
 		    DestroyVehicle(fura[vehicleid]);
-			SendClientMessage(playerid, -1, "{ffff00}|{ffffff} Ваша фура была удалена!");
+			SendClientMessage(playerid, -1, "{ffff00}|{ffffff} ЎTu camiуn ha sido eliminado!");
             return 1;
 		  }
 		  }
@@ -14576,14 +14704,14 @@ if(dialogid == 19986)
 		  if(!GetPVarInt(playerid, "AvtoInk"))
 		  {
 		     Inkasator[playerid] = CreateVehicle(428, 1849.714233,2011.175781,15.879661,93.342414, 1, 1, -1, 0);
-			 SendClientMessage(playerid, -1, "{ffff00}|{ffffff} Вы успешно взяли инкассаторское авто!");
-			 SendClientMessage(playerid, -1, "{ffff00}|{ffffff} Используйте {ffff00}/clist{ffffff} для просмотра списка заказов");
+			 SendClientMessage(playerid, -1, "{ffff00}|{ffffff} ЎHas tomado con йxito el vehнculo de recaudaciуn!");
+			 SendClientMessage(playerid, -1, "{ffff00}|{ffffff} Usa {ffff00}/clist{ffffff} para ver la lista de pedidos");
 		     SetPVarInt(playerid, "AvtoInk", 1);
 		     return 1;
 		  }
 		  else
 		  {
-			SendClientMessage(playerid, -1, "{ff2400}|{ffffff} Вы уже взяли инкассаторское авто!");
+			SendClientMessage(playerid, -1, "{ff2400}|{ffffff} ЎYa has tomado el vehнculo de recaudaciуn!");
             return 1;
 		  }
 
@@ -14593,11 +14721,11 @@ if(dialogid == 19986)
 	{
 	    if(response)
 	    if(listitem == 0) return
-		ShowPlayerDialog(playerid, 8644, DIALOG_STYLE_MSGBOX, "Информация о работе", "Работа инкассатора – очень ответственная и важная работа,\nПоэтому она доступна только с {ffff00}10{FFFFFF} уровня\nВам предстоит развозить денежные средства от одного банка к другому\nПоскольку данная работа довольно опасная, платить вам будут неплохие деньги!\n\n{FFDC33}Руководство:\n{ffff00}/clist {ffffff}– просмотреть список доступных заказов\nЖелаем Вам приятной игры на {ffff00}"SERVER_NAME"!", "ОК", "");
+		ShowPlayerDialog(playerid, 8644, DIALOG_STYLE_MSGBOX, "Informaciуn sobre el trabajo", "El trabajo de recaudador es muy responsable e importante,\npor eso solo estб disponible a partir del nivel {ffff00}10{FFFFFF}.\nTendrбs que transportar dinero de un banco a otro.\nDado que este trabajo es bastante peligroso, te pagarбn una buena cantidad de dinero.\n\n{FFDC33}Guнa:\n{ffff00}/clist {ffffff}– ver la lista de pedidos disponibles\nЎQue disfrutes tu partida en {ffff00}"SERVER_NAME"!", "OK", "");
 
 		if(response)
 	    if(listitem == 1) return
-		ShowPlayerDialog(playerid, 8645, DIALOG_STYLE_MSGBOX, "Начать работу", "Вы действительно хотите начать/закончить работу {FFDC33}инкассатора{FFFFFF}?", "ОК", "Отмена");
+		ShowPlayerDialog(playerid, 8645, DIALOG_STYLE_MSGBOX, "Comenzar trabajo", "їRealmente deseas comenzar/terminar el trabajo de {FFDC33}recaudador{FFFFFF}?", "OK", "Cancelar");
 	}
 
 	if(dialogid == 8645)
@@ -14609,14 +14737,14 @@ if(dialogid == 19986)
 		      {
 		         SetPlayerSkin(playerid, 83);
 				 SetPVarInt(playerid, "Ink", 1);
-				 SendClientMessage(playerid, -1, "{FFDC33}|{FFFFFF} Вы успешно начали рабочий день");
+				 SendClientMessage(playerid, -1, "{FFDC33}|{FFFFFF} Has comenzado con йxito tu jornada laboral");
 				 return 1;
 			   }
 			   else
 			   {
 
                  //SetPlayerSkin(playerid,PlayerInfo[playerid][pChar]);
-				 SendClientMessage(playerid, -1, "{FFDC33}|{FFFFFF} Вы успешно завершили рабочий день");
+				 SendClientMessage(playerid, -1, "{FFDC33}|{FFFFFF} Has finalizado con йxito tu jornada laboral");
 				 DeletePVar(playerid, "Ink");
 				 DeletePVar(playerid, "AvtoInk");
 				 DestroyVehicle(Inkasator[0]);
@@ -14635,8 +14763,8 @@ if(dialogid == 19986)
                 new randomize;
                 randomize = random(sizeof(gInkasator));
                 SetPlayerCheckpoint(playerid, gInkasator[randomize][0], gInkasator[randomize][1], gInkasator[randomize][2], 5.0);
-                SendClientMessage(playerid, COLOR_WHITE, "{FFDC33}| {FFFFFF}Вы успешно начали выполнение заказа");
-                SendClientMessage(playerid, COLOR_WHITE, "{FFDC33}| {FFFFFF}Заберите денежные средства в банке. Местоположение отмечено у вас на GPS");
+                SendClientMessage(playerid, COLOR_WHITE, "{FFDC33}| {FFFFFF}Has comenzado con йxito la ejecuciуn del pedido");
+                SendClientMessage(playerid, COLOR_WHITE, "{FFDC33}| {FFFFFF}Recoge el dinero en el banco. La ubicaciуn estб marcada en tu GPS");
                 PlayerIsInkasator[playerid] = 2;
 
 		}
@@ -14663,9 +14791,9 @@ new id = SetLeader[playerid];
 					 case 0:
 					 {
                          InvitePlayer(id, 1, 10, true);
-                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Администратор {FFFF00}%s[%d] {FFFFFF}назначил Вас на пост лидера '{FFFF00}Правительство области{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| {FFFFFF}Вы назначили {FFFF00}%s[%d] {FFFFFF}на пост лидера '{FFFF00}Правительство области{FFFFFF}'.", GetPlayerNameEx(id), id);
-						 format(textAdmins, sizeof(textAdmins), "[A] Администратор %s[%d] назначил %s[%d] на пост лидера 'Правительство области'", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
+                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}El administrador {FFFF00}%s[%d] {FFFFFF}te ha nombrado lнder de '{FFFF00}Gobierno regional{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| {FFFFFF}Has nombrado a {FFFF00}%s[%d] {FFFFFF}como lнder de '{FFFF00}Gobierno regional{FFFFFF}'.", GetPlayerNameEx(id), id);
+						 format(textAdmins, sizeof(textAdmins), "[A] El administrador %s[%d] nombrу a %s[%d] como lнder de 'Gobierno regional'", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textAdmin);
 						 SendClientMessage(id, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmins, 0x999999FF);
@@ -14673,9 +14801,9 @@ new id = SetLeader[playerid];
 					 case 1:
 					 {
                          InvitePlayer(id, 7, 10, true);
-                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Администратор {FFFF00}%s[%d] {FFFFFF}назначил Вас на пост лидера '{FFFF00}ФСБ{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| {FFFFFF}Вы назначили {FFFF00}%s[%d] {FFFFFF}на пост лидера '{FFFF00}ФСБ{FFFFFF}'.", GetPlayerNameEx(id), id);
-						 format(textAdmins, sizeof(textAdmins), "[A] Администратор %s[%d] назначил %s[%d] на пост лидера 'ФСБ'", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
+                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}El administrador {FFFF00}%s[%d] {FFFFFF}te ha nombrado lнder de '{FFFF00}FSB{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| {FFFFFF}Has nombrado a {FFFF00}%s[%d] {FFFFFF}como lнder de '{FFFF00}FSB{FFFFFF}'.", GetPlayerNameEx(id), id);
+						 format(textAdmins, sizeof(textAdmins), "[A] El administrador %s[%d] nombrу a %s[%d] como lнder de 'FSB'", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textAdmin);
 						 SendClientMessage(id, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmins, 0x999999FF);
@@ -14683,9 +14811,9 @@ new id = SetLeader[playerid];
 					 case 2:
 					 {
                          InvitePlayer(id, 6, 10, true);
-                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Администратор {FFFF00}%s[%d] {FFFFFF}назначил Вас на пост лидера '{FFFF00}УМВД{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| {FFFFFF}Вы назначили {FFFF00}%s[%d] {FFFFFF}на пост лидера '{FFFF00}УМВД{FFFFFF}'.", GetPlayerNameEx(id), id);
-						 format(textAdmins, sizeof(textAdmins), "[A] Администратор %s[%d] назначил %s[%d] на пост лидера 'УМВД'", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
+                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}El administrador {FFFF00}%s[%d] {FFFFFF}te ha nombrado lнder de '{FFFF00}UMVD{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| {FFFFFF}Has nombrado a {FFFF00}%s[%d] {FFFFFF}como lнder de '{FFFF00}UMVD{FFFFFF}'.", GetPlayerNameEx(id), id);
+						 format(textAdmins, sizeof(textAdmins), "[A] El administrador %s[%d] nombrу a %s[%d] como lнder de 'UMVD'", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textAdmin);
 						 SendClientMessage(id, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmins, 0x999999FF);
@@ -14693,9 +14821,9 @@ new id = SetLeader[playerid];
 					 case 3:
 					 {
                          InvitePlayer(id, 5, 10, true);
-                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Администратор {FFFF00}%s[%d] {FFFFFF}назначил Вас на пост лидера '{FFFF00}ГИБДД{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| {FFFFFF}Вы назначили {FFFF00}%s[%d] {FFFFFF}на пост лидера '{FFFF00}ГИБДД{FFFFFF}'.", GetPlayerNameEx(id), id);
-						 format(textAdmins, sizeof(textAdmins), "[A] Администратор %s[%d] назначил %s[%d] на пост лидера 'ГИБДД'", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
+                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}El administrador {FFFF00}%s[%d] {FFFFFF}te ha nombrado lнder de '{FFFF00}GIBDD{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| {FFFFFF}Has nombrado a {FFFF00}%s[%d] {FFFFFF}como lнder de '{FFFF00}GIBDD{FFFFFF}'.", GetPlayerNameEx(id), id);
+						 format(textAdmins, sizeof(textAdmins), "[A] El administrador %s[%d] nombrу a %s[%d] como lнder de 'GIBDD'", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textAdmin);
 						 SendClientMessage(id, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmins, 0x999999FF);
@@ -14703,9 +14831,9 @@ new id = SetLeader[playerid];
 					 case 4:
 					 {
                          InvitePlayer(id, 2, 10, true);
-                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Администратор {FFFF00}%s[%d] {FFFFFF}назначил Вас на пост лидера '{FFFF00}Воинская часть{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| {FFFFFF}Вы назначили {FFFF00}%s[%d] {FFFFFF}на пост лидера '{FFFF00}Воинская часть{FFFFFF}'.", GetPlayerNameEx(id), id);
-						 format(textAdmins, sizeof(textAdmins), "[A] Администратор %s[%d] назначил %s[%d] на пост лидера 'Воинская часть'", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
+                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}El administrador {FFFF00}%s[%d] {FFFFFF}te ha nombrado lнder de '{FFFF00}Unidad militar{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| {FFFFFF}Has nombrado a {FFFF00}%s[%d] {FFFFFF}como lнder de '{FFFF00}Unidad militar{FFFFFF}'.", GetPlayerNameEx(id), id);
+						 format(textAdmins, sizeof(textAdmins), "[A] El administrador %s[%d] nombrу a %s[%d] como lнder de 'Unidad militar'", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textAdmin);
 						 SendClientMessage(id, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmins, 0x999999FF);
@@ -14713,9 +14841,9 @@ new id = SetLeader[playerid];
 					 case 5:
 					 {
                          InvitePlayer(id, 3, 10, true);
-                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Администратор {FFFF00}%s[%d] {FFFFFF}назначил Вас на пост лидера '{FFFF00}Центральная больница{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| {FFFFFF}Вы назначили {FFFF00}%s[%d] {FFFFFF}на пост лидера '{FFFF00}Центральная больница{FFFFFF}'.", GetPlayerNameEx(id), id);
-						 format(textAdmins, sizeof(textAdmins), "[A] Администратор %s[%d] назначил %s[%d] на пост лидера 'Центральная больница'", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
+                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}El administrador {FFFF00}%s[%d] {FFFFFF}te ha nombrado lнder de '{FFFF00}Hospital central{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| {FFFFFF}Has nombrado a {FFFF00}%s[%d] {FFFFFF}como lнder de '{FFFF00}Hospital central{FFFFFF}'.", GetPlayerNameEx(id), id);
+						 format(textAdmins, sizeof(textAdmins), "[A] El administrador %s[%d] nombrу a %s[%d] como lнder de 'Hospital central'", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textAdmin);
 						 SendClientMessage(id, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmins, 0x999999FF);
@@ -14723,9 +14851,9 @@ new id = SetLeader[playerid];
 					 case 6:
 					 {
                          InvitePlayer(id, 4, 10, true);
-                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Администратор {FFFF00}%s[%d] {FFFFFF}назначил Вас на пост лидера '{FFFF00}СМИ{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| {FFFFFF}Вы назначили {FFFF00}%s[%d] {FFFFFF}на пост лидера '{FFFF00}СМИ{FFFFFF}'.", GetPlayerNameEx(id), id);
-						 format(textAdmins, sizeof(textAdmins), "[A] Администратор %s[%d] назначил %s[%d] на пост лидера 'СМИ'", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
+                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}El administrador {FFFF00}%s[%d] {FFFFFF}te ha nombrado lнder de '{FFFF00}Medios de comunicaciуn{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| {FFFFFF}Has nombrado a {FFFF00}%s[%d] {FFFFFF}como lнder de '{FFFF00}Medios de comunicaciуn{FFFFFF}'.", GetPlayerNameEx(id), id);
+						 format(textAdmins, sizeof(textAdmins), "[A] El administrador %s[%d] nombrу a %s[%d] como lнder de 'Medios de comunicaciуn'", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textAdmin);
 						 SendClientMessage(id, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmins, 0x999999FF);
@@ -14733,9 +14861,9 @@ new id = SetLeader[playerid];
 					 case 7:
 					 {
                          InvitePlayer(id, 8, 10, true);
-                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Администратор {FFFF00}%s[%d] {FFFFFF}назначил Вас на пост лидера '{FFFF00}Арзамасская ОПГ{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| {FFFFFF}Вы назначили {FFFF00}%s[%d] {FFFFFF}на пост лидера '{FFFF00}Арзамасская ОПГ{FFFFFF}'.", GetPlayerNameEx(id), id);
-						 format(textAdmins, sizeof(textAdmins), "[A] Администратор %s[%d] назначил %s[%d] на пост лидера 'Арзамасская ОПГ'", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
+                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}El administrador {FFFF00}%s[%d] {FFFFFF}te ha nombrado lнder de '{FFFF00}Organizaciуn criminal de Arzamas{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| {FFFFFF}Has nombrado a {FFFF00}%s[%d] {FFFFFF}como lнder de '{FFFF00}Organizaciуn criminal de Arzamas{FFFFFF}'.", GetPlayerNameEx(id), id);
+						 format(textAdmins, sizeof(textAdmins), "[A] El administrador %s[%d] nombrу a %s[%d] como lнder de 'Organizaciуn criminal de Arzamas'", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textAdmin);
 						 SendClientMessage(id, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmins, 0x999999FF);
@@ -14743,9 +14871,9 @@ new id = SetLeader[playerid];
 					 case 8:
 					 {
                          InvitePlayer(id, 9, 10, true);
-                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Администратор {FFFF00}%s[%d] {FFFFFF}назначил Вас на пост лидера '{FFFF00}Батыревская ОПГ{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| {FFFFFF}Вы назначили {FFFF00}%s[%d] {FFFFFF}на пост лидера '{FFFF00}Батыревская ОПГ{FFFFFF}'.", GetPlayerNameEx(id), id);
-						 format(textAdmins, sizeof(textAdmins), "[A] Администратор %s[%d] назначил %s[%d] на пост лидера 'Батыревская ОПГ'", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
+                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}El administrador {FFFF00}%s[%d] {FFFFFF}te ha nombrado lнder de '{FFFF00}Organizaciуn criminal de Batyrev{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| {FFFFFF}Has nombrado a {FFFF00}%s[%d] {FFFFFF}como lнder de '{FFFF00}Organizaciуn criminal de Batyrev{FFFFFF}'.", GetPlayerNameEx(id), id);
+						 format(textAdmins, sizeof(textAdmins), "[A] El administrador %s[%d] nombrу a %s[%d] como lнder de 'Organizaciуn criminal de Batyrev'", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textAdmin);
 						 SendClientMessage(id, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmins, 0x999999FF);
@@ -14753,9 +14881,9 @@ new id = SetLeader[playerid];
 					 case 9:
 					 {
                          InvitePlayer(id, 10, 10, true);
-                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Администратор {FFFF00}%s[%d] {FFFFFF}назначил Вас на пост лидера '{FFFF00}Лыткаринская ОПГ{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| {FFFFFF}Вы назначили {FFFF00}%s[%d] {FFFFFF}на пост лидера '{FFFF00}Лыткаринская ОПГ{FFFFFF}'.", GetPlayerNameEx(id), id);
-						 format(textAdmins, sizeof(textAdmins), "[A] Администратор %s[%d] назначил %s[%d] на пост лидера 'Лыткаринская ОПГ'", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
+                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}El administrador {FFFF00}%s[%d] {FFFFFF}te ha nombrado lнder de '{FFFF00}Organizaciуn criminal de Lytkarino{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| {FFFFFF}Has nombrado a {FFFF00}%s[%d] {FFFFFF}como lнder de '{FFFF00}Organizaciуn criminal de Lytkarino{FFFFFF}'.", GetPlayerNameEx(id), id);
+						 format(textAdmins, sizeof(textAdmins), "[A] El administrador %s[%d] nombrу a %s[%d] como lнder de 'Organizaciуn criminal de Lytkarino'", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textAdmin);
 						 SendClientMessage(id, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmins, 0x999999FF);
@@ -14763,9 +14891,9 @@ new id = SetLeader[playerid];
 					 case 10:
 					 {
                          InvitePlayer(id, 0, 0, true);
-                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Администратор {FFFF00}%s[%d] {FFFFFF}снял Вас с поста лидера.", GetPlayerNameEx(playerid), playerid);
-						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| {FFFFFF}Вы сняли {FFFF00}%s[%d] {FFFFFF}с поста лидера.", GetPlayerNameEx(id), id);
-						 format(textAdmins, sizeof(textAdmins), "[A] Администратор %s[%d] снял %s[%d] с поста лидера", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
+                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}El administrador {FFFF00}%s[%d] {FFFFFF}te ha despedido del cargo de lнder.", GetPlayerNameEx(playerid), playerid);
+						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| {FFFFFF}Has despedido a {FFFF00}%s[%d] {FFFFFF}del cargo de lнder.", GetPlayerNameEx(id), id);
+						 format(textAdmins, sizeof(textAdmins), "[A] El administrador %s[%d] despidiу a %s[%d] del cargo de lнder", GetPlayerNameEx(playerid), playerid, GetPlayerNameEx(id), id);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textAdmin);
 						 SendClientMessage(id, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmins, 0x999999FF);
@@ -14783,87 +14911,87 @@ new id = SetLeader[playerid];
 					 case 0:
 					 {
                          InvitePlayer(playerid, 1, 10, true);
-                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Вы взяли временное лидерство организации '{FFFF00}Правительство области{FFFFFF}'.");
-						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| [A-LOG]: {FFFFFF}Администратор {FFFF00}%s[%d] {FFFFFF}взял временное лидерство '{FFFF00}Правительство области{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Has tomado temporalmente el liderazgo de la organizaciуn '{FFFF00}Gobierno regional{FFFFFF}'.");
+						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| [A-LOG]: {FFFFFF}El administrador {FFFF00}%s[%d] {FFFFFF}ha tomado temporalmente el liderazgo de '{FFFF00}Gobierno regional{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmin, 0xFFFFFFFF);
 					 }
 					 case 1:
 					 {
                          InvitePlayer(playerid, 7, 10, true);
-                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Вы взяли временное лидерство организации '{FFFF00}ФСБ{FFFFFF}'.");
-						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| [A-LOG]: {FFFFFF}Администратор {FFFF00}%s[%d] {FFFFFF}взял временное лидерство '{FFFF00}ФСБ{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Has tomado temporalmente el liderazgo de la organizaciуn '{FFFF00}FSB{FFFFFF}'.");
+						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| [A-LOG]: {FFFFFF}El administrador {FFFF00}%s[%d] {FFFFFF}ha tomado temporalmente el liderazgo de '{FFFF00}FSB{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmin, 0xFFFFFFFF);
 					 }
 					 case 2:
 					 {
                          InvitePlayer(playerid, 6, 10, true);
-                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Вы взяли временное лидерство организации '{FFFF00}УМВД{FFFFFF}'.");
-						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| [A-LOG]: {FFFFFF}Администратор {FFFF00}%s[%d] {FFFFFF}взял временное лидерство '{FFFF00}УМВД{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Has tomado temporalmente el liderazgo de la organizaciуn '{FFFF00}UMVD{FFFFFF}'.");
+						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| [A-LOG]: {FFFFFF}El administrador {FFFF00}%s[%d] {FFFFFF}ha tomado temporalmente el liderazgo de '{FFFF00}UMVD{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmin, 0xFFFFFFFF);
 					 }
 					 case 3:
 					 {
                          InvitePlayer(playerid, 5, 10, true);
-                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Вы взяли временное лидерство организации '{FFFF00}ГИБДД{FFFFFF}'.");
-						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| [A-LOG]: {FFFFFF}Администратор {FFFF00}%s[%d] {FFFFFF}взял временное лидерство '{FFFF00}ГИБДД{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Has tomado temporalmente el liderazgo de la organizaciуn '{FFFF00}GIBDD{FFFFFF}'.");
+						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| [A-LOG]: {FFFFFF}El administrador {FFFF00}%s[%d] {FFFFFF}ha tomado temporalmente el liderazgo de '{FFFF00}GIBDD{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmin, 0xFFFFFFFF);
 					 }
 					 case 4:
 					 {
                          InvitePlayer(playerid, 2, 10, true);
-                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Вы взяли временное лидерство организации '{FFFF00}Армия{FFFFFF}'.");
-						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| [A-LOG]: {FFFFFF}Администратор {FFFF00}%s[%d] {FFFFFF}взял временное лидерство '{FFFF00}Армия{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Has tomado temporalmente el liderazgo de la organizaciуn '{FFFF00}Ejйrcito{FFFFFF}'.");
+						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| [A-LOG]: {FFFFFF}El administrador {FFFF00}%s[%d] {FFFFFF}ha tomado temporalmente el liderazgo de '{FFFF00}Ejйrcito{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmin, 0xFFFFFFFF);
 					 }
 					 case 5:
 					 {
                          InvitePlayer(playerid, 3, 10, true);
-                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Вы взяли временное лидерство организации '{FFFF00}Больница{FFFFFF}'.");
-						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| [A-LOG]: {FFFFFF}Администратор {FFFF00}%s[%d] {FFFFFF}взял временное лидерство '{FFFF00}Больница{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Has tomado temporalmente el liderazgo de la organizaciуn '{FFFF00}Hospital{FFFFFF}'.");
+						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| [A-LOG]: {FFFFFF}El administrador {FFFF00}%s[%d] {FFFFFF}ha tomado temporalmente el liderazgo de '{FFFF00}Hospital{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmin, 0xFFFFFFFF);
 					 }
 					 case 6:
 					 {
                          InvitePlayer(playerid, 4, 10, true);
-                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Вы взяли временное лидерство организации '{FFFF00}СМИ{FFFFFF}'.");
-						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| [A-LOG]: {FFFFFF}Администратор {FFFF00}%s[%d] {FFFFFF}взял временное лидерство '{FFFF00}СМИ{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Has tomado temporalmente el liderazgo de la organizaciуn '{FFFF00}Medios de comunicaciуn{FFFFFF}'.");
+						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| [A-LOG]: {FFFFFF}El administrador {FFFF00}%s[%d] {FFFFFF}ha tomado temporalmente el liderazgo de '{FFFF00}Medios de comunicaciуn{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmin, 0xFFFFFFFF);
 					 }
 					 case 7:
 					 {
                          InvitePlayer(playerid, 8, 10, true);
-                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Вы взяли временное лидерство организации '{FFFF00}Арзамасская ОПГ{FFFFFF}'.");
-						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| [A-LOG]: {FFFFFF}Администратор {FFFF00}%s[%d] {FFFFFF}взял временное лидерство '{FFFF00}Арзамасская ОПГ{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Has tomado temporalmente el liderazgo de la organizaciуn '{FFFF00}Organizaciуn criminal de Arzamas{FFFFFF}'.");
+						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| [A-LOG]: {FFFFFF}El administrador {FFFF00}%s[%d] {FFFFFF}ha tomado temporalmente el liderazgo de '{FFFF00}Organizaciуn criminal de Arzamas{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmin, 0xFFFFFFFF);
 					 }
 					 case 8:
 					 {
                          InvitePlayer(playerid, 9, 10, true);
-                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Вы взяли временное лидерство организации '{FFFF00}Батыревская ОПГ{FFFFFF}'.");
-						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| [A-LOG]: {FFFFFF}Администратор {FFFF00}%s[%d] {FFFFFF}взял временное лидерство '{FFFF00}Батыревская ОПГ{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Has tomado temporalmente el liderazgo de la organizaciуn '{FFFF00}Organizaciуn criminal de Batyrev{FFFFFF}'.");
+						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| [A-LOG]: {FFFFFF}El administrador {FFFF00}%s[%d] {FFFFFF}ha tomado temporalmente el liderazgo de '{FFFF00}Organizaciуn criminal de Batyrev{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmin, 0xFFFFFFFF);
 					 }
 					 case 9:
 					 {
                          InvitePlayer(playerid, 10, 10, true);
-                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Вы взяли временное лидерство организации '{FFFF00}Лыткаринская ОПГ{FFFFFF}'.");
-						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| [A-LOG]: {FFFFFF}Администратор {FFFF00}%s[%d] {FFFFFF}взял временное лидерство '{FFFF00}Лыткаринская ОПГ{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+                         format(textPlayer, sizeof(textPlayer), "{FFFF00}| {FFFFFF}Has tomado temporalmente el liderazgo de la organizaciуn '{FFFF00}Organizaciуn criminal de Lytkarino{FFFFFF}'.");
+						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| [A-LOG]: {FFFFFF}El administrador {FFFF00}%s[%d] {FFFFFF}ha tomado temporalmente el liderazgo de '{FFFF00}Organizaciуn criminal de Lytkarino{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
 						 SendClientMessage(playerid, 0xFFFFFFFF, textPlayer);
 						 SendMessageToAdmins(textAdmin, 0xFFFFFFFF);
 					 }
 					 case 10:
 					 {
                          InvitePlayer(playerid, 0, 0, true);
-						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| {FFFFFF}Вы сняли {FFFF00}с себя {FFFFFF}временное лидерство.");
+						 format(textAdmin, sizeof(textAdmin), "{FFFF00}| {FFFFFF}Te has retirado del liderazgo temporal.");
 						 SendClientMessage(playerid, 0xFFFFFFFF, textAdmin);
 					 }
 				  }
@@ -14880,14 +15008,14 @@ new id = SetLeader[playerid];
 						  Dialog
 						  (
 							  playerid, DLG_SET_PREFIX_ONE, DIALOG_STYLE_LIST,
-							  "{FFFF00}| {FFFFFF}Выберите должность",
-							  "{FFFF00}| {FFFFFF}Младший модератор\n\
-							  {FFFF00}| {FFFFFF}Модератор\n\
-							  {FFFF00}| {FFFFFF}Старший модератор\n\
-							  {FFFF00}| {FFFFFF}Администратор\n\
-							  {FFFF00}| {FFFFFF}Старший администратор",
-							  "Далее",
-							  "Отмена"
+							  "{FFFF00}| {FFFFFF}Selecciona el cargo",
+							  "{FFFF00}| {FFFFFF}Moderador jъnior\n\
+							  {FFFF00}| {FFFFFF}Moderador\n\
+							  {FFFF00}| {FFFFFF}Moderador sйnior\n\
+							  {FFFF00}| {FFFFFF}Administrador\n\
+							  {FFFF00}| {FFFFFF}Administrador sйnior",
+							  "Continuar",
+							  "Cancelar"
 						  );
 					  }
 					  case 1:
@@ -14895,11 +15023,11 @@ new id = SetLeader[playerid];
 						  Dialog
 						  (
 							  playerid, DLG_SET_PREFIX_SELECT, DIALOG_STYLE_LIST,
-							  "{FFFF00}| {FFFFFF}Выберите категорию",
-							  "{FFFF00}| {FFFFFF}Обычный следялий\n\
-							  {FFFF00}| {FFFFFF}Главный следящий",
-							  "Далее",
-							  "Отмена"
+							  "{FFFF00}| {FFFFFF}Selecciona la categorнa",
+							  "{FFFF00}| {FFFFFF}Vigilante comъn\n\
+							  {FFFF00}| {FFFFFF}Vigilante principal",
+							  "Continuar",
+							  "Cancelar"
 						  );
 					  }
 					  case 2:
@@ -14907,13 +15035,13 @@ new id = SetLeader[playerid];
 						  Dialog
 						  (
 							  playerid, DLG_SET_PREFIX_TWO, DIALOG_STYLE_LIST,
-							  "{FFFF00}| {FFFFFF}Выберите должность",
-							  "{FFFF00}| {FFFFFF}Куратор администрации\n\
-							  {FFFF00}| {FFFFFF}Зам. главного администратора\n\
-							  {FFFF00}| {FFFFFF}Главный администратор\n\
-							  {FFFF00}| {FFFFFF}Команда проекта",
-							  "Далее",
-							  "Отмена"
+							  "{FFFF00}| {FFFFFF}Selecciona el cargo",
+							  "{FFFF00}| {FFFFFF}Curador de administraciуn\n\
+							  {FFFF00}| {FFFFFF}Subdirector general de administraciуn\n\
+							  {FFFF00}| {FFFFFF}Director general\n\
+							  {FFFF00}| {FFFFFF}Equipo del proyecto",
+							  "Continuar",
+							  "Cancelar"
 						  );
 					  }
 				  }
@@ -14930,20 +15058,20 @@ new id = SetLeader[playerid];
 							 Dialog
 							 (
 								playerid, DIALOG_CHOOSE_PREFIX_ONE, DIALOG_STYLE_LIST,
-								"{FFFF00}| {FFFFFF}Выберите должность",
-								"{FFFF00}| {FFFFFF}Следящий за 'Правительство'\n\
-								{FFFF00}| {FFFFFF}Следящий за 'ФСБ'\n\
-								{FFFF00}| {FFFFFF}Следящий за 'УМВД'\n\
-								{FFFF00}| {FFFFFF}Следящий за 'ГИБДД'\n\
-								{FFFF00}| {FFFFFF}Следящий за 'Армия'\n\
-								{FFFF00}| {FFFFFF}Следящий за 'Больница'\n\
-								{FFFF00}| {FFFFFF}Следящий за 'СМИ'\n\
-								{FFFF00}| {FFFFFF}Следящий за 'ФСИН'\n\
-								{FFFF00}| {FFFFFF}Следящий за 'Арзамасская ОПГ'\n\
-								{FFFF00}| {FFFFFF}Следящий за 'Батыревская ОПГ'\n\
-								{FFFF00}| {FFFFFF}Следящий за 'Лыткаринская ОПГ'",
-								"Далее",
-								"Отмена"
+								"{FFFF00}| {FFFFFF}Selecciona el cargo",
+								"{FFFF00}| {FFFFFF}Vigilante de 'Gobierno'\n\
+								{FFFF00}| {FFFFFF}Vigilante de 'FSB'\n\
+								{FFFF00}| {FFFFFF}Vigilante de 'UMVD'\n\
+								{FFFF00}| {FFFFFF}Vigilante de 'GIBDD'\n\
+								{FFFF00}| {FFFFFF}Vigilante de 'Ejйrcito'\n\
+								{FFFF00}| {FFFFFF}Vigilante de 'Hospital'\n\
+								{FFFF00}| {FFFFFF}Vigilante de 'Medios de comunicaciуn'\n\
+								{FFFF00}| {FFFFFF}Vigilante de 'FSIN'\n\
+								{FFFF00}| {FFFFFF}Vigilante de 'Organizaciуn criminal de Arzamas'\n\
+								{FFFF00}| {FFFFFF}Vigilante de 'Organizaciуn criminal de Batyrev'\n\
+								{FFFF00}| {FFFFFF}Vigilante de 'Organizaciуn criminal de Lytkarino'",
+								"Continuar",
+								"Cancelar"
 							 );
 						  }
 						  case 1:
@@ -14951,13 +15079,13 @@ new id = SetLeader[playerid];
 						     Dialog
 						     (
 								 playerid, DIALOG_CHOOSE_PREFIX_TWO, DIALOG_STYLE_LIST,
-								 "{FFFF00}| {FFFFFF}Выберите должность",
-								 "{FFFF00}| {FFFFFF}Главный следящий (ГОСС)\n\
-								 {FFFF00}| {FFFFFF}Главный следящий (ОПГ)\n\
-								 {FFFF00}| {FFFFFF}Зам. главного следящего (ГОСС)\n\
-								 {FFFF00}| {FFFFFF}Зам. главного следящего (ОПГ)",
-								 "Далее",
-								 "Отмена"
+								 "{FFFF00}| {FFFFFF}Selecciona el cargo",
+								 "{FFFF00}| {FFFFFF}Vigilante principal (GOSS)\n\
+								 {FFFF00}| {FFFFFF}Vigilante principal (OPG)\n\
+								 {FFFF00}| {FFFFFF}Subdirector del vigilante principal (GOSS)\n\
+								 {FFFF00}| {FFFFFF}Subdirector del vigilante principal (OPG)",
+								 "Continuar",
+								 "Cancelar"
 						     );
 						  }
 					 }
@@ -14974,88 +15102,88 @@ new id = SetLeader[playerid];
 					   case 0:
 					   {
 							   g_player[id][P_PREFIX] = 20;
-							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}Главный администратор {FFFF00}%s[%d] {FFFFFF}выдал Вам шаблон '{FFFF00}Следящего за Пра-во{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Вы выдали {FFFF00}%s[%d] {FFFFFF}шаблон '{FFFF00}Следящего за Пра-во{FFFFFF}'.", GetPlayerNameEx(id), id);
+							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}El administrador principal {FFFF00}%s[%d] {FFFFFF}te ha otorgado la plantilla '{FFFF00}Vigilante de Gobierno{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Has otorgado a {FFFF00}%s[%d] {FFFFFF}la plantilla '{FFFF00}Vigilante de Gobierno{FFFFFF}'.", GetPlayerNameEx(id), id);
 							   SendClientMessage(playerid, 0xFFFFFFFF, text1);
 							   SendClientMessage(id, 0xFFFFFFFF, text);
 					   }
 					   case 1:
 					   {
 							   g_player[id][P_PREFIX] = 21;
-							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}Главный администратор {FFFF00}%s[%d] {FFFFFF}выдал Вам шаблон '{FFFF00}Следящего за ФСБ{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Вы выдали {FFFF00}%s[%d] {FFFFFF}шаблон '{FFFF00}Следящего за ФСБ{FFFFFF}'.", GetPlayerNameEx(id), id);
+							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}El administrador principal {FFFF00}%s[%d] {FFFFFF}te ha otorgado la plantilla '{FFFF00}Vigilante de FSB{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Has otorgado a {FFFF00}%s[%d] {FFFFFF}la plantilla '{FFFF00}Vigilante de FSB{FFFFFF}'.", GetPlayerNameEx(id), id);
 							   SendClientMessage(playerid, 0xFFFFFFFF, text1);
 							   SendClientMessage(id, 0xFFFFFFFF, text);
 					   }
 					   case 2:
 					   {
 							   g_player[id][P_PREFIX] = 22;
-							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}Главный администратор {FFFF00}%s[%d] {FFFFFF}выдал Вам шаблон '{FFFF00}Следящего за УМВД{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Вы выдали {FFFF00}%s[%d] {FFFFFF}шаблон '{FFFF00}Следящего за УМВД{FFFFFF}'.", GetPlayerNameEx(id), id);
+							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}El administrador principal {FFFF00}%s[%d] {FFFFFF}te ha otorgado la plantilla '{FFFF00}Vigilante de UMVD{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Has otorgado a {FFFF00}%s[%d] {FFFFFF}la plantilla '{FFFF00}Vigilante de UMVD{FFFFFF}'.", GetPlayerNameEx(id), id);
 							   SendClientMessage(playerid, 0xFFFFFFFF, text1);
 							   SendClientMessage(id, 0xFFFFFFFF, text);
 					   }
 					   case 3:
 					   {
 							   g_player[id][P_PREFIX] = 23;
-							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}Главный администратор {FFFF00}%s[%d] {FFFFFF}выдал Вам шаблон '{FFFF00}Следящего за ГИБДД{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Вы выдали {FFFF00}%s[%d] {FFFFFF}шаблон '{FFFF00}Следящего за ГИБДД{FFFFFF}'.", GetPlayerNameEx(id), id);
+							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}El administrador principal {FFFF00}%s[%d] {FFFFFF}te ha otorgado la plantilla '{FFFF00}Vigilante de GIBDD{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Has otorgado a {FFFF00}%s[%d] {FFFFFF}la plantilla '{FFFF00}Vigilante de GIBDD{FFFFFF}'.", GetPlayerNameEx(id), id);
 							   SendClientMessage(playerid, 0xFFFFFFFF, text1);
 							   SendClientMessage(id, 0xFFFFFFFF, text);
 					   }
 					   case 4:
 					   {
 							   g_player[id][P_PREFIX] = 24;
-							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}Главный администратор {FFFF00}%s[%d] {FFFFFF}выдал Вам шаблон '{FFFF00}Следящего за Армия{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Вы выдали {FFFF00}%s[%d] {FFFFFF}шаблон '{FFFF00}Следящего за Армия{FFFFFF}'.", GetPlayerNameEx(id), id);
+							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}El administrador principal {FFFF00}%s[%d] {FFFFFF}te ha otorgado la plantilla '{FFFF00}Vigilante de Ejйrcito{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Has otorgado a {FFFF00}%s[%d] {FFFFFF}la plantilla '{FFFF00}Vigilante de Ejйrcito{FFFFFF}'.", GetPlayerNameEx(id), id);
 							   SendClientMessage(playerid, 0xFFFFFFFF, text1);
 							   SendClientMessage(id, 0xFFFFFFFF, text);
 					   }
 					   case 5:
 					   {
 							   g_player[id][P_PREFIX] = 25;
-							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}Главный администратор {FFFF00}%s[%d] {FFFFFF}выдал Вам шаблон '{FFFF00}Следящего за Больница{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Вы выдали {FFFF00}%s[%d] {FFFFFF}шаблон '{FFFF00}Следящего за Больница{FFFFFF}'.", GetPlayerNameEx(id), id);
+							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}El administrador principal {FFFF00}%s[%d] {FFFFFF}te ha otorgado la plantilla '{FFFF00}Vigilante de Hospital{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Has otorgado a {FFFF00}%s[%d] {FFFFFF}la plantilla '{FFFF00}Vigilante de Hospital{FFFFFF}'.", GetPlayerNameEx(id), id);
 							   SendClientMessage(playerid, 0xFFFFFFFF, text1);
 							   SendClientMessage(id, 0xFFFFFFFF, text);
 					   }
 					   case 6:
 					   {
 							   g_player[id][P_PREFIX] = 26;
-							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}Главный администратор {FFFF00}%s[%d] {FFFFFF}выдал Вам шаблон '{FFFF00}Следящего за СМИ{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Вы выдали {FFFF00}%s[%d] {FFFFFF}шаблон '{FFFF00}Следящего за СМИ{FFFFFF}'.", GetPlayerNameEx(id), id);
+							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}El administrador principal {FFFF00}%s[%d] {FFFFFF}te ha otorgado la plantilla '{FFFF00}Vigilante de Medios de comunicaciуn{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Has otorgado a {FFFF00}%s[%d] {FFFFFF}la plantilla '{FFFF00}Vigilante de Medios de comunicaciуn{FFFFFF}'.", GetPlayerNameEx(id), id);
 							   SendClientMessage(playerid, 0xFFFFFFFF, text1);
 							   SendClientMessage(id, 0xFFFFFFFF, text);
 					   }
 					   case 7:
 					   {
 							   g_player[id][P_PREFIX] = 27;
-							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}Главный администратор {FFFF00}%s[%d] {FFFFFF}выдал Вам шаблон '{FFFF00}Следящего за ФСИН{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Вы выдали {FFFF00}%s[%d] {FFFFFF}шаблон '{FFFF00}Следящего за ФСИН{FFFFFF}'.", GetPlayerNameEx(id), id);
+							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}El administrador principal {FFFF00}%s[%d] {FFFFFF}te ha otorgado la plantilla '{FFFF00}Vigilante de FSIN{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Has otorgado a {FFFF00}%s[%d] {FFFFFF}la plantilla '{FFFF00}Vigilante de FSIN{FFFFFF}'.", GetPlayerNameEx(id), id);
 							   SendClientMessage(playerid, 0xFFFFFFFF, text1);
 							   SendClientMessage(id, 0xFFFFFFFF, text);
 					   }
 					   case 8:
 					   {
 							   g_player[id][P_PREFIX] = 28;
-							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}Главный администратор {FFFF00}%s[%d] {FFFFFF}выдал Вам шаблон '{FFFF00}Следящего за А-ОПГ{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Вы выдали {FFFF00}%s[%d] {FFFFFF}шаблон '{FFFF00}Следящего за А-ОПГ{FFFFFF}'.", GetPlayerNameEx(id), id);
+							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}El administrador principal {FFFF00}%s[%d] {FFFFFF}te ha otorgado la plantilla '{FFFF00}Vigilante de Organizaciуn criminal de Arzamas{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Has otorgado a {FFFF00}%s[%d] {FFFFFF}la plantilla '{FFFF00}Vigilante de Organizaciуn criminal de Arzamas{FFFFFF}'.", GetPlayerNameEx(id), id);
 							   SendClientMessage(playerid, 0xFFFFFFFF, text1);
 							   SendClientMessage(id, 0xFFFFFFFF, text);
 					   }
 					   case 9:
 					   {
 							   g_player[id][P_PREFIX] = 29;
-							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}Главный администратор {FFFF00}%s[%d] {FFFFFF}выдал Вам шаблон '{FFFF00}Следящего за Б-ОПГ{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Вы выдали {FFFF00}%s[%d] {FFFFFF}шаблон '{FFFF00}Следящего за Б-ОПГ{FFFFFF}'.", GetPlayerNameEx(id), id);
+							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}El administrador principal {FFFF00}%s[%d] {FFFFFF}te ha otorgado la plantilla '{FFFF00}Vigilante de Organizaciуn criminal de Batyrev{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Has otorgado a {FFFF00}%s[%d] {FFFFFF}la plantilla '{FFFF00}Vigilante de Organizaciуn criminal de Batyrev{FFFFFF}'.", GetPlayerNameEx(id), id);
 							   SendClientMessage(playerid, 0xFFFFFFFF, text1);
 							   SendClientMessage(id, 0xFFFFFFFF, text);
 					   }
 					   case 10:
 					   {
 							   g_player[id][P_PREFIX] = 30;
-							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}Главный администратор {FFFF00}%s[%d] {FFFFFF}выдал Вам шаблон '{FFFF00}Следящего за Л-ОПГ{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Вы выдали {FFFF00}%s[%d] {FFFFFF}шаблон '{FFFF00}Следящего за Л-ОПГ{FFFFFF}'.", GetPlayerNameEx(id), id);
+							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}El administrador principal {FFFF00}%s[%d] {FFFFFF}te ha otorgado la plantilla '{FFFF00}Vigilante de Organizaciуn criminal de Lytkarino{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Has otorgado a {FFFF00}%s[%d] {FFFFFF}la plantilla '{FFFF00}Vigilante de Organizaciуn criminal de Lytkarino{FFFFFF}'.", GetPlayerNameEx(id), id);
 							   SendClientMessage(playerid, 0xFFFFFFFF, text1);
 							   SendClientMessage(id, 0xFFFFFFFF, text);
 					   }
@@ -15073,32 +15201,32 @@ new id = SetLeader[playerid];
 					   case 0:
 					   {
 							   g_player[id][P_PREFIX] = 35;
-							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}Главный администратор {FFFF00}%s[%d] {FFFFFF}выдал Вам шаблон '{FFFF00}Главного следящего (ГОСС){FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Вы выдали {FFFF00}%s[%d] {FFFFFF}шаблон '{FFFF00}Главного следящего (ГОСС){FFFFFF}'.", GetPlayerNameEx(id), id);
+							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}El administrador principal {FFFF00}%s[%d] {FFFFFF}te ha otorgado la plantilla '{FFFF00}Vigilante principal (GOSS){FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Has otorgado a {FFFF00}%s[%d] {FFFFFF}la plantilla '{FFFF00}Vigilante principal (GOSS){FFFFFF}'.", GetPlayerNameEx(id), id);
 							   SendClientMessage(playerid, 0xFFFFFFFF, text1);
 							   SendClientMessage(id, 0xFFFFFFFF, text);
 					   }
 					   case 1:
 					   {
 							   g_player[id][P_PREFIX] = 36;
-							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}Главный администратор {FFFF00}%s[%d] {FFFFFF}выдал Вам шаблон '{FFFF00}Главного следящего (ОПГ){FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Вы выдали {FFFF00}%s[%d] {FFFFFF}шаблон '{FFFF00}Главного следящего (ОПГ){FFFFFF}'.", GetPlayerNameEx(id), id);
+							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}El administrador principal {FFFF00}%s[%d] {FFFFFF}te ha otorgado la plantilla '{FFFF00}Vigilante principal (OPG){FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Has otorgado a {FFFF00}%s[%d] {FFFFFF}la plantilla '{FFFF00}Vigilante principal (OPG){FFFFFF}'.", GetPlayerNameEx(id), id);
 							   SendClientMessage(playerid, 0xFFFFFFFF, text1);
 							   SendClientMessage(id, 0xFFFFFFFF, text);
 					   }
 					   case 2:
 					   {
 							   g_player[id][P_PREFIX] = 37;
-							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}Главный администратор {FFFF00}%s[%d] {FFFFFF}выдал Вам шаблон '{FFFF00}Заместитель ГС (ГОСС){FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Вы выдали {FFFF00}%s[%d] {FFFFFF}шаблон '{FFFF00}Заместитель ГС (ГОСС){FFFFFF}'.", GetPlayerNameEx(id), id);
+							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}El administrador principal {FFFF00}%s[%d] {FFFFFF}te ha otorgado la plantilla '{FFFF00}Subdirector del vigilante principal (GOSS){FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Has otorgado a {FFFF00}%s[%d] {FFFFFF}la plantilla '{FFFF00}Subdirector del vigilante principal (GOSS){FFFFFF}'.", GetPlayerNameEx(id), id);
 							   SendClientMessage(playerid, 0xFFFFFFFF, text1);
 							   SendClientMessage(id, 0xFFFFFFFF, text);
 					   }
 					   case 3:
 					   {
 							   g_player[id][P_PREFIX] = 38;
-							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}Главный администратор {FFFF00}%s[%d] {FFFFFF}выдал Вам шаблон '{FFFF00}Заместитель ГС (ОПГ){FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Вы выдали {FFFF00}%s[%d] {FFFFFF}шаблон '{FFFF00}Заместитель ГС (ОПГ){FFFFFF}'.", GetPlayerNameEx(id), id);
+							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}El administrador principal {FFFF00}%s[%d] {FFFFFF}te ha otorgado la plantilla '{FFFF00}Subdirector del vigilante principal (OPG){FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Has otorgado a {FFFF00}%s[%d] {FFFFFF}la plantilla '{FFFF00}Subdirector del vigilante principal (OPG){FFFFFF}'.", GetPlayerNameEx(id), id);
 							   SendClientMessage(playerid, 0xFFFFFFFF, text1);
 							   SendClientMessage(id, 0xFFFFFFFF, text);
 					   }
@@ -15116,16 +15244,16 @@ new id = SetLeader[playerid];
 						case 0:
 						{
 							   g_player[id][P_PREFIX] = 10;
-							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}Главный администратор {FFFF00}%s[%d] {FFFFFF}выдал Вам шаблон '{FFFF00}Куратора администрации{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Вы выдали {FFFF00}%s[%d] {FFFFFF}шаблон '{FFFF00}Куратора администрации{FFFFFF}'.", GetPlayerNameEx(id), id);
+							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}El administrador principal {FFFF00}%s[%d] {FFFFFF}te ha otorgado la plantilla '{FFFF00}Curador de administraciуn{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Has otorgado a {FFFF00}%s[%d] {FFFFFF}la plantilla '{FFFF00}Curador de administraciуn{FFFFFF}'.", GetPlayerNameEx(id), id);
 							   SendClientMessage(playerid, 0xFFFFFFFF, text1);
 							   SendClientMessage(id, 0xFFFFFFFF, text);
 						}
 						case 1:
 						{
 							   g_player[id][P_PREFIX] = 11;
-							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}Главный администратор {FFFF00}%s[%d] {FFFFFF}выдал Вам шаблон '{FFFF00}Замаместителя ГА{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Вы выдали {FFFF00}%s[%d] {FFFFFF}шаблон '{FFFF00}Заместителя ГА{FFFFFF}'.", GetPlayerNameEx(id), id);
+							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}El administrador principal {FFFF00}%s[%d] {FFFFFF}te ha otorgado la plantilla '{FFFF00}Subdirector general{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Has otorgado a {FFFF00}%s[%d] {FFFFFF}la plantilla '{FFFF00}Subdirector general{FFFFFF}'.", GetPlayerNameEx(id), id);
 							   SendClientMessage(playerid, 0xFFFFFFFF, text1);
 							   SendClientMessage(id, 0xFFFFFFFF, text);
 
@@ -15133,8 +15261,8 @@ new id = SetLeader[playerid];
 						case 2:
 						{
 							   g_player[id][P_PREFIX] = 12;
-							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}Главный администратор {FFFF00}%s[%d] {FFFFFF}выдал Вам шаблон '{FFFF00}Главного администратора{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Вы выдали {FFFF00}%s[%d] {FFFFFF}шаблон '{FFFF00}Главного администратора{FFFFFF}'.", GetPlayerNameEx(id), id);
+							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}El administrador principal {FFFF00}%s[%d] {FFFFFF}te ha otorgado la plantilla '{FFFF00}Director general{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Has otorgado a {FFFF00}%s[%d] {FFFFFF}la plantilla '{FFFF00}Director general{FFFFFF}'.", GetPlayerNameEx(id), id);
 							   SendClientMessage(playerid, 0xFFFFFFFF, text1);
 							   SendClientMessage(id, 0xFFFFFFFF, text);
 
@@ -15142,8 +15270,8 @@ new id = SetLeader[playerid];
 						case 3:
 						{
 							   g_player[id][P_PREFIX] = 13;
-							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}Главный администратор {FFFF00}%s[%d] {FFFFFF}выдал Вам шаблон '{FFFF00}Команды проекта{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Вы выдали {FFFF00}%s[%d] {FFFFFF}шаблон '{FFFF00}Команды проекта{FFFFFF}'.", GetPlayerNameEx(id), id);
+							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}El administrador principal {FFFF00}%s[%d] {FFFFFF}te ha otorgado la plantilla '{FFFF00}Equipo del proyecto{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Has otorgado a {FFFF00}%s[%d] {FFFFFF}la plantilla '{FFFF00}Equipo del proyecto{FFFFFF}'.", GetPlayerNameEx(id), id);
 							   SendClientMessage(playerid, 0xFFFFFFFF, text1);
 							   SendClientMessage(id, 0xFFFFFFFF, text);
 
@@ -15162,40 +15290,40 @@ new id = SetLeader[playerid];
 						   case 0:
 						   {
 							   g_player[id][P_PREFIX] = 1;
-							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}Главный администратор {FFFF00}%s[%d] {FFFFFF}выдал Вам шаблон '{FFFF00}Младшего модератора{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Вы выдали {FFFF00}%s[%d] {FFFFFF}шаблон '{FFFF00}Младшего модератора{FFFFFF}'.", GetPlayerNameEx(id), id);
+							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}El administrador principal {FFFF00}%s[%d] {FFFFFF}te ha otorgado la plantilla '{FFFF00}Moderador jъnior{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Has otorgado a {FFFF00}%s[%d] {FFFFFF}la plantilla '{FFFF00}Moderador jъnior{FFFFFF}'.", GetPlayerNameEx(id), id);
 							   SendClientMessage(playerid, 0xFFFFFFFF, text1);
 							   SendClientMessage(id, 0xFFFFFFFF, text);
                            }
 						   case 1:
 						   {
 							   g_player[id][P_PREFIX] = 2;
-							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}Главный администратор {FFFF00}%s[%d] {FFFFFF}выдал Вам шаблон '{FFFF00}Модератора{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Вы выдали {FFFF00}%s[%d] {FFFFFF}шаблон '{FFFF00}Модератора{FFFFFF}'.", GetPlayerNameEx(id), id);
+							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}El administrador principal {FFFF00}%s[%d] {FFFFFF}te ha otorgado la plantilla '{FFFF00}Moderador{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Has otorgado a {FFFF00}%s[%d] {FFFFFF}la plantilla '{FFFF00}Moderador{FFFFFF}'.", GetPlayerNameEx(id), id);
 							   SendClientMessage(playerid, 0xFFFFFFFF, text1);
 							   SendClientMessage(id, 0xFFFFFFFF, text);
 						   }
 						   case 2:
 						   {
 							   g_player[id][P_PREFIX] = 3;
-							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}Главный администратор {FFFF00}%s[%d] {FFFFFF}выдал Вам шаблон '{FFFF00}Старшего модератора{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Вы выдали {FFFF00}%s[%d] {FFFFFF}шаблон '{FFFF00}Старшего модератора{FFFFFF}'.", GetPlayerNameEx(id), id);
+							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}El administrador principal {FFFF00}%s[%d] {FFFFFF}te ha otorgado la plantilla '{FFFF00}Moderador sйnior{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Has otorgado a {FFFF00}%s[%d] {FFFFFF}la plantilla '{FFFF00}Moderador sйnior{FFFFFF}'.", GetPlayerNameEx(id), id);
 							   SendClientMessage(playerid, 0xFFFFFFFF, text1);
 							   SendClientMessage(id, 0xFFFFFFFF, text);
 						   }
 						   case 3:
 						   {
 							   g_player[id][P_PREFIX] = 4;
-							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}Главный администратор {FFFF00}%s[%d] {FFFFFF}выдал Вам шаблон '{FFFF00}Администратора{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Вы выдали {FFFF00}%s[%d] {FFFFFF}шаблон '{FFFF00}Администратора{FFFFFF}'.", GetPlayerNameEx(id), id);
+							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}El administrador principal {FFFF00}%s[%d] {FFFFFF}te ha otorgado la plantilla '{FFFF00}Administrador{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Has otorgado a {FFFF00}%s[%d] {FFFFFF}la plantilla '{FFFF00}Administrador{FFFFFF}'.", GetPlayerNameEx(id), id);
 							   SendClientMessage(playerid, 0xFFFFFFFF, text1);
 							   SendClientMessage(id, 0xFFFFFFFF, text);
 						   }
 						   case 4:
 						   {
 							   g_player[id][P_PREFIX] = 5;
-							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}Главный администратор {FFFF00}%s[%d] {FFFFFF}выдал Вам шаблон '{FFFF00}Старшего администратора{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
-							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Вы выдали {FFFF00}%s[%d] {FFFFFF}шаблон '{FFFF00}Старшего администратора{FFFFFF}'.", GetPlayerNameEx(id), id);
+							   format(text, sizeof(text), "{FFFF00}| {FFFFFF}El administrador principal {FFFF00}%s[%d] {FFFFFF}te ha otorgado la plantilla '{FFFF00}Administrador sйnior{FFFFFF}'.", GetPlayerNameEx(playerid), playerid);
+							   format(text1, sizeof(text1), "{FFFF00}| {FFFFFF}Has otorgado a {FFFF00}%s[%d] {FFFFFF}la plantilla '{FFFF00}Administrador sйnior{FFFFFF}'.", GetPlayerNameEx(id), id);
 							   SendClientMessage(playerid, 0xFFFFFFFF, text1);
 							   SendClientMessage(id, 0xFFFFFFFF, text);
 						   }
@@ -15215,16 +15343,16 @@ new id = SetLeader[playerid];
 							Dialog
 							(
 							   playerid, 12201, DIALOG_STYLE_LIST,
-							   "{FFFF00}| {FFFFFF}Команды {FFFF00}«Младшего модератора»",
-							   "{FFFF00}| /a {FFFFFF}- чат администрации\n\
-							   {FFFF00}| /af {FFFFFF}- формы администрации\n\
-							   {FFFF00}| /mute {FFFFFF}- заблокировать чат игроку\n\
-							   {FFFF00}| /unmute {FFFFFF}- разблокировать чат игроку\n\
-							   {FFFF00}| /kick {FFFFFF}- кикнуть игрока с сервера\n\
-							   {FFFF00}| /jail  {FFFFFF}- посадить игрока в деморган\n\
-							   {FFFF00}| /unjail {FFFFFF}- выпустить игрока с деморгана\n\
-							   {FFFF00}| /astats  {FFFFFF}- статистика администратора",
-							   "Закрыть",
+							   "{FFFF00}| {FFFFFF}Comandos de {FFFF00}«Moderador jъnior»",
+							   "{FFFF00}| /a {FFFFFF}- chat de administraciуn\n\
+							   {FFFF00}| /af {FFFFFF}- formularios de administraciуn\n\
+							   {FFFF00}| /mute {FFFFFF}- bloquear el chat de un jugador\n\
+							   {FFFF00}| /unmute {FFFFFF}- desbloquear el chat de un jugador\n\
+							   {FFFF00}| /kick {FFFFFF}- expulsar a un jugador del servidor\n\
+							   {FFFF00}| /jail  {FFFFFF}- encarcelar a un jugador en el calabozo\n\
+							   {FFFF00}| /unjail {FFFFFF}- liberar a un jugador del calabozo\n\
+							   {FFFF00}| /astats  {FFFFFF}- estadнsticas del administrador",
+							   "Cerrar",
 							   ""
 							);
 						 }
@@ -15233,20 +15361,20 @@ new id = SetLeader[playerid];
 							Dialog
 							(
 							   playerid, 12201, DIALOG_STYLE_LIST,
-							   "{FFFF00}| {FFFFFF}Команды {FFFF00}«Модератора»",
-							   "{FFFF00}| /a {FFFFFF}- чат администрации\n\
-							   {FFFF00}| /af {FFFFFF}- формы администрации\n\
-							   {FFFF00}| /mute {FFFFFF}- заблокировать чат игроку\n\
-							   {FFFF00}| /unmute {FFFFFF}- разблокировать чат игроку\n\
-							   {FFFF00}| /kick {FFFFFF}- кикнуть игрока с сервера\n\
-							   {FFFF00}| /jail  {FFFFFF}- посадить игрока в деморган\n\
-							   {FFFF00}| /unjail {FFFFFF}- выпустить игрока с деморгана\n\
-							   {FFFF00}| /astats  {FFFFFF}- статистика администратора\n\
-							   {FFFF00}| /spawn {FFFFFF}- заспавнить игрока\n\
-							   {FFFF00}| /goto {FFFFFF}- телепортироваться к игроку\n\
-							   {FFFF00}| /gethere {FFFFFF}- телепортировать игрока к себе\n\
-							   {FFFF00}| /slap {FFFFFF}- подбросить игрока",
-							   "Закрыть",
+							   "{FFFF00}| {FFFFFF}Comandos de {FFFF00}«Moderador»",
+							   "{FFFF00}| /a {FFFFFF}- chat de administraciуn\n\
+							   {FFFF00}| /af {FFFFFF}- formularios de administraciуn\n\
+							   {FFFF00}| /mute {FFFFFF}- bloquear el chat de un jugador\n\
+							   {FFFF00}| /unmute {FFFFFF}- desbloquear el chat de un jugador\n\
+							   {FFFF00}| /kick {FFFFFF}- expulsar a un jugador del servidor\n\
+							   {FFFF00}| /jail  {FFFFFF}- encarcelar a un jugador en el calabozo\n\
+							   {FFFF00}| /unjail {FFFFFF}- liberar a un jugador del calabozo\n\
+							   {FFFF00}| /astats  {FFFFFF}- estadнsticas del administrador\n\
+							   {FFFF00}| /spawn {FFFFFF}- hacer reaparecer a un jugador\n\
+							   {FFFF00}| /goto {FFFFFF}- teletransportarse a un jugador\n\
+							   {FFFF00}| /gethere {FFFFFF}- teletransportar a un jugador a tu posiciуn\n\
+							   {FFFF00}| /slap {FFFFFF}- lanzar a un jugador",
+							   "Cerrar",
 							   ""
 							);
 						 }
@@ -15255,23 +15383,23 @@ new id = SetLeader[playerid];
 							Dialog
 							(
 							   playerid, 12201, DIALOG_STYLE_LIST,
-							   "{FFFF00}| {FFFFFF}Команды {FFFF00}«Администратора»",
-							   "{FFFF00}| /a {FFFFFF}- чат администрации\n\
-							   {FFFF00}| /af {FFFFFF}- формы администрации\n\
-							   {FFFF00}| /mute {FFFFFF}- заблокировать чат игроку\n\
-							   {FFFF00}| /unmute {FFFFFF}- разблокировать чат игроку\n\
-							   {FFFF00}| /kick {FFFFFF}- кикнуть игрока с сервера\n\
-							   {FFFF00}| /jail  {FFFFFF}- посадить игрока в деморган\n\
-							   {FFFF00}| /unjail {FFFFFF}- выпустить игрока с деморгана\n\
-							   {FFFF00}| /astats  {FFFFFF}- статистика администратора\n\
-							   {FFFF00}| /spawn {FFFFFF}- заспавнить игрока\n\
-							   {FFFF00}| /goto {FFFFFF}- телепортироваться к игроку\n\
-							   {FFFF00}| /gethere {FFFFFF}- телепортировать игрока к себе\n\
-							   {FFFF00}| /slap {FFFFFF}- подбросить игрока\n\
-							   {FFFF00}| /ban {FFFFFF}- заблокировать игрока\n\
-							   {FFFF00}| /unban {FFFFFF}- разблокировать игрока\n\
-							   {FFFF00}| /templeader {FFFFFF}- взять временно лидерство",
-							   "Закрыть",
+							   "{FFFF00}| {FFFFFF}Comandos de {FFFF00}«Administrador»",
+							   "{FFFF00}| /a {FFFFFF}- chat de administraciуn\n\
+							   {FFFF00}| /af {FFFFFF}- formularios de administraciуn\n\
+							   {FFFF00}| /mute {FFFFFF}- bloquear el chat de un jugador\n\
+							   {FFFF00}| /unmute {FFFFFF}- desbloquear el chat de un jugador\n\
+							   {FFFF00}| /kick {FFFFFF}- expulsar a un jugador del servidor\n\
+							   {FFFF00}| /jail  {FFFFFF}- encarcelar a un jugador en el calabozo\n\
+							   {FFFF00}| /unjail {FFFFFF}- liberar a un jugador del calabozo\n\
+							   {FFFF00}| /astats  {FFFFFF}- estadнsticas del administrador\n\
+							   {FFFF00}| /spawn {FFFFFF}- hacer reaparecer a un jugador\n\
+							   {FFFF00}| /goto {FFFFFF}- teletransportarse a un jugador\n\
+							   {FFFF00}| /gethere {FFFFFF}- teletransportar a un jugador a tu posiciуn\n\
+							   {FFFF00}| /slap {FFFFFF}- lanzar a un jugador\n\
+							   {FFFF00}| /ban {FFFFFF}- bloquear a un jugador\n\
+							   {FFFF00}| /unban {FFFFFF}- desbloquear a un jugador\n\
+							   {FFFF00}| /templeader {FFFFFF}- tomar liderazgo temporal",
+							   "Cerrar",
 							   ""
 							);
 						 }
@@ -15280,25 +15408,25 @@ new id = SetLeader[playerid];
 							Dialog
 							(
 							   playerid, 12201, DIALOG_STYLE_LIST,
-							   "{FFFF00}| {FFFFFF}Команды {FFFF00}«Старшего администратора»",
-							   "{FFFF00}| /a {FFFFFF}- чат администрации\n\
-							   {FFFF00}| /af {FFFFFF}- формы администрации\n\
-							   {FFFF00}| /mute {FFFFFF}- заблокировать чат игроку\n\
-							   {FFFF00}| /unmute {FFFFFF}- разблокировать чат игроку\n\
-							   {FFFF00}| /kick {FFFFFF}- кикнуть игрока с сервера\n\
-							   {FFFF00}| /jail  {FFFFFF}- посадить игрока в деморган\n\
-							   {FFFF00}| /unjail {FFFFFF}- выпустить игрока с деморгана\n\
-							   {FFFF00}| /astats  {FFFFFF}- статистика администратора\n\
-							   {FFFF00}| /spawn {FFFFFF}- заспавнить игрока\n\
-							   {FFFF00}| /goto {FFFFFF}- телепортироваться к игроку\n\
-							   {FFFF00}| /gethere {FFFFFF}- телепортировать игрока к себе\n\
-							   {FFFF00}| /slap {FFFFFF}- подбросить игрока\n\
-							   {FFFF00}| /ban {FFFFFF}- заблокировать игрока\n\
-							   {FFFF00}| /unban {FFFFFF}- разблокировать игрока\n\
-							   {FFFF00}| /templeader {FFFFFF}- взять временно лидерство\n\
-							   {FFFF00}| /setleader {FFFFFF}- назначить лидера\n\
-							   {FFFF00}| /permban {FFFFFF}- заблокировать игрока навсегда",
-							   "Закрыть",
+							   "{FFFF00}| {FFFFFF}Comandos de {FFFF00}«Administrador sйnior»",
+							   "{FFFF00}| /a {FFFFFF}- chat de administraciуn\n\
+							   {FFFF00}| /af {FFFFFF}- formularios de administraciуn\n\
+							   {FFFF00}| /mute {FFFFFF}- bloquear el chat de un jugador\n\
+							   {FFFF00}| /unmute {FFFFFF}- desbloquear el chat de un jugador\n\
+							   {FFFF00}| /kick {FFFFFF}- expulsar a un jugador del servidor\n\
+							   {FFFF00}| /jail  {FFFFFF}- encarcelar a un jugador en el calabozo\n\
+							   {FFFF00}| /unjail {FFFFFF}- liberar a un jugador del calabozo\n\
+							   {FFFF00}| /astats  {FFFFFF}- estadнsticas del administrador\n\
+							   {FFFF00}| /spawn {FFFFFF}- hacer reaparecer a un jugador\n\
+							   {FFFF00}| /goto {FFFFFF}- teletransportarse a un jugador\n\
+							   {FFFF00}| /gethere {FFFFFF}- teletransportar a un jugador a tu posiciуn\n\
+							   {FFFF00}| /slap {FFFFFF}- lanzar a un jugador\n\
+							   {FFFF00}| /ban {FFFFFF}- bloquear a un jugador\n\
+							   {FFFF00}| /unban {FFFFFF}- desbloquear a un jugador\n\
+							   {FFFF00}| /templeader {FFFFFF}- tomar liderazgo temporal\n\
+							   {FFFF00}| /setleader {FFFFFF}- nombrar lнder\n\
+							   {FFFF00}| /permban {FFFFFF}- bloquear a un jugador permanentemente",
+							   "Cerrar",
 							   ""
 							);
 						 }
@@ -15307,28 +15435,28 @@ new id = SetLeader[playerid];
 							Dialog
 							(
 							   playerid, 12201, DIALOG_STYLE_LIST,
-							   "{FFFF00}| {FFFFFF}Команды {FFFF00}«Главной администрации»",
-							   "{FFFF00}| /a {FFFFFF}- чат администрации\n\
-							   {FFFF00}| /af {FFFFFF}- формы администрации\n\
-							   {FFFF00}| /mute {FFFFFF}- заблокировать чат игроку\n\
-							   {FFFF00}| /unmute {FFFFFF}- разблокировать чат игроку\n\
-							   {FFFF00}| /kick {FFFFFF}- кикнуть игрока с сервера\n\
-							   {FFFF00}| /jail  {FFFFFF}- посадить игрока в деморган\n\
-							   {FFFF00}| /unjail {FFFFFF}- выпустить игрока с деморгана\n\
-							   {FFFF00}| /astats  {FFFFFF}- статистика администратора\n\
-							   {FFFF00}| /spawn {FFFFFF}- заспавнить игрока\n\
-							   {FFFF00}| /goto {FFFFFF}- телепортироваться к игроку\n\
-							   {FFFF00}| /gethere {FFFFFF}- телепортировать игрока к себе\n\
-							   {FFFF00}| /slap {FFFFFF}- подбросить игрока\n\
-							   {FFFF00}| /ban {FFFFFF}- заблокировать игрока\n\
-							   {FFFF00}| /unban {FFFFFF}- разблокировать игрока\n\
-							   {FFFF00}| /templeader {FFFFFF}- взять временно лидерство\n\
-							   {FFFF00}| /setleader {FFFFFF}- назначить лидера\n\
-							   {FFFF00}| /permban {FFFFFF}- заблокировать игрока навсегда\n\
-							   {FFFF00}| /setadmin {FFFFFF}- назначить администратора\n\
-							   {FFFF00}| /setadminoff {FFFFFF}- назначить администратора оффлайн\n\
-							   {FFFF00}| /givecommand {FFFFFF}- выдать доступ к команде администратора",
-							   "Закрыть",
+							   "{FFFF00}| {FFFFFF}Comandos de {FFFF00}«Administraciуn principal»",
+							   "{FFFF00}| /a {FFFFFF}- chat de administraciуn\n\
+							   {FFFF00}| /af {FFFFFF}- formularios de administraciуn\n\
+							   {FFFF00}| /mute {FFFFFF}- bloquear el chat de un jugador\n\
+							   {FFFF00}| /unmute {FFFFFF}- desbloquear el chat de un jugador\n\
+							   {FFFF00}| /kick {FFFFFF}- expulsar a un jugador del servidor\n\
+							   {FFFF00}| /jail  {FFFFFF}- encarcelar a un jugador en el calabozo\n\
+							   {FFFF00}| /unjail {FFFFFF}- liberar a un jugador del calabozo\n\
+							   {FFFF00}| /astats  {FFFFFF}- estadнsticas del administrador\n\
+							   {FFFF00}| /spawn {FFFFFF}- hacer reaparecer a un jugador\n\
+							   {FFFF00}| /goto {FFFFFF}- teletransportarse a un jugador\n\
+							   {FFFF00}| /gethere {FFFFFF}- teletransportar a un jugador a tu posiciуn\n\
+							   {FFFF00}| /slap {FFFFFF}- lanzar a un jugador\n\
+							   {FFFF00}| /ban {FFFFFF}- bloquear a un jugador\n\
+							   {FFFF00}| /unban {FFFFFF}- desbloquear a un jugador\n\
+							   {FFFF00}| /templeader {FFFFFF}- tomar liderazgo temporal\n\
+							   {FFFF00}| /setleader {FFFFFF}- nombrar lнder\n\
+							   {FFFF00}| /permban {FFFFFF}- bloquear a un jugador permanentemente\n\
+							   {FFFF00}| /setadmin {FFFFFF}- nombrar administrador\n\
+							   {FFFF00}| /setadminoff {FFFFFF}- nombrar administrador fuera de lнnea\n\
+							   {FFFF00}| /givecommand {FFFFFF}- otorgar acceso a un comando de administrador",
+							   "Cerrar",
 							   ""
 							);
 						 }
@@ -15337,52 +15465,52 @@ new id = SetLeader[playerid];
 							Dialog
 							(
 							   playerid, 12201, DIALOG_STYLE_LIST,
-							   "{FFFF00}| {FFFFFF}Команды {FFFF00}«Разработчиков»",
-							   "{FFFF00}| /a {FFFFFF}- чат администрации\n\
-							   {FFFF00}| /af {FFFFFF}- формы администрации\n\
-							   {FFFF00}| /mute {FFFFFF}- заблокировать чат игроку\n\
-							   {FFFF00}| /unmute {FFFFFF}- разблокировать чат игроку\n\
-							   {FFFF00}| /kick {FFFFFF}- кикнуть игрока с сервера\n\
-							   {FFFF00}| /jail  {FFFFFF}- посадить игрока в деморган\n\
-							   {FFFF00}| /unjail {FFFFFF}- выпустить игрока с деморгана\n\
-							   {FFFF00}| /astats  {FFFFFF}- статистика администратора\n\
-							   {FFFF00}| /spawn {FFFFFF}- заспавнить игрока\n\
-							   {FFFF00}| /goto {FFFFFF}- телепортироваться к игроку\n\
-							   {FFFF00}| /gethere {FFFFFF}- телепортировать игрока к себе\n\
-							   {FFFF00}| /slap {FFFFFF}- подбросить игрока\n\
-							   {FFFF00}| /ban {FFFFFF}- заблокировать игрока\n\
-							   {FFFF00}| /unban {FFFFFF}- разблокировать игрока\n\
-							   {FFFF00}| /templeader {FFFFFF}- взять временно лидерство\n\
-							   {FFFF00}| /setleader {FFFFFF}- назначить лидера\n\
-							   {FFFF00}| /permban {FFFFFF}- заблокировать игрока навсегда\n\
-							   {FFFF00}| /setadmin {FFFFFF}- назначить администратора\n\
-							   {FFFF00}| /setadminoff {FFFFFF}- назначить администратора оффлайн\n\
-							   {FFFF00}| /givecommand {FFFFFF}- выдать доступ к команде администратора",
-							   "Закрыть",
+							   "{FFFF00}| {FFFFFF}Comandos de {FFFF00}«Desarrolladores»",
+							   "{FFFF00}| /a {FFFFFF}- chat de administraciуn\n\
+							   {FFFF00}| /af {FFFFFF}- formularios de administraciуn\n\
+							   {FFFF00}| /mute {FFFFFF}- bloquear el chat de un jugador\n\
+							   {FFFF00}| /unmute {FFFFFF}- desbloquear el chat de un jugador\n\
+							   {FFFF00}| /kick {FFFFFF}- expulsar a un jugador del servidor\n\
+							   {FFFF00}| /jail  {FFFFFF}- encarcelar a un jugador en el calabozo\n\
+							   {FFFF00}| /unjail {FFFFFF}- liberar a un jugador del calabozo\n\
+							   {FFFF00}| /astats  {FFFFFF}- estadнsticas del administrador\n\
+							   {FFFF00}| /spawn {FFFFFF}- hacer reaparecer a un jugador\n\
+							   {FFFF00}| /goto {FFFFFF}- teletransportarse a un jugador\n\
+							   {FFFF00}| /gethere {FFFFFF}- teletransportar a un jugador a tu posiciуn\n\
+							   {FFFF00}| /slap {FFFFFF}- lanzar a un jugador\n\
+							   {FFFF00}| /ban {FFFFFF}- bloquear a un jugador\n\
+							   {FFFF00}| /unban {FFFFFF}- desbloquear a un jugador\n\
+							   {FFFF00}| /templeader {FFFFFF}- tomar liderazgo temporal\n\
+							   {FFFF00}| /setleader {FFFFFF}- nombrar lнder\n\
+							   {FFFF00}| /permban {FFFFFF}- bloquear a un jugador permanentemente\n\
+							   {FFFF00}| /setadmin {FFFFFF}- nombrar administrador\n\
+							   {FFFF00}| /setadminoff {FFFFFF}- nombrar administrador fuera de lнnea\n\
+							   {FFFF00}| /givecommand {FFFFFF}- otorgar acceso a un comando de administrador",
+							   "Cerrar",
 							   ""
 							);
 						 }
 					  }
 					  case 1:
                        {
-                       ShowPlayerDialog(playerid,556,DIALOG_STYLE_MSGBOX,"Краткие команды","/dm - деморган за убийство без причины\n/db - деморган за убийство машиной\n/mg - мут за MetaGaming\n/pg - деморган за PowerGaming","Назад","");
+                       ShowPlayerDialog(playerid,556,DIALOG_STYLE_MSGBOX,"Comandos rбpidos","/dm - calabozo por asesinato sin motivo\n/db - calabozo por asesinato con vehнculo\n/mg - mute por MetaGaming\n/pg - calabozo por PowerGaming","Atrбs","");
                        }
 			   case 2:
 					   {
 						   Dialog
 						   (
 							 playerid, DIALOG_ASTATS, DIALOG_STYLE_LIST,
-							 "{FFFF00}| {FFFFFF}Выберите день",
-							 "{FFFF00}| {FFFFFF}Статистика за понедельник\n\
-							 {FFFF00}| {FFFFFF}Статистика за вторник\n\
-							 {FFFF00}| {FFFFFF}Статистика за среду\n\
-							 {FFFF00}| {FFFFFF}Статистика за четверг\n\
-							 {FFFF00}| {FFFFFF}Статистика за пятницу\n\
-							 {FFFF00}| {FFFFFF}Статистика за субботу\n\
-							 {FFFF00}| {FFFFFF}Статистика за воскресенье\n\
-							 {FFFF00}| {FFFFFF}Общая статистика",
-							 "Выбрать",
-							 "Закрыть"
+							 "{FFFF00}| {FFFFFF}Selecciona un dнa",
+							 "{FFFF00}| {FFFFFF}Estadнsticas del lunes\n\
+							 {FFFF00}| {FFFFFF}Estadнsticas del martes\n\
+							 {FFFF00}| {FFFFFF}Estadнsticas del miйrcoles\n\
+							 {FFFF00}| {FFFFFF}Estadнsticas del jueves\n\
+							 {FFFF00}| {FFFFFF}Estadнsticas del viernes\n\
+							 {FFFF00}| {FFFFFF}Estadнsticas del sбbado\n\
+							 {FFFF00}| {FFFFFF}Estadнsticas del domingo\n\
+							 {FFFF00}| {FFFFFF}Estadнsticas generales",
+							 "Seleccionar",
+							 "Cerrar"
 						  );
 					  }
 				  }
@@ -15397,50 +15525,50 @@ new id = SetLeader[playerid];
 						   case 0:
 						   {
 							  new astats[999];
-							  format(astats, sizeof(astats), "{FFFF00}| {FFFFFF}Имя администратора: {FFFF00}%s\n| {FFFFFF}Уровень администратора: {FFFF00}%d\n| {FFFFFF}Должность администратора: {FFFF00}отсутствует\n\n| {FFFFFF}Ответов на репорт: {FFFF00}0\n| {FFFFFF}Выдано блокировок чата: {FFFF00}0\n| {FFFFFF}Заблокировано игроков: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
-							  Dialog(playerid, 123123, DIALOG_STYLE_MSGBOX, "{FFFF00}| {FFFFFF}Статистика за понедельник", astats, "Хорошо", "");
+							  format(astats, sizeof(astats), "{FFFF00}| {FFFFFF}Nombre del administrador: {FFFF00}%s\n| {FFFFFF}Nivel del administrador: {FFFF00}%d\n| {FFFFFF}Cargo del administrador: {FFFF00}no disponible\n\n| {FFFFFF}Respuestas a reportes: {FFFF00}0\n| {FFFFFF}Bloqueos de chat otorgados: {FFFF00}0\n| {FFFFFF}Jugadores bloqueados: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
+							  Dialog(playerid, 123123, DIALOG_STYLE_MSGBOX, "{FFFF00}| {FFFFFF}Estadнsticas del lunes", astats, "Bien", "");
 						   }
 						   case 1:
 						   {
 							  new astats[999];
-							  format(astats, sizeof(astats), "{FFFF00}| {FFFFFF}Имя администратора: {FFFF00}%s\n| {FFFFFF}Уровень администратора: {FFFF00}%d\n| {FFFFFF}Должность администратора: {FFFF00}отсутствует\n\n| {FFFFFF}Ответов на репорт: {FFFF00}0\n| {FFFFFF}Выдано блокировок чата: {FFFF00}0\n| {FFFFFF}Заблокировано игроков: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
-							  Dialog(playerid, 123123, DIALOG_STYLE_MSGBOX, "{FFFF00}| {FFFFFF}Статистика за вторник", astats, "Хорошо", "");
+							  format(astats, sizeof(astats), "{FFFF00}| {FFFFFF}Nombre del administrador: {FFFF00}%s\n| {FFFFFF}Nivel del administrador: {FFFF00}%d\n| {FFFFFF}Cargo del administrador: {FFFF00}no disponible\n\n| {FFFFFF}Respuestas a reportes: {FFFF00}0\n| {FFFFFF}Bloqueos de chat otorgados: {FFFF00}0\n| {FFFFFF}Jugadores bloqueados: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
+							  Dialog(playerid, 123123, DIALOG_STYLE_MSGBOX, "{FFFF00}| {FFFFFF}Estadнsticas del martes", astats, "Bien", "");
 						   }
 						   case 2:
 						   {
 							  new astats[999];
-							  format(astats, sizeof(astats), "{FFFF00}| {FFFFFF}Имя администратора: {FFFF00}%s\n| {FFFFFF}Уровень администратора: {FFFF00}%d\n| {FFFFFF}Должность администратора: {FFFF00}отсутствует\n\n| {FFFFFF}Ответов на репорт: {FFFF00}0\n| {FFFFFF}Выдано блокировок чата: {FFFF00}0\n| {FFFFFF}Заблокировано игроков: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
-							  Dialog(playerid, 123123, DIALOG_STYLE_MSGBOX, "{FFFF00}| {FFFFFF}Статистика за среду", astats, "Хорошо", "");
+							  format(astats, sizeof(astats), "{FFFF00}| {FFFFFF}Nombre del administrador: {FFFF00}%s\n| {FFFFFF}Nivel del administrador: {FFFF00}%d\n| {FFFFFF}Cargo del administrador: {FFFF00}no disponible\n\n| {FFFFFF}Respuestas a reportes: {FFFF00}0\n| {FFFFFF}Bloqueos de chat otorgados: {FFFF00}0\n| {FFFFFF}Jugadores bloqueados: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
+							  Dialog(playerid, 123123, DIALOG_STYLE_MSGBOX, "{FFFF00}| {FFFFFF}Estadнsticas del miйrcoles", astats, "Bien", "");
 						   }
 						   case 3:
 						   {
 							  new astats[999];
-							  format(astats, sizeof(astats), "{FFFF00}| {FFFFFF}Имя администратора: {FFFF00}%s\n| {FFFFFF}Уровень администратора: {FFFF00}%d\n| {FFFFFF}Должность администратора: {FFFF00}отсутствует\n\n| {FFFFFF}Ответов на репорт: {FFFF00}0\n| {FFFFFF}Выдано блокировок чата: {FFFF00}0\n| {FFFFFF}Заблокировано игроков: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
-							  Dialog(playerid, 123123, DIALOG_STYLE_MSGBOX, "{FFFF00}| {FFFFFF}Статистика за четверг", astats, "Хорошо", "");
+							  format(astats, sizeof(astats), "{FFFF00}| {FFFFFF}Nombre del administrador: {FFFF00}%s\n| {FFFFFF}Nivel del administrador: {FFFF00}%d\n| {FFFFFF}Cargo del administrador: {FFFF00}no disponible\n\n| {FFFFFF}Respuestas a reportes: {FFFF00}0\n| {FFFFFF}Bloqueos de chat otorgados: {FFFF00}0\n| {FFFFFF}Jugadores bloqueados: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
+							  Dialog(playerid, 123123, DIALOG_STYLE_MSGBOX, "{FFFF00}| {FFFFFF}Estadнsticas del jueves", astats, "Bien", "");
 						   }
 						   case 4:
 						   {
 							  new astats[999];
-							  format(astats, sizeof(astats), "{FFFF00}| {FFFFFF}Имя администратора: {FFFF00}%s\n| {FFFFFF}Уровень администратора: {FFFF00}%d\n| {FFFFFF}Должность администратора: {FFFF00}отсутствует\n\n| {FFFFFF}Ответов на репорт: {FFFF00}0\n| {FFFFFF}Выдано блокировок чата: {FFFF00}0\n| {FFFFFF}Заблокировано игроков: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
-							  Dialog(playerid, 123123, DIALOG_STYLE_MSGBOX, "{FFFF00}| {FFFFFF}Статистика за пятницу", astats, "Хорошо", "");
+							  format(astats, sizeof(astats), "{FFFF00}| {FFFFFF}Nombre del administrador: {FFFF00}%s\n| {FFFFFF}Nivel del administrador: {FFFF00}%d\n| {FFFFFF}Cargo del administrador: {FFFF00}no disponible\n\n| {FFFFFF}Respuestas a reportes: {FFFF00}0\n| {FFFFFF}Bloqueos de chat otorgados: {FFFF00}0\n| {FFFFFF}Jugadores bloqueados: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
+							  Dialog(playerid, 123123, DIALOG_STYLE_MSGBOX, "{FFFF00}| {FFFFFF}Estadнsticas del viernes", astats, "Bien", "");
 						   }
 						   case 5:
 						   {
 							  new astats[999];
-							  format(astats, sizeof(astats), "{FFFF00}| {FFFFFF}Имя администратора: {FFFF00}%s\n| {FFFFFF}Уровень администратора: {FFFF00}%d\n| {FFFFFF}Должность администратора: {FFFF00}отсутствует\n\n| {FFFFFF}Ответов на репорт: {FFFF00}0\n| {FFFFFF}Выдано блокировок чата: {FFFF00}0\n| {FFFFFF}Заблокировано игроков: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
-							  Dialog(playerid, 123123, DIALOG_STYLE_MSGBOX, "{FFFF00}| {FFFFFF}Статистика за субботу", astats, "Хорошо", "");
+							  format(astats, sizeof(astats), "{FFFF00}| {FFFFFF}Nombre del administrador: {FFFF00}%s\n| {FFFFFF}Nivel del administrador: {FFFF00}%d\n| {FFFFFF}Cargo del administrador: {FFFF00}no disponible\n\n| {FFFFFF}Respuestas a reportes: {FFFF00}0\n| {FFFFFF}Bloqueos de chat otorgados: {FFFF00}0\n| {FFFFFF}Jugadores bloqueados: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
+							  Dialog(playerid, 123123, DIALOG_STYLE_MSGBOX, "{FFFF00}| {FFFFFF}Estadнsticas del sбbado", astats, "Bien", "");
 						   }
 						   case 6:
 						   {
 							  new astats[999];
-							  format(astats, sizeof(astats), "{FFFF00}| {FFFFFF}Имя администратора: {FFFF00}%s\n| {FFFFFF}Уровень администратора: {FFFF00}%d\n| {FFFFFF}Должность администратора: {FFFF00}отсутствует\n\n| {FFFFFF}Ответов на репорт: {FFFF00}0\n| {FFFFFF}Выдано блокировок чата: {FFFF00}0\n| {FFFFFF}Заблокировано игроков: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
-							  Dialog(playerid, 123123, DIALOG_STYLE_MSGBOX, "{FFFF00}| {FFFFFF}Статистика за воскресенье", astats, "Хорошо", "");
+							  format(astats, sizeof(astats), "{FFFF00}| {FFFFFF}Nombre del administrador: {FFFF00}%s\n| {FFFFFF}Nivel del administrador: {FFFF00}%d\n| {FFFFFF}Cargo del administrador: {FFFF00}no disponible\n\n| {FFFFFF}Respuestas a reportes: {FFFF00}0\n| {FFFFFF}Bloqueos de chat otorgados: {FFFF00}0\n| {FFFFFF}Jugadores bloqueados: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
+							  Dialog(playerid, 123123, DIALOG_STYLE_MSGBOX, "{FFFF00}| {FFFFFF}Estadнsticas del domingo", astats, "Bien", "");
 						   }
 						   case 7:
 						   {
 							  new astats[999];
-							  format(astats, sizeof(astats), "{FFFF00}| {FFFFFF}Имя администратора: {FFFF00}%s\n| {FFFFFF}Уровень администратора: {FFFF00}%d\n| {FFFFFF}Должность администратора: {FFFF00}отсутствует\n\n| {FFFFFF}Ответов на репорт: {FFFF00}0\n| {FFFFFF}Выдано блокировок чата: {FFFF00}0\n| {FFFFFF}Заблокировано игроков: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
-							  Dialog(playerid, 123123, DIALOG_STYLE_MSGBOX, "{FFFF00}| {FFFFFF}Общая статистика", astats, "Хорошо", "");
+							  format(astats, sizeof(astats), "{FFFF00}| {FFFFFF}Nombre del administrador: {FFFF00}%s\n| {FFFFFF}Nivel del administrador: {FFFF00}%d\n| {FFFFFF}Cargo del administrador: {FFFF00}no disponible\n\n| {FFFFFF}Respuestas a reportes: {FFFF00}0\n| {FFFFFF}Bloqueos de chat otorgados: {FFFF00}0\n| {FFFFFF}Jugadores bloqueados: {FFFF00}0.", GetPlayerNameEx(playerid), GetPlayerAdminEx(playerid));
+							  Dialog(playerid, 123123, DIALOG_STYLE_MSGBOX, "{FFFF00}| {FFFFFF}Estadнsticas generales", astats, "Bien", "");
 						   }
 					 }
 				}
@@ -15510,10 +15638,10 @@ new id = SetLeader[playerid];
 									Dialog
 									(
 										playerid, DIALOG_REGISTER, DIALOG_STYLE_MSGBOX,
-										"{FF9900}Ошибка",
-										"{FFFFFF}Длина пароля должна быть от 6 до 15 символов\n"\
-										"Рекомендуется использовать русские и латинские буквы, а также любые знаки",
-										"Повтор", ""
+										"{FF9900}Error",
+										"{FFFFFF}La longitud de la contraseсa debe estar entre 6 y 15 caracteres\n"\
+										"Se recomienda usar letras rusas y latinas, asн como cualquier sнmbolo",
+										"Repetir", ""
 									);
 									return PlayerPlaySound(playerid, 1053, 0.0, 0.0, 0.0);
 								}
@@ -15522,9 +15650,9 @@ new id = SetLeader[playerid];
 									Dialog
 									(
 										playerid, DIALOG_REGISTER, DIALOG_STYLE_MSGBOX,
-										"{FF9900}Ошибка",
-										"{FFFFFF}Введенный Вами пароль содержит недопустимые символы или пробелы",
-										"Повтор", ""
+										"{FF9900}Error",
+										"{FFFFFF}La contraseсa ingresada contiene sнmbolos no permitidos o espacios",
+										"Repetir", ""
 									);
 									return PlayerPlaySound(playerid, 1053, 0.0, 0.0, 0.0);
 								}
@@ -15533,9 +15661,9 @@ new id = SetLeader[playerid];
 									Dialog
 									(
 										playerid, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX,
-										"{FF9900}Ошибка",
-										"{FFFFFF}Ваш ник не должен содержать цифры. Измените его и повторите регистрацию",
-										"Повтор", ""
+										"{FF9900}Error",
+										"{FFFFFF}Tu nombre de usuario no debe contener nъmeros. Cбmbialo y vuelve a registrarte",
+										"Repetir", ""
 									);
 									return Kick:(playerid);
 								}
@@ -15570,10 +15698,10 @@ new id = SetLeader[playerid];
 										Dialog
 										(
 											playerid, DIALOG_REGISTER, DIALOG_STYLE_MSGBOX,
-											"{FF9900}Ошибка",
-											"{FFFFFF}Такого игрока не существует.\n"\
-											"Если вы не знаете других игроков нажмите кнопку \"Пропустить\"",
-											"Повтор", "Пропустить"
+											"{FF9900}Error",
+											"{FFFFFF}No existe tal jugador.\n"\
+											"Si no conoces a otros jugadores, pulsa el botуn \"Omitir\"",
+											"Repetir", "Omitir"
 										);
 										return PlayerPlaySound(playerid, 1053, 0.0, 0.0, 0.0);
 									}
@@ -15609,10 +15737,10 @@ new id = SetLeader[playerid];
 							Dialog
 							(
 								playerid, DIALOG_ACT_PROMO, DIALOG_STYLE_LIST,
-								"Промокод",
-								"{FFFFFF}1. Обычный промокод\n"\
-								"2. Промокод ютубера",
-								"Далее", "Назад"
+								"Cуdigo promocional",
+								"{FFFFFF}1. Cуdigo promocional normal\n"\
+								"2. Cуdigo promocional de YouTuber",
+								"Continuar", "Atrбs"
 							);
 						}
 						case 11: callcmd::reward(playerid);
@@ -15661,10 +15789,10 @@ new id = SetLeader[playerid];
 			        if(pt_item_level[pt_item_type - 1] != list_id - 1)
 			        {
 			            if(pt_item_level[pt_item_type - 1] < list_id - 1)
-			            	SendClientMessage(playerid, 0x999999FF, "Сначала Вы должны приобрести предыдущее улучшение");
+			            	SendClientMessage(playerid, 0x999999FF, "Primero debes adquirir la mejora anterior");
 
 			            else
-			                SendClientMessage(playerid, 0x999999FF, "Достигнут максимальный уровень улучшения, или вы не купили предыдущее улучшение");
+			                SendClientMessage(playerid, 0x999999FF, "Has alcanzado el nivel mбximo de mejora, o no has comprado la mejora anterior");
 
 			            ShowPerformanceItem(playerid, pt_item_type);
 
@@ -15673,13 +15801,13 @@ new id = SetLeader[playerid];
 
 			        if(pt_item_level[pt_item_type - 1] >= 3 && GetPlayerPremium(playerid) != 3)
 			        {
-			            SendClientMessage(playerid, 0x999999FF, "Покупка этого улучшения доступна только для пользователей имеющих VIP Gold статус.");
+			            SendClientMessage(playerid, 0x999999FF, "La compra de esta mejora estб disponible solo para usuarios con estatus VIP Gold.");
 			            ShowPerformanceItem(playerid, pt_item_type);
 
 			            return 1;
 			        }
 
-			        Dialog(playerid, DIALOG_OWNABLE_CAR_PT_ACCEPT, DIALOG_STYLE_MSGBOX, "Покупка улучшения", "{FFFFFF}Вы действительно хотите приобрести это улучшение?", "Купить", "Отмена");
+			        Dialog(playerid, DIALOG_OWNABLE_CAR_PT_ACCEPT, DIALOG_STYLE_MSGBOX, "Compra de mejora", "{FFFFFF}їRealmente deseas adquirir esta mejora?", "Comprar", "Cancelar");
 
 			        SetPVarInt(playerid, "pt_item_id", list_id);
 			    }
@@ -15729,7 +15857,7 @@ new id = SetLeader[playerid];
 
 						GivePlayerMoneyEx(playerid, -pt_item_price[pt_item_type - 1], "Performance Tuning");
 
-						SendClientMessage(playerid, 0x66CC33FF, "Вы успешно приобрели улучшение");
+						SendClientMessage(playerid, 0x66CC33FF, "Has adquirido con йxito la mejora");
 
 						businessid = GetPlayerInBiz(playerid);
 
@@ -15755,7 +15883,7 @@ new id = SetLeader[playerid];
 							mysql_format(mysql, query, sizeof query, "INSERT INTO business_profit (bid,uid,uip,time,money,view) VALUES (%d,%d,'%e',%d,%d,%d)", GetBusinessData(businessid, B_SQL_ID), GetPlayerAccountID(playerid), GetPlayerIpEx(playerid), gettime(), price, IsBusinessOwned(businessid));
 							mysql_query(mysql, query, false);
 						}
-						else SendClientMessage(playerid, 0xFF6600FF, "Ошибка сохранения, повторите попытку {FF0000}(equ-code 22)");
+						else SendClientMessage(playerid, 0xFF6600FF, "Error al guardar, intйntalo de nuevo {FF0000}(equ-code 22)");
 						
 					}
 				}
@@ -15771,10 +15899,10 @@ new id = SetLeader[playerid];
                     case 0..19:
                     {
                         new format_str[28];
-                        format(format_str, sizeof format_str, "Введите текст для поля №%d", listitem+1);
+                        format(format_str, sizeof format_str, "Ingresa el texto para el campo nє%d", listitem+1);
 
                         if(!strcmp(quick_mes[playerid][listitem][line], format_str, true, 64 ))
-                            return SendClientMessage(playerid, -1, "Текст для данного сообщения не установлен, для того чтобы задать текст перейдите в раздел {FFBF00}'Редактировать'");
+                            return SendClientMessage(playerid, -1, "El texto para este mensaje no estб establecido. Para configurarlo, ve al apartado {FFBF00}'Editar'");
 
                         sendQuickMessage(playerid, quick_mes[playerid][listitem][line]);
                         callcmd::binder(playerid);
@@ -15792,11 +15920,11 @@ new id = SetLeader[playerid];
             {
                 if (!response) return callcmd::binder(playerid);
                 if (listitem != 20)
-                Dialog(playerid, DIALOG_TEXT_QM, DIALOG_STYLE_INPUT, "{FFBF00}Введите сообщение:", " ", "Сохранить", "Назад");
+                Dialog(playerid, DIALOG_TEXT_QM, DIALOG_STYLE_INPUT, "{FFBF00}Ingresa el mensaje:", " ", "Guardar", "Atrбs");
                 else
                 {
                     for( new j; j < 20; j++ )
-                        format(quick_mes[playerid][j][line], 28, "Введите текст для поля №%d", j+1);
+                        format(quick_mes[playerid][j][line], 28, "Ingresa el texto para el campo nє%d", j+1);
                 //
                     editMessage(playerid);
                 }
@@ -15809,9 +15937,9 @@ new id = SetLeader[playerid];
 
                 if (strlen (inputtext) > 128)
                 {
-                    SendClientMessage(playerid, -1, "Максимальное количество символов 128");
+                    SendClientMessage(playerid, -1, "El nъmero mбximo de caracteres es 128");
 
-                    return Dialog(playerid, DIALOG_TEXT_QM, DIALOG_STYLE_INPUT, "{37B6CE}Введите сообщение:", " ", "Сохранить", "Назад");
+                    return Dialog(playerid, DIALOG_TEXT_QM, DIALOG_STYLE_INPUT, "{37B6CE}Ingresa el mensaje:", " ", "Guardar", "Atrбs");
                 }
 
                 for( new j; j < 20; j++ )
@@ -15868,10 +15996,10 @@ new id = SetLeader[playerid];
    			case DIALOG_RENT_BIKE:
             {
                 if(!response) return 1;
-                if(GetPlayerData(playerid, P_RENT_BIKE)) return ShowNewNotification(playerid, 2, 5, 1, 10, "Вы уже аренжовали скутер", "ОК");
-                
-                if(GetPlayerMoneyEx(playerid) < 50) return ShowNewNotification(playerid, 2, 5, 1, 10, "У вас недостаточно средств", "ОК");
-                GivePlayerMoneyEx(playerid, -50, "Аренда велика", true);
+                if(GetPlayerData(playerid, P_RENT_BIKE)) return ShowNewNotification(playerid, 2, 5, 1, 10, "Ya has alquilado un scooter", "OK");
+
+                if(GetPlayerMoneyEx(playerid) < 50) return ShowNewNotification(playerid, 2, 5, 1, 10, "No tienes suficiente dinero", "OK");
+                GivePlayerMoneyEx(playerid, -50, "Alquiler de bicicleta", true);
 
                 new Float:POS[4];
                 GetPlayerPos(playerid, POS[0],POS[1],POS[2]);
@@ -15888,9 +16016,9 @@ new id = SetLeader[playerid];
 	            new fmt_text[100];
 	            new action_id = GetPlayerListitemValue(playerid, 0);
 
-	            format(fmt_text, sizeof fmt_text, ""SC"Вы взяли транспорт {ffff00}%s", g_vehicle_info[g_org_car[action_id][O_MODEL][listitem]-400][VI_NAME]);
+	            format(fmt_text, sizeof fmt_text, ""SC"Has tomado el transporte {ffff00}%s", g_vehicle_info[g_org_car[action_id][O_MODEL][listitem]-400][VI_NAME]);
 	            SendClientMessage(playerid, -1, fmt_text);
-	            SendClientMessage(playerid, -1, ""SC"Если вы не будете использовать транспорт в течении двух минут, он будет удален");
+	            SendClientMessage(playerid, -1, ""SC"Si no usas el transporte durante dos minutos, serб eliminado");
 
 	            new buy_cars_count = g_org_car[action_id][O_COUNT]++;
 
@@ -15919,13 +16047,13 @@ new id = SetLeader[playerid];
 							Dialog
 							(
 								playerid, DIALOG_PLAYER_CMDS, DIALOG_STYLE_MSGBOX,
-								"Команды транспорта",
-								"{00CC33}/car{FFFFFF} - меню транспорта\n"\
-								"{00CC33}/key{FFFFFF}  - вставить ключ\n"\
-								"{00CC33}/e{FFFFFF} - завести двигатель\n"\
-								"{00CC33}/lock{FFFFFF} - закрыть транспорт\n"\
-								"{00CC33}/park{FFFFFF} - припарковать транспорт",
-								"Назад", "Закрыть"
+								"Comandos de transporte",
+								"{00CC33}/car{FFFFFF} - menъ de transporte\n"\
+								"{00CC33}/key{FFFFFF}  - insertar llave\n"\
+								"{00CC33}/e{FFFFFF} - encender motor\n"\
+								"{00CC33}/lock{FFFFFF} - cerrar transporte\n"\
+								"{00CC33}/park{FFFFFF} - estacionar transporte",
+								"Atrбs", "Cerrar"
 							);
 						}
 						case 2:
@@ -15933,23 +16061,23 @@ new id = SetLeader[playerid];
 							Dialog
 							(
 								playerid, DIALOG_PLAYER_CMDS, DIALOG_STYLE_MSGBOX,
-								"Команды общения",
-								"{00CC33}/c(all) [номер]{FFFFFF} - позвонить\n"\
-								"{00CC33}/sms [номер] [текст]{FFFFFF}  - отправить сообщение\n"\
-								"{00CC33}/p{FFFFFF} - принять вызов\n"\
-								"{00CC33}/h{FFFFFF} - завершить вызов\n"\
-								"{00CC33}/f(n) [текст]{FFFFFF} - рация семьи\n"\
-								"{00CC33}/r(n) [текст]{FFFFFF} - рация организации\n"\
-								"{00CC33}/me [текст]{FFFFFF} - выполнить действие\n"\
-								"{00CC33}/do [текст]{FFFFFF} - выполнить действие от 3-го лица\n"\
-								"{00CC33}/try [текст]{FFFFFF} - выполнить действие (Удачно/не удачно)\n"\
-								"{00CC33}/s [текст]{FFFFFF} - крикнуть\n"\
-								"{00CC33}/n [текст]{FFFFFF} - OOC чат\n"\
-								"{00CC33}/w [текст]{FFFFFF} - прошептать\n"\
-								"{00CC33}/ad [текст]{FFFFFF} - подать объявление\n"\
-								"{00CC33}/u [текст]{FFFFFF} - радио-эфир (для гостя)\n"\
-								"{00CC33}/gnews [текст]{FFFFFF} - гос. волна\n",
-								"Назад", "Закрыть"
+								"Comandos de comunicaciуn",
+								"{00CC33}/c(all) [nъmero]{FFFFFF} - llamar\n"\
+								"{00CC33}/sms [nъmero] [texto]{FFFFFF}  - enviar mensaje\n"\
+								"{00CC33}/p{FFFFFF} - aceptar llamada\n"\
+								"{00CC33}/h{FFFFFF} - finalizar llamada\n"\
+								"{00CC33}/f(n) [texto]{FFFFFF} - radio de familia\n"\
+								"{00CC33}/r(n) [texto]{FFFFFF} - radio de organizaciуn\n"\
+								"{00CC33}/me [texto]{FFFFFF} - realizar una acciуn\n"\
+								"{00CC33}/do [texto]{FFFFFF} - realizar una acciуn en tercera persona\n"\
+								"{00CC33}/try [texto]{FFFFFF} - realizar una acciуn (Йxito/Fracaso)\n"\
+								"{00CC33}/s [texto]{FFFFFF} - gritar\n"\
+								"{00CC33}/n [texto]{FFFFFF} - chat OOC\n"\
+								"{00CC33}/w [texto]{FFFFFF} - susurrar\n"\
+								"{00CC33}/ad [texto]{FFFFFF} - publicar anuncio\n"\
+								"{00CC33}/u [texto]{FFFFFF} - onda de radio (para invitados)\n"\
+								"{00CC33}/gnews [texto]{FFFFFF} - onda gubernamental\n",
+								"Atrбs", "Cerrar"
 							);
 						}
 						case 3:
@@ -15957,17 +16085,17 @@ new id = SetLeader[playerid];
 							Dialog
 							(
 								playerid, DIALOG_PLAYER_CMDS, DIALOG_STYLE_MSGBOX,
-								"Команды дома",
-								"{00CCFF}/home{FFFFFF} - панель управление\n"\
-								"{00CCFF}/sellhome{FFFFFF} - продать дом гос-ву\n"\
-								"{00CCFF}/sellmyhome [id игрока] [цена]{FFFFFF} - продать дом игроку\n"\
-								"{00CCFF}/exit{FFFFFF} - выйти из дома\n"\
-								"{00CCFF}/makestore{FFFFFF} - перенести шкаф\n"\
-								"{00CCFF}/use{FFFFFF} - использовать шкаф\n"\
-								"{00CCFF}/live [id игрока]{FFFFFF} - прописать игрока\n"\
-								"{00CCFF}/liveout [id игрока]{FFFFFF} - выгнать игрока\n"\
-								"{00CCFF}/homelock{FFFFFF} - закрыть/открыть дом",
-								"Назад", "Закрыть"
+								"Comandos de casa",
+								"{00CCFF}/home{FFFFFF} - panel de control\n"\
+								"{00CCFF}/sellhome{FFFFFF} - vender casa al gobierno\n"\
+								"{00CCFF}/sellmyhome [id jugador] [precio]{FFFFFF} - vender casa a un jugador\n"\
+								"{00CCFF}/exit{FFFFFF} - salir de la casa\n"\
+								"{00CCFF}/makestore{FFFFFF} - mover armario\n"\
+								"{00CCFF}/use{FFFFFF} - usar armario\n"\
+								"{00CCFF}/live [id jugador]{FFFFFF} - registrar jugador\n"\
+								"{00CCFF}/liveout [id jugador]{FFFFFF} - expulsar jugador\n"\
+								"{00CCFF}/homelock{FFFFFF} - cerrar/abrir casa",
+								"Atrбs", "Cerrar"
 							);
 						}
 						case 4:
@@ -15975,16 +16103,16 @@ new id = SetLeader[playerid];
 							Dialog
 							(
 								playerid, DIALOG_PLAYER_CMDS, DIALOG_STYLE_MSGBOX,
-								"Команды бизнеса",
-								"{33CC66}/business{FFFFFF} - панель управление\n"\
-								"{33CC66}/sellbiz{FFFFFF} - продать бизнес гос-ву\n"\
-								"{33CC66}/buybiz{FFFFFF} - купить бизнес\n"\
-								"{33CC66}/sellmybiz [id игрока] [цена]{FFFFFF} - продать бизнес игроку\n"\
-								"{33CC66}/fuelst{FFFFFF} - панель управления АЗС\n"\
-								"{33CC66}/sellfuelst{FFFFFF} - продать АЗС гос-ву\n"\
-								"{33CC66}/buyfuelst{FFFFFF} - купить АЗС\n"\
-								"{33CC66}/sellmyfuelst [id игрока] [цена]{FFFFFF} - продать АЗС игроку",
-								"Назад", "Закрыть"
+								"Comandos de negocio",
+								"{33CC66}/business{FFFFFF} - panel de control\n"\
+								"{33CC66}/sellbiz{FFFFFF} - vender negocio al gobierno\n"\
+								"{33CC66}/buybiz{FFFFFF} - comprar negocio\n"\
+								"{33CC66}/sellmybiz [id jugador] [precio]{FFFFFF} - vender negocio a un jugador\n"\
+								"{33CC66}/fuelst{FFFFFF} - panel de control de gasolinera\n"\
+								"{33CC66}/sellfuelst{FFFFFF} - vender gasolinera al gobierno\n"\
+								"{33CC66}/buyfuelst{FFFFFF} - comprar gasolinera\n"\
+								"{33CC66}/sellmyfuelst [id jugador] [precio]{FFFFFF} - vender gasolinera a un jugador",
+								"Atrбs", "Cerrar"
 							);
 						}
 						case 5:
@@ -15992,11 +16120,11 @@ new id = SetLeader[playerid];
 							Dialog
 							(
 								playerid, DIALOG_PLAYER_CMDS, DIALOG_STYLE_MSGBOX,
-								"Команды работ",
-								"{6699CC}/getfuel{FFFFFF} - заказать топливо (механик)\n"\
-								"{6699CC}/fill [id игрока] [кол-во] [цена]{FFFFFF} - продать топливо игроку\n"\
-								"{6699CC}/repair [id игрока]{FFFFFF} - починить транспорт",
-								"Назад", "Закрыть"
+								"Comandos de trabajos",
+								"{6699CC}/getfuel{FFFFFF} - pedir combustible (mecбnico)\n"\
+								"{6699CC}/fill [id jugador] [cantidad] [precio]{FFFFFF} - vender combustible a jugador\n"\
+								"{6699CC}/repair [id jugador]{FFFFFF} - reparar transporte",
+								"Atrбs", "Cerrar"
 							);
 						}
 						case 6:
@@ -16004,13 +16132,13 @@ new id = SetLeader[playerid];
       						Dialog
 							(
 								playerid, DIALOG_PLAYER_CMDS, DIALOG_STYLE_MSGBOX,
-								"Команды банд",
-								"{CCCC33}/makegun{FFFFFF} - создать оружие\n"\
-								"{CCCC33}/capture{FFFFFF} - начать захват\n"\
-								"{CCCC33}/(un)tie{FFFFFF} - связать / развязать\n"\
-								"{CCCC33}/close{FFFFFF} - закрыть склад\n"\
-								"{CCCC33}/killstop{FFFFFF} - топ по киллам на каптах",
-								"Назад", "Закрыть"
+								"Comandos de bandas",
+								"{CCCC33}/makegun{FFFFFF} - crear arma\n"\
+								"{CCCC33}/capture{FFFFFF} - iniciar captura\n"\
+								"{CCCC33}/(un)tie{FFFFFF} - atar / desatar\n"\
+								"{CCCC33}/close{FFFFFF} - cerrar almacйn\n"\
+								"{CCCC33}/killstop{FFFFFF} - top por kills en capturas",
+								"Atrбs", "Cerrar"
 							);
 						}
 						case 7:
@@ -16018,13 +16146,13 @@ new id = SetLeader[playerid];
                             Dialog
 							(
 								playerid, DIALOG_PLAYER_CMDS, DIALOG_STYLE_MSGBOX,
-								"Команды правительства",
-								"{99CC33}/smenu{FFFFFF} - меню советника\n"\
-								"{99CC33}/givelic{FFFFFF} - выдать лицензию\n"\
-								"{99CC33}/free{FFFFFF} - выпустить преступника\n"\
-								"{99CC33}/debtorlist{FFFFFF} - список должников\n"\
-								"{99CC33}/debtorsell{FFFFFF} - забрать имущество у должника",
-								"Назад", "Закрыть"
+								"Comandos de gobierno",
+								"{99CC33}/smenu{FFFFFF} - menъ de consejero\n"\
+								"{99CC33}/givelic{FFFFFF} - otorgar licencia\n"\
+								"{99CC33}/free{FFFFFF} - liberar delincuente\n"\
+								"{99CC33}/debtorlist{FFFFFF} - lista de deudores\n"\
+								"{99CC33}/debtorsell{FFFFFF} - confiscar propiedad al deudor",
+								"Atrбs", "Cerrar"
 							);
        					}
        					case 8:
@@ -16032,9 +16160,9 @@ new id = SetLeader[playerid];
                             Dialog
 							(
 								playerid, DIALOG_PLAYER_CMDS, DIALOG_STYLE_MSGBOX,
-								"Команды армии",
-								"Команд нету",
-								"Назад", "Закрыть"
+								"Comandos de ejйrcito",
+								"No hay comandos disponibles",
+								"Atrбs", "Cerrar"
 							);
 						}
 						case 9:
@@ -16042,20 +16170,20 @@ new id = SetLeader[playerid];
                             Dialog
 							(
 								playerid, DIALOG_PLAYER_CMDS, DIALOG_STYLE_MSGBOX,
-								"Команды полиции",
-								"{0066FF}/search{FFFFFF} - произвести обыск\n"\
-								"{0066FF}/(un)cuff{FFFFFF} - надеть / снять наручники\n"\
-								"{0066FF}/su{FFFFFF} - выдать розыск\n"\
-								"{0066FF}/clear{FFFFFF} - очистить розыск\n"\
-								"{0066FF}/arrest{FFFFFF} - посадить в кпз\n"\
-								"{0066FF}/m [текст]{FFFFFF} - мегафон\n"\
-								"{0066FF}/ticket{FFFFFF} - выдать штраф\n"\
-								"{0066FF}/takelic{FFFFFF} - отобрать лицензии\n"\
-								"{0066FF}/wanted{FFFFFF} - список подозреваемых\n"\
-								"{0066FF}/follow{FFFFFF} - вести преступника за собой\n"\
-								"{0066FF}/putpl{FFFFFF} - затолкать в транспорт\n"\
-								"{0066FF}/(off)dis{FFFFFF} - замаскироваться(ФСБ)",
-								"Назад", "Закрыть"
+								"Comandos de policнa",
+								"{0066FF}/search{FFFFFF} - realizar registro\n"\
+								"{0066FF}/(un)cuff{FFFFFF} - poner / quitar esposas\n"\
+								"{0066FF}/su{FFFFFF} - emitir orden de bъsqueda\n"\
+								"{0066FF}/clear{FFFFFF} - limpiar orden de bъsqueda\n"\
+								"{0066FF}/arrest{FFFFFF} - encarcelar en celda de detenciуn\n"\
+								"{0066FF}/m [texto]{FFFFFF} - megбfono\n"\
+								"{0066FF}/ticket{FFFFFF} - emitir multa\n"\
+								"{0066FF}/takelic{FFFFFF} - confiscar licencias\n"\
+								"{0066FF}/wanted{FFFFFF} - lista de sospechosos\n"\
+								"{0066FF}/follow{FFFFFF} - escoltar delincuente\n"\
+								"{0066FF}/putpl{FFFFFF} - meter en vehнculo\n"\
+								"{0066FF}/(off)dis{FFFFFF} - disfrazarse (FSB)",
+								"Atrбs", "Cerrar"
 							);
 						}
 						case 10:
@@ -16063,11 +16191,11 @@ new id = SetLeader[playerid];
 						    Dialog
 							(
 								playerid, DIALOG_PLAYER_CMDS, DIALOG_STYLE_MSGBOX,
-								"Команды СМИ",
-								"{FFCC33}/edit{FFFFFF} - редактировать объявление\n"\
-								"{FFCC33}/t{FFFFFF} - радио-эфир\n"\
-								"{FFCC33}/givemic{FFFFFF} - дать доступ к эфиру",
-								"Назад", "Закрыть"
+								"Comandos de medios",
+								"{FFCC33}/edit{FFFFFF} - editar anuncio\n"\
+								"{FFCC33}/t{FFFFFF} - onda de radio\n"\
+								"{FFCC33}/givemic{FFFFFF} - dar acceso al aire",
+								"Atrбs", "Cerrar"
 							);
 						}
 						case 11:
@@ -16075,12 +16203,12 @@ new id = SetLeader[playerid];
 						    Dialog
 							(
 								playerid, DIALOG_PLAYER_CMDS, DIALOG_STYLE_MSGBOX,
-								"Команды медиков",
-								"{FF66FF}/medhelp [id игрока]{FFFFFF} - предложить лечение в больнице\n"\
-								"{FF66FF}/heal [id игрока]{FFFFFF} - предложить лечение на выезде\n"\
-								"{FF66FF}/out [id игрока]{FFFFFF} - выписать игрока из больницы\n"\
-								"{FF66FF}/changesex [id игрока]{FFFFFF} - сменить пол игроку",
-								"Назад", "Закрыть"
+								"Comandos de mйdicos",
+								"{FF66FF}/medhelp [id jugador]{FFFFFF} - ofrecer tratamiento en hospital\n"\
+								"{FF66FF}/heal [id jugador]{FFFFFF} - ofrecer tratamiento a domicilio\n"\
+								"{FF66FF}/out [id jugador]{FFFFFF} - dar de alta a jugador del hospital\n"\
+								"{FF66FF}/changesex [id jugador]{FFFFFF} - cambiar gйnero del jugador",
+								"Atrбs", "Cerrar"
 							);
 						}
 						case 12:
@@ -16088,17 +16216,17 @@ new id = SetLeader[playerid];
 							Dialog
 							(
 								playerid, DIALOG_PLAYER_CMDS, DIALOG_STYLE_MSGBOX,
-								"Команды лидеров",
-								"{ABCDEF}/invite{FFFFFF} - принять в организацию\n"\
-								"{ABCDEF}/uninvite{FFFFFF} - уволить игрока\n"\
-								"{ABCDEF}/rang{FFFFFF} - выдать ранг игроку\n"\
-								"{ABCDEF}/changeskin{FFFFFF} - сменить скин\n"\
-								"{ABCDEF}/showall{FFFFFF} - список всех сотрудников\n"\
-								"{ABCDEF}/uninviteoff{FFFFFF} - уволить в оффлайне\n"\
-								"{ABCDEF}/addvacancy{FFFFFF} - создать вакансию\n"\
-								"{ABCDEF}/delvacancy{FFFFFF} - удалить вакансию.\n"\
-								"{ABCDEF}/gnews{FFFFFF} - государственная волна",
-								"Назад", "Закрыть"
+								"Comandos de lнderes",
+								"{ABCDEF}/invite{FFFFFF} - aceptar en organizaciуn\n"\
+								"{ABCDEF}/uninvite{FFFFFF} - despedir jugador\n"\
+								"{ABCDEF}/rang{FFFFFF} - otorgar rango a jugador\n"\
+								"{ABCDEF}/changeskin{FFFFFF} - cambiar skin\n"\
+								"{ABCDEF}/showall{FFFFFF} - lista de todos los empleados\n"\
+								"{ABCDEF}/uninviteoff{FFFFFF} - despedir fuera de lнnea\n"\
+								"{ABCDEF}/addvacancy{FFFFFF} - crear vacante\n"\
+								"{ABCDEF}/delvacancy{FFFFFF} - eliminar vacante.\n"\
+								"{ABCDEF}/gnews{FFFFFF} - onda gubernamental",
+								"Atrбs", "Cerrar"
 							);
 						}
 						case 13:
@@ -16106,11 +16234,11 @@ new id = SetLeader[playerid];
 							Dialog
 							(
 								playerid, DIALOG_PLAYER_CMDS, DIALOG_STYLE_MSGBOX,
-								"Общие команды",
-								"{00CC33}/mm{FFFFFF} - выбрать пункт\n"\
-								"{00CC33}/pay [id игрока] [количество]{FFFFFF} - передать деньги\n"\
-								"{00CC33}/online{FFFFFF} - онлайн сервера",
-								"Назад", "Закрыть"
+								"Comandos generales",
+								"{00CC33}/mm{FFFFFF} - seleccionar opciуn\n"\
+								"{00CC33}/pay [id jugador] [cantidad]{FFFFFF} - transferir dinero\n"\
+								"{00CC33}/online{FFFFFF} - estado del servidor",
+								"Atrбs", "Cerrar"
 							);
 						}
 						default:
@@ -16164,14 +16292,14 @@ new id = SetLeader[playerid];
 							Dialog
 						    (
 						        playerid, DIALOG_SET_SPAWN, DIALOG_STYLE_LIST,
-						        "{FFCC00}Изменение места появления в игре",
-						        "1. На Ж/Д вокзале или автостанции\n\
-						        2. В собственном доме\n\
-						        3. В гостиничном номере\n\
-						        4. На базе организации\n\
-						        5. В гостях (совместное проживание)\n\
-						        6. На базе семьи",
-						        "Выбрать", "Отмена"
+						        "{FFCC00}Cambio de punto de apariciуn en el juego",
+						        "1. En la estaciуn de tren o terminal de autobuses\n\
+						        2. En tu casa personal\n\
+						        3. En una habitaciуn de hotel\n\
+						        4. En la base de la organizaciуn\n\
+						        5. Como huйsped (residencia compartida)\n\
+						        6. En la base de la familia",
+						        "Seleccionar", "Cancelar"
 						    );
 						}
 						case 7:
@@ -16202,14 +16330,14 @@ new id = SetLeader[playerid];
 								Dialog
 								(
 									playerid, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX,
-									"{FFCD00}Сохранено",
-									"{FFFFFF}Новые настройки будут автоматически устанавливаться после каждой авторизации",
-									"Ок", ""
+									"{FFCD00}Guardado",
+									"{FFFFFF}La nueva configuraciуn se aplicarб automбticamente tras cada inicio de sesiуn",
+									"Ok", ""
 								);
 							}
 							else
 							{
-								SendClientMessage(playerid, 0xFF6600FF, "Ошибка сохранения, повторите попытку {FF0000}(equ-code 02)");
+								SendClientMessage(playerid, 0xFF6600FF, "Error al guardar, intйntalo de nuevo {FF0000}(equ-code 02)");
 								ShowPlayerSettings(playerid);
 							}
 
@@ -16230,48 +16358,48 @@ new id = SetLeader[playerid];
 							Dialog
 							(
 								playerid, DIALOG_SECURITY_SETTING_INFO, DIALOG_STYLE_MSGBOX,
-								"{FFCD00}Информация о настройках",
-								"{FFFFFF}Тут Вы можете изменить настройки безопасности вашего аккаунта. Это\n"\
-								"поможет защитить его от взлома.\n\n"\
-								"Существуют 3 вида защиты: с использованием мобильного приложения\n"\
-								"{6699FF}Google Authenticator{FFFFFF}, системы 'Случайный код' или номера мобильного\n"\
-								"телефона. Если Вы включите защиту, то при авторизации, помимо\n"\
-								"пароля, будет запрашиваться ввод кода или части номера телефона\n"\
-								"(в зависимости от ваших настроек). Подробнее Вы можете узнать, выбрав\n"\
-								"нужный пункт в меню безопасности.\n\n"\
-								"Система будет запрашивать ввод только если Ваш IP адрес или подсеть\n"\
-								"(первые 2 цифры IP адреса) игрока не совпадают с теми, которые были\n"\
-								"записаны при успешном входе в игру. Другими словами, система\n"\
-								"выдаст запрос, если под Вашим аккаунтом попытаются зайти с другого\n"\
-								"компьютера.",
-								"Назад", ""
+								"{FFCD00}Informaciуn sobre ajustes",
+								"{FFFFFF}Aquн puedes cambiar la configuraciуn de seguridad de tu cuenta. Esto\n"\
+								"ayudarб a protegerla de intentos de hackeo.\n\n"\
+								"Existen 3 tipos de protecciуn: mediante la aplicaciуn mуvil\n"\
+								"{6699FF}Google Authenticator{FFFFFF}, el sistema 'Cуdigo aleatorio' o el nъmero de telйfono\n"\
+								"mуvil. Si activas la protecciуn, al iniciar sesiуn, ademбs de la\n"\
+								"contraseсa, se solicitarб ingresar un cуdigo o parte del nъmero de telйfono\n"\
+								"(dependiendo de tus ajustes). Puedes obtener mбs detalles seleccionando\n"\
+								"el elemento correspondiente en el menъ de seguridad.\n\n"\
+								"El sistema solicitarб el cуdigo solo si la direcciуn IP o la subred\n"\
+								"(las primeras 2 cifras de la direcciуn IP) del jugador no coinciden con las\n"\
+								"registradas durante un inicio de sesiуn exitoso. En otras palabras, el sistema\n"\
+								"solicitarб el cуdigo si alguien intenta acceder desde otro\n"\
+								"ordenador usando tu cuenta.",
+								"Atrбs", ""
 							);
 						}
 						case 2:
 						{
 							if(strcmp(GetPlayerData(playerid, P_SETTING_PHONE), "None", true) != 0)
 							{
-								// установлен
+								// configurado
 								Dialog
 								(
 									playerid, DIALOG_SECURITY_SETTING_PHONE, DIALOG_STYLE_LIST,
-									"{FFCD00}При авторизации запрашивать мобильный...",
-									"Не запрашивать\n"\
-									"Если подсеть не совпадает с моей\n"\
-									"Если IP не совпадает с моим",
-									"Сохранить", "Назад"
+									"{FFCD00}Al iniciar sesiуn, solicitar nъmero de mуvil...",
+									"No solicitar\n"\
+									"Si la subred no coincide con la mнa\n"\
+									"Si la IP no coincide con la mнa",
+									"Guardar", "Atrбs"
 								);
 							}
 							else
 							{
-								// не установлен
+								// no configurado
 								Dialog
 								(
 									playerid, DIALOG_SECURITY_SETTING_INFO, DIALOG_STYLE_MSGBOX,
-									"{FFCD00}Мобильный телефон",
-									"{FFFFFF}В данный момент мы проводим обновление этой системы безопасности.\n"\
-									"Приносим свои извинения за временные неудобства.",
-									"Назад", ""
+									"{FFCD00}Telйfono mуvil",
+									"{FFFFFF}Actualmente estamos actualizando este sistema de seguridad.\n"\
+									"Disculpamos las molestias temporales.",
+									"Atrбs", ""
 								);
 							}
 
@@ -16283,11 +16411,11 @@ new id = SetLeader[playerid];
 								Dialog
 								(
 									playerid, DIALOG_SECURITY_SETTING_PIN, DIALOG_STYLE_LIST,
-									"{FFCD00}При авторизации запрашивать случайный PIN-код...",
-									"Не запрашивать\n"\
-									"Если подсеть не совпадает с моей\n"\
-									"Если IP не совпадает с моим",
-									"Сохранить", "Назад"
+									"{FFCD00}Al iniciar sesiуn, solicitar PIN aleatorio...",
+									"No solicitar\n"\
+									"Si la subred no coincide con la mнa\n"\
+									"Si la IP no coincide con la mнa",
+									"Guardar", "Atrбs"
 								);
 							}
 							else
@@ -16295,13 +16423,13 @@ new id = SetLeader[playerid];
 								Dialog
 								(
 									playerid, DIALOG_SECURITY_SETTING_PIN_SET, DIALOG_STYLE_MSGBOX,
-									"{FFCD00}Случайный PIN-код",
-									"{FFFFFF}Для продолжения, вам необходимо придумать и набрать 4-х значный код.\n\n"\
-									"Эта система безопасности поможет защитить Ваш аккаунт, если на\n"\
-									"компьютер попадет вирус-кейлоггер, который перехватывает данные с\n"\
-									"клавиатуры.  Кнопки всегда располагаются в случайном порядке, что не даст\n"\
-									"злоумышленникам возможность узнать ваш PIN-код.",
-									"Далее", "Назад"
+									"{FFCD00}PIN aleatorio",
+									"{FFFFFF}Para continuar, debes crear e ingresar un cуdigo de 4 dнgitos.\n\n"\
+									"Este sistema de seguridad ayudarб a proteger tu cuenta si tu\n"\
+									"ordenador es infectado con un keylogger que captura datos del\n"\
+									"teclado. Los botones siempre aparecerбn en orden aleatorio, lo que\n"\
+									"impedirб a los atacantes descubrir tu PIN.",
+									"Continuar", "Atrбs"
 								);
 							}
 						}
@@ -16310,14 +16438,14 @@ new id = SetLeader[playerid];
 							Dialog
 							(
 								playerid, DIALOG_SECURITY_SETTING_INFO, DIALOG_STYLE_MSGBOX,
-								"{FFCD00}Защита с использованием приложения Authenticator",
-								"{FFFFFF}Этот тип защиты является самым надежным для Вашего аккаунта. Чтобы его активировать,\n"\
-								"зайдите в Личный Кабинет на сайте {33CCFF}"SERVER_SITE" (Настройки > Защитить акк.) {FFFFFF}и следуйте\n"\
-								"инструкциям.\n\n"\
-								"Вам потребуется мобильное устройство с поддержкой сторонних приложений (Android, iOS,\n"\
-								"Windows Phone и другие). После включения защиты на сайте, вернитесь в это меню для\n"\
-								"завершения настройки.",
-								"Назад", ""
+								"{FFCD00}Protecciуn mediante aplicaciуn Authenticator",
+								"{FFFFFF}Este tipo de protecciуn es el mбs seguro para tu cuenta. Para activarlo,\n"\
+								"accede a tu Panel de Usuario en el sitio {33CCFF}"SERVER_SITE" (Ajustes > Proteger cuenta) {FFFFFF}y sigue\n"\
+								"las instrucciones.\n\n"\
+								"Necesitarбs un dispositivo mуvil con soporte para aplicaciones externas (Android, iOS,\n"\
+								"Windows Phone y otros). Tras activar la protecciуn en el sitio, regresa a este menъ para\n"\
+								"completar la configuraciуn.",
+								"Atrбs", ""
 							);
 						}
 						case 5:
@@ -16325,9 +16453,9 @@ new id = SetLeader[playerid];
 							Dialog
 							(
 								playerid, DIALOG_SECURITY_SETTING_PASS_1, DIALOG_STYLE_INPUT,
-								"{FFCD00}Изменение пароля",
-								"{FFFFFF}Введите Ваш текущий пароль в поле ниже:",
-								"Далее", "Назад"
+								"{FFCD00}Cambio de contraseсa",
+								"{FFFFFF}Ingresa tu contraseсa actual en el campo inferior:",
+								"Continuar", "Atrбs"
 							);
 						}
 						case 6:
@@ -16337,45 +16465,45 @@ new id = SetLeader[playerid];
 								Dialog
 								(
 									playerid, DIALOG_SECURITY_SETTING_PIN_SET, DIALOG_STYLE_MSGBOX,
-									"{FFCD00}Случайный PIN-код",
-									"{FFFFFF}Для продолжения, вам необходимо придумать и набрать 4-х значный код.\n\n"\
-									"Эта система безопасности поможет защитить Ваш аккаунт, если на\n"\
-									"компьютер попадет вирус-кейлоггер, который перехватывает данные с\n"\
-									"клавиатуры.  Кнопки всегда располагаются в случайном порядке, что не даст\n"\
-									"злоумышленникам возможность узнать ваш PIN-код.",
-									"Далее", "Назад"
+									"{FFCD00}PIN aleatorio",
+									"{FFFFFF}Para continuar, debes crear e ingresar un cуdigo de 4 dнgitos.\n\n"\
+									"Este sistema de seguridad ayudarб a proteger tu cuenta si tu\n"\
+									"ordenador es infectado con un keylogger que captura datos del\n"\
+									"teclado. Los botones siempre aparecerбn en orden aleatorio, lo que\n"\
+									"impedirб a los atacantes descubrir tu PIN.",
+									"Continuar", "Atrбs"
 								);
 							}
 							else ShowPlayerPinCodePTD(playerid, PIN_CODE_STATE_CHECK);
 						}
 						case 7:
 						{
-							// 7. Статус безопасности
+							// 7. Estado de seguridad
 							static const
 								setting_status_name[3][64] =
 							{
-								"{CC9900}Не запрашивается",
-								"{3399FF}Запрашивается при несовпадении подсети",
-								"{009900}Запрашивается при несовпадении IP"
+								"{CC9900}No solicitado",
+								"{3399FF}Solicitado si no coincide la subred",
+								"{009900}Solicitado si no coincide la IP"
 							};
 
 							new fmt_str[364];
 							format
 							(
 								fmt_str, sizeof fmt_str,
-								"{FFFFFF}Тут Вы можете увидеть статус всех Ваших настроек безопасности.\n"\
-								"Для их изменения, выберите нужный пункт в меню настроек\n\n"\
-								"Мобильный телефон:\t\t%s\n"\
-								"{FFFFFF}Случайный PIN-код:\t\t%s\n"\
-								"{FFFFFF}Google Authenticator:\t\t{CC9900}Не запрашивается",
+								"{FFFFFF}Aquн puedes ver el estado de todas tus configuraciones de seguridad.\n"\
+								"Para modificarlas, selecciona el elemento deseado en el menъ de ajustes\n\n"\
+								"Telйfono mуvil:\t\t%s\n"\
+								"{FFFFFF}PIN aleatorio:\t\t%s\n"\
+								"{FFFFFF}Google Authenticator:\t\t{CC9900}No solicitado",
 								setting_status_name[GetPlayerData(playerid, P_REQUEST_PHONE)],
 								setting_status_name[GetPlayerData(playerid, P_REQUEST_PIN)]
 							);
-							Dialog(playerid, DIALOG_SECURITY_SETTING_INFO, DIALOG_STYLE_MSGBOX, "{FFCD00}Статус безопасности", fmt_str, "Назад", "");
+							Dialog(playerid, DIALOG_SECURITY_SETTING_INFO, DIALOG_STYLE_MSGBOX, "{FFCD00}Estado de seguridad", fmt_str, "Atrбs", "");
 						}
 						case 8:
 						{
-							SendClientMessage(playerid, -1, "Отключено!");
+							SendClientMessage(playerid, -1, "ЎDesactivado!");
 						}
 						default:
 							return 1;
@@ -16395,10 +16523,10 @@ new id = SetLeader[playerid];
                     Dialog
                     (
                         playerid, DIALOG_CREATE_FAMILY, DIALOG_STYLE_INPUT,
-                        "Создание семьи",
-                        "{FFFFFF}Стоимость создания семьи:{32a44b} 300 донат-рублей\n\
-                        {FFFFFF}Чтобы создать семью, введите название семьи, и нажмите 'Создать'",
-                        "Создать", "Отмена"
+                        "Crear familia",
+                        "{FFFFFF}Costo para crear una familia: {32a44b}300 rublos donados\n\
+                        {FFFFFF}Para crear una familia, ingresa el nombre de la familia y pulsa 'Crear'",
+                        "Crear", "Cancelar"
                     );
                 }
             }
@@ -16411,159 +16539,159 @@ new id = SetLeader[playerid];
 					case 0:
 					{
 
-					    if(GetPlayerData(playerid, P_QUEST_1) >= 1) return Send(playerid, -1, "Вы уже выполнили этот квест");
+					    if(GetPlayerData(playerid, P_QUEST_1) >= 1) return Send(playerid, -1, "Ya has completado esta misiуn");
 
 					    new fmt_str[255 + 1];
 
 						format
 						(
 							fmt_str, sizeof fmt_str,
-							""c_server"Информация: "c_b"Перенеси 10 мешков на работе грузчика.\n\
-							"c_server"Награда: "c_m"5000 руб\n\
-							"c_server"Местоположение: "c_b"/gps > Контейнеры\n\
-							"c_server"Прогресс: "c_b"%d/10",
+							""c_server"Informaciуn: "c_b"Transporta 10 sacos en el trabajo de cargador.\n\
+							"c_server"Recompensa: "c_m"5000 rublos\n\
+							"c_server"Ubicaciуn: "c_b"/gps > Contenedores\n\
+							"c_server"Progreso: "c_b"%d/10",
 							GetPlayerData(playerid, P_QUEST_EXP_1)
 						);
 
-						Dialog(playerid, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX, "Квест | Первые деньги", fmt_str, "Закрыть", "");
+						Dialog(playerid, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX, "Misiуn | Los primeros rublos", fmt_str, "Cerrar", "");
 						return 1;
 					}
 					case 1:
 					{
 
-					    if(GetPlayerData(playerid, P_QUEST_2) >= 1) return Send(playerid, -1, "Вы уже выполнили этот квест");
+					    if(GetPlayerData(playerid, P_QUEST_2) >= 1) return Send(playerid, -1, "Ya has completado esta misiуn");
 
 					    new fmt_str[255 + 1];
 
 						format
 						(
 							fmt_str, sizeof fmt_str,
-							""c_server"Информация: "c_b"Купи мобильный телефон\n\
-							"c_server"Награда: "c_m"5000 руб\n\
-							"c_server"Местоположение: "c_b"/gps > Ближайшие места > Ближайший 24/7\n\
-							"c_server"Прогресс: "c_b"%d/1",
+							""c_server"Informaciуn: "c_b"Compra un telйfono mуvil\n\
+							"c_server"Recompensa: "c_m"5000 rublos\n\
+							"c_server"Ubicaciуn: "c_b"/gps > Lugares cercanos > 24/7 mбs cercano\n\
+							"c_server"Progreso: "c_b"%d/1",
 							GetPlayerData(playerid, P_QUEST_EXP_2)
 						);
 
-						Dialog(playerid, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX, "Квесты", fmt_str, "Закрыть", "");
+						Dialog(playerid, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX, "Misiones", fmt_str, "Cerrar", "");
 						return 1;
 					}
 					case 2:
 					{
 
-					    if(GetPlayerData(playerid, P_QUEST_3) >= 1) return Send(playerid, -1, "Вы уже выполнили этот квест");
+					    if(GetPlayerData(playerid, P_QUEST_3) >= 1) return Send(playerid, -1, "Ya has completado esta misiуn");
 
 					    new fmt_str[255 + 1];
 
 						format
 						(
 							fmt_str, sizeof fmt_str,
-							""c_server"Информация: "c_b"Ступай на шахту и поработай там\n\
-							"c_server"Награда: "c_m"5000 руб\n\
-							"c_server"Местоположение: "c_b"/gps > Работы для новичков > Работа шахтера\n\
-							"c_server"Прогресс: "c_b"%d/20",
+							""c_server"Informaciуn: "c_b"Ve a la mina y trabaja allн\n\
+							"c_server"Recompensa: "c_m"5000 rublos\n\
+							"c_server"Ubicaciуn: "c_b"/gps > Trabajos para novatos > Trabajo de minero\n\
+							"c_server"Progreso: "c_b"%d/20",
 							GetPlayerData(playerid, P_QUEST_EXP_3)
 						);
 
-						Dialog(playerid, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX, "Квесты", fmt_str, "Закрыть", "");
+						Dialog(playerid, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX, "Misiones", fmt_str, "Cerrar", "");
 						return 1;
 					}
 					case 3:
 					{
 
-					    if(GetPlayerData(playerid, P_QUEST_4) >= 1) return Send(playerid, -1, "Вы уже выполнили этот квест");
+					    if(GetPlayerData(playerid, P_QUEST_4) >= 1) return Send(playerid, -1, "Ya has completado esta misiуn");
 
 					    new fmt_str[255 + 1];
 
 						format
 						(
 							fmt_str, sizeof fmt_str,
-							""c_server"Информация: "c_b"Ступай на завод и сделай там 20 деталей. Будь осторожнее.\n\
-							"c_server"Награда: "c_m"5000 руб\n\
-							"c_server"Местоположение: "c_b"/gps > Работы для новичков > Работа завод\n\
-							"c_server"Прогресс: "c_b"%d/20",
+							""c_server"Informaciуn: "c_b"Ve a la fбbrica y fabrica 20 piezas. Ten cuidado.\n\
+							"c_server"Recompensa: "c_m"5000 rublos\n\
+							"c_server"Ubicaciуn: "c_b"/gps > Trabajos para novatos > Trabajo en fбbrica\n\
+							"c_server"Progreso: "c_b"%d/20",
 							GetPlayerData(playerid, P_QUEST_EXP_4)
 						);
 
-						Dialog(playerid, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX, "Квесты", fmt_str, "Закрыть", "");
+						Dialog(playerid, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX, "Misiones", fmt_str, "Cerrar", "");
 						return 1;
 					}
 					case 4:
 					{
 
-					    if(GetPlayerData(playerid, P_QUEST_5) >= 1) return Send(playerid, -1, "Вы уже выполнили этот квест");
+					    if(GetPlayerData(playerid, P_QUEST_5) >= 1) return Send(playerid, -1, "Ya has completado esta misiуn");
 
 					    new fmt_str[255 + 1];
 
 						format
 						(
 							fmt_str, sizeof fmt_str,
-							""c_server"Информация: "c_b"Отправляйся в любой автосалон и купи себе транспорт\n\
-							"c_server"Награда: "c_m"10000 руб\n\
-							"c_server"Местоположение: "c_b"/gps > Автосалоны\n\
-							"c_server"Прогресс: "c_b"%d/1",
+							""c_server"Informaciуn: "c_b"Ve a cualquier concesionario y cуmprate un vehнculo\n\
+							"c_server"Recompensa: "c_m"10000 rublos\n\
+							"c_server"Ubicaciуn: "c_b"/gps > Concesionarios\n\
+							"c_server"Progreso: "c_b"%d/1",
 							GetPlayerData(playerid, P_QUEST_EXP_5)
 						);
 
-						Dialog(playerid, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX, "Квесты", fmt_str, "Закрыть", "");
+						Dialog(playerid, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX, "Misiones", fmt_str, "Cerrar", "");
 						return 1;
 					}
 					case 5:
 					{
 
-					    if(GetPlayerData(playerid, P_QUEST_6) >= 1) return Send(playerid, -1, "Вы уже выполнили этот квест");
+					    if(GetPlayerData(playerid, P_QUEST_6) >= 1) return Send(playerid, -1, "Ya has completado esta misiуn");
 
 					    new fmt_str[255 + 1];
 
 						format
 						(
 							fmt_str, sizeof fmt_str,
-							""c_server"Информация: "c_b"Отправляйся в магазин одежды и купи себе одежду\n\
-							"c_server"Награда: "c_m"5000 руб\n\
-							"c_server"Местоположение: "c_b"/gps > Ближайший магазин одежды\n\
-							"c_server"Прогресс: "c_b"%d/1",
+							""c_server"Informaciуn: "c_b"Ve a una tienda de ropa y cуmprate ropa\n\
+							"c_server"Recompensa: "c_m"5000 rublos\n\
+							"c_server"Ubicaciуn: "c_b"/gps > Tienda de ropa mбs cercana\n\
+							"c_server"Progreso: "c_b"%d/1",
 							GetPlayerData(playerid, P_QUEST_EXP_6)
 						);
 
-						Dialog(playerid, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX, "Квесты", fmt_str, "Закрыть", "");
+						Dialog(playerid, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX, "Misiones", fmt_str, "Cerrar", "");
 						return 1;
 					}
 					case 6:
 					{
 
-					    if(GetPlayerData(playerid, P_QUEST_7) >= 1) return Send(playerid, -1, "Вы уже выполнили этот квест");
+					    if(GetPlayerData(playerid, P_QUEST_7) >= 1) return Send(playerid, -1, "Ya has completado esta misiуn");
 
 					    new fmt_str[255 + 1];
 
 						format
 						(
 							fmt_str, sizeof fmt_str,
-							""c_server"Информация: "c_b"Вступи в любую семью\n\
-							"c_server"Награда: "c_m"10000 руб\n\
-							"c_server"Прогресс: "c_b"%d/1",
+							""c_server"Informaciуn: "c_b"Ъnete a cualquier familia\n\
+							"c_server"Recompensa: "c_m"10000 rublos\n\
+							"c_server"Progreso: "c_b"%d/1",
 							GetPlayerData(playerid, P_QUEST_EXP_7)
 						);
 
-						Dialog(playerid, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX, "Квесты", fmt_str, "Закрыть", "");
+						Dialog(playerid, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX, "Misiones", fmt_str, "Cerrar", "");
 						return 1;
 					}
 					case 7:
 					{
 
-					    if(GetPlayerData(playerid, P_QUEST_8) >= 1) return Send(playerid, -1, "Вы уже выполнили этот квест");
+					    if(GetPlayerData(playerid, P_QUEST_8) >= 1) return Send(playerid, -1, "Ya has completado esta misiуn");
 
 					    new fmt_str[270 + 1];
 
 						format
 						(
 							fmt_str, sizeof fmt_str,
-							""c_server"Информация: "c_b"Вступи в любую организацию.\n\
-							"c_server"Награда: "c_m"10000 руб\n\
-							"c_server"Прогресс: "c_b"%d/1",
+							""c_server"Informaciуn: "c_b"Ъnete a cualquier organizaciуn.\n\
+							"c_server"Recompensa: "c_m"10000 rublos\n\
+							"c_server"Progreso: "c_b"%d/1",
 							GetPlayerData(playerid, P_QUEST_EXP_8)
 						);
 
-						Dialog(playerid, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX, "Квесты", fmt_str, "Закрыть", "");
+						Dialog(playerid, INVALID_DIALOG_ID, DIALOG_STYLE_MSGBOX, "Misiones", fmt_str, "Cerrar", "");
 						return 1;
 					}
 				}
@@ -16588,13 +16716,13 @@ new id = SetLeader[playerid];
                         rang = cache_get_field_content_int(0, "rang");
                     }
                     format(query, sizeof(query),
-					""c_b"Модель: "c_s"%s\n\
-					"c_b"Доступна с "c_s"%d "c_b"ранга\n\
-					Введите новый ранг с которого будет доступен этот транспорт",
+					""c_b"Modelo: "c_s"%s\n\
+					"c_b"Disponible desde el rango "c_s"%d\n\
+					Introduce el nuevo rango a partir del cual este transporte serб accesible",
 					GetVehicleInfo(model_id-400, VI_NAME),
 					rang);
 
-					Dialog(playerid, DIALOG_FAMILY_CAR_RANG_SET, DIALOG_STYLE_INPUT,"Транспорт семьи", query, "Далее", "Отмена");
+					Dialog(playerid, DIALOG_FAMILY_CAR_RANG_SET, DIALOG_STYLE_INPUT,"Transporte de familia", query, "Continuar", "Cancelar");
 
 					printf(query);
                     cache_delete(result);
@@ -16614,11 +16742,11 @@ new id = SetLeader[playerid];
 
                         mysql_format(mysql, query, sizeof query, "UPDATE family_cars SET rang = '%d' WHERE id='%d'",input, idx);
                         mysql_query(mysql, query, false);
-                        SendClientMessage(playerid, -1, "Ранг успешно изменён");
+                        SendClientMessage(playerid, -1, "El rango se ha cambiado correctamente");
                     }
                 }
             }
-			case DIALOG_COLOR_FAMILY_SET:
+			case DIALOG_COLOR_FAMILY_SET: //nos quedamos a qui 3.3.3.3
 			{
 			   // ShowFamilyColorSet(playerid);
 			}
