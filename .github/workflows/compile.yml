@@ -16,20 +16,20 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Brand Mod and Check Start Bonus
+      - name: Inspect Registration SQL and Compile
         shell: python
         run: |
           import subprocess, os
           with open("gamemodes/mode.pwn", "rb") as f:
               text = f.read().decode("cp1251", errors="ignore")
 
-          print("=== START BONUS SEARCH ===")
-          for line in text.splitlines():
-              if "insert into" in line.lower() and "accounts" in line.lower():
-                  print(line.strip().encode("ascii", "replace").decode()[:160])
-              if any(k in line.lower() for k in ["start_money", "bonus_money", "give_money", "pcash", "pmoney"]):
-                  if "=" in line and any(d in line for d in ["100", "500", "1000", "5000", "10000"]):
-                      print(line.strip().encode("ascii", "replace").decode()[:140])
+          lines = text.splitlines()
+          for idx, line in enumerate(lines):
+              if "INSERT INTO accounts" in line:
+                  print("=== REGISTRATION SQL ===")
+                  for sub in lines[max(0, idx-3):min(len(lines), idx+18)]:
+                      print(sub.strip().encode("ascii", "replace").decode())
+                  break
 
           text = text.replace('#define SERVER_NAME         "TEST ROLEPLAY"', '#define SERVER_NAME         "Северная Россия"')
           text = text.replace('#define SERVER_TG           "idk"', '#define SERVER_TG           "t.me/SevernayaRussiaMobile"')
