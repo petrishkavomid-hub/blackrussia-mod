@@ -16,20 +16,24 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check Admin Level and Compile
+      - name: Brand Mod and Compile
         shell: python
         run: |
           import subprocess, os, re
           with open("gamemodes/mode.pwn", "rb") as f:
               text = f.read().decode("cp1251", errors="ignore")
 
-          cmds = re.findall(r'CMD:([a-zA-Z0-9_]+)', text)
-          adm_cmds = [c for c in cmds if any(k in c.lower() for k in ["adm", "set", "give", "ban", "kick", "apanel", "ahelp", "dev", "spec", "re"])]
-          print("ADMIN COMMANDS:", adm_cmds[:40])
+          for m in re.finditer(r'CMD:setadm[\s\S]{0,1200}', text):
+              nums = re.findall(r'(?:<|>|==|!=)\s*(\d+)', m.group(0))
+              print("SETADM LIMITS:", nums)
+              break
 
-          levels = re.findall(r'pAdmin[^\n]{0,40}?(?:==|>=|<=|>|<)\s*(\d+)', text)
-          unique_lvls = sorted(set(int(x) for x in levels if int(x) <= 20))
-          print("ADMIN LEVELS FOUND:", unique_lvls)
+          text = text.replace('#define SERVER_NAME         "TEST ROLEPLAY"', '#define SERVER_NAME         "Северная Россия"')
+          text = text.replace('#define SERVER_TG           "idk"', '#define SERVER_TG           "t.me/SevernayaRussiaMobile"')
+          text = text.replace('#define SERVER_SITE         "idk"', '#define SERVER_SITE         "t.me/SevernayaRussiaMobile"')
+
+          with open("gamemodes/mode.pwn", "wb") as f:
+              f.write(text.encode("cp1251", errors="ignore"))
 
           os.makedirs("out", exist_ok=True)
           pawncc = os.path.abspath("pawno/pawncc.exe")
@@ -44,4 +48,13 @@ jobs:
           )
           if not os.path.exists("out/severnaya.amx"):
               raise RuntimeError("Compile failed")
-          print("SUCCESS! severnaya.amx size:", os.path.getsize("out/severnaya.amx"))
+          print("SUCCESS! Branded severnaya.amx size:", os.path.getsize("out/severnaya.amx"))
+
+      - name: Publish AMX to Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Severnaya Russia Server Mod
+          files: out/severnaya.amx
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
