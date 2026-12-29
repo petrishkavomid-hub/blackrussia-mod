@@ -16,7 +16,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Brand Mod and Compile
+      - name: Inspect Admin Var and Compile
         shell: python
         run: |
           import subprocess, os, re
@@ -24,8 +24,7 @@ jobs:
               text = f.read().decode("cp1251", errors="ignore")
 
           for m in re.finditer(r'CMD:setadm[\s\S]{0,1200}', text):
-              nums = re.findall(r'(?:<|>|==|!=)\s*(\d+)', m.group(0))
-              print("SETADM LIMITS:", nums)
+              print(m.group(0).encode("ascii", "replace").decode())
               break
 
           text = text.replace('#define SERVER_NAME         "TEST ROLEPLAY"', '#define SERVER_NAME         "Северная Россия"')
@@ -48,7 +47,7 @@ jobs:
           )
           if not os.path.exists("out/severnaya.amx"):
               raise RuntimeError("Compile failed")
-          print("SUCCESS! Branded severnaya.amx size:", os.path.getsize("out/severnaya.amx"))
+          print("SUCCESS! severnaya.amx size:", os.path.getsize("out/severnaya.amx"))
 
       - name: Publish AMX to Release
         uses: softprops/action-gh-release@v2
