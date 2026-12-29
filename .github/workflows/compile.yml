@@ -16,19 +16,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check Admin Level and Compile
+      - name: Compile Severnaya Mod
         shell: python
         run: |
           import subprocess, os
-          with open("gamemodes/mode.pwn", "rb") as f:
-              text = f.read().decode("cp1251", errors="ignore")
-
-          for line in text.splitlines():
-              if "makeadmin" in line.lower() or ("padmin" in line.lower() and (">=" in line or "==" in line)):
-                  if any(n in line for n in ["10", "11", "12", "13", "14", "15", "8", "9"]):
-                      print("Макс. админка:", line.strip())
-                      break
-
           os.makedirs("out", exist_ok=True)
           pawncc = os.path.abspath("pawno/pawncc.exe")
           inc1 = "-i" + os.path.abspath("include")
@@ -41,6 +32,15 @@ jobs:
               capture_output=True
           )
           print(res.stdout.decode("cp1251", errors="ignore"))
-          print(res.stderr.decode("cp1251", errors="ignore"))
-          if os.path.exists("out/severnaya.amx"):
-              print("УСПЕХ! Размер severnaya.amx:", os.path.getsize("out/severnaya.amx"), "байт")
+          if not os.path.exists("out/severnaya.amx"):
+              raise RuntimeError("Compile failed")
+          print("SUCCESS! severnaya.amx size:", os.path.getsize("out/severnaya.amx"))
+
+      - name: Publish AMX to Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Severnaya Russia Server Mod
+          files: out/severnaya.amx
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
