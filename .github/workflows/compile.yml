@@ -1,0 +1,37 @@
+name: Analyze and Compile Mod
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Inspect mode.pwn
+        run: |
+          python3 - << 'EOF'
+          import re
+          with open("gamemodes/mode.pwn", "rb") as f:
+              raw = f.read()
+          try:
+              text = raw.decode("cp1251")
+              enc = "Windows-1251 (Русский)"
+          except Exception:
+              text = raw.decode("utf-8", errors="ignore")
+              enc = "UTF-8"
+          print("Кодировка мода:", enc)
+          print("Всего строк:", text.count("\n"))
+          cmds = re.findall(r'CMD:([a-zA-Z0-9_]+)', text)
+          print("Найдено команд:", len(cmds), "Примеры:", cmds[:25])
+          msgs = re.findall(r'"([^"]{10,80})"', text)
+          print("Примеры текста в моде:", msgs[:15])
+          EOF
