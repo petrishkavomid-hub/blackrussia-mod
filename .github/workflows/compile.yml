@@ -1,4 +1,4 @@
-name: Analyze and Compile Mod
+name: Build Severnaya Mod AMX
 
 on:
   push:
@@ -10,44 +10,31 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Inspect Admin and Server Info
+      - name: Check Admin Level and Compile
+        shell: python
         run: |
-          python3 - << 'EOF'
-          import re
+          import subprocess, os
           with open("gamemodes/mode.pwn", "rb") as f:
               text = f.read().decode("cp1251", errors="ignore")
 
-          print("--- ПОИСК НАЗВАНИЯ И MYSQL ---")
-          for line in text.splitlines()[:250]:
-              if any(k in line.lower() for k in ["define", "mysql", "server", "project", "bonus", "admin"]):
-                  print(line.strip())
-
-          print("\n--- АДМИН КОМАНДЫ ---")
-          cmds = re.findall(r'CMD:([a-zA-Z0-9_]+)', text)
-          adm_cmds = [c for c in cmds if any(k in c.lower() for k in ["adm", "make", "ban", "kick", "warn", "tp", "slap", "spec", "re", "set", "give", "apanel", "ahelp", "dev"])]
-          print("Админ-команды:", adm_cmds)
-
-          print("\n--- ПРОВЕРКА УРОВНЕЙ АДМИНКИ И НИКОВ ---")
           for line in text.splitlines():
-              if "makeadmin" in line.lower() or "padmin" in line.lower() and (">=" in line or "==" in line):
+              if "makeadmin" in line.lower() or ("padmin" in line.lower() and (">=" in line or "==" in line)):
                   if any(n in line for n in ["10", "11", "12", "13", "14", "15", "8", "9"]):
-                      print(line.strip())
+                      print("Макс. админка:", line.strip())
                       break
-          for line in text.splitlines():
-              if "strcmp(player_name" in line.lower() or "strcmp(getplayername" in line.lower() or "dev" in line.lower() and "strcmp" in line.lower():
-                  print("Проверка ника:", line.strip())
-          EOF
 
-      - name: Install Wine and Compile Pawn
-        run: |
-          sudo dpkg --add-architecture i386
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq wine32 wine64
-          wine pawno/pawncc.exe gamemodes/mode.pwn -;+ -v2 -d3 -o"severnaya.amx" || true
-          ls -lh severnaya.amx || true
+          os.makedirs("out", exist_ok=True)
+          res = subprocess.run(
+              ["pawno/pawncc.exe", "gamemodes/mode.pwn", "-;+", "-v2", "-d3", "-oout/severnaya.amx"],
+              capture_output=True
+          )
+          print(res.stdout.decode("cp1251", errors="ignore"))
+          print(res.stderr.decode("cp1251", errors="ignore"))
+          if os.path.exists("out/severnaya.amx"):
+              print("УСПЕХ! Размер severnaya.amx:", os.path.getsize("out/severnaya.amx"), "байт")
