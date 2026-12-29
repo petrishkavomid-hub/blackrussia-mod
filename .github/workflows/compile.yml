@@ -16,31 +16,24 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Patch Owner Derek_Stealth and Compile
+      - name: Brand Mod and Check Start Bonus
         shell: python
         run: |
           import subprocess, os
           with open("gamemodes/mode.pwn", "rb") as f:
               text = f.read().decode("cp1251", errors="ignore")
 
+          print("=== START BONUS SEARCH ===")
+          for line in text.splitlines():
+              if "insert into" in line.lower() and "accounts" in line.lower():
+                  print(line.strip().encode("ascii", "replace").decode()[:160])
+              if any(k in line.lower() for k in ["start_money", "bonus_money", "give_money", "pcash", "pmoney"]):
+                  if "=" in line and any(d in line for d in ["100", "500", "1000", "5000", "10000"]):
+                      print(line.strip().encode("ascii", "replace").decode()[:140])
+
           text = text.replace('#define SERVER_NAME         "TEST ROLEPLAY"', '#define SERVER_NAME         "Северная Россия"')
           text = text.replace('#define SERVER_TG           "idk"', '#define SERVER_TG           "t.me/SevernayaRussiaMobile"')
           text = text.replace('#define SERVER_SITE         "idk"', '#define SERVER_SITE         "t.me/SevernayaRussiaMobile"')
-
-          hook = '''
-          public OnPlayerSpawn(playerid)
-          {
-              new sr_name[MAX_PLAYER_NAME];
-              GetPlayerName(playerid, sr_name, sizeof(sr_name));
-              if(!strcmp(sr_name, "Derek_Stealth", true) && GetPlayerAdminEx(playerid) < 6)
-              {
-                  SetPlayerAdminEx(playerid, 6);
-              }
-          '''
-          if 'public OnPlayerSpawn(playerid)\r\n{' in text:
-              text = text.replace('public OnPlayerSpawn(playerid)\r\n{', hook, 1)
-          elif 'public OnPlayerSpawn(playerid)\n{' in text:
-              text = text.replace('public OnPlayerSpawn(playerid)\n{', hook, 1)
 
           with open("gamemodes/mode.pwn", "wb") as f:
               f.write(text.encode("cp1251", errors="ignore"))
@@ -56,7 +49,6 @@ jobs:
               cwd="gamemodes",
               capture_output=True
           )
-          print(res.stdout.decode("cp1251", errors="ignore").encode("ascii", "replace").decode())
           if not os.path.exists("out/severnaya.amx"):
               raise RuntimeError("Compile failed")
           print("SUCCESS! severnaya.amx size:", os.path.getsize("out/severnaya.amx"))
