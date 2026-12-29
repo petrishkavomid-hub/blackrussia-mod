@@ -23,15 +23,13 @@ jobs:
           with open("gamemodes/mode.pwn", "rb") as f:
               text = f.read().decode("cp1251", errors="ignore")
 
-          print("=== MAX ADMIN LEVEL CHECK ===")
-          for m in re.finditer(r'CMD:makeadmin[\s\S]{0,1200}', text):
-              print(m.group(0)[:800].encode("ascii", "replace").decode())
-              break
+          cmds = re.findall(r'CMD:([a-zA-Z0-9_]+)', text)
+          adm_cmds = [c for c in cmds if any(k in c.lower() for k in ["adm", "set", "give", "ban", "kick", "apanel", "ahelp", "dev", "spec", "re"])]
+          print("ADMIN COMMANDS:", adm_cmds[:40])
 
-          print("=== OWNER NICK CHECK ===")
-          for line in text.splitlines():
-              if "strcmp" in line.lower() and ("kuzia" in line.lower() or "knyazev" in line.lower() or "admin" in line.lower()):
-                  print(line.strip().encode("ascii", "replace").decode())
+          levels = re.findall(r'pAdmin[^\n]{0,40}?(?:==|>=|<=|>|<)\s*(\d+)', text)
+          unique_lvls = sorted(set(int(x) for x in levels if int(x) <= 20))
+          print("ADMIN LEVELS FOUND:", unique_lvls)
 
           os.makedirs("out", exist_ok=True)
           pawncc = os.path.abspath("pawno/pawncc.exe")
@@ -47,12 +45,3 @@ jobs:
           if not os.path.exists("out/severnaya.amx"):
               raise RuntimeError("Compile failed")
           print("SUCCESS! severnaya.amx size:", os.path.getsize("out/severnaya.amx"))
-
-      - name: Publish AMX to Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: latest
-          name: Severnaya Russia Server Mod
-          files: out/severnaya.amx
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
