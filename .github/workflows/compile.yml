@@ -16,10 +16,23 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Compile Severnaya Mod
+      - name: Check Admin Level and Compile
         shell: python
         run: |
-          import subprocess, os
+          import subprocess, os, re
+          with open("gamemodes/mode.pwn", "rb") as f:
+              text = f.read().decode("cp1251", errors="ignore")
+
+          print("=== MAX ADMIN LEVEL CHECK ===")
+          for m in re.finditer(r'CMD:makeadmin[\s\S]{0,1200}', text):
+              print(m.group(0)[:800].encode("ascii", "replace").decode())
+              break
+
+          print("=== OWNER NICK CHECK ===")
+          for line in text.splitlines():
+              if "strcmp" in line.lower() and ("kuzia" in line.lower() or "knyazev" in line.lower() or "admin" in line.lower()):
+                  print(line.strip().encode("ascii", "replace").decode())
+
           os.makedirs("out", exist_ok=True)
           pawncc = os.path.abspath("pawno/pawncc.exe")
           inc1 = "-i" + os.path.abspath("include")
@@ -31,7 +44,6 @@ jobs:
               cwd="gamemodes",
               capture_output=True
           )
-          print(res.stdout.decode("cp1251", errors="ignore"))
           if not os.path.exists("out/severnaya.amx"):
               raise RuntimeError("Compile failed")
           print("SUCCESS! severnaya.amx size:", os.path.getsize("out/severnaya.amx"))
