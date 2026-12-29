@@ -16,24 +16,20 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Inspect Registration SQL and Compile
+      - name: Configure MySQL and Compile
         shell: python
         run: |
           import subprocess, os
           with open("gamemodes/mode.pwn", "rb") as f:
               text = f.read().decode("cp1251", errors="ignore")
 
-          lines = text.splitlines()
-          for idx, line in enumerate(lines):
-              if "INSERT INTO accounts" in line:
-                  print("=== REGISTRATION SQL ===")
-                  for sub in lines[max(0, idx-3):min(len(lines), idx+18)]:
-                      print(sub.strip().encode("ascii", "replace").decode())
-                  break
-
           text = text.replace('#define SERVER_NAME         "TEST ROLEPLAY"', '#define SERVER_NAME         "Северная Россия"')
           text = text.replace('#define SERVER_TG           "idk"', '#define SERVER_TG           "t.me/SevernayaRussiaMobile"')
           text = text.replace('#define SERVER_SITE         "idk"', '#define SERVER_SITE         "t.me/SevernayaRussiaMobile"')
+
+          text = text.replace('#define KNYAZEV_USER        "gs71596"', '#define KNYAZEV_USER        "gs377122"')
+          text = text.replace('#define KNYAZEV_DB          "gs71596"', '#define KNYAZEV_DB          "gs377122"')
+          text = text.replace('#define KNYAZEV_PASS        "kuzia1"', '#define KNYAZEV_PASS        "gGlkvIDWeiqc"')
 
           with open("gamemodes/mode.pwn", "wb") as f:
               f.write(text.encode("cp1251", errors="ignore"))
