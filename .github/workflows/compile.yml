@@ -31,7 +31,8 @@ jobs:
 
           os.makedirs("out", exist_ok=True)
           res = subprocess.run(
-              ["pawno/pawncc.exe", "gamemodes/mode.pwn", "-;+", "-v2", "-d3", "-oout/severnaya.amx"],
+              ["../pawno/pawncc.exe", "mode.pwn", "-i../include", "-i../pawno/include", "-;+", "-v2", "-d3", "-o../out/severnaya.amx"],
+              cwd="gamemodes",
               capture_output=True
           )
           print(res.stdout.decode("cp1251", errors="ignore"))
