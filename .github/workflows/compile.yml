@@ -30,8 +30,13 @@ jobs:
                       break
 
           os.makedirs("out", exist_ok=True)
+          pawncc = os.path.abspath("pawno/pawncc.exe")
+          inc1 = "-i" + os.path.abspath("include")
+          inc2 = "-i" + os.path.abspath("pawno/include")
+          out_file = "-o" + os.path.abspath("out/severnaya.amx")
+
           res = subprocess.run(
-              ["../pawno/pawncc.exe", "mode.pwn", "-i../include", "-i../pawno/include", "-;+", "-v2", "-d3", "-o../out/severnaya.amx"],
+              [pawncc, "mode.pwn", inc1, inc2, "-;+", "-v2", "-d3", out_file],
               cwd="gamemodes",
               capture_output=True
           )
